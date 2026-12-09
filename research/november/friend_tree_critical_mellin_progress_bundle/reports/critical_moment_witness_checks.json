@@ -1,0 +1,170 @@
+{
+  "status": "PASS",
+  "all_decisions_exact": true,
+  "principal_minor_checks": 18,
+  "pade_coefficient_checks": 4,
+  "positive_rational_atom_checks": 24,
+  "exact_prefix_moment_checks": 24,
+  "path_generator_checks": 11,
+  "principal_minors": [
+    {
+      "matrix": "G",
+      "size": 1,
+      "determinant": "1"
+    },
+    {
+      "matrix": "G",
+      "size": 2,
+      "determinant": "5/36"
+    },
+    {
+      "matrix": "G",
+      "size": 3,
+      "determinant": "1517/1555200"
+    },
+    {
+      "matrix": "G",
+      "size": 4,
+      "determinant": "14028551/34131947028480"
+    },
+    {
+      "matrix": "G",
+      "size": 5,
+      "determinant": "259991515560355297963/24270620999061764623564800000000"
+    },
+    {
+      "matrix": "G",
+      "size": 6,
+      "determinant": "8194330610287648962035495145201426094111/473619019788572878057619560740468188774400000000000000000"
+    },
+    {
+      "matrix": "B",
+      "size": 1,
+      "determinant": "1/3"
+    },
+    {
+      "matrix": "B",
+      "size": 2,
+      "determinant": "19/2160"
+    },
+    {
+      "matrix": "B",
+      "size": 3,
+      "determinant": "40231/2939328000"
+    },
+    {
+      "matrix": "B",
+      "size": 4,
+      "determinant": "7825158460243/5805844189544448000000"
+    },
+    {
+      "matrix": "B",
+      "size": 5,
+      "determinant": "217738423490566770183279306589/26157749155974413445399608033280000000000000"
+    },
+    {
+      "matrix": "B",
+      "size": 6,
+      "determinant": "44859112200254106918162431170578217381097450026681/13935137678433034468558621350203910392542534828032000000000000000000000"
+    },
+    {
+      "matrix": "G-B",
+      "size": 1,
+      "determinant": "2/3"
+    },
+    {
+      "matrix": "G-B",
+      "size": 2,
+      "determinant": "37/2160"
+    },
+    {
+      "matrix": "G-B",
+      "size": 3,
+      "determinant": "676027/23514624000"
+    },
+    {
+      "matrix": "G-B",
+      "size": 4,
+      "determinant": "275071594341013/92893507032711168000000"
+    },
+    {
+      "matrix": "G-B",
+      "size": 5,
+      "determinant": "1443870405352684207593531227/76261659346864179141106728960000000000000"
+    },
+    {
+      "matrix": "G-B",
+      "size": 6,
+      "determinant": "76373136958349178864529460372576843735079252148141/10134645584314934158951724618330116649121843511296000000000000000000000"
+    }
+  ],
+  "path_increment_data": [
+    {
+      "cores": 2,
+      "first": "1/4",
+      "second": "9/40",
+      "difference": "-1/40"
+    },
+    {
+      "cores": 3,
+      "first": "1/5",
+      "second": "7/36",
+      "difference": "-1/180"
+    },
+    {
+      "cores": 4,
+      "first": "1/6",
+      "second": "43/252",
+      "difference": "1/252"
+    },
+    {
+      "cores": 5,
+      "first": "1/7",
+      "second": "17/112",
+      "difference": "1/112"
+    },
+    {
+      "cores": 6,
+      "first": "1/8",
+      "second": "59/432",
+      "difference": "5/432"
+    },
+    {
+      "cores": 7,
+      "first": "1/9",
+      "second": "67/540",
+      "difference": "7/540"
+    },
+    {
+      "cores": 8,
+      "first": "1/10",
+      "second": "5/44",
+      "difference": "3/220"
+    },
+    {
+      "cores": 9,
+      "first": "1/11",
+      "second": "83/792",
+      "difference": "1/72"
+    },
+    {
+      "cores": 10,
+      "first": "1/12",
+      "second": "7/72",
+      "difference": "1/72"
+    },
+    {
+      "cores": 11,
+      "first": "1/13",
+      "second": "33/364",
+      "difference": "5/364"
+    },
+    {
+      "cores": 12,
+      "first": "1/14",
+      "second": "107/1260",
+      "difference": "17/1260"
+    }
+  ],
+  "scope": "Finite exact certificates only. Infinite positivity and asymptotics of the comparison sequence follow from its explicit measure. No global moment claim is made for the actual friend tree."
+}

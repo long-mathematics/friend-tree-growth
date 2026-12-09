@@ -1,0 +1,342 @@
+% Continuation of supersolution_local.tex; the original certificate is unchanged.
+\section{A sharper certified threshold from the same rational tables}
+\label{cont:section}
+
+The same certificate supports a stronger conclusion than the uniform
+reserve divided by the coarse global comparison constant.  Retaining the
+vertex type when comparing reserve with potential gives
+\begin{equation}\label{cont:threshold}
+ \boxed{\displaystyle
+ \nu_\dagger=\frac{841268197075281}{1485071445500000}
+ =0.56648331608856659549851940103173978911440863738565\ldots .}
+\end{equation}
+This is a certified upper bound on the mean-growth exponent and a new
+threshold for the constructed resolvent supersolutions.  It does not
+identify the exact exponent or establish supersolutions at every
+$s>\mu$.
+
+\subsection{A correlated upper weight for each vertex type}
+
+Use the original finite endpoint sets $\mathcal P,\mathcal W$, vertical
+middle set $H_u$, cherry-middle set $C_u$, and endpoint measure $\mu_v$.
+For a bottom endpoint label $w\in\mathcal W$, define the rational table
+\begin{align}
+ R(w)=\max\bigl\{&0,\ \max_{p\in\mathcal P}g[p,w],\notag\\
+ &\max_{u\in H_u,\ p\in\mathcal P}
+       \bigl(g[u,w]+h_V[p,u,w]\bigr)\bigr\}.
+ \label{cont:R}
+\end{align}
+The argument $u$ of $g[u,w]$ is the inner endpoint label of the same
+middle vertex that appears in $h_V[p,u,w]$.  Thus this expression keeps
+the common parent in the incoming edge and vertical motif together.
+For each supported cherry middle state $u$, put
+\[
+ H^+(u)=\max\{0,\max_{w_1,w_2\in\mathcal W}h_C[u,w_1,w_2]\}.
+\]
+For any actual core triple $v=(L,k,h)$, define
+\begin{equation}\label{cont:Q}
+ Q(v)=f(v)+h\sum_{w\in\mathcal W}\mu_v(w)R(w)
+       +\mathbf1_{v\in C_u}\binom{k}{2}H^+(v).
+\end{equation}
+Here the vertex projection and all endpoint interpolation rules are
+exactly those of the original certificate.
+
+Let $W(v)$ be the grouped contribution to $\Phi$ obtained by assigning
+each edge and vertical motif to its bottom core and each cherry to its
+middle core.  Then
+\begin{equation}\label{cont:pointwise}
+ W(v)\le Q(v).
+\end{equation}
+Indeed, if the incoming parent does not support a vertical motif, the
+incoming contribution is bounded by the edge part of~\eqref{cont:R}.
+If it does, the same fixed inner parent enters both terms, giving the
+joint part of~\eqref{cont:R}.  All endpoint interpolation is multilinear
+with nonnegative weights, so interpolation of the corner maxima remains
+an upper bound.  Each of the $\binom{k}{2}$ cherries is similarly bounded
+by $H^+(v)$.
+
+Unlike a bound using absolute table suprema,~\eqref{cont:Q} uses signed
+positive maxima, keeps the common parent, and uses the actual tail
+parameter $t=24/(L+k+h)$.  Exact evaluation gives
+\begin{equation}\label{cont:A}
+ \sup_v Q(v)=\bar A:=\frac{8424600447}{5000000000}
+       =1.6849200894.
+\end{equation}
+The supremum is at the non-root overflow type and $t=0$.
+For reference, the integer numerators of $R(\mathrm{INF})$ and
+$R(T_1(13,1))$, at scale $10^{10}$, are respectively $65007061$ and
+$25340030$.
+Thus $mC\le\Phi\le\bar A C$, and the same bounds hold for $\chi$.
+Already the uniform reserve gives
+\[
+ \mu\le\nu-\eta/\bar A
+ =\frac{2386243299812281}{4212300223500000}
+ =0.56649411798799839272662422562483336\ldots .
+\]
+The type-dependent comparison improves this further.
+
+\subsection{Comparison with the actual vertex reserve}
+
+Let $B_f(v;T)$ be the exact assigned vertex term in the original motif
+decomposition, and let
+\[
+ \delta(v;T)=\nu f(v)-B_f(v;T).
+\]
+The unchanged verified edge, vertical, and cherry inequalities imply
+\begin{equation}\label{cont:assigned-drift}
+ \mathcal L\Phi(T)\le\nu\Phi(T)-\sum_{v\in K(T)}\delta(v;T).
+\end{equation}
+The continuation checker re-evaluates all $484138$ original vertex rows
+with exact rational arithmetic and compares each row's reserve with the
+matching $Q$ value.  It obtains
+\begin{equation}\label{cont:epsilon}
+ \delta(v;T)\ge\eta,
+ \qquad
+ \delta(v;T)\ge\varepsilon Q(v),
+ \qquad
+ \varepsilon=\frac{24776800469}{1485071445500000}>0.
+\end{equation}
+Both the minimum reserve $\eta$ and the minimum ratio $\varepsilon$
+occur at the inner triple $(L,k,h)=(0,1,1)$.  Its upper weight is
+\begin{equation}\label{cont:qstar}
+ Q_*:=Q(0,1,1)=\frac{2970142891}{5000000000}
+ =\frac\eta\varepsilon.
+\end{equation}
+
+Here is why these finite comparisons cover every actual state.
+For an inner triple, the assigned vertex term is exactly the tested
+local row.  In the outer unsaturated box, only the external incoming
+leaf-gain rate varies; both its endpoints are checked, while $Q(v)$ is
+fixed.  On the leaf-count tail, the vertex value is constant and the
+assigned row is bilinear in the promotion fraction $b$ and endpoint
+parameter $t$.  The enclosing rectangle is
+\[
+ b\in\left[\frac{801}{801+k+h},1\right],\qquad
+ t\in\left[0,\frac{24}{801+k+h}\right].
+\]
+The post-promotion edge uses the child-count label $k+1$, while the
+weight $Q(v)$ uses the pre-promotion label $k$ at exactly the same $t$.
+Since $Q(v)$ is affine in $t$, the expression
+$\delta-\varepsilon Q$ is bilinear in $(b,t)$.  Its four corner values
+are precisely those checked.  The exact $L=800$ boundary is checked
+separately, with its actual pre-promotion $Q$ value.
+
+For overflow $k>150$, use
+$b\in[0,1]$, $t\in[0,24/(151+h)]$ and the clamped label $13$.
+Again $\delta-\varepsilon Q$ is bilinear and the four corners are
+checked.  These are the same analytic-tail rectangles as the original
+certificate; the continuation keeps the correct common $t$ when
+forming each reserve-to-weight ratio.  This proves~\eqref{cont:epsilon}
+for all finite trees, not just the finite list of triples.
+
+Summing~\eqref{cont:epsilon}, using~\eqref{cont:pointwise}, yields
+\begin{equation}\label{cont:full-drift}
+ \boxed{\mathcal L\Phi\le(\nu-\varepsilon)\Phi
+       =\nu_\dagger\Phi.}
+\end{equation}
+Consequently, for $n\ge3$,
+\begin{equation}\label{cont:finite-n}
+ \mathbb E C(T_n)\le
+ \frac{14606753031}{2989767809}
+ \prod_{j=3}^{n-1}\left(1+\frac{\nu_\dagger}{j}\right).
+\end{equation}
+No new potential tables, floating-point optimization, or changed motif
+inequalities are needed for this improvement.
+
+\subsection{The extended supersolution range}
+
+Apply the exact auxiliary-parent cancellation from the previous
+construction, leaving the parent row unbounded and retaining the
+vertex reserves on the component.  The limiting grouped weights still
+obey $W_\infty(v)\le Q(v)$, and the limiting assigned reserves obey
+both inequalities in~\eqref{cont:epsilon}.  For
+$\nu_\dagger<s\le\nu$, put $r=(\nu-s)/\varepsilon\in[0,1)$.
+Then, vertex by vertex,
+\[
+ \delta-(\nu-s)W_\infty
+ \ge\delta-(\nu-s)Q
+ \ge(1-r)\delta
+ \ge\eta(1-r).
+\]
+It follows that the denominator
+\begin{equation}\label{cont:denominator}
+ \widehat d_s=
+ \begin{cases}
+  \eta+Q_*(s-\nu),&\nu_\dagger<s\le\nu,\\
+  \eta+m(s-\nu),&s\ge\nu
+ \end{cases}
+\end{equation}
+is positive and gives the explicit supersolution
+\begin{equation}\label{cont:seed}
+ \boxed{\displaystyle
+ \widehat F_s(y)=\frac{\chi(y)}{\widehat d_s},\qquad
+ (s-\mathcal L_\infty)\widehat F_s\ge C.}
+\end{equation}
+Its uniform ordinary-arrival increment bound is $J/\widehat d_s$, and
+its global growth bound is $(\bar A/\widehat d_s)C$, with no additive
+correction.  Therefore the previously proved waiting-kernel lift and
+boundary-leaf estimate apply on the larger range $s>\nu_\dagger$.
+
+For $s\in[\nu_\dagger,\nu]$, the inner row $(0,1,1)$ attains equality
+in the denominator bound, since it simultaneously realizes both minima.
+Thus this affine denominator is sharp for this particular rowwise upper
+weight comparison.  Further improvement must sharpen that comparison,
+use structural relations between neighbouring types, or alter the
+potential; rechecking the same ratio against the same envelope cannot
+improve its bottleneck.
+
+\subsection{Reproducibility}
+
+The source \texttt{continuation\_certificate\_bounds.py} reads the
+unchanged binary with mandatory SHA256 verification, computes
+\eqref{cont:R} and the cherry maxima using signed integer arithmetic,
+and rechecks the $484138$ vertex rows using Python's exact
+\texttt{fractions.Fraction}.  Its JSON report gives all row-category
+counts, minima and maximizing states, the exact ratios and constants,
+and the source and binary hashes.  The earlier full GMP verification of
+all other motif inequalities is inherited; it is not rerun or replaced
+by these additional vertex comparisons.
+
+\section{A constant per-core correction improves the bound further}
+\label{corr:section}
+
+The main numerical improvement of this continuation is the following
+exact rational pair:
+\begin{equation}\label{corr:parameters}
+ \boxed{\displaystyle
+ \beta=\frac{2832242711}{5000000000}=0.5664485422,
+ \qquad
+ \tau=\frac{5294970481}{100000000000000}=0.00005294970481.}
+\end{equation}
+Define the corrected full-tree and inert-component potentials by
+\[
+ \Phi_\tau(T)=\Phi(T)+\tau C(T),\qquad
+ \chi_\tau(y)=\chi(y)+\tau C(y).
+\]
+This leaves the original certificate unchanged and adds a known
+multiple of the core count to its evaluated potential.
+
+\begin{theorem}[Corrected drift certificate]\label{corr:theorem}
+With
+\begin{equation}\label{corr:zeta}
+ \zeta=\frac{199752266575452391}
+               {1200500000000000000000000000}>0,
+\end{equation}
+one has, for every finite full tree and every finite inert component,
+\begin{equation}\label{corr:drifts}
+ \boxed{\begin{aligned}
+  \mathcal L\Phi_\tau&\le\beta\Phi_\tau-\zeta C,\\
+  \mathcal L_\infty\chi_\tau&\le\beta\chi_\tau-\zeta C.
+ \end{aligned}}
+\end{equation}
+Consequently the established mean-growth exponent satisfies
+$\mu\le\beta=0.5664485422$.
+\end{theorem}
+\begin{proof}
+Let $b_v=L_v/D_v$ be the promotion rate at core $v$; only a promotion
+increases $C$, so $\mathcal LC=\sum_v b_v$.
+Using the unchanged assigned-vertex drift decomposition gives
+\begin{align*}
+ \beta\Phi_\tau-\mathcal L\Phi_\tau
+ &\ge\sum_v\left[\delta(v;T)-(\nu-\beta)W(v)
+                      +\tau(\beta-b_v)\right]\\
+ &\ge\sum_v\left[\delta(v;T)-(\nu-\beta)Q(v)
+                      +\tau(\beta-b_v)\right],
+\end{align*}
+since $\beta<\nu$ and $W(v)\le Q(v)$.
+Thus it suffices to check the finite vertex-row inequalities
+\begin{equation}\label{corr:rows}
+ \delta_i-(\nu-\beta)Q_i+\tau(\beta-b_i)\ge\zeta.
+\end{equation}
+All $484138$ rows pass in exact rational arithmetic.  In particular,
+$b_i$ is the same promotion fraction used in the original vertex row:
+it is $L/D$ for exact states, the checked endpoint of
+$[801/(801+k+h),1]$ on the leaf tail, and a checked endpoint of $[0,1]$
+on the overflow tail.
+
+The left side of~\eqref{corr:rows} is affine in the external leaf-gain
+rate and bilinear in the tail parameters $(b,t)$, as before; the added
+term $\tau(\beta-b)$ is affine in $b$.  The same enclosing-rectangle
+argument therefore preserves the uniform reserve $\zeta$ for every
+actual state.  Summing proves the first inequality in~\eqref{corr:drifts}.
+
+For the inert component, retain the auxiliary parent's exact assigned
+vertex term before applying the other rows.  Adding $\tau C$ adds
+$\tau(D-1)/D$ to that assigned parent term and adds the same limiting
+$\tau$ to its actual exterior promotion contribution.  They cancel
+together with the original parent contribution.  Removing the parent's
+own weight $f_1+\tau$ leaves $\chi+\tau C$.  The retained vertex rows
+still have reserve at least $\zeta$, proving the second inequality.
+\end{proof}
+
+The correction was found through a one-dimensional feasible-interval
+calculation.  At fixed rational $\beta$, every row gives the linear
+constraint
+\[
+ \delta_i-(\nu-\beta)Q_i+\tau(\beta-b_i)\ge0.
+\]
+Rows with $b_i<\beta$ impose lower bounds on $\tau$, and rows with
+$b_i>\beta$ impose upper bounds.  Exact intersection of all these
+intervals at~\eqref{corr:parameters} gives
+\[
+ \frac{763278221264673581}{14415721236665000000000}
+ \le\tau\le
+ \frac{32452312724432471239}{612865341021362000000000}.
+\]
+The displayed rational $\tau$ lies inside this interval.  The lower
+constraint is the outer row $(L,k,h)=(143,150,1)$, at its larger incoming
+rate endpoint, with $b=143/294$.  The upper constraint is the analogous
+row $(795,150,1)$, with $b=795/946$.  The minimum residual in
+\eqref{corr:rows} is $\zeta$, attained at the former row.  Floating-point
+arithmetic was used only to propose a rational target; the reproduced
+fixed-parameter check uses exact arithmetic throughout.  No assertion
+that the chosen pair is an exact optimizer is needed.
+
+The pointwise and jump bounds become
+\begin{equation}\label{corr:comparison}
+ (m+\tau)C\le\chi_\tau\le(\bar A+\tau)C,
+ \qquad |\Delta\chi_\tau|\le J+\tau.
+\end{equation}
+The jump statement follows because an ordinary arrival changes $C$ by
+zero or one.  For every $s\ge\beta$, set
+\begin{equation}\label{corr:seed}
+ D_s=\zeta+(m+\tau)(s-\beta),\qquad
+ \boxed{\displaystyle F_s^{\mathrm{corr}}(y)=\frac{\chi_\tau(y)}{D_s}.}
+\end{equation}
+Then $D_s\ge\zeta>0$ and
+\begin{equation}\label{corr:seed-bounds}
+ \boxed{\begin{aligned}
+ (s-\mathcal L_\infty)F_s^{\mathrm{corr}}&\ge C,\\
+ F_s^{\mathrm{corr}}&\le\frac{\bar A+\tau}{D_s}C,\\
+ |\Delta F_s^{\mathrm{corr}}|&\le\frac{J+\tau}{D_s}.
+ \end{aligned}}
+\end{equation}
+This follows directly from~\eqref{corr:drifts} and the lower comparison
+in~\eqref{corr:comparison}.  It includes the endpoint $s=\beta$.
+The same waiting-event kernel therefore constructs
+$U_s=\mathcal T_sF_s^{\mathrm{corr}}$ with
+\[
+ |U_s(y^+)-U_s(y)|
+ \le\frac{J+\tau}{D_s}
+       \left(\max\{1,1/s\}+\frac2{s+1}\right).
+\]
+For optional extension just below $\beta$, replace $m+\tau$ in $D_s$
+by $\bar A+\tau$ and require $D_s>0$.  The primary evaluator uses the
+simpler displayed range $s\ge\beta$.
+
+Finally, the corrected finite-size bound is
+\begin{equation}\label{corr:finite-n}
+ \mathbb E C(T_n)\le
+ \frac{14606753031/10^{10}+\tau}{m+\tau}
+ \prod_{j=3}^{n-1}\left(1+\frac\beta j\right),\qquad n\ge3.
+\end{equation}
+The comparison constant is evaluated at the deterministic three-vertex
+initial tree, which has exactly one core.
+
+The exact row report records original and corrected minima separately
+for inner rows, outer rows, the exact $L=800$ boundary, the leaf tail,
+and overflow.  The corrected evaluator is
+\texttt{CorrectedSupersolution} in
+\texttt{continuation\_supersolution.py}; the accompanying finite checks
+exercise $s=\beta$, $s=\beta+10^{-7}$, and $s=\nu$, including exact
+generator inequalities and waiting-kernel intervals.

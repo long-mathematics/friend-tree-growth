@@ -1,0 +1,370 @@
+\section{Continued-fraction pairs and local Hankel cancellation}
+\label{hp:section}
+
+Throughout this section $T(s)$ is the actual physical trigger,
+$T(\mu)=1$, and
+\[
+ T(s)\sim\sum_{n\ge0}d_n s^{-n-1},\qquad
+ k(t)=(e^{tA}h)(J),\qquad d_n=k^{(n)}(0).
+\]
+The formal Laurent series and the analytic function are distinguished
+below.  No convergence of a continued fraction at $s=\mu$ is assumed.
+
+\subsection{An unconditional nonvanishing construction}
+\label{hp:paired-construction}
+
+Apply the formal polynomial continued-fraction algorithm over
+$\mathbb Q$ to the Laurent series $T$.  Its polynomial part is
+$a_0=0$; every later partial quotient $a_j(s)\in\mathbb Q[s]$ has
+positive degree.  Define
+\[
+ P_{-2}=0,\quad P_{-1}=1,\qquad
+ Q_{-2}=1,\quad Q_{-1}=0,
+\]
+and
+\[
+ P_j=a_jP_{j-1}+P_{j-2},\qquad
+ Q_j=a_jQ_{j-1}+Q_{j-2}.
+\]
+This fraction is infinite.  Indeed, termination would make the Laurent
+series rational over $\mathbb Q$.  The coefficients of a rational
+Laurent series are integral at every prime outside a fixed finite set,
+whereas $\operatorname{ord}_p(d_{p-1})=-1$ for every prime $p>20$.
+
+Put $n_j=\deg Q_j$ for $j\ge0$.  Then $n_0=0$ and
+$n_j=\sum_{i=1}^j\deg a_i$, so these degrees increase strictly.
+Polynomial partial quotients of degree greater than one are allowed;
+there is no assumption that every diagonal position of the Pad\'e
+table is normal.
+
+\begin{proposition}[Paired residuals with no real zero]
+\label{hp:pair}
+For $j\ge1$, let $R_j=Q_j-P_j$ and let
+$\widetilde R_j=\lambda_jR_j\in\mathbb Z[s]$ be its primitive
+integer normalization, with positive leading coefficient.  Then
+set $R_0=\widetilde R_0=\lambda_0=1$, and put
+\[
+ S_j(s):=\widetilde R_j(s)^2+\widetilde R_{j-1}(s)^2
+ \quad\text{satisfies}\quad S_j(x)>0\quad(x\in\mathbb R).
+\]
+The exact critical connection is
+\begin{equation}\label{hp:critical-integral}
+ \widetilde R_j(\mu)
+ =\lambda_j\int_0^\infty e^{-\mu t}
+                    Q_j(\partial_t)k(t)\,dt.
+\end{equation}
+Thus the paired construction has unconditional nonvanishing, without
+a positive spectral measure or a sign assertion for either integral.
+\end{proposition}
+
+\begin{proof}
+The continued-fraction recurrence gives
+\[
+ P_jQ_{j-1}-P_{j-1}Q_j=(-1)^{j-1}.
+\]
+Consequently
+\[
+ R_jQ_{j-1}-R_{j-1}Q_j=(-1)^j.
+\]
+Adjacent residual polynomials have no common complex zero.  Scaling
+each separately by a nonzero rational number preserves this property,
+and their squared sum is therefore strictly positive on the real line.
+
+If $\tau_{j+1}$ is the next complete quotient, the usual finite
+continued-fraction identity, which is purely algebraic, reads
+\[
+ T=\frac{P_j\tau_{j+1}+P_{j-1}}
+         {Q_j\tau_{j+1}+Q_{j-1}}.
+\]
+Since $\deg\tau_{j+1}=\deg a_{j+1}$, it implies the exact formal
+error order
+\[
+ T-\frac{P_j}{Q_j}=O(s^{-n_j-n_{j+1}}).
+\]
+In particular $\deg P_j<n_j$ and $P_j$ is precisely the polynomial
+part of $Q_jT$.  Write $Q_j(s)=\sum_{u=0}^{n_j}q_us^u$.  Thus
+\begin{equation}\label{hp:polynomial-part}
+ P_j(s)=\sum_{u=1}^{n_j}q_u\sum_{v=0}^{u-1}
+                    d_v s^{u-1-v}.
+\end{equation}
+
+The analytic factorial expansion justifies integration by parts of
+every fixed order.  To check this explicitly, write
+$k(t)=e^{-bt}C(1-e^{-t})$, where $b=5/2$ and
+$0\le[z^n]C\le H(\theta+b)_n/n!$.  For $0\le z<1$,
+\[
+ |C^{(u)}(z)|\le
+ H(\theta+b)_u(1-z)^{-\theta-b-u}.
+\]
+Each fixed derivative of $k$ is a finite linear combination of
+$e^{-(b+u)t}C^{(u)}(1-e^{-t})$, and is therefore
+$O_u(e^{\theta t})$.  For $\Re s>\theta$, integration by parts gives
+\[
+ \int_0^\infty e^{-st}k^{(u)}(t)\,dt
+ =s^uT(s)-\sum_{v=0}^{u-1}d_vs^{u-1-v}.
+\]
+Combining this with \eqref{hp:polynomial-part} proves the exact
+analytic identity
+\begin{equation}\label{hp:analytic-residual}
+ Q_j(s)T(s)-P_j(s)
+ =\int_0^\infty e^{-st}Q_j(\partial_t)k(t)\,dt
+ \qquad(\Re s>\theta).
+\end{equation}
+At $s=\mu$, $T(\mu)=1$, proving \eqref{hp:critical-integral}.
+Equivalently, put $f_s=(s-A)^{-1}h$.  The finite-row expression for
+the right side is $\operatorname{ev}_JQ_j(A)f_s$.  This is well
+defined because $\operatorname{ev}_JQ_j(A)$ has finite support;
+the pointwise equation $(s-A)f_s=h$ proves the same identity without
+applying a resolvent to an unbounded polynomial image of $h$.
+\end{proof}
+
+\begin{proposition}[The remaining quantitative target]
+\label{hp:pair-criterion}
+Set
+\[
+ D_j=\max(\deg\widetilde R_j,\deg\widetilde R_{j-1})=n_j,
+ \quad H_j=\max(H(\widetilde R_j),H(\widetilde R_{j-1})),
+\]
+and
+\[
+ \varepsilon_j=
+ \max(|\widetilde R_j(\mu)|,|\widetilde R_{j-1}(\mu)|)>0.
+\]
+If
+\begin{equation}\label{hp:irrational-target}
+ \frac{-\log\varepsilon_j}{D_j}\longrightarrow+\infty,
+\end{equation}
+then $\mu$ is irrational.  The stronger condition
+\begin{equation}\label{hp:transcendental-target}
+ \frac{-\log\varepsilon_j}{D_j+\log(1+H_j)}
+ \longrightarrow+\infty
+\end{equation}
+would imply that $\mu$ is transcendental.
+Neither quantitative condition has been proved here.
+It is sufficient that the displayed limits hold along an infinite
+subsequence of adjacent pairs, with $j$ tending to infinity on that
+subsequence.
+\end{proposition}
+
+\begin{proof}
+If $\mu=a/B$ is rational in lowest terms, then
+\[
+ 0<B^{2D_j}S_j(a/B)\in\mathbb Z,
+ \qquad B^{2D_j}S_j(a/B)\le2B^{2D_j}\varepsilon_j^2.
+\]
+Condition \eqref{hp:irrational-target} makes the last expression
+tend to zero, a contradiction.  Notice that the denominator-clearing
+factor $B^{2D_j}$ is explicit and the integer is nonzero for every $j$.
+
+For the second assertion,
+\[
+ \deg S_j\le2D_j,\qquad H(S_j)\le2(D_j+1)H_j^2.
+\]
+For any fixed algebraic real number $\alpha$, the elementary norm
+bound for a nonzero value of an integer polynomial gives
+\[
+ -\log|S_j(\alpha)|
+ =O_\alpha\bigl(D_j+\log(1+H_j)\bigr).
+\]
+Here $S_j(\alpha)>0$, and the harmless $\log(D_j+1)$ term is
+absorbed by $D_j$.  Since $S_j(\mu)\le2\varepsilon_j^2$,
+\eqref{hp:transcendental-target} contradicts this bound at
+$\alpha=\mu$.
+\end{proof}
+
+The primitive normalization is essential to assessing these targets:
+making a rational residual small by multiplying it by a small rational
+constant does not reduce its primitive integer value.  The paired
+construction resolves sign and nonvanishing, but supplies no smallness
+estimate for these normalized values.
+
+\subsection{An exact Pad\'e determinant and error identity}
+\label{hp:determinant}
+
+For an integer $N\ge1$ put
+\[
+ H_N=(d_{i+j})_{0\le i,j<N},\quad
+ K_N=(d_{i+j+1})_{0\le i,j<N},\quad
+ u_N=(d_0,\ldots,d_{N-1})^{\mathsf T},\quad
+ \Delta_N=\det H_N.
+\]
+Whenever $\Delta_N\ne0$, there is a unique monic polynomial $Q_N$
+of degree $N$ satisfying
+\[
+ \mathcal L(x^iQ_N(x))=0\quad(0\le i<N),
+ \qquad\mathcal L(x^n)=d_n.
+\]
+Define
+\[
+ P_N(s)=\mathcal L\!\left(\frac{Q_N(s)-Q_N(x)}{s-x}\right).
+\]
+Then $P_N/Q_N$ is the $[N-1/N]$ Pad\'e approximant to $T$ at
+infinity, and
+\begin{equation}\label{hp:bordered-determinant}
+ Q_N(s)-P_N(s)
+ =\frac{\det(sH_N-K_N-u_Nu_N^{\mathsf T})}{\Delta_N}.
+\end{equation}
+For example, $H_N^{-1}K_N$ is the companion matrix of $Q_N$;
+the formula follows from its resolvent realization and the rank-one
+determinant identity.  Normal indices supplied by the continued
+fraction have $\Delta_N\ne0$.  One can also see nonsingularity
+directly: a nonzero homogeneous solution of the orthogonality system
+would have degree less than $N$ and give a second Pad\'e pair;
+cross-multiplication with the coprime continued-fraction pair would
+force this smaller denominator to be divisible by $Q_N$.
+
+There is a useful squared-polynomial error identity, valid without
+positivity.  With
+\[
+ \Lambda_s(q)=\int_0^\infty e^{-st}q(\partial_t)k(t)\,dt,
+\]
+integration by parts gives $\Lambda_s((s-x)q)=\mathcal L(q)$.
+Orthogonality of $Q_N$ therefore yields
+\begin{equation}\label{hp:squared-error}
+ Q_N(s)\bigl(Q_N(s)T(s)-P_N(s)\bigr)
+ =\Lambda_s(Q_N^2),\qquad\Re s>\theta.
+\end{equation}
+Indeed, subtracting the two sides leaves
+$\mathcal L(Q_N(x)(Q_N(s)-Q_N(x))/(s-x))$, which is zero.
+At the critical point this becomes
+\[
+ Q_N(\mu)(Q_N(\mu)-P_N(\mu))=\Lambda_\mu(Q_N^2).
+\]
+The square in this formula does not imply that the integral is
+nonnegative: $Q_N(\partial_t)^2k(t)$ need not be a nonnegative
+function.  The paired continued-fraction construction avoids that
+sign question, but a quantitative estimate of the integral remains
+necessary.
+
+\subsection{What the rank-two prime band does cancel}
+\label{hp:rank-two}
+
+Let $a_n$ denote either $d_n$ or $v_n$.  The established prime band is
+\[
+ p^{n-p+2}a_n\equiv\frac{(-1)^{n-p+2}(n-p+2)}2\pmod p,
+ \qquad p-1\le n\le2p-3,
+\]
+for every prime $p>20$.  For a shifted Hankel block put
+\[
+ B_{t,\ell}=\det(a_{t+i+j})_{0\le i,j<\ell},\qquad k=t-p+2,
+\]
+and assume all its indices lie in that band.
+
+\begin{proposition}[Local Hankel valuations]
+\label{hp:hankel-valuation}
+For $\ell\ge2$,
+\[
+ \operatorname{ord}_p B_{t,\ell}
+ \ge-\ell(k+\ell-1)+(\ell-2).
+\]
+For $\ell=2$ this is exact, and
+\[
+ p^{2k+2}B_{t,2}\equiv-\frac14\pmod p.
+\]
+\end{proposition}
+
+\begin{proof}
+Scale the $(i,j)$ entry by $p^{k+i+j}$.  The resulting integral
+matrix reduces to
+\[
+ M_{ij}=\frac{(-1)^{k+i+j}(k+i+j)}2,
+\]
+which has rank two.  Every consecutive $2\times2$ minor is
+$-1/4$, hence a unit.  Integral row and column operations using
+such a minor reduce the remaining $\ell-2$ rows to multiples of
+$p$, giving the stated determinant divisibility.  The total row and
+column scaling exponent is $\ell(k+\ell-1)$.  For size two, the
+displayed minor gives the exact residue.
+\end{proof}
+
+This calculation applies also when $\ell$ grows, as long as the
+whole block remains in the prime band.  The guaranteed extra gain is
+$\ell-2$ powers of the selected prime.  It is a lower bound on the
+gain, not an upper bound; it neither proves nor excludes larger
+cancellations in growing blocks.  Nor does a shifted-block calculation
+alone determine the global Pad\'e cofactors, whose indices start at
+zero.
+
+There is a sharper interpretation for a local quadratic denominator.
+Assume $t,t+1,t+2,t+3$ lie in the band, and solve
+\[
+ a_{t+2}+q_1a_{t+1}+q_0a_t=0,\qquad
+ a_{t+3}+q_1a_{t+2}+q_0a_{t+1}=0.
+\]
+The nonzero $2\times2$ Hankel determinant proves unique solvability.
+Scaling the two equations by the appropriate powers of $p$ gives
+\begin{equation}\label{hp:quadratic-resummation}
+ p q_1\equiv2,\qquad p^2q_0\equiv1\pmod p,
+ \qquad
+ \operatorname{ord}_p(q_1)=-1,\quad
+ \operatorname{ord}_p(q_0)=-2.
+\end{equation}
+Equivalently, for $\widehat Q_t(x)=x^2+q_1x+q_0$,
+$p^2\widehat Q_t(y/p)\equiv(y+1)^2\pmod p$.
+Thus a quadratic rational resummation captures the leading repeated
+star contribution even when the individual input moments contain
+much higher powers of $p$ in their denominators.  This is a genuine
+local cancellation mechanism.  It does not yet control the higher
+$p$-adic corrections, all primes simultaneously, or the real error at
+$\mu$.
+
+\subsection{Primitive-height computations for the actual trigger}
+\label{hp:computations}
+
+The program \texttt{pade\_probe.py} computes the actual
+$[N-1/N]$ approximants, clears denominators in $Q_N-P_N$, and
+divides by the full coefficient content.  The inputs now agree with
+the fresh generator enumeration through derivative order twelve.
+No numerical fit or replacement characteristic is used.
+
+To make the content calculation reproducible, let $L$ be a common
+denominator of $d_0,\ldots,d_{2N-1}$, and write
+$H'=LH_N$, $K'=LK_N$, and $u'=Lu_N$.  The integer polynomial
+\[
+ I_N(s)=\det\bigl(L(sH'-K')-u'u'^{\mathsf T}\bigr)
+       =L^{2N}\Delta_N(Q_N(s)-P_N(s))
+\]
+is reduced to primitive content before its height is measured.
+The following columns give decimal digit counts, not logarithmic
+asymptotic estimates.
+\[
+\begin{array}{c|r|r|r|r}
+ N&L& H(I_N)&\operatorname{content}(I_N)
+   &H(\operatorname{primitive}(Q_N-P_N))\\\hline
+ 1&1&1&1&1\\
+ 2&3&9&6&3\\
+ 3&6&30&23&7\\
+ 4&11&81&64&17\\
+ 5&17&160&127&34\\
+ 6&23&273&216&57
+\end{array}
+\]
+There is substantial exact content cancellation, but these finite
+calculations establish no asymptotic height bound.  The primitive
+heights still increase rapidly over the computed range.  The exact
+polynomials, rational coefficients, determinants, and contents are in
+\texttt{pade\_probe.json}.
+
+At the rational probe $r=99/175$, which lies in the certified interval,
+the six rational approximants $P_N(r)/Q_N(r)$ are approximately
+\[
+ 0.1948775,\quad0.3725212,\quad0.3724244,\quad
+ 0.4348246,\quad-0.2615951,\quad0.02251446.
+\]
+The required characteristic value at the actual root is one.
+These low orders provide no credible numerical convergence evidence
+near the critical point.  In particular, the observed content
+cancellation is not evidence of a sufficient real-error estimate.
+
+For example, the remaining powers of $p$ in the leading coefficient
+of the primitive critical polynomial are respectively
+\[
+\begin{array}{c|rrrrrr}
+ (N,p)&(3,5)&(4,5)&(4,7)&(5,7)&(6,7)&(6,11)\\\hline
+ \operatorname{ord}_p&1&2&1&2&3&1.
+\end{array}
+\]
+Their agreement with $N-(p-1)/2$ in these cases is an observation,
+not a proved formula for growing Pad\'e order.  In particular, neither
+the finite heights nor the local rank-two congruence proves either
+small-value target in Proposition~\ref{hp:pair-criterion}.

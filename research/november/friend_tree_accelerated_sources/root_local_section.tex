@@ -1,0 +1,205 @@
+\section{A bounded continuation valid on every core tree}
+\label{rl:section}
+
+The finite-support primal experiment has global defect at least one along
+large stars.  A bounded score depending on the root degree and its leaf
+fraction gives a strictly better starting point, while admitting a finite,
+exact certificate over the entire unbounded state space.  The construction
+below does not by itself yield a new exponent endpoint.
+
+For an unmarked planted fringe, put
+\[
+ p=1/D_o,\qquad b=L_o/D_o,\qquad w=1-b-p.
+\]
+The root has $k=w/p$ immediate core children.  For a bounded function
+$F(p,b)$ define
+\begin{align*}
+ \delta_+F(p,b)
+ &=F\left(\frac p{1+p},\frac{b+p}{1+p}\right)-F(p,b),\\
+ A_F(p,b)&=\delta_+F(p,b)/p,\\
+ \delta_-F(p,b)&=F(p,b-p)-F(p,b).
+\end{align*}
+For a polynomial $F$, $A_F$ has a continuous extension at $p=0$.
+The promotion difference can be evaluated by the polynomial also when
+$b<p$; this only enlarges the compact domain used in the certificate.
+Actual promotions with positive rate always have $b\ge p$.
+
+\begin{proposition}[Reduction to one child type]
+\label{rl:mixture}
+Let $g(S)=F(p,b)$, and let the immediate core children have reciprocal
+degrees $q_i$ and leaf fractions $c_i$.  For
+$B_s=s-L^0-C\Delta$, the full residual is
+\[
+ b-B_sg
+ =b-sF+bA_F+b\delta_-F
+   +p\sum_{i=1}^k\bigl[q_iA_F+\delta_+F(q_i,c_i)\bigr].
+\]
+Consequently it is bounded in absolute value by $\varepsilon$ on every
+finite fringe if
+\begin{equation}
+ \left|b-sF+bA_F+b\delta_-F
+       +w\bigl[qA_F+\delta_+F(q,c)\bigr]\right|
+ \le\varepsilon
+ \label{rl:compact}
+\end{equation}
+for $0\le p,q\le1/2$, $0\le b\le1-p$, and $0\le c\le1-q$.
+\end{proposition}
+
+\begin{proof}
+The root leaf-gain rate is $L_o+\sum_iq_i$, and root promotion has rate
+$b$.  A root gain changes $(p,b)$ to
+$(p/(1+p),(b+p)/(1+p))$; a promotion changes $b$ to $b-p$.
+Every intrinsic event strictly inside a child leaves $g$ unchanged.
+Finally $(C\Delta g)(S)=p\sum_i\delta_+F(q_i,c_i)$.
+These observations give the displayed identity.  When $k>0$, its last
+sum equals $w$ times an average over the child types, so the residual is a
+convex combination of the expressions in \eqref{rl:compact}.  When
+$k=0$, $w=0$ and no child type is needed.
+\end{proof}
+
+At $s=99/175$, choose the exact rational polynomial
+\begin{equation}
+ \begin{split}
+ F(p,b)={}&0.553777+0.856952b-0.816192p\\
+          &-0.142754b^2-0.177920pb+1.632384p^2.
+ \end{split}
+ \label{rl:score}
+\end{equation}
+Every displayed terminating decimal is exact.  In fact
+$0.451753\le F\le1.267975=50719/40000$ on the stated compact domain:
+$F$ increases with $b$, its $b=0$ boundary has its minimum at $p=1/4$,
+and its $b=1-p$ boundary is convex in $p$.  The polynomial is bounded, and the formula in
+Proposition~\ref{rl:mixture} also proves that its intrinsic generator is
+bounded.  It is therefore admissible in the primal--dual certificate.
+
+\begin{proposition}[An explicit global primal defect]
+\label{rl:defect}
+For \eqref{rl:score},
+\[
+ \|b-B_{99/175}g\|_\infty\le\frac8{25}=0.32,
+ \qquad g(J)=\frac{1804169}{2000000}=0.9020845.
+\]
+No bound on the number of cores, physical degrees, or tree depth occurs
+in this assertion.
+\end{proposition}
+
+The accompanying \texttt{root\_local\_certificate.py} proves the proposition
+using only standard-library rational arithmetic.  Here is the exact
+finite calculation it performs.  Write the left expression inside the
+absolute value in \eqref{rl:compact} as $N/D$, where
+$D=(1+p)^2(1+q)^2>0$.  Substitute
+\[
+ p=x/2,\quad b=(1-x/2)u,\quad
+ q=y/2,\quad c=(1-y/2)v,
+ \qquad(x,u,y,v)\in[0,1]^4.
+\]
+Both $(8/25)D+N$ and $(8/25)D-N$ are rational polynomials of coordinate
+degrees $(5,3,4,2)$.  The first has nonnegative Bernstein coefficients
+on the entire unit cube.  For the second, eight exact midpoint
+subdivisions produce nine boxes, on every one of which all Bernstein
+coefficients are positive.  The smallest verified coefficients are
+respectively
+\[
+ \frac{168011}{25000000},\qquad
+ \frac{75363411}{89600000000}.
+\]
+The checker constructs these polynomials directly from
+\eqref{rl:score}, performs de Casteljau subdivision with exact fractions,
+and records the result in \texttt{root\_local\_certificate.json}.
+
+\subsection{A finite obstruction to every root-only score}
+\label{rl:obstruction}
+
+Increasing the degree of the root polynomial cannot drive this defect to
+zero.  The following obstruction applies to an arbitrary function of the
+root degree and leaf count, without any polynomial, continuity, or
+boundedness assumption.
+
+Write $F_{d,l}$ for such a function.  Form a planted fringe with root
+degree $d$, $l$ leaves, and $k=d-1-l$ identical core children.  Each child
+has degree $e$, $m$ leaves, and $e-1-m$ virgin core children of its own.
+All further descendants are therefore explicit finite stars.  Put
+$\gamma=l+k/e$ and $\beta=l/d$.  The full generator row, after identifying
+scores with the same root statistics, is
+\begin{equation}
+ \begin{split}
+ \mathcal B_{d,l;e,m}F={}&(s+\gamma+\beta)F_{d,l}
+       -\gamma F_{d+1,l+1}-\beta F_{d,l-1}\\
+       &+\frac{k}{d}\bigl(F_{e,m}-F_{e+1,m+1}\bigr).
+ \end{split}
+ \label{rl:fixture-row}
+\end{equation}
+The term with $l-1$ is absent when $l=0$.  When $k=0$, the child data are
+irrelevant.  The physical forcing at this row is $\beta$.
+
+At $s=99/175$, take the following nine fixtures and integer weights:
+\[
+\begin{array}{rrrr|r}
+ d&l&e&m&a\\\hline
+ 2&0&2&0&48237131250\\
+ 2&0&3&0&-733429900\\
+ 2&0&3&1&-107945006400\\
+ 2&1&2&1&24092921300\\
+ 3&0&2&0&33351142421\\
+ 3&0&2&1&-74653637571\\
+ 3&0&3&2&62503815150\\
+ 3&1&2&0&35981668800\\
+ 3&2&2&1&-20834605050
+\end{array}
+\]
+Direct exact arithmetic gives the polynomial identity in all the free
+values $F_{d,l}$,
+\begin{equation}
+ \sum_i a_i\mathcal B_iF=0,\qquad
+ \sum_i|a_i|=408333357842,\qquad
+ \sum_i a_i\beta_i=10150613550.
+ \label{rl:dual}
+\end{equation}
+Consequently every root-only score satisfies
+\begin{equation}
+ \boxed{\quad
+ \|b-B_{99/175}g\|_\infty
+ \ge\frac{5075306775}{204166678921}
+ =0.02485864393652518\ldots>\frac1{41}.
+ \quad}
+ \label{rl:barrier}
+\end{equation}
+Indeed, multiplying the nine residuals by their signed weights cancels
+every score value and leaves the positive source sum in
+\eqref{rl:dual}; the triangle inequality proves the result.
+
+This is a finite physical obstruction, not an asymptotic assertion about
+large degrees.  The largest of the nine explicit fringes has only seven
+real vertices.  The standard-library checker
+\texttt{root\_only\_obstruction.py} constructs those actual fringes,
+generates their full physical rows independently, verifies
+\eqref{rl:fixture-row}, and checks every cancellation in
+\eqref{rl:dual}.  Its inputs and receipt are
+\texttt{root\_only\_obstruction.json} and
+\texttt{root\_only\_obstruction\_check.json}.
+
+The finite optimization that proposed \eqref{rl:score} is separate from
+both exact proofs.  Its sampled higher-degree root polynomials had
+minimax defects near $0.29$, but those values are not needed for
+\eqref{rl:barrier}.  The certified $0.32$ score is a bounded global
+starting point.  The obstruction proves that a hierarchy whose primal defect tends to zero
+must also represent child-subtree information.  It does not exclude
+compensating a fixed primal defect with a sufficiently small dual defect.
+
+For bounded admissible root-only scores, the same obstruction persists
+throughout the inherited operator window.  There $K_s<47$ and
+$|s-99/175|\le293/3500000$.  If
+$\varepsilon=\|b-B_sg\|_\infty$, then
+$\|g\|_\infty\le47(1+\varepsilon)$, so \eqref{rl:barrier} yields
+\[
+ \varepsilon\ge
+ \frac{\dfrac{5075306775}{204166678921}
+       -47\dfrac{293}{3500000}}
+      {1+47\dfrac{293}{3500000}}
+ =\frac{14951994377078909}{717394955558921091}
+ >\frac1{49}
+ \qquad\bigl(.565658\le s\le.565798\bigr).
+\]
+This follows from $B_s-B_{99/175}=(s-99/175)I$ and the inherited bounded
+inverse estimate; it adds no finite-state or regularity assumption beyond
+those required by the primal--dual certificate.

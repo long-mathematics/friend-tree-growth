@@ -1,0 +1,99 @@
+{
+  "status": "PASS",
+  "scope": "Exact finite algebra only. No numerical verification of the asymptotic phase diagram, no finite residual generator implementation, and no irrationality claim.",
+  "source_model": "Original free friend tree from one edge; uniform source followed by uniform neighbor.",
+  "max_population": 11,
+  "unlabelled_tree_counts": {
+    "2": 1,
+    "3": 1,
+    "4": 2,
+    "5": 3,
+    "6": 6,
+    "7": 11,
+    "8": 23,
+    "9": 47,
+    "10": 106,
+    "11": 235
+  },
+  "total_tree_shapes": 435,
+  "a_n_expected_cores": {
+    "2": "0",
+    "3": "1",
+    "4": "4/3",
+    "5": "19/12",
+    "6": "647/360",
+    "7": "17189/8640",
+    "8": "4717423/2177280",
+    "9": "101568829/43545600",
+    "10": "200684675729/80621568000",
+    "11": "446709364753753/169305292800000"
+  },
+  "checks": {
+    "original_path_denominator": 10,
+    "nonzero_residues": 162,
+    "moment_partial_fraction_identity": 648,
+    "primitive_denominator_bound": 648,
+    "elementary_wrong_pole_error_bound": 478,
+    "exact_tail_telescoping": 243,
+    "strict_cutoff_monotonicity": 576,
+    "hankel_vandermonde_identity": 68,
+    "shifted_hankel_pencil_identity": 204,
+    "integer_positive_quadratic": 104
+  },
+  "total_exact_checks": 3141,
+  "positive_integer_quadratic_example": {
+    "discount": "2",
+    "moment_order": 4,
+    "cutoff": 5,
+    "clearing_denominator": "4283295398350553088000000000",
+    "primitive_coefficients_ascending": [
+      189341161248506756281946766141044,
+      296314649193609717121767340323196,
+      116122473914228817836515519850741
+    ],
+    "primitive_height_decimal_digits": 33
+  },
+  "fixed_cutoff_primitive_obstruction": [
+    {
+      "moment_order": 8,
+      "population_cutoff": 11,
+      "theta": -1.4709873540892953,
+      "log10_theta_plus_2": -0.27653394614328164,
+      "primitive_denominator_decimal_digits": 63,
+      "log10_certified_lower_bound_for_Q_mu_minus_P": 62.78237582690987
+    },
+    {
+      "moment_order": 16,
+      "population_cutoff": 11,
+      "theta": -1.893716627590515,
+      "log10_theta_plus_2": -0.9735346737236199,
+      "primitive_denominator_decimal_digits": 103,
+      "log10_certified_lower_bound_for_Q_mu_minus_P": 102.71855618335516
+    },
+    {
+      "moment_order": 32,
+      "population_cutoff": 11,
+      "theta": -1.9966922633403799,
+      "log10_theta_plus_2": -2.480469073432147,
+      "primitive_denominator_decimal_digits": 182,
+      "log10_certified_lower_bound_for_Q_mu_minus_P": 182.05848126192683
+    },
+    {
+      "moment_order": 64,
+      "population_cutoff": 11,
+      "theta": -1.9999973549229801,
+      "log10_theta_plus_2": -5.577561677568099,
+      "primitive_denominator_decimal_digits": 341,
+      "log10_certified_lower_bound_for_Q_mu_minus_P": 340.6101339197868
+    },
+    {
+      "moment_order": 128,
+      "population_cutoff": 11,
+      "theta": -1.9999999999983396,
+      "log10_theta_plus_2": -11.779787469695748,
+      "primitive_denominator_decimal_digits": 658,
+      "log10_certified_lower_bound_for_Q_mu_minus_P": 657.7094370790696
+    }
+  ],
+  "certified_mu_lower_endpoint": "35083855339718511/62017003637500000"
+}

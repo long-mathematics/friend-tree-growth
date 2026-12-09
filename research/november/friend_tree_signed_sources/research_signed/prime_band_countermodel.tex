@@ -1,0 +1,110 @@
+\section{What one leading prime band cannot force}
+\label{pc:section}
+
+This appendix concerns one selected prime. It gives a rational scalar
+countermodel to an inference from that prime's leading valuation band
+alone. It does not match all primes simultaneously, and it is not a
+construction of the friend-tree process or its exponent.
+
+Fix an odd prime \(p>20\) and an integer \(N<p\) such that
+\(N-(p-1)/2>2\). Put
+\[
+ Q_0(s)=\prod_{j=1}^{N-2}(s+j),\qquad P_0(s)=Q_0'(s),
+ \qquad
+ B_p(s)=\frac{p^{p-3}}2\bigl(p(p-2)s+p-1\bigr).
+\]
+Define the strictly proper rational function
+\begin{equation}
+ T_*(s)=\frac{P_0(s)}{Q_0(s)}
+       +\frac{B_p(s)}{(s+1/p)^2}
+ =\sum_{j=1}^{N-2}\frac1{s+j}
+  +\frac{p^{p-2}}2\left(
+       \frac{p-2}{s+1/p}+\frac{1/p}{(s+1/p)^2}\right).
+ \label{pc:model}
+\end{equation}
+Its monic denominator and numerator are
+\[
+ Q(s)=(s+1/p)^2Q_0(s),\qquad
+ P(s)=(s+1/p)^2P_0(s)+B_p(s)Q_0(s).
+\]
+
+\begin{proposition}[The leading band allows a bounded local denominator]
+\label{pc:countermodel}
+Write \(T_*(s)=\sum_{n\ge0}a_ns^{-n-1}\) formally at infinity.
+Then
+\begin{align}
+ a_n&\in\mathbb Z_{(p)} &&(0\le n<p-1),\label{pc:prefix}\\
+ p^{n-p+2}a_n
+ &\equiv\frac{(-1)^{n-p+2}(n-p+2)}2\pmod p
+ &&(p-1\le n\le2p-3).
+ \label{pc:band}
+\end{align}
+In particular the whole first prime band, including its exact
+valuations, agrees with the established physical band at the selected
+prime. The \([N-1/N]\) Pad\'e approximation is normal and is exactly
+\(P/Q=T_*\).
+
+Nevertheless, if \(\widetilde R\) is the primitive integer
+normalization of the monic critical residual \(R=Q-P\), then
+\begin{equation}
+ \operatorname{ord}_p\bigl(\operatorname{lc}(\widetilde R)\bigr)=2.
+ \label{pc:leading-valuation}
+\end{equation}
+Thus the stronger observed exponent \(N-(p-1)/2\) cannot be deduced
+from this leading band alone.
+\end{proposition}
+
+\begin{proof}
+Expanding \eqref{pc:model} at infinity gives
+\[
+ a_n=\sum_{j=1}^{N-2}(-j)^n
+       +\frac{(-1)^{n-p+2}(n-p+2)}{2p^{n-p+2}}.
+\]
+The first term is an integer. The second term is \(p\)-integral for
+\(n<p-1\) (and is zero at \(n=p-2\)). In the stated band,
+\(1\le n-p+2\le p-1\), so its normalized residue is a nonzero
+element of \(\mathbb F_p\). This proves \eqref{pc:prefix} and
+\eqref{pc:band}. Because \(N<p\), all coefficients required for the
+order-\(N\) Pad\'e system, through index \(2N-1\), lie in this
+integral prefix or in this first band.
+
+There are no pole cancellations in \eqref{pc:model}. At each
+\(-j\), \(1\le j\le N-2\), the first term has a simple pole with
+residue one, and the second term is analytic. At \(-1/p\), the
+second term has a double pole with nonzero leading coefficient
+\(p^{p-3}/2\), and the first term is analytic. Hence \(P,Q\) are
+coprime and \(Q\) is the minimal denominator of degree \(N\).
+
+For clarity, this also proves normality directly. If the leading
+\(N\)-by-\(N\) Hankel matrix \((a_{i+j})\) were singular, there
+would be a nonzero polynomial \(q\) of degree less than \(N\) such
+that \(qT_*-r=O(s^{-N-1})\), where \(r\) is its polynomial part.
+Multiplying by \(Q\) would give the polynomial
+\(qP-rQ=O(s^{-1})\), hence \(qP=rQ\). Coprimality would force
+\(Q\mid q\), a contradiction. Thus the monic Pad\'e system is
+nonsingular and returns the exact pair \(P,Q\).
+
+Finally,
+\begin{equation}
+ p^2R(s)=(ps+1)^2\bigl(Q_0(s)-P_0(s)\bigr)
+                         -p^2B_p(s)Q_0(s).
+ \label{pc:scaled-residual}
+\end{equation}
+Its coefficients are \(p\)-integral, and its reduction modulo \(p\)
+is \(Q_0-P_0\). This reduction is monic of degree \(N-2\), so
+it is nonzero. Therefore the minimum \(p\)-adic valuation among
+the coefficients of the monic polynomial \(R\) is exactly \(-2\).
+To make its coefficients integral and primitive, its leading
+coefficient one must consequently be multiplied by a rational scalar
+of \(p\)-adic valuation exactly two. This is
+\eqref{pc:leading-valuation}.
+\end{proof}
+
+The example realizes the repeated local factor \((ps+1)^2\) suggested
+by the rank-two congruence. It explains why more leading-band equations
+do not by themselves force progressively higher powers of \(p\) in
+the primitive Pad\'e leading coefficient. A quadratic lower bound for
+the actual global primitive height would require further information,
+such as higher \(p\)-adic corrections or relations among the global
+cofactors. The countermodel neither proves nor disproves such a bound
+for the physical trigger.

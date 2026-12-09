@@ -1,0 +1,486 @@
+\section{An exact local reduction at the integer tilt \texorpdfstring{\(z=2\)}{z=2}}
+\label{it:section}
+
+The signed product identity gives more than integer-valued observables.
+At the particular parameter \(z=2\), it removes the dependence on adjacent
+degrees from an exact weighted first-moment system. The resulting system
+is countable, but its finite-population coefficients require only
+polynomially many rational arithmetic operations. This section concerns
+the original free friend tree started from one edge. It does not identify
+the arithmetic nature of its ordinary growth exponent \(\mu\).
+
+Fix the bipartition signs \(\sigma_v\in\{+1,-1\}\), and write
+\[
+ P_z(T)=\prod_v\frac{(1+\sigma_vz)_{d_v-1}}{(d_v-1)!},
+ \qquad a_n^{[2]}=\mathbb E[P_2(T_n)C(T_n)].
+\]
+We use Long's polynomial identities
+\(\mathcal LP_z=0\) and
+\(P_z(T+w)=P_z(T)(1+\sigma_wz/d_w)\), with their fixed-population
+normalization \(\mathbb EP_z(T_n)=1\).\footnote{Source:
+\href{https://github.com/long-mathematics/friend-tree-growth/blob/5bd25a7d506cb64a8444b86334ab531d295f6c78/sections/transcendence/bipartite_product_martingale.tex}
+{Long, \emph{A signed hypergeometric product martingale}, revision
+\texttt{5bd25a7}, November 24, 2026}. The local-stock reduction below is
+derived from those identities.}
+Here \(\mathcal L\) is the continuous-time generator with total birth
+rate \(n\) at population \(n\).
+
+\subsection{Support and local stock variables}
+
+A negative vertex of degree at least three makes \(P_2\) zero. Such a
+zero persists under every later attachment, since degrees never decrease.
+On the nonzero support, every negative core has degree exactly two.
+Contracting each of these cores produces a tree on the positive vertices.
+If \(N_+\) is the number of positive vertices and \(C_-\) the number of
+negative cores, then
+\begin{equation}
+ C_-=N_+-1.
+ \label{it:contracted-tree}
+\end{equation}
+
+For a positive vertex put
+\[
+ d=\text{its full degree},\qquad
+ c=\text{its number of negative-core neighbours},\qquad
+ \ell=d-c.
+\]
+Its other neighbours are negative leaves. Its original attachment rate
+is therefore \(\ell+c/2=d-c/2\). Define
+\begin{equation}
+ b(d,c)=\left(d-\frac c2\right)\left(1+\frac2d\right),
+ \qquad r(d,c)=1-\frac cd,
+ \qquad p=(1,1),\quad o=(1,0).
+ \label{it:rates}
+\end{equation}
+The local state space is
+\(\mathcal S=\{(d,c):d\ge1,\ 0\le c\le d\}\).
+
+\begin{proposition}[Exact local transitions at \(z=2\)]
+\label{it:local}
+For \(P_2\)-weighted first moments, a positive stock \((d,c)\) has the
+following signed transitions:
+\begin{enumerate}
+ \item At rate \(b(d,c)\), it changes to \((d+1,c)\).
+ \item At rate \(-r(d,c)\), it changes to \((d,c+1)\) and creates one
+ additional positive stock \(p=(1,1)\).
+\end{enumerate}
+The stock \(p\) changes to \((2,1)\) at rate \(3/2\) and has no second
+transition. These transitions retain no adjacent-degree variable.
+\end{proposition}
+
+\begin{proof}
+For any state on the nonzero support and any observable \(f\), polynomial
+harmonicity gives
+\[
+ \mathcal L(P_2f)(T)
+ =P_2(T)\sum_w h_T(w)
+       \left(1+\frac{2\sigma_w}{d_w}\right)
+       \bigl(f(T+w)-f(T)\bigr).
+\]
+This identity also applies to transitions that leave the support: their
+multiplier is zero. A positive target has rate
+\((d-c/2)(1+2/d)=b(d,c)\); the new negative vertex is a leaf.
+A negative leaf attached to a positive vertex of degree \(d\) has
+original rate \(1/d\) and multiplier \(1-2=-1\).
+Its promotion creates a negative core of degree two and a new positive
+leaf. Summing over the \(d-c\) negative leaves gives rate \(-r(d,c)\).
+The parent's full degree stays fixed while \(c\) increases by one.
+A negative core has multiplier \(1-2/2=0\), so there is no further
+transition at that vertex. Finally, a positive leaf adjacent to such a
+core has original rate \(1/2\) and multiplier three, giving \(3/2\).
+\end{proof}
+
+\subsection{A closed finite-population calculation}
+
+For \((d,c)\in\mathcal S\), define
+\[
+ \boldsymbol{v}_n(d,c)=\mathbb E\!\left[
+ P_2(T_n)\#\{v:\sigma_v=+1,\ d_v=d,\ c_v=c\}\right].
+\]
+It is enough to count vertices on the support of \(P_2\); other states
+contribute zero. Let \(e_{d,c}\) denote a row unit vector. Define \(G\)
+by
+\begin{equation}
+ e_{d,c}G
+ =b(d,c)(e_{d+1,c}-e_{d,c})
+  -r(d,c)(e_{d,c+1}-e_{d,c}+e_p),
+ \label{it:generator}
+\end{equation}
+where the second term is zero when \(c=d\).
+
+\begin{theorem}[Exact signed-stock recurrence]
+\label{it:recurrence}
+For the original edge-start friend tree,
+\begin{equation}
+ \boldsymbol{v}_2=e_o,\qquad
+ \boldsymbol{v}_{n+1}=\boldsymbol{v}_n+\frac1n \boldsymbol{v}_nG,
+ \qquad
+ \boldsymbol{v}_n=e_o\prod_{j=2}^{n-1}\left(I+\frac Gj\right).
+ \label{it:population-recursion}
+\end{equation}
+If \(w(d,c)=1+\mathbf1_{\{d\ge2\}}\), then
+\begin{equation}
+ \boxed{\quad a_n^{[2]}=\boldsymbol{v}_nw-1.\quad}
+ \label{it:core-projection}
+\end{equation}
+All coefficients through population \(N\) can be computed using
+\(O(N^3)\) rational arithmetic operations and \(O(N^2)\) stored rational
+numbers. This is an arithmetic-operation bound, not a bit-complexity
+claim.
+\end{theorem}
+
+\begin{proof}
+Apply Proposition~\ref{it:local} to the number of positive vertices of
+each stock type. Division of the generator identity by \(n\) gives
+the one-birth conditional expectation. Averaging proves
+\eqref{it:population-recursion}. Initially there is one positive vertex,
+with stock \((1,0)\).
+
+On the support, the total core count is the number of positive vertices
+of degree at least two plus \(N_+-1\), by
+\eqref{it:contracted-tree}. Multiply by \(P_2\), take expectations, and
+use \(\mathbb EP_2=1\) to obtain \eqref{it:core-projection}.
+At population \(n\), only \(d\le n-1\) and \(0\le c\le d\) can occur.
+There are \(O(n^2)\) such stocks, each with at most four update targets.
+Summing the operation counts over \(n\le N\) proves the last assertion.
+\end{proof}
+
+\begin{proposition}[A polynomial absolute bound]
+\label{it:norm}
+For every \(n\ge2\),
+\begin{equation}
+ \|\boldsymbol{v}_n\|_1\le\frac{n(n+1)(n+2)}{24},
+ \qquad
+ |a_n^{[2]}|\le\frac{n(n+1)(n+2)}{12}+1.
+ \label{it:norm-bound}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+We have \(b-r=d+1-c/2\le n\) on every stock reachable at population
+\(n\). Thus the diagonal of \(I+G/n\) is nonnegative. Its absolute
+row sum is at most \(1+3r/n\le1+3/n\), allowing for coincident targets
+by the triangle inequality. Therefore
+\[
+ \|\boldsymbol{v}_n\|_1\le
+ \prod_{j=2}^{n-1}\left(1+\frac3j\right)
+ =\frac{n(n+1)(n+2)}{24}.
+\]
+Since \(1\le w\le2\), the core bound follows.
+\end{proof}
+
+Collect the stocks into \(V_n(x,y)=\sum_{d,c}\boldsymbol{v}_n(d,c)x^dy^c\).
+With \(D=x\partial_x\), \(E=y\partial_y\), and
+\[
+ D^{-1}V(x,y)=\int_0^x\frac{V(u,y)}u\,du,
+\]
+the exact recurrence becomes
+\begin{align}
+ n(V_{n+1}-V_n)
+ ={}&(x-1)(D+2-E/2-ED^{-1})V_n \notag\\
+ &-(y-1)(1-ED^{-1})V_n
+ -xy\bigl[(1-ED^{-1})V_n\bigr]_{x=y=1}.
+ \label{it:generating-recurrence}
+\end{align}
+This is a local generating-function equation, not a finite scalar
+recurrence for the ordinary expectations \(\mathbb EC_n\).
+
+\subsection{A scalar signed-renewal transform}
+
+Remove the offspring term from \eqref{it:generator} and set
+\begin{equation}
+ (A_2f)(d,c)=b(d,c)\bigl(f(d+1,c)-f(d,c)\bigr)
+           -r(d,c)\bigl(f(d,c+1)-f(d,c)\bigr).
+ \label{it:parent-generator}
+\end{equation}
+Thus, on column scores,
+\[
+ G=A_2-r\otimes\delta_p,\qquad (r\otimes\delta_p)f=r f(p).
+\]
+For \(\operatorname{Re}s>2\), put
+\begin{equation}
+ R_i(s)=\bigl[(s-A_2)^{-1}r\bigr](i).
+ \label{it:local-resolvent}
+\end{equation}
+The convergence of this resolvent is justified below. Its entries solve
+\begin{align}
+ \left(s+d+1-\frac c2\right)R_{d,c}(s)
+ ={}&
+ \left(d-\frac c2\right)\left(1+\frac2d\right)R_{d+1,c}(s)
+ \notag\\
+ &-\left(1-\frac cd\right)R_{d,c+1}(s)
+   +\left(1-\frac cd\right).
+ \label{it:triangular-resolvent}
+\end{align}
+In particular,
+\begin{equation}
+ R_p(s)=\frac{3/2}{s+3/2}R_{2,1}(s).
+ \label{it:pending-resolvent}
+\end{equation}
+
+Define the scalar Yule generating series
+\begin{equation}
+ \mathscr F_2(t)
+ =\sum_{n\ge2}(n-1)e^{-2t}(1-e^{-t})^{n-2}a_n^{[2]}
+ \qquad(t\ge0).
+ \label{it:yule-series}
+\end{equation}
+The subscript here specifies the integer tilt; \(\mathscr F_2\) is not
+the ordinary free-tree mean denoted \(F_2\) in the earlier manuscript.
+Proposition~\ref{it:norm} makes this scalar series absolutely convergent
+for every finite \(t\).
+
+\begin{theorem}[Scalar resolvent identity for the integer tilt]
+\label{it:scalar-resolvent}
+For \(\operatorname{Re}s>3\),
+\begin{equation}
+ \boxed{\quad
+ \int_0^\infty e^{-st}\mathscr F_2(t)\,dt
+ =
+ \frac{3(s+1)}{s(s+3/2)(s+2)}
+ -
+ \frac{R_o(s)(s+3)}
+      {s(s+3/2)(1+R_p(s))}.
+ \quad}
+ \label{it:scalar-formula}
+\end{equation}
+The signed-renewal denominator is \(1+R_p(s)\). It has no zero in
+the stated half-plane.
+\end{theorem}
+
+\begin{proof}
+Construct the parent signed semigroup directly. Use the positive
+parent chain with the two rates \(b,r\), change a path's sign at each
+\(r\)-transition, and multiply its weight by
+\(\exp(2\int_0^t r(X_u)\,du)\). Its weighted generator is precisely
+\(A_2\). This chain is nonexplosive: \(b(d,c)\le d+2\), and \(r\le1\).
+The absolute path weight is at most \(e^{2t}\). Its signed semigroup
+\(U_t\) therefore satisfies
+\(\|U_t\|_{\infty\to\infty}\le e^{2t}\).
+The signed weight has mean one, by its bounded finite-time martingale
+identity, so \(U_t1=1\). Integration gives the bounded resolvent
+\((s-A_2)^{-1}\) for \(\operatorname{Re}s>2\), with
+\[
+ |R_i(s)|\le\frac1{\operatorname{Re}s-2}.
+\]
+
+The additional operator \(-r\otimes\delta_p\) has norm at most one.
+Its absolutely convergent Duhamel expansion defines the stock
+first-moment evolution \(S_t\), with
+\(\|S_t\|_{\infty\to\infty}\le e^{3t}\).
+Equivalently, dominate absolute contributions by the positive parent
+chain, a branching rate at most one per particle, and the preceding
+bounded potential. These bounds also justify localization in \(d\).
+
+Poissonizing \eqref{it:population-recursion} with the Yule probabilities
+gives the same stock evolution:
+\[
+ \sum_{n\ge2}(n-1)e^{-2t}(1-e^{-t})^{n-2}\boldsymbol{v}_n=e_o S_t.
+\]
+Indeed, differentiate the series and use the Yule forward equations.
+The result is the stock forward equation with initial row \(e_o\).
+The polynomial bound \eqref{it:norm-bound}, together with \(d\le n-1\),
+justifies termwise differentiation on compact finite time intervals.
+Uniqueness follows by finite-state localization and the nonexplosive
+linear-rate domination just described. Consequently
+\(\mathscr F_2(t)=(S_tw)(o)-1\), and its Laplace transform is
+\[
+ [(s-G)^{-1}w](o)-\frac1s.
+\]
+
+Let \(\chi(d,c)=\mathbf1_{\{d\ge2\}}\), and write
+\(H_i(s)=[(s-A_2)^{-1}\chi](i)\).
+Once the parent has degree at least two it never leaves that set.
+Since \(U_t1=1\), its value there is \(H_{d,c}=1/s\).
+The pending state first activates at rate \(a=3/2\), so
+\[
+ H_p(s)=\frac{a}{s(s+a)}.
+\]
+At the initial stock \(o\), the two local rates are \(3\) and \(-1\).
+Its resolvent equation gives
+\[
+ (s+2)H_o(s)=\frac3s-H_p(s),\qquad
+ H_o(s)=\frac{3(s+1)}{s(s+3/2)(s+2)}.
+\]
+The rank-one resolvent identity for \(G=A_2-r\otimes\delta_p\) gives
+\[
+ [(s-G)^{-1}w](o)
+ =\frac1s+H_o(s)
+ -R_o(s)\frac{1/s+H_p(s)}{1+R_p(s)}.
+\]
+Since \(1/s+H_p(s)=(s+3)/(s(s+3/2))\), this is
+\eqref{it:scalar-formula}. Finally
+\(|R_p(s)|\le1/(\operatorname{Re}s-2)<1\) for
+\(\operatorname{Re}s>3\), justifying division.
+\end{proof}
+
+\paragraph{Continuous-time scope.}
+The scalar series \eqref{it:yule-series} is defined from finite-population
+expectations. It must not be identified without further work with a
+raw expectation \(\mathbb E[P_2(T(t))C(T(t))]\) at every positive time.
+For small times the identification follows, for example, from
+\(|P_2(T)|\le3^{n-2}\) and \(C(T)\le n\) at population \(n\).
+The Yule distribution gives absolute integrability when
+\(3(1-e^{-t})<1\). The scalar series and the stock evolution provide
+the continuation used above; no assertion of all-time absolute
+integrability of the whole product is needed.
+
+\subsection{An exact expansion from the integer tilt to the ordinary process}
+
+The local closure is the zeroth layer of an exact expansion indexed by
+exceptional negative vertices. This provides a precise connection to the
+ordinary process at finite population and at sufficiently small times.
+It does not yet provide control at the critical Laplace discount.
+
+For a fixed coloured tree define
+\[
+ D_2(T)=\#\{v:\sigma_v=-1,\ d_v\ge3\}.
+\]
+We call these vertices defects only for the expansion in this subsection.
+For \(k\ge0\), put
+\[
+ a_{n,k}^{[2]}
+ =[\varepsilon^k]\,
+       \mathbb E[P_{2+\varepsilon}(T_n)C(T_n)]
+ =\left.\frac1{k!}\frac{d^k}{dz^k}
+       \mathbb E[P_z(T_n)C(T_n)]\right|_{z=2}.
+\]
+In particular, \(a_{n,0}^{[2]}=a_n^{[2]}\).
+
+\begin{proposition}[Defect-indexed expansion and a small-time error bound]
+\label{it:defect-expansion}
+For each finite coloured tree \(T\) there is a polynomial
+\(Q_T(\varepsilon)\) with \(Q_T(0)\ne0\) such that
+\begin{equation}
+ P_{2+\varepsilon}(T)
+ =\left(-\frac{\varepsilon}{2}\right)^{D_2(T)}
+       Q_T(\varepsilon).
+ \label{it:defect-factor}
+\end{equation}
+Consequently the coefficient \(a_{n,k}^{[2]}\) receives contributions
+only from trees with \(D_2(T)\le k\), and
+\begin{equation}
+ \mathbb EC(T_n)
+ =\sum_{k=0}^{n-2}(-2)^k a_{n,k}^{[2]}.
+ \label{it:finite-transfer}
+\end{equation}
+
+Let \(T(t)\) be the original edge-start tree in continuous time, set
+\(x=1-e^{-t}\), and define
+\[
+ \mathscr A_k(t)
+ =\sum_{n\ge2}(n-1)e^{-2t}x^{n-2}a_{n,k}^{[2]}.
+\]
+If \(0\le t<\log(6/5)\), then these series and their resummation satisfy
+\begin{equation}
+ \mathbb EC(T(t))=\sum_{k\ge0}(-2)^k\mathscr A_k(t).
+ \label{it:small-time-transfer}
+\end{equation}
+Both sums can be interchanged absolutely. For every \(K\ge0\),
+\begin{equation}
+ \left|\mathbb EC(T(t))
+       -\sum_{k=0}^K(-2)^k\mathscr A_k(t)\right|
+ \le
+ \frac{6e^{-2t}}{(1-6x)^3}
+       \left(\frac23\right)^{K+1}.
+ \label{it:defect-error}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+In the factorization
+\[
+ P_{2+\varepsilon}(T)
+ =\prod_v\prod_{j=1}^{d_v-1}
+        \left(1+\frac{\sigma_v(2+\varepsilon)}j\right),
+\]
+the only factors that vanish at \(\varepsilon=0\) have
+\(\sigma_v=-1\) and \(j=2\). Every negative vertex of degree at least
+three contributes exactly one such factor, equal to
+\(-\varepsilon/2\). All the other factors are nonzero there. This
+proves \eqref{it:defect-factor}, including \(Q_T(0)\ne0\).
+More explicitly,
+\[
+ a_{n,k}^{[2]}
+ =\mathbb E\!\left[
+ C(T_n)\mathbf1_{\{D_2(T_n)\le k\}}
+ \left(-\frac12\right)^{D_2(T_n)}
+ [\varepsilon^{k-D_2(T_n)}]Q_{T_n}(\varepsilon)
+ \right].
+\]
+The product has degree \(n-2\), and \(P_0(T)=1\). Evaluating its finite
+Taylor expansion at \(\varepsilon=-2\) proves
+\eqref{it:finite-transfer}.
+
+For the convergence statement use the larger complex disk
+\(|z-2|\le3\). On this disk \(|z|\le5\), and every linear factor has
+modulus at most six. Since a free \(n\)-vertex tree has \(n-2\) factors
+and \(C(T_n)\le n\),
+\[
+ \left|\mathbb E[P_z(T_n)C(T_n)]\right|
+ \le n6^{n-2}.
+\]
+Cauchy's estimate on the radius-three circle therefore gives
+\[
+ |a_{n,k}^{[2]}|\le\frac{n6^{n-2}}{3^k}.
+\]
+The Yule population probabilities are
+\((n-1)e^{-2t}x^{n-2}\), independently of the embedded tree.
+If \(6x<1\), the preceding estimate implies
+\[
+ \sum_{n\ge2}(n-1)e^{-2t}x^{n-2}
+       \sum_{k\ge0}2^k|a_{n,k}^{[2]}|
+ \le3e^{-2t}\sum_{n\ge2}n(n-1)(6x)^{n-2}<\infty.
+\]
+Absolute interchange and \eqref{it:finite-transfer} now give
+\eqref{it:small-time-transfer}. Restricting the geometric sum to
+\(k>K\), and using
+\(\sum_{n\ge2}n(n-1)y^{n-2}=2/(1-y)^3\), gives
+\eqref{it:defect-error}. The larger disk places the evaluation
+\(\varepsilon=-2\) strictly inside the Cauchy circle; no boundary
+convergence assertion is needed.
+\end{proof}
+
+For the first correction, the coefficient at a fixed coloured tree is
+particularly explicit:
+\[
+ \left.\frac{d}{dz}P_z(T)\right|_{z=2}
+ =
+ \begin{cases}
+ P_2(T)\displaystyle\sum_v\sum_{j=1}^{d_v-1}
+                \frac{\sigma_v}{j+2\sigma_v},
+       &D_2(T)=0,\\[6pt]
+ -Q_T(0)/2,&D_2(T)=1,\\
+ 0,&D_2(T)\ge2.
+ \end{cases}
+\]
+Thus the first derivative introduces at most one exceptional negative
+vertex. Such a vertex can have arbitrarily large degree, so a fixed
+defect order is not automatically a finite-state closure.
+
+The estimate \eqref{it:defect-error} concerns a bounded initial time
+interval. Its denominator deteriorates at \(t=\log(6/5)\), far before
+the infinite-time regime that selects \(\mu\). Neither an all-time
+defect bound nor an interchange of this expansion with a Laplace
+transform at a discount near \(\mu\) is proved. A successful continuation
+of this specific approach must control the defect-order tail together
+with population and time near that critical discount.
+
+\paragraph{Exact verification and remaining arithmetic step.}
+The self-contained checker \texttt{integer\_tilt\_checks.py} compares
+the entire stock vector with independent source/neighbour enumeration
+of the original process through population \(11\), verifies the first
+defect coefficient independently using full product polynomials at those
+same populations, computes the zeroth-layer coefficients through
+population \(60\), and verifies \eqref{it:scalar-formula} through twelve
+generator orders in its formal expansion at infinity. The
+all-population theorem and half-plane identity rely on the proofs above.
+
+The parameter \(z=2\) is an auxiliary tilt, whereas \(\mu\) is selected
+by the unweighted process at \(z=0\). No equality between a zero of
+\(1+R_p(s)\) and \(\mu\) has been proved. The local recurrence
+\eqref{it:triangular-resolvent} is not yet a finite hypergeometric
+evaluation or an arithmetic-specialization theorem. The concrete
+new conclusion is exact local closure and a scalar signed-renewal
+representation at a nontrivial integer tilt; irrationality and
+transcendence of the original exponent remain open.

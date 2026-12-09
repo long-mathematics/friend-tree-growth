@@ -1,0 +1,110 @@
+{
+  "status": "PASS",
+  "source_commit": "56f2d807ba63d19e9cb0e56d7678ae50843d3f6a",
+  "scope": "New exact endpoint composition conditional on published local Gold2 rows, repaired reward floors, physical stationary law, and pinned host-potential ceiling export. Original payloads and physical reward sweeps are not replayed here.",
+  "withdrawn_H3_floor_used": false,
+  "source_authentication": {
+    "original_receipt_sha256": "5e11f9c0b6eb3bd43e880be608c37d6f0b1fdbcc632b91bb5e8037db52e13284",
+    "host_export_sha256": "3f98385e0662b4a5aea71dcfef03cdbd66012de01f0083456e243592007de790",
+    "sibling_receipt_sha256": "c3d7d979fe82c4ac626cbdbef5f461411e966abd4e53ab35529a9cd5bb75c02a",
+    "small_payer_receipt_sha256": "eded191d098bb2c9296c5d7d2861a051bc303bce122953c518ebf1981d22d521"
+  },
+  "results": {
+    "lower": {
+      "singleton_floor_exact": "41598043143269/200000000",
+      "total_reward_floor_exact": "115227929187055929487430691401866451/127010823449600000000000000000",
+      "new_error_per_core": "3628",
+      "net_reward_exact": "114767133919580780687430691401866451/127010823449600000000000000000",
+      "original_global_potential_ceiling": 1808603193693,
+      "nominal": "7071421/12500000",
+      "finite_runs": [
+        {
+          "degree_cut": 6,
+          "states": 20,
+          "exact_Bellman_corner_checks": 40,
+          "lifetime_newborn": "619269501408",
+          "stationary_potential_ceiling_exact": "2826180913698594290382791766/1938031363671875",
+          "linear_endpoint_exact": "34926558276084956603163359689577246875377/61738864120050358471508880392192000000000",
+          "linear_endpoint_decimal": "0.565714299637433434784787902780241286577724518"
+        },
+        {
+          "degree_cut": 18,
+          "states": 170,
+          "exact_Bellman_corner_checks": 340,
+          "lifetime_newborn": "680528936614",
+          "stationary_potential_ceiling_exact": "44144286037697427024683019123/31008501818750000",
+          "linear_endpoint_exact": "34096543777694016517210680796284717293297/60271665203469553697700548775936000000000",
+          "linear_endpoint_decimal": "0.565714314721326802245496435928920853445286548"
+        },
+        {
+          "degree_cut": 24,
+          "states": 299,
+          "exact_Bellman_corner_checks": 598,
+          "lifetime_newborn": "686326891945",
+          "stationary_potential_ceiling_exact": "17617031489859180058494841221/12403400727500000",
+          "linear_endpoint_exact": "34017986295576034190453233988440953151217/60132800818719334599662391367680000000000",
+          "linear_endpoint_decimal": "0.565714316187085678169974264968563633658903570"
+        }
+      ],
+      "quadratic_root_bracket_exact": [
+        "27658002536165478970325647011650035665349457601987177737840229088281/48890405889969225820708680129283954609616337274832404506214400000000",
+        "553160050723309579406512940233000713306989152567311576971803911423/977808117799384516414173602585679092192326745496648090124288000000"
+      ],
+      "endpoint_decimal_45_places": "0.565714316187340787162355519074257434811754904"
+    },
+    "upper": {
+      "singleton_floor_exact": "148136303415141/500000000",
+      "total_reward_floor_exact": "148136303415141/500000000",
+      "new_error_per_core": "9629/2",
+      "net_reward_exact": "145729053415141/500000000",
+      "original_global_potential_ceiling": 1808568794159,
+      "nominal": "28286843/50000000",
+      "finite_runs": [
+        {
+          "degree_cut": 6,
+          "states": 20,
+          "exact_Bellman_corner_checks": 40,
+          "lifetime_newborn": "618671237393",
+          "stationary_potential_ceiling_exact": "5320979134734531186628530481/3648059037500000",
+          "linear_endpoint_exact": "150513648227692496612228502358011483/266048956736726559331426524050000000",
+          "linear_endpoint_decimal": "0.565736660176555150521630158287530015993350679"
+        },
+        {
+          "degree_cut": 18,
+          "states": 170,
+          "exact_Bellman_corner_checks": 340,
+          "lifetime_newborn": "679877034445",
+          "stationary_potential_ceiling_exact": "17661861992152498494722277721/12403400727500000",
+          "linear_endpoint_exact": "499598136506100242253321506988574803/883093099607624924736113886050000000",
+          "linear_endpoint_decimal": "0.565736655317634352440436328107204747094412257"
+        },
+        {
+          "degree_cut": 24,
+          "states": 299,
+          "exact_Bellman_corner_checks": 598,
+          "lifetime_newborn": "685668119558",
+          "stationary_potential_ceiling_exact": "44053068184199001523474380931/31008501818750000",
+          "linear_endpoint_exact": "1246121771510770450039720899148015833/2202653409209950076173719046550000000",
+          "linear_endpoint_decimal": "0.565736654845634861413012644990274198531985643"
+        }
+      ],
+      "quadratic_root_bracket_exact": [
+        "27659094682124356701366368625089406140820372368837663768665758292347/48890405889969225820708680129283954609616337274832404506214400000000",
+        "1728693417632772293835398039068087883801273274701004054963482798451/3055650368123076613794292508080247163101021079677025281638400000000"
+      ],
+      "endpoint_decimal_45_places": "0.565736654843340814461260123962941654128839674"
+    }
+  },
+  "certified_interval_exact": [
+    "27658002536165478970325647011650035665349457601987177737840229088281/48890405889969225820708680129283954609616337274832404506214400000000",
+    "1728693417632772293835398039068087883801273274701004054963482798451/3055650368123076613794292508080247163101021079677025281638400000000"
+  ],
+  "certified_interval_outward_20_places": [
+    "0.56571431618734078716",
+    "0.56573665484334081447"
+  ],
+  "certified_width_upper": "0.000022338656000027298904604888684219317084769",
+  "width_reduction_percent_vs_previous_Gold_only_interval": "3.854772835919225255921090606553229511581407138",
+  "certified_rounded_decimal_places": 4,
+  "dependency_note": "The pinned host export already records the exact singleton and older-payer floors. The historical repaired checker cannot run unchanged on the released singleton README because its old document hash differs; no hash is bypassed here. This checker reads the authenticated numerical export and replays the finite inequalities independently."
+}

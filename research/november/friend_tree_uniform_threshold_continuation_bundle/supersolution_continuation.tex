@@ -1,0 +1,290 @@
+% New finite-horizon construction: complete above the uniform mean exponent.
+\section{Constructive continuation down to the uniform growth threshold}
+\label{sc:section}
+
+The previous explicit seed supplies a certificate above $\nu_*$.  A
+separate argument proves that supersolutions with bounded ordinary-birth
+increments can be constructed at every discount above the uniform mean
+exponent $\lambda$ from the preceding note.  The equality $\lambda=\mu$
+is not assumed and is not proved here.
+
+Let $P_t$ denote the inert-boundary semigroup.  An ordinary vertex
+addition means a single leaf birth, which changes the core count by
+either zero or one.
+Write $G(t)$ for the supremum of newborn retained means over finite
+environments and $H(t)=1+\int_0^tG(r)\,dr$.  The already proved facts are
+\[
+ H(t+u)\le H(t)H(u),\qquad
+ \lambda=\lim_{t\to\infty}\frac{\log H(t)}t,
+ \qquad \mathbb E_y^\infty C(t)\le C(y)H(t).
+\]
+Each $H(T)$ for rational $T>0$ is effectively computable by the certified
+finite-profile and finite-population reductions.
+
+\begin{lemma}[Finite-time sensitivity]
+\label{sc:sensitivity}
+Let $\psi$ be any function with ordinary-birth increments bounded in
+absolute value by $J$.  Assuming the expectations below exist, for every
+ordinary vertex addition $y\mapsto y'$ and every $t\ge0$,
+\begin{equation}\label{sc:sensitivity-bound}
+ |P_t\psi(y')-P_t\psi(y)|\le J e^{2t}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Couple the two full vertex processes using common rate-one clocks at
+common vertices and maximal couplings of their neighbour choices.
+Initially all vertices of $y$ are common, and the added vertex is
+unmatched.  Match newly born vertices only when their source event and
+target agree in both copies; otherwise use distinct new labels.
+The common vertices consequently induce a connected tree containing the
+whole initial $y$.  Each component of unmatched vertices attaches to
+this common tree through exactly one edge.
+
+Let $Z(t)$ be the total number of unmatched vertices across both copies.
+An unmatched vertex clock rings at rate one and creates at most one
+new unmatched vertex.  At a common vertex, the probability of a
+neighbour-choice mismatch is
+\[
+ \frac{\max(a,b)}{d_0+\max(a,b)}\le\frac{a+b}{2},
+\]
+where $d_0\ge1$ is the number of shared neighbours (counting the shared
+inert stub at the root) and $a,b$ are the two counts of unmatched
+neighbours.  The inequality follows directly for the integer cases
+$a+b=1$ and $a+b\ge2$, and is trivial when $a+b=0$.
+Summing over common vertices bounds the mismatch rate by half the
+number of common--unmatched edges, and hence by $Z(t)/2$.
+Each such mismatch creates at most two unmatched vertices.  Inert-stub
+selections can only reduce these increments.  Hence
+\[
+ \frac{d}{dt}\mathbb EZ(t)\le2\mathbb EZ(t),
+ \qquad Z(0)=1,
+\]
+so $\mathbb EZ(t)\le e^{2t}$.
+
+At any time the two trees can each be built from their common connected
+tree by ordinary leaf additions, with total number of additions $Z(t)$.
+The common tree still contains the initial rooted core and inert stub,
+so all those intermediate states are legal.  Telescoping the jump bound
+gives $|\psi(X_t')-\psi(X_t)|\le JZ(t)$.  Taking expectations proves
+\eqref{sc:sensitivity-bound}.
+\end{proof}
+
+\begin{theorem}[A finite time-window supersolution]
+\label{sc:window}
+Let $s,T>0$, and suppose a certified rational $q<1$ satisfies
+\begin{equation}\label{sc:time-test}
+ e^{-sT}H(T)\le q.
+\end{equation}
+Define
+\begin{equation}\label{sc:window-U}
+ \boxed{U_{s,T}(y)=\frac1{1-q}
+                \int_0^T e^{-st}\mathbb E_y^\infty C(t)\,dt.}
+\end{equation}
+Then $U_{s,T}$ is nonnegative and, for computable $s,T$, effectively
+computable at every finite state.  It satisfies
+\begin{equation}\label{sc:window-properties}
+ (s-\mathcal L_\infty)U_{s,T}\ge C,
+ \qquad
+ |U_{s,T}(y')-U_{s,T}(y)|
+ \le B_{s,T}:=\frac1{1-q}\int_0^T e^{(2-s)t}\,dt
+\end{equation}
+for every ordinary vertex addition.  The final integral equals
+$(e^{(2-s)T}-1)/(2-s)$ when $s\ne2$, and $T$ when $s=2$.
+Moreover
+\begin{equation}\label{sc:window-linear}
+ 0\le U_{s,T}(y)\le a_{s,T}C(y),\qquad
+ a_{s,T}:=\frac1{1-q}\int_0^T e^{-st}H(t)\,dt.
+\end{equation}
+The elementary bound $H(t)\le e^t$ permits the explicit replacement
+$a_{s,T}\le\int_0^T e^{(1-s)t}dt/(1-q)$ whenever only an upper
+constant is needed.
+\end{theorem}
+\begin{proof}
+The finite-horizon resolvent identity gives
+\[
+ (s-\mathcal L_\infty)
+      \int_0^T e^{-st}P_tC\,dt
+ =C-e^{-sT}P_TC.
+\]
+It is justified pointwise by finite state localization and Yule
+domination.  The conditional old-core mean bound gives
+$P_TC(y)\le C(y)H(T)$.
+The right side of the resolvent identity is consequently at least
+$(1-q)C$, proving the supersolution inequality.
+Lemma~\ref{sc:sensitivity} applied to $\psi=C$, $J=1$ proves the
+increment estimate after integration.  The old-core mean bound also
+gives \eqref{sc:window-linear}.
+
+At a fixed finite initial state, rational finite-state generator
+truncations compute $P_tC$ uniformly over $[0,T]$: the real population
+is dominated by a Yule process, and $C\le N$ gives an explicit
+discarded-population error.  Uniformization supplies rational intervals
+for the matrix-exponential entries.  Time quadrature is effective as
+well, since $0\le\mathcal L_\infty C\le N$ and
+$\mathbb E N(t)\le N(0)e^t$ bound its finite-horizon derivative.
+Thus the integral defining $U_{s,T}$ is computable with certified error.
+\end{proof}
+
+\begin{corollary}[Completeness above $\lambda$]
+\label{sc:complete-lambda}
+For every rational $s>\lambda$, a search over positive integer $T$ and
+certified upper approximations of $H(T)$ eventually verifies
+\eqref{sc:time-test} with $q=1/2$, and hence constructs a supersolution
+with a uniform
+ordinary-birth increment at $s$.
+\end{corollary}
+\begin{proof}
+Since $s>\lambda$, $e^{-sT}H(T)\to0$.  Thus the strict inequality in
+\eqref{sc:time-test} holds for sufficiently large integer $T$ with
+$q=1/2$.  Dovetailing the positive integers $T$ and approximation
+precisions eventually certifies that strict inequality.  The preceding
+theorem then supplies the explicit function and increment bound.
+\end{proof}
+
+\paragraph{Optional weighted window.}
+For any $\chi$ satisfying $mC\le\chi\le AC$ and ordinary-birth jump
+bound $J$, the same proof gives
+\[
+ U^\chi_{s,T}
+ =\frac1{m(1-q)}\int_0^T e^{-st}P_t\chi\,dt,
+ \qquad \frac A m e^{-sT}H(T)\le q<1.
+\]
+This has $(s-\mathcal L_\infty)U^\chi_{s,T}\ge C$ and jump bound
+$J\int_0^T e^{(2-s)t}dt/[m(1-q)]$.  The motif potential remains useful
+for explicit certified thresholds and quantitative choices of weights;
+it is not required for the finite-time-window existence argument.
+
+\begin{corollary}[Lift through the eliminated waiting-event kernel]
+\label{sc:kernel-lift}
+With $U_{s,T}$ as above and $k=C(y)$, define
+\begin{equation}\label{sc:kernel-lift-def}
+ \widetilde U_{s,T}(y)
+ =\mathcal T_sU_{s,T}(y)
+ =\frac{k}{s+k}+Q_sU_{s,T}(y).
+\end{equation}
+Then $0\le\widetilde U_{s,T}\le U_{s,T}$,
+$(s-\mathcal L_\infty)\widetilde U_{s,T}\ge C$, and a single boundary
+leaf has the uniform effect
+\begin{equation}\label{sc:kernel-lift-gradient}
+ |\widetilde U_{s,T}(y^+)-\widetilde U_{s,T}(y)|
+ \le B_{s,T}\left[\max\{1,1/s\}+\frac2{s+1}\right].
+\end{equation}
+The function $\widetilde U_{s,T}$ is effectively computable pointwise.
+Consequently the eliminated-kernel construction is complete above
+$\lambda$.
+\end{corollary}
+\begin{proof}
+The resolvent-superharmonic identity gives
+$U_{s,T}\ge\mathcal T_sU_{s,T}$ and
+\[
+ (s-\mathcal L_\infty)\widetilde U_{s,T}
+ =C+\mathcal J(U_{s,T}-\widetilde U_{s,T})\ge C.
+\]
+The one-step ordinary-birth coupling estimate applied with jump bound
+$B_{s,T}$ gives
+\[
+ |\Delta\widetilde U_{s,T}|
+ \le B_{s,T}\left[\frac{k}{s+k-1}+\frac2{s+k}\right],
+\]
+which implies \eqref{sc:kernel-lift-gradient}.  The denominator
+$s+k-1$ is positive for all $s>0$, $k\ge1$.
+
+For computability, truncate the eliminated Yule burst at a total-leaf
+threshold $M$.  If the initial leaf total is $\ell$, the discarded
+$Q_s$ row mass is at most
+\[
+ \varepsilon_M=
+ \frac{k}{k+s}\prod_{j=\ell}^{M-1}\frac{j}{j+k+s}.
+\]
+The state after a core ring has at most $k+1$ cores, so
+\eqref{sc:window-linear} bounds the discarded value by
+$a_{s,T}(k+1)\varepsilon_M\to0$.  The finitely many retained terminal
+values $U_{s,T}(z)$ are computable by Theorem~\ref{sc:window}.  This
+supplies certified approximation at every finite initial state.
+\end{proof}
+
+\begin{corollary}[Exact feasibility threshold]\label{sc:threshold}
+The set of discounts admitting a finite nonnegative supersolution with
+a uniformly bounded positive boundary-leaf increment is exactly
+$(\lambda,\infty)$.
+\end{corollary}
+\begin{proof}
+Construction above proves feasibility for every $s>\lambda$.
+Conversely, such a supersolution at $s$ gives a uniformly bounded
+potential $W_s=\sum_{n\ge0}K_s^n\mathbf1$ by stopped Dynkin.
+Specifically, if $M$ bounds the positive boundary increment and $x_\infty$
+is the inert newborn state, then
+\[
+ 1\le W_s(x)\le B:=sU_s(x_\infty)+M/2<\infty,
+ \qquad K_sW_s=W_s-1.
+\]
+It follows that
+$v_m(s):=\sup_xK_s^m\mathbf1(x)\le B(1-B^{-1})^m<1$
+for sufficiently large $m$ (with the zero-kernel case treated directly).
+
+Each $v_m$ is continuous.  More explicitly, on $s,s'\ge a>0$,
+\[
+ |v_m(s')-v_m(s)|\le\frac{m}{a^{m+1}}|s'-s|.
+\]
+Indeed the expected generation-$m$ birth measure in every environment
+is dominated by $t^{m-1}dt/(m-1)!$ from the potential genealogy; apply
+the mean-value bound to the two Laplace factors and then take suprema.
+There is consequently some $s'\in(0,s)$ with $v_m(s')<1$.
+Submultiplicativity of the powers gives a uniformly finite sum
+$K:=\sum_n v_n(s')$.  Tonelli yields
+$\sup_x\int_0^\infty e^{-s't}\mathbb E_x C(t)dt\le K/s'$.
+Monotonicity of the core count then implies $G(t)\le K e^{s't}$.
+Hence $\lambda\le s'<s$, proving the strict necessity.
+\end{proof}
+
+\begin{theorem}[The inert weighted operator growth rate]
+\label{sc:inert-norm}
+Let
+\[
+ \mathcal B_C=\{f:\|f\|_C:=\sup_y |f(y)|/C(y)<\infty\},
+ \qquad
+ M_\infty(t)=\sup_y\frac{P_tC(y)}{C(y)}.
+\]
+Then $P_t$ is a bounded positive operator on $\mathcal B_C$ and
+\begin{equation}\label{sc:inert-norm-equality}
+ \|P_t\|_{C\to C}=M_\infty(t),\qquad
+ \boxed{\lambda=
+ \lim_{t\to\infty}\frac{\log M_\infty(t)}t
+ =\inf_{T>0}\frac{\log M_\infty(T)}T.}
+\end{equation}
+These are operator norm growth statements; no strong continuity or
+spectral mapping assertion on $\mathcal B_C$ is needed.
+\end{theorem}
+\begin{proof}
+Positivity and $|f|\le\|f\|_CC$ give
+$|P_tf|\le\|f\|_CP_tC$, with equality in the operator norm for
+$f=C$.  Core-count Yule domination gives
+$1\le M_\infty(t)\le e^t$.  The semigroup identity gives
+$M_\infty(t+u)\le M_\infty(t)M_\infty(u)$, so local boundedness and
+subadditivity yield a limit
+\[
+ \gamma:=\lim_{t\to\infty}\frac{\log M_\infty(t)}t
+        =\inf_{T>0}\frac{\log M_\infty(T)}T.
+\]
+The old-core mean bound $M_\infty(t)\le H(t)$ gives $\gamma\le\lambda$.
+
+Conversely, fix $s>\gamma$.  There are $T>0$ and a rational $q<1$ with
+$e^{-sT}M_\infty(T)\le q$.  The finite time-window proof uses only
+the inequality $P_TC\le qe^{sT}C$, so it applies with
+$M_\infty(T)$ replacing $H(T)$.  It supplies a finite nonnegative
+supersolution with the same uniform ordinary-birth increment bound.
+Corollary~\ref{sc:threshold} implies $s>\lambda$.  Since this holds
+for every $s>\gamma$, it follows that $\lambda\le\gamma$.
+No effective computation of $M_\infty(T)$ is asserted or required for
+this equality; the effective search above continues to use $H(T)$.
+\end{proof}
+
+\paragraph{The exact remaining distinction.}
+This establishes a complete constructive supersolution hierarchy above
+the \emph{uniform} exponent $\lambda$.
+
+The unresolved equality $\lambda=\mu$ therefore cannot be bypassed by
+merely improving the approximation of a fixed-discount kernel.  The
+construction above removes any further existence issue for bounded-
+increment supersolutions once a discount is known to lie above
+$\lambda$; it does not identify $\lambda$ with the pointed exponent.

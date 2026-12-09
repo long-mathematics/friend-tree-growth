@@ -1,0 +1,528 @@
+% Actual friend-tree kernel: finite resolvents and the arithmetic-transfer gap.
+% Standalone fragment; requires amsmath, amssymb, amsthm and the usual
+% theorem/proposition/corollary/remark environments. Labels use akt:.
+\section{The actual kernel: finite cancellation and the infinite boundary}
+\label{akt:section}
+
+The effective construction of the inert resolvent does not, by itself,
+give a finite characteristic equation to which EIT can be applied.  We
+prove an exact cancellation theorem for finite population restrictions
+and identify a structural obstacle to using their determinants.  All
+operators in this section are the actual friend-tree operators, unless
+a different model is explicitly mentioned.
+
+\subsection{Rates and population restrictions}
+
+An inert retained state is a rooted core tree $H$ with leaf counts
+$(\ell_i)_{i\in H}$ and one inert stub at its root.  Put
+\[
+ k=C(y)=|H|,\qquad n=N(y)=k+\sum_i\ell_i,\qquad
+ D_i=\deg_H(i)+\ell_i+\mathbf1_{\{i=\mathrm{root}\}},
+ \qquad d=D_{\mathrm{root}}.
+\]
+Thus $n\ge2$ and $2\le d\le n$.  Use rooted isomorphism classes with
+leaf multiplicities; there are finitely many states at every bounded
+real population.  Rates of events with the same resulting state are
+added.
+
+Separate the clock events into leaf-clock and core-clock events.  Let
+$L^+$ be the nonnegative rate matrix of leaf-clock events, so
+\[
+ L^+(y,y^{+i})=\ell_i,
+\]
+where $y^{+i}$ adds a leaf at core $i$.  Let $B$ be the nonnegative
+core-clock matrix.  Its proper transitions are leaf addition at $i$
+at rate $\sum_{j\sim_H i}D_j^{-1}$ and promotion of a leaf at $i$ at
+rate $\ell_i/D_i$.  Its sole diagonal event is the root choosing its
+stub:
+\begin{equation}\label{akt:Bdiagonal}
+ B(y,y)=\frac1d.
+\end{equation}
+Every proper event increases $n$ by exactly one, and every core-clock
+event increases $k$ by either zero or one.  The full generator is
+\begin{equation}\label{akt:generator}
+ G=L^++B-\operatorname{diag}(n).
+\end{equation}
+The total rate of proper events at $y$ is therefore $n-1/d$.
+
+Fix a population cutoff $N$.  Restrict to states with $n\le N$ and
+kill a path when its real population first exceeds $N$.  Subscripts
+$N$ denote the corresponding finite matrices.  In particular, the
+diagonal of $G_N$ remains $-n+1/d$; rates of transitions out of the
+finite state set are not returned to the diagonal.  Write
+\[
+ A_N(s)=sI+\operatorname{diag}(n)-L_N^+.
+\]
+Ordering states by population makes $A_N(s)$ upper triangular, with
+diagonal entries $s+n$.
+
+\subsection{Exact finite resolvent factorization}
+
+Let $Q_s$ denote the backward kernel that waits through all leaf-clock
+events until the next core clock ring, discounts by $e^{-sT}$, and
+then performs that ring.  Its row sum and uncut immediate core reward
+are both $k/(s+k)$.  The kernel retains stub choices, including null
+events.  Let $Q_{s,N}$ be its principal compression to $n\le N$.
+
+\begin{theorem}[Finite waiting-event cancellation]
+\label{akt:factorization}
+For $s>0$,
+\begin{align}
+ Q_{s,N}&=A_N(s)^{-1}B_N,\label{akt:Qfactor}\\
+ I-Q_{s,N}&=A_N(s)^{-1}(sI-G_N),\label{akt:Ifactor}\\
+ (I-Q_{s,N})^{-1}&=(sI-G_N)^{-1}A_N(s).
+ \label{akt:inversefactor}
+\end{align}
+The immediate reward for this \emph{killed} core-ring kernel is
+\begin{equation}\label{akt:correctreward}
+ h_{s,N}=A_N(s)^{-1}C.
+\end{equation}
+Consequently the finite killed core resolvent is exactly
+\begin{equation}\label{akt:killedV}
+ V_{s,N}=(I-Q_{s,N})^{-1}h_{s,N}
+        =(sI-G_N)^{-1}C.
+\end{equation}
+The identities extend as identities of rational matrix functions of
+$s$ wherever their displayed inverses exist.
+\end{theorem}
+
+Equivalently, finite computation can use the backward recursion
+\[
+ V_{s,N}(y)=
+ \frac{C(y)+\displaystyle\sum_{z:N(z)=N(y)+1\le N}
+                    R(y,z)V_{s,N}(z)}
+      {s+N(y)-1/D_{\rm root}(y)},
+\]
+where $R(y,z)$ is the total proper-birth rate.  It starts at population
+$N$ with an empty sum and then decreases the population index.
+Thus no finite determinant is needed to compute the rational resolvent.
+
+\begin{proof}
+Before the first core ring, the killed leaf evolution has generator
+$L_N^+-\operatorname{diag}(\sum_i\ell_i)$.  Killing also at the first
+core ring adds killing rate $k$, so its total killed generator is
+$L_N^+-\operatorname{diag}(n)$.  Integrating its discounted transition
+semigroup and multiplying by the core-ring rate matrix gives
+\[
+ Q_{s,N}=\int_0^\infty
+ e^{-st}e^{t(L_N^+-\operatorname{diag}(n))}B_N\,dt
+ =A_N(s)^{-1}B_N.
+\]
+This is the principal compression of the uncut kernel: a path that
+leaves $n\le N$ cannot return, since population never decreases.
+Replacing $B_N$ by the reward vector $C$ in the same integral gives
+\eqref{akt:correctreward}.  Equations
+\eqref{akt:Ifactor}--\eqref{akt:killedV} now follow by matrix
+multiplication and \eqref{akt:generator}.
+\end{proof}
+
+\begin{remark}[The immediate reward changes at a cutoff]
+Using the uncut vector $k/(s+k)$ in place of
+$h_{s,N}$ would count reward after a leaf-only burst has already
+crossed the population cutoff.  Such a replacement does not give
+the killed continuous-time resolvent.  This distinction matters when
+claiming cancellation of poles in a finite reward calculation.
+\end{remark}
+
+\begin{corollary}[Finite poles and denominators]
+\label{akt:poles}
+Every entry of $(sI-G_N)^{-1}$ and of
+$(I-Q_{s,N})^{-1}$ has only simple poles, all contained in
+\begin{equation}\label{akt:poleset}
+ \left\{-n+\frac1d:2\le n\le N,\ 2\le d\le n\right\}.
+\end{equation}
+Some of these poles can be absent.  A common polynomial denominator,
+up to a nonzero rational constant, is
+\begin{equation}\label{akt:polynomialdenominator}
+ P_N(s)=\prod_{n=2}^N\prod_{d=2}^n\bigl[d(s+n)-1\bigr].
+\end{equation}
+In particular, the negative-integer poles in individual waiting-event
+beta factors cancel from the complete finite kernel inverse.
+\end{corollary}
+
+\begin{proof}
+Write $G_N=-\Lambda+R$, where
+$\Lambda(y,y)=n-1/d$ and $R$ consists of proper birth rates.
+The matrix $R$ strictly increases population by one.  Hence
+\begin{equation}\label{akt:birthpathinverse}
+ (sI-G_N)^{-1}
+ =\sum_{j=0}^{N-2}
+ \bigl[(sI+\Lambda)^{-1}R\bigr]^j(sI+\Lambda)^{-1}.
+\end{equation}
+Every nonzero term is a proper-birth path, with at most one visited
+state at each population.  Its holding factors are
+$1/(s+n-1/d)$.  These factors have distinct roots along a path:
+different populations lie in disjoint intervals
+$(-n,-n+1/2]$, and at fixed $n$ different $d$ give different roots.
+Thus each term, and then its finite sum, has at most simple poles
+among \eqref{akt:poleset}.  Formula \eqref{akt:polynomialdenominator}
+contains each possible factor once.  Finally
+\eqref{akt:inversefactor} multiplies by a polynomial matrix and
+therefore introduces no new poles or higher pole orders.
+\end{proof}
+
+For a fixed initial state of population $n_0$, the products can start
+at $n=n_0$.  At a reduced positive rational $s=p/q$, a completely
+explicit integer denominator clearer for $V_{s,N}(y)$ is
+\begin{equation}\label{akt:integerclearer}
+ D_{N,n_0}(p,q)=
+ \left[\prod_{n=n_0}^{N-1}\operatorname{lcm}(1,\ldots,n)\right]
+ \prod_{n=n_0}^{N}\prod_{d=2}^n
+       \bigl[d(p+qn)-q\bigr].
+\end{equation}
+Indeed, a proper rate at population $n$ has denominator dividing
+$\operatorname{lcm}(1,\ldots,n)$, while a holding factor is
+$qd/[d(p+qn)-q]$.  Each path visits a population at most once and
+the terminal reward $C$ is an integer.  Thus the same integer clears
+every term in \eqref{akt:birthpathinverse}.  This is a valid common
+denominator; it need not be the reduced denominator.
+
+Its size is explicitly controlled.  If
+$M=(N-n_0+1)(N+n_0-2)/2$ is the number of holding factors, then
+\[
+ \log D_{N,n_0}(p,q)
+ \le\sum_{n=n_0}^{N-1}\log(n!)
+       +M\log\bigl[N(p+qN)\bigr]
+ =O_{p,q,n_0}(N^2\log(N+2)).
+\]
+Here we used only $\operatorname{lcm}(1,\ldots,n)\le n!$.
+The polynomial denominator in \eqref{akt:polynomialdenominator}
+has degree $N(N-1)/2$; neither bound is a primitive lower bound for
+the whole finite resolvent.
+
+For the original free tree, there is no inert stub and no null event.
+Then $B(y,y)=0$, $G(y,y)=-n$, and the proof gives only simple
+negative-integer poles $-n$ with common polynomial denominator
+$\prod_{n=n_0}^N(s+n)$.  The distinction between this free-tree
+statement and \eqref{akt:poleset} must be retained.
+
+For example, start with the inert newborn $y_0$, consisting of the
+root and its sole real leaf, and kill at population four.  Its two
+proper successors have $(C,d)=(1,3)$ and $(2,2)$ and respective rates
+$1$ and $1/2$.  Formula \eqref{akt:birthpathinverse} gives
+\begin{equation}\label{akt:threevertexexample}
+ V_{s,3}(y_0)=
+ \frac{1+\dfrac1{s+8/3}+\dfrac1{s+5/2}}{s+3/2}.
+\end{equation}
+This displays the finite cancellation without an infinite limit.
+
+\subsection{A certified population-cutoff modulus}
+
+The rational functions in \eqref{akt:killedV} also give an effective
+positive approximation to the infinite resolvent.  The following
+estimate uses a uniform resolvent bound at a slightly smaller
+discount, available after the established equality of the uniform
+and original growth thresholds.
+
+\begin{theorem}[Uniform tail after a population cutoff]
+\label{akt:populationtail}
+Let $0<t<s$ and suppose a known finite constant $a_t$ satisfies
+$V_t(z)\le a_t C(z)$ for every retained state $z$.  If $y$ has
+population $n_0\le N$, then
+\begin{equation}\label{akt:populationerror}
+ 0\le V_s(y)-V_{s,N}(y)
+ \le a_t C(y)\prod_{n=n_0}^N\frac{n+t}{n+s}.
+\end{equation}
+In particular, choosing rational $\mu<t<s$ and a rational certified
+$a_t$ gives a fully rational effective modulus for the finite
+rational resolvents $V_{s,N}(y)\uparrow V_s(y)$.  The product is
+$O(N^{-(s-t)})$ for fixed $s,t,n_0$; no asymptotic estimate is needed
+to use it as a stopping rule.
+\end{theorem}
+
+\begin{proof}
+Let $\tau_N$ be the first time real population reaches $N+1$ in the
+process with null events removed.  Its holding rate at a state of
+population $n$ is $\lambda_n=n-1/d_n\le n$.  Given the finite
+embedded proper-birth path, its holding times are independent
+exponentials with these rates.  For any nonnegative terminal
+function $F$, conditioning on that path gives
+\begin{align*}
+ \mathbb E_y[e^{-s\tau_N}F(Y_{\tau_N})]
+ &\le R_N(s,t)\,
+       \mathbb E_y[e^{-t\tau_N}F(Y_{\tau_N})],\\
+ R_N(s,t)&=\prod_{n=n_0}^N\frac{n+t}{n+s},
+\end{align*}
+because
+\[
+ \frac{\lambda_n/(\lambda_n+s)}
+      {\lambda_n/(\lambda_n+t)}
+ =\frac{\lambda_n+t}{\lambda_n+s}
+ \le\frac{n+t}{n+s}.
+\]
+The rates are bounded above by Yule birth rates, so the process is
+nonexplosive.  The strong Markov decomposition and $V_s\le V_t$
+therefore give
+\begin{align*}
+ V_s(y)-V_{s,N}(y)
+ &=\mathbb E_y[e^{-s\tau_N}V_s(Y_{\tau_N})]\\
+ &\le R_N(s,t)\,
+       \mathbb E_y[e^{-t\tau_N}V_t(Y_{\tau_N})]\\
+ &\le R_N(s,t)V_t(y)\le R_N(s,t)a_t C(y).
+\end{align*}
+Finally the positive product tends to zero, as follows directly
+from divergence of $\sum_n(s-t)/(n+s)$, or from its gamma-function
+expression.  Finite rational arithmetic evaluates both the
+approximation and its displayed error bound.
+\end{proof}
+
+This theorem is a supercritical computation result.  It requires a
+certified $t<s$ above the growth threshold, and does not supply a
+critical arithmetic small form at $s=\mu$.
+
+\subsection{Finite determinants do not locate the exponent}
+
+\begin{theorem}[Triangularity of the actual core-ring kernel]
+\label{akt:triangular}
+The sole transition of $Q_s$ that leaves real population unchanged
+is its diagonal transition, and
+\begin{equation}\label{akt:Qdiagonal}
+ Q_s(y,y)=\frac1{d(s+n)}.
+\end{equation}
+Every other nonzero entry strictly increases real population.
+Consequently
+\begin{align}
+ \det(I-Q_{s,N})
+ &=\prod_{y:N(y)\le N}
+       \frac{s+N(y)-1/D_{\rm root}(y)}{s+N(y)},
+       \label{akt:finiteDet}\\
+ \rho(Q_{s,N})&\le\frac1{2(s+2)}<1
+       \qquad(s>0).
+       \label{akt:finiteRadius}
+\end{align}
+If the inert newborn state is included, equality holds in
+\eqref{akt:finiteRadius}.
+\end{theorem}
+
+\begin{proof}
+To preserve real population, no leaf clock may ring before the core
+ring and that ring must be the root choosing the stub.  Its discounted
+weight is
+$\int_0^\infty e^{-(s+n)t}d^{-1}\,dt=1/[d(s+n)]$.
+All other events add at least one real vertex.  The finite matrix is
+therefore triangular by population.  Its determinant and eigenvalues
+are its diagonal products and diagonal entries.  Since $n,d\ge2$,
+the bound follows; the inert newborn has $n=d=2$.
+\end{proof}
+
+The determinant identity also follows by taking determinants in
+\eqref{akt:Ifactor}.  It is an exact nonvanishing theorem at every
+positive rational or algebraic $s$.  Its nonvanishing is unrelated to
+whether $s$ equals $\mu$: it holds throughout the entire positive
+axis.
+
+The null core-ring events can themselves be eliminated exactly.  Set
+\[
+ D_s(y,y)=\frac1{D_{\rm root}(y)(s+N(y))},\qquad
+ \widetilde Q_s=(I-D_s)^{-1}(Q_s-D_s),\qquad
+ \widetilde h_s=(I-D_s)^{-1}h_s.
+\]
+Then
+\begin{equation}\label{akt:nullloop}
+ V=h_s+Q_sV
+ \quad\Longleftrightarrow\quad
+ V=\widetilde h_s+\widetilde Q_sV.
+\end{equation}
+This is geometric resummation of actual no-change core rings, not an
+approximation.  The operator $\widetilde Q_s$ strictly increases
+population, and every finite population compression is nilpotent.
+Its determinant $\det(I-\widetilde Q_{s,N})$ is consequently one.
+Eliminating all null events in the original continuous-time process
+instead gives the holding factors $1/(s+n-1/d)$ used in
+\eqref{akt:birthpathinverse}.  These are two compatible orders of
+exact elimination.
+
+\subsection{A spectral obstruction on the natural function space}
+
+Let
+\[
+ \mathcal B_C=\left\{f:\|f\|_C=
+                \sup_y\frac{|f(y)|}{C(y)}<\infty\right\}.
+\]
+The effective canonical resolvent belongs to this space for every
+$s>\mu$.  Nevertheless, the spectral radius of $Q_s$ on this space
+does not distinguish $s>\mu$ from $s<\mu$.
+
+\begin{theorem}[Radius one and explicit approximate eigenvectors]
+\label{akt:radiusone}
+For every $s>0$, $Q_s$ is bounded on $\mathcal B_C$ and on
+$\ell^\infty$, and
+\begin{equation}\label{akt:fullradius}
+ \rho_{\mathcal B_C}(Q_s)=\rho_{\ell^\infty}(Q_s)=1.
+\end{equation}
+On $\mathcal B_C$, for every positive integer $K$ the function
+\[
+ f_K(y)=(C(y)-K)_+
+\]
+satisfies
+\begin{equation}\label{akt:quasimode}
+ \|f_K\|_C=1,\qquad
+ \|(I-Q_s)f_K\|_C\le\frac{s+1}{K}.
+\end{equation}
+The operator $Q_s$ is not compact on $\mathcal B_C$, and $I-Q_s$ is
+not Fredholm there.  The same radius-one and non-Fredholm conclusions
+hold for $\widetilde Q_s$ on $\mathcal B_C$.
+\end{theorem}
+
+\begin{proof}
+Each core-ring step increases $C$ by at most one.  The total
+discounted mass of a step is $k/(s+k)\le1$.  For every integer $R\ge1$,
+\[
+ Q_s^R C(y)\le k+R,\qquad
+ \|Q_s^R\|_C\le R+1.
+\]
+Along every path starting from core count $k$, later core counts are
+at least $k$.  Induction using positivity and the row sum gives
+\[
+ Q_s^R\mathbf1(y)\ge\left(\frac{k}{s+k}\right)^R,
+ \qquad
+ \frac{Q_s^RC(y)}k\ge\left(\frac{k}{s+k}\right)^R.
+\]
+States of arbitrarily large core count are reachable, for example
+by repeatedly promoting the terminal leaf of a growing core path.
+Taking $k\to\infty$ gives $\|Q_s^R\|_C\ge1$.  The spectral-radius
+formula now gives radius one.  On $\ell^\infty$, the same bounds
+give $\|Q_s^R\|_\infty=1$ for every $R$.
+
+If $k<K$, both $f_K(y)$ and $Q_sf_K(y)$ are zero.  If $k\ge K$, the
+function $f_K$ changes by at most one at a step, while the mass lost
+to discount is $s/(s+k)$.  Hence
+\[
+ |f_K(y)-Q_sf_K(y)|
+ \le\frac{s(k-K)}{s+k}+1\le s+1.
+\]
+Dividing by $k\ge K$ proves \eqref{akt:quasimode}.
+
+For $L\ge2K$, evaluating at a reachable state with $C=L$ gives
+$\|f_K-f_L\|_C\ge1-K/L\ge1/2$.  Thus $(f_{2^j})$ has no convergent
+subsequence, whereas $Q_sf_{2^j}-f_{2^j}\to0$.  Compactness of
+$Q_s$ would contradict this separation.
+If $I-Q_s$ were Fredholm, its kernel would be finite dimensional
+and its range closed.  The inverse bound on the quotient by the
+kernel would then put $f_{2^j}$ at distance tending to zero from
+that finite-dimensional kernel.  Their boundedness would produce
+a convergent subsequence, again a contradiction.
+
+Finally, $\sup_yD_s(y,y)\le1/[2(s+2)]<1/4$, and
+\[
+ I-\widetilde Q_s=(I-D_s)^{-1}(I-Q_s).
+\]
+Thus the same separated approximate eigenvectors work for
+$\widetilde Q_s$, with the residual bound multiplied by at most
+$4/3$.  Its row mass is at most one and each step increases the
+core count by at most one.  The polynomial norm bound again gives
+spectral radius at most one, while the approximate eigenvectors
+give spectral radius at least one.  Multiplication by the invertible
+$I-D_s$ preserves Fredholmness, so it also preserves its failure.
+\end{proof}
+
+This result is compatible with uniqueness of the canonical solution
+$V_s\in\mathcal B_C$ for $s>\mu$.  Existence of the inverse applied
+to the particular reward $h_s$ does not imply a bounded inverse on
+the whole Banach space.  In particular, the valid characterization
+\[
+ \mu=\inf\left\{s>0:
+     \sum_{j\ge0}Q_s^jh_s(y_0)<\infty\right\}
+\]
+cannot be replaced by the equation $\rho_{\mathcal B_C}(Q_s)=1$.
+
+\subsection{The tagged-generation kernel has the same finite-cutoff issue}
+
+The exact full-environment tagged state is $(T,u)$: the entire
+currently evolving free tree or one-stub retained component, and a
+distinguished core vertex.  In the retained case the original inert
+stub stays at its original vertex when the tag changes.  Its generation
+kernel is
+\[
+ (\mathcal K_sf)(T,u)=
+ \mathbb E_T\sum_{v\text{ core child of }u}
+      e^{-s\tau_v}f(T_{\tau_v},v).
+\]
+It retains the full environment when a child is born.  With the inert
+newborn environment $x_\infty$ as initial state, the previously proved
+characteristic equation concerns
+$r_\infty(s)=\lim_m(\mathcal K_s^m\mathbf1)(x_\infty)^{1/m}$.
+The pointed pressure from a free three-vertex seed need not be identified
+with this function away from its critical point.  The population
+argument below applies to both full-environment operators.
+
+\begin{proposition}[Nilpotent generation compressions]
+\label{akt:generationnilpotent}
+Every nonzero entry of $\mathcal K_s$ strictly increases the real
+population.  Consequently every finite population principal
+compression $\mathcal K_{s,N}$ is nilpotent and
+\[
+ \det(I-\mathcal K_{s,N})=1,\qquad
+ \rho(\mathcal K_{s,N})=0.
+\]
+At rational $s>0$ its entries are rational.  There is no nonzero
+finitely supported eigenfunction of $\mathcal K_s$ with a nonzero
+eigenvalue.
+\end{proposition}
+
+\begin{proof}
+A child birth itself adds one real vertex, in addition to any
+intervening births.  Thus every transition increases population by
+at least one.  A bounded population restriction is finite and
+strictly upper triangular.  Between fixed initial and terminal
+finite trees there are only finitely many proper-birth histories.
+If inert stubs are present, first sum their null loops exactly.
+Every remaining history has rational discounted weight at rational $s$.
+Finally, if
+a finitely supported $f$ satisfied $\mathcal K_sf=zf$ with $z\ne0$,
+take a state of maximal population in its support.  At that state
+$\mathcal K_sf=0$, contradicting $zf\ne0$.
+\end{proof}
+
+Thus finite profile matrices with a nonzero Perron root, when useful
+as comparison tools, must identify or recycle environments of
+unbounded real population.  They are not principal compressions of
+the exact retained-environment kernel.  This does not invalidate the
+exact scalar equation $r_\infty(\mu)=1$; it explains why that equation
+does not become a finite determinant simply by cutting off large
+trees.
+
+\subsection{What is still required for EIT and arithmetic transfer}
+
+The finite-polynomial-phase EIT statements in the supplied papers
+control finite algebraic linear combinations of compact periods,
+after the specified cohomological reduction, together with the
+permitted endpoint exponentials.  Equations
+\eqref{akt:factorization}--\eqref{akt:polynomialdenominator} are
+constructive arithmetic information for the actual kernel: they
+remove repeated null-event denominators and identify exactly the
+possible finite poles.  They do not provide an EIT-covered finite
+relation that vanishes at $s=\mu$.
+
+A usable extension must account for the boundary at arbitrarily
+large population.  More precisely, one needs one of the following
+additional constructions, together with its stated analytic and
+arithmetic control.
+\begin{enumerate}
+\item A justified reduction of the critical boundary condition to a
+finite nonzero relation in the EIT period classes, with all coefficients
+and endpoint data algebraic under a rational specialization
+$s=a$.  One must prove the required nonzero cohomology class and
+exclude the exceptional functional relations in that reduction.
+\item A sequence of actual-model signed witnesses $W_j(s)$, vanishing
+quantitatively when $s=\mu$, for which at every rational candidate
+$a=p/q$ one can prove both $W_j(a)\ne0$ for infinitely many $j$ and
+an explicit denominator bound $D_j(a)W_j(a)\in\mathbb Z$.  The
+analytic estimate must be strong enough to force
+$D_j(a)|W_j(a)|<1$ under the assumption $a=\mu$.
+\end{enumerate}
+The finite determinants above cannot serve as these witnesses:
+their behavior is fixed by population triangularity throughout
+$s>0$.  A signed difference or a Wronskian of generation coefficients
+would require an additional quantitative asymptotic theorem for
+those coefficients, and a separate nonvanishing proof.  The equation
+$\limsup_m A_m(\mu)^{1/m}=1$ alone supplies neither.
+
+The present theorems therefore strengthen the exact elimination and
+denominator side of the problem and rule out a direct Fredholm
+determinant argument for the unmodified core-ring operator on its
+natural growth space.  They establish neither irrationality nor
+transcendence of $\mu$.  The arithmetic transfer problem is now more
+precisely a problem about a critical condition at infinite population,
+rather than the finite-state poles that waiting-event elimination
+temporarily introduces.

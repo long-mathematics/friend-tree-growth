@@ -1,0 +1,152 @@
+[
+  {
+    "file": "proofs/friend_tree_uniformity_closure.pdf",
+    "bytes": 395400,
+    "sha256": "54b4fa530d5f2d8dd64a831e62eb652759eab395dc3d489704a6facfa746d9a4"
+  },
+  {
+    "file": "source/friend_tree_uniformity_closure.tex",
+    "bytes": 57739,
+    "sha256": "5c7155730416f3b834b3d892c24beb16d94635aef80bfcc0c27eaea84d2de545"
+  },
+  {
+    "file": "source/exit_resolvent_continuation.tex",
+    "bytes": 20403,
+    "sha256": "31bbd6dbedbe00c0268299a7624e31513304eacb4f2078423f3b67d142fa2a68"
+  },
+  {
+    "file": "source/bounded_control_lower_closure.tex",
+    "bytes": 7863,
+    "sha256": "608bb5a91526984723ee1a3deeeed83b417a64711d2453cd0c079b0e5469a719"
+  },
+  {
+    "file": "source/canonical_resolvent_series_closure.tex",
+    "bytes": 11101,
+    "sha256": "9d789b24db91a373b7d2e41fe196f7c71db582885d7b0134af46883027873ff1"
+  },
+  {
+    "file": "source/effective_computability_closure.tex",
+    "bytes": 9165,
+    "sha256": "fd64ceff195ba16ea1f5073f83af5b2d1a88b8409ab6e4eb8eefd2b26db53551"
+  },
+  {
+    "file": "audits/uniformity_audit_continuation.tex",
+    "bytes": 13764,
+    "sha256": "ff40a4411c3a48e831a7a787da95052c266565779bd69b6b4488525a1c330049"
+  },
+  {
+    "file": "supporting_sources/root_order_continuation.tex",
+    "bytes": 8000,
+    "sha256": "d8a9e60cb5c87d9a3e4f22d5d0e30e92ac9d132cb3b898f2330049199a26d58c"
+  },
+  {
+    "file": "code/verify_infection_kernel.py",
+    "bytes": 2008,
+    "sha256": "d6fd0656a72d64cdb8f3310b2b800985574fa0e017db92a600ecd9100daf080c"
+  },
+  {
+    "file": "code/core_clock_kernel.py",
+    "bytes": 19165,
+    "sha256": "ecb25b9104a5ccccd3f4ea5068e54fe695d85068f0212f5ba664b22224269058"
+  },
+  {
+    "file": "code/inert_growth_kernel.py",
+    "bytes": 15293,
+    "sha256": "a79c9c605980467f52b00713017b33773895e7b634e0cb850d240cf9a9a76cd6"
+  },
+  {
+    "file": "reports/infection_kernel_certificate.json",
+    "bytes": 583,
+    "sha256": "80789193ec1c15cf246647e9e3bf0ac2aaa0b2b202ad2fdee37fd670dea61cbc"
+  },
+  {
+    "file": "audits/uniformity_audit_report.json",
+    "bytes": 6803,
+    "sha256": "2b00d0a81089b2f03bbe93bf50a05dafa58dbaed4696020730315b61ad3e276b"
+  },
+  {
+    "file": "audits/cold_closure_audit.txt",
+    "bytes": 14002,
+    "sha256": "3b4543196ca25a5cb93b636f98ac6c646b1c613f8cee43cf291c5dd897cd6162"
+  },
+  {
+    "file": "prior_notes/friend_tree_uniform_growth.pdf",
+    "bytes": 420863,
+    "sha256": "b3cf2cd8eacd21e56b03d8b9f614a4d98c26466bf9f9e9e6c07414d66ab59312"
+  },
+  {
+    "file": "prior_notes/friend_tree_exactness_and_computability.pdf",
+    "bytes": 388739,
+    "sha256": "eb76fc35271d8940f51ab67ed76bcbda2e3f77c6eb149f3d9a4ec1df586c7618"
+  },
+  {
+    "file": "prior_notes/friend_tree_uniform_threshold_continuation.pdf",
+    "bytes": 401974,
+    "sha256": "4a5ceb8046ea0cbaa7b8e388c566c36fca6a843723529529eaae8323032b8842"
+  },
+  {
+    "file": "prior_notes/friend_tree_boundary_arithmetic_progress.pdf",
+    "bytes": 424853,
+    "sha256": "484bc29e771255aca934b56a36dcbcfefca52fa0efd97d81125312d21a4c7e25"
+  },
+  {
+    "file": "prior_notes/friend_tree_conjecture_continuation.pdf",
+    "bytes": 447344,
+    "sha256": "12c929fed714f2f01c47490eb9192be282ed7aacd144eae9f97329bc9d55d824"
+  },
+  {
+    "file": "prior_sources/controlled_moments_progress.tex",
+    "bytes": 5246,
+    "sha256": "517baab29c612fae811e57dd6cb663ffc0cd6d3efbbe8a32c9995370236d43c7"
+  },
+  {
+    "file": "prior_sources/parent_uniformity_progress.tex",
+    "bytes": 21963,
+    "sha256": "8110bfd2aae50a1112a47e0e19191ae4028a2cdeeae88bed183bebba6f9fad64"
+  },
+  {
+    "file": "prior_sources/parent_likelihood_continuation.tex",
+    "bytes": 8469,
+    "sha256": "3860a44c6a8e4e1844dfc62037733beea6e46c2b89aa7ecb3197ea9356376c21"
+  },
+  {
+    "file": "prior_sources/environment_locality_bounds.tex",
+    "bytes": 14800,
+    "sha256": "540fee593de7c76ec767f3f7b995b71bff039c67bcf60e4b09d60f7f14eea243"
+  },
+  {
+    "file": "prior_sources/uniform_second_moments.tex",
+    "bytes": 13152,
+    "sha256": "45530de69abef381e9cf83b9b705f2daf9b2eccc8a2c46c21f4c81cb27e3da0d"
+  },
+  {
+    "file": "prior_sources/growth_spectral.tex",
+    "bytes": 10265,
+    "sha256": "b74e61b7da393f846b51bf6d6f36fec649459e96cac016f54e012caa96dec3ae"
+  },
+  {
+    "file": "prior_sources/growth_characteristic.tex",
+    "bytes": 4594,
+    "sha256": "a5b4d4bf8c32048cbbb048c823cdcc82b33995a9a96a29a6e61fff1e64466bb9"
+  },
+  {
+    "file": "prior_sources/growth_computation.tex",
+    "bytes": 8196,
+    "sha256": "68f29769b70f06f4ec1fc9b81397eca517ef055df58f63fc50d481d447534ec7"
+  },
+  {
+    "file": "prior_sources/growth_boundary.tex",
+    "bytes": 8279,
+    "sha256": "394c838bfb46092039d5e837f21060e43038971f84f642e47069a3cacc2abca1"
+  },
+  {
+    "file": "prior_sources/supersolution_continuation.tex",
+    "bytes": 12027,
+    "sha256": "904337a41be5cd95c5559426535a93e2591fc7fcbe309bc09a9c64867a2e33a8"
+  },
+  {
+    "file": "prior_sources/resolvent_series_continuation.tex",
+    "bytes": 8160,
+    "sha256": "89dbdee01b31d64a55e03d34db71a1a538cb5472b983417d2bb15aa198abe1a7"
+  }
+]

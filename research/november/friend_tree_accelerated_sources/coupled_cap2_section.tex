@@ -1,0 +1,211 @@
+\section{A complete retained two-core system, certified beyond twenty decimals}
+\label{cc:section}
+
+The preceding phase computations can be assembled into a coupled renewal
+system without imposing a physical degree cutoff.  This section does that
+for every fringe containing at most two cores.  The result is a certified
+value of the original physical trigger with transitions to a third core
+killed.  It is not a twenty-decimal value of the unrestricted exponent.
+
+\subsection{Exact coupled equations}
+\label{cc:equations}
+
+Let the permanent root marks be $a\in\{1/2,\ldots,1/20\}$, and put
+$m(D)=1/\min(D,20)$.  A one-core fringe is a star with root degree $D\ge2$.
+Write its response as $S_a(D)$.  A two-core fringe has root degree $D$, child
+degree $E$, and child mark $b$.  Write its response as $V_{a,b}(D,E)$.
+For $b=1/j$, it suffices to work on the physical domain $D\ge j$, $E\ge2$;
+for $j=20$ the mark includes every birth degree at least twenty.
+
+Let $g_j$ be a prescribed payoff for emitting a newborn of mark $1/j$.
+All degrees in the following equations are the actual physical degrees.
+With $\lambda=s+a$, define
+\begin{align}
+ (\mathcal M^{(1)}_\lambda u)(D)
+ &= (\lambda+D-D^{-1})u(D)-(D-1)u(D+1),
+ \label{cc:starop}\\
+ (\mathcal M^{(2)}_\lambda v)(D,E)
+ &= (\lambda+D+E-1-D^{-1})v(D,E)\\
+ &\quad -(D-2+E^{-1})v(D+1,E)
+          -(E-1+D^{-1})v(D,E+1).
+ \label{cc:twoop}
+\end{align}
+The complete retained two-core system is
+\begin{align}
+ \mathcal M^{(1)}_{s+a}S_a(D)
+ &= (1-D^{-1})\bigl[g_{\min(D,20)}
+       +V_{a,m(D)}(D,2)\bigr],
+ \label{cc:star}\\
+ \mathcal M^{(2)}_{s+a}V_{a,b}(D,E)
+ &= (1-2D^{-1})g_{\min(D,20)}
+       +(b-D^{-1})S_b(E)+D^{-1}S_b(E+1).
+ \label{cc:two}
+\end{align}
+In \eqref{cc:two}, the two copy rates add to $b$ and leave the source fringe
+unchanged.  They consequently appear as forcing terms, not as extra losses
+in the phase operator.  The two intrinsic promotions, of rates
+$1-2/D$ and $1-1/E$, terminate the two-core phase; their continuations have
+been killed.  Direct newborn output is nevertheless retained at its
+physical rate $1-2/D$.  Equation \eqref{cc:star} retains the first promotion
+and its continuation into the two-core system.
+
+Let $R_2$ denote this residual generator, with direct newborns treated as
+outputs, and let $B$ be the newborn-output operator.  If $J$ evaluates a
+function at the nineteen newborn stars, then
+\[
+ K_2(s)=J(s-R_2)^{-1}B.
+\]
+Taking $g_j=1$ in \eqref{cc:star}--\eqref{cc:two} computes all nineteen row
+sums $K_2(s)\mathbf1$.
+
+\subsection{A uniform residual certificate}
+\label{cc:residual}
+
+On a star, $R_2\mathbf1=-a$.  On a two-core fringe,
+\[
+ R_2\mathbf1=-a-(1-2/D)-(1-1/E)+b\le-a\le-1/20,
+\]
+because $D,E\ge2$ and $b\le1/2$.  All retained off-diagonal coefficients
+are nonnegative: in particular $D\ge j$ implies $b-1/D\ge0$.
+The gain process is nonexplosive, and the standard positive-semigroup
+comparison therefore gives
+\begin{equation}
+ \|e^{tR_2}\|_\infty\le e^{-t/20},\qquad
+ \|(s-R_2)^{-1}\|_\infty\le\frac1{s+1/20}.
+ \label{cc:inverse}
+\end{equation}
+Consequently any globally bounded candidate function whose actual coupled
+residual has supremum at most $\varepsilon$ has error at most
+$\varepsilon/(s+1/20)$.  This estimate already includes every feedback cycle
+between stars and two-core fringes.
+
+The candidates used here have the following finite description.  At degree
+$D\ge P$, a star function is a polynomial of degree $q$ in $1/D$; at
+$2\le D<P$ its values are stored individually.  A two-core function is a
+polynomial of total degree $q$ in $(1/D,1/E)$ when both degrees are at least
+$P$.  Every exterior strip has the corresponding univariate polynomial,
+and the remaining finite rectangle has individually stored values.  The
+strip boundaries are obtained by evaluating the adjoining polynomial at
+$P$; the boundary values therefore agree exactly.
+
+All final coefficients and stored values are rational.  The verifier
+reconstructs the two-core functions from the nineteen candidate star
+functions, independently of the fast numerical calculation.  It computes
+the actual residual of \eqref{cc:star}--\eqref{cc:two}, including every
+coefficient-rounding residual.  Shifted inverse powers are bounded with
+Taylor's theorem, rather than by assuming an infinite asymptotic series
+converges.  For example, if $S(E)=\sum_{j=0}^q c_j E^{-j}$ above $P$, the
+polynomial expansion through $E^{-q}$ of $S(E+1)$ has uniform remainder at
+most
+\begin{equation}
+ P^{-q-1}\sum_{j=1}^q |c_j|\binom q{j-1}.
+ \label{cc:source-remainder}
+\end{equation}
+The copy forcing multiplies this bound by at most $1/P$ on the corner,
+or by $1/D$ on a strip with fixed low $D$.  The same finite Taylor remainder
+bounds certify the operator shifts.  Finite-degree residuals are evaluated
+exactly.  Thus neither numerical iteration convergence nor floating-point
+roundoff estimates are needed for the final theorem.
+
+At $s=99/175$, $q=22$, $P=24$, the exact rational check gives
+\[
+ \varepsilon<1.914552476913\times10^{-24},\qquad
+ \frac{\varepsilon}{s+1/20}<3.109481981064\times10^{-24}.
+\]
+In particular,
+\begin{align*}
+ (K_2(s)\mathbf1)_2
+ &\in[0.4479044985244374985421693612,
+       0.4479044985244374985421755802],\\
+ (K_2(s)\mathbf1)_{20}
+ &\in[0.6740670224085828151562346919,
+       0.6740670224085828151562409110].
+\end{align*}
+Here subscripts denote mark denominators.  The longer machine-readable
+intervals are outward-rounded rational enclosures; the displayed decimal
+endpoints have also been rounded outward.  Checking all nineteen newborn
+values gives
+\begin{equation}
+ \|K_2(s)\|_\infty<27/40.
+ \label{cc:rowsum}
+\end{equation}
+No monotonicity assumption on the root mark is needed for this last check.
+
+\subsection{The original physical trigger on the retained sector}
+\label{cc:trigger}
+
+Put $C=\operatorname{diag}(0,1,\ldots,1)$ on the nineteen marks and let
+$e_2$ denote the coordinate vector for the mark $1/2$.  The physical-trigger
+construction deletes the degree-two direct newborn channel and replaces
+it by its rate as a scalar payoff.  On the retained sector this is exactly
+\[
+ A_2=R_2+BCJ,\qquad h=Be_2.
+\]
+Thus the same coupled equations apply with
+\begin{equation}
+ g_2=1,\qquad g_j=S_{1/j}(2)\quad(3\le j\le20).
+ \label{cc:trigger-payoffs}
+\end{equation}
+If $v=J(s-A_2)^{-1}h$, then
+\begin{equation}
+ v=(I-K_2(s)C)^{-1}K_2(s)e_2,
+ \qquad T_2(s)=v_2.
+ \label{cc:renewal}
+\end{equation}
+The row bound \eqref{cc:rowsum} proves existence and gives a rigorous
+residual-to-newborn-error multiplier.  Specifically, if a globally bounded
+candidate $F$ satisfies
+$\|(s-A_2)F-h\|_\infty\le\varepsilon$, then
+\begin{equation}
+ \|JF-v\|_\infty
+ \le\frac{\varepsilon}{(s+1/20)(1-27/40)}
+ =\frac{28000}{5603}\,\varepsilon
+ \qquad(s=99/175).
+ \label{cc:trigger-error}
+\end{equation}
+Indeed, first apply $(s-R_2)^{-1}$ to the residual equation and then evaluate
+at the newborns.  The remaining feedback is the nonnegative finite matrix
+$K_2C$, whose inverse has norm at most $(1-27/40)^{-1}$.
+
+For this second run, the exact uniform residual satisfies
+\[
+ \varepsilon<8.744828982819\times10^{-25}.
+\]
+Consequently, at $s=99/175$,
+\begin{align*}
+ T_2(s)
+ &\in[0.2811932495626845655131518999,
+       0.2811932495626845655131606401],\\
+ f_s^{(2)}(J_{1/20})
+ &\in[0.3879631286626138468192252197,
+       0.3879631286626138468192339599].
+\end{align*}
+The longer exact-checker intervals have width less than
+$8.74014676134\times10^{-24}$.  In particular, the first value rounds to
+$0.28119324956268456551$ at twenty decimal places.  The full receipt is
+\texttt{coupled\_cap2\_trigger\_certificate.json}; its error field is explicitly
+an error at the newborn evaluations, as in \eqref{cc:trigger-error}.
+The certificate uses the same order, cutoff, and exact reconstruction as
+the row-sum run.
+This is a complete coupled retained-sector calculation, including arbitrarily
+many child-copy returns and all unbounded leaf gains.  The omitted
+continuations are precisely intrinsic transitions from two to three cores.
+They must still be controlled before this calculation can produce a
+comparably narrow enclosure of the unrestricted trigger or of $\mu$.
+
+\subsection{Reproduction}
+\label{cc:reproduce}
+
+The numerical pilot uses GMP arithmetic in
+\texttt{coupled\_cap2.cpp}; it writes only the nineteen candidate star
+functions.  The exact checker is
+\texttt{coupled\_cap2\_certificate.py}, using the independent generic
+fixed-core solver.  Compile the pilot with
+\texttt{g++ -O3 -std=c++17 coupled\_cap2.cpp -lgmpxx -lgmp -o coupled\_cap2}.
+The candidate files are written beside the executable.
+Run it without an argument for the row sums, and with the argument
+\texttt{trigger} for the physical trigger.  Run the checker without an
+argument and then with \texttt{--trigger}, respectively.  The second
+certificate checks its primitive row bound against the first receipt.
+On the recorded machine, the row-sum pilot took about twenty seconds and
+its independent exact certificate about seventy-one seconds.

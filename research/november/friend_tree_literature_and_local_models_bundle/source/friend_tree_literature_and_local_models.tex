@@ -1,0 +1,610 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype,booktabs,longtable,array}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black,citecolor=blue!50!black]{hyperref}
+\hypersetup{pdftitle={Friend-tree exponents: literature audit and irrationality for local redirection models},pdfauthor={Research note prepared for Christopher D. Long}}
+\setlength{\emergencystretch}{3em}
+\allowdisplaybreaks
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\title{Friend-tree exponents:\\literature audit and irrationality\\for local redirection models}
+\author{Research note prepared for Christopher D. Long}
+\date{November 23, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+The original random friend-tree exponent $\mu$ remains arithmetically
+unclassified. A primary-source literature audit nevertheless yields a
+complete nearby application of our intended method. For every finite
+parameter $\omega\ge0$, the modified VAN redirection model has an exact
+Crump--Mode--Jagers representation. We prove that its characteristic
+root $\alpha_\omega$ is its almost-sure core-growth exponent, with a
+strictly positive finite random amplitude for every finite tree seed.
+The root is effectively computable. Classical Siegel--Shidlovskii theory
+then proves that $\alpha_\omega$ is irrational whenever $\omega$ is
+algebraic. This applies to the PAN and DAN models, not to the original
+interacting friend tree.
+
+For the original kernel, we prove bounded holomorphy after waiting-event
+elimination and give a weaker, skeleton-dependent growth condition that
+would remove the critical escape term. On the arithmetic side, we
+identify the precise antecedent of our generalized Beukers integrals,
+specialize multivariate Mellin determinant methods, and isolate the
+remaining quantitative denominator bounds. Exact finite calculations
+do not meet these bounds at the first denominator-$23$ candidate.
+We also audit the scope of the current Uzay repository and its revised
+boundary comparison. No irrationality or transcendence theorem for
+the original $\mu$ is claimed.
+\end{abstract}
+\newpage
+\tableofcontents
+\newpage
+
+\section{What the literature and repository establish}
+\label{lit:scope}
+
+\subsection{Keep the models and exponents distinct}
+
+The original random friend tree starts from an edge. A new vertex
+chooses an existing vertex uniformly, then one of that vertex's
+neighbours uniformly, and attaches to the neighbour. Write $C_n$ for
+the number of vertices of degree at least two. The target in this
+research is its exponent $\mu$. The 2017 paper of Krapivsky and Redner
+estimates $\mu$ numerically near $0.566$ and derives a conditional
+identity involving the limiting joint core-degree/leaf-degree profile;
+it does not provide a closed equation determining that profile
+\cite{KR2017}. The rational guess $17/30$ came from the later
+Strogatz discussion, rather than a proof in the 2017 paper.
+
+Addario-Berry and coauthors prove substantial structural and polynomial
+growth results for this model\cite{AB2026}. The explicit bounds in
+their Propositions 6.20 and 6.22 are
+\[
+ \frac{\sqrt{13}-3}{6}
+ \le \liminf_{n\to\infty}\frac{\log C_n}{\log n}
+ \le \limsup_{n\to\infty}\frac{\log C_n}{\log n}
+ \le \sqrt2-\frac12
+ \quad\text{almost surely}.
+\]
+We use those explicit propositions; the introductory numerical summary
+is less precise. These results do not determine an exact exponent.
+
+Hartle, Krapivsky, Redner, and Zhang introduce different local
+redirection models\cite{HRKZ2026}. They prohibit redirection from
+one core to another. Their PAN, DAN, and VAN models admit a leaf-count
+closure that the original isotropic-redirection model does not.
+Their equations suggest an exact branching representation, which is
+proved here without assuming a limiting profile. Throughout this note,
+\[
+ \mu=\text{original friend-tree exponent},\qquad
+ \alpha_\omega=\text{modified VAN exponent}.
+\]
+No comparison theorem between $\mu$ and $\alpha_\omega$ is asserted.
+
+\subsection{What was actually checked in Uzay's work}
+
+The current repository snapshot reviewed here is commit
+\texttt{88f2f9c8}, dated
+November 23, 2026\cite{Uzay2026}. It is 67 commits beyond the earlier
+pinned snapshot
+\texttt{ba2ec2e1}; the complete hashes are in the audit record.
+Its principal assertions are
+\begin{equation}\label{lit:uzay}
+ \mathbb E C_n=n^{\mu+o(1)},\qquad
+ \frac{\log C_n}{\log n}\longrightarrow\mu\quad\text{a.s.},\qquad
+ \frac{113}{200}\le\mu\le\frac{1133}{2000}<\frac{17}{30}.
+\end{equation}
+The bound excludes the particular rational $17/30$. It does not
+exclude other rationals. The repository explicitly leaves the exact
+value and sharp asymptotics open and describes the work as preprint
+level.
+
+Our earlier computation ran the motif upper-certificate verification
+and recorded 17,329,108 exact inequalities, 37 tree checks, and 484,138
+measured vertex rows. The saved report includes the binary and source
+hashes. It verifies finite certificate algebra; it does not automate
+the infinite exponent-existence proof. In this audit we reread the
+revised existence/sample-path arguments and reran the small exact
+boundary-counterexample checker. We did not rerun all seven current
+verification suites. This is a targeted audit with a documented scope,
+not a claim of a fresh full independent verification of every current
+result.
+
+The revised existence proof retains the acceptance product inside
+the free expectation and handles per-site comparisons through actual
+path functionals before summing expectations. These distinctions
+matter: simultaneous incompatible couplings and unweighted boundary
+monotonicity cannot be substituted for the argument.
+
+\subsection{A concrete boundary warning and its limited effect}
+
+The current repository gives an exact counterexample to the general
+claim that attaching an exterior parent always decreases the mean
+number of cores inside a branch. Let a root have two neighbours,
+each carrying nine leaves. Attach an exterior parent with three other
+leaves to the root. The retained branch has initially three cores in
+either construction. Its two expectations have equal first derivative
+at time zero, but
+\begin{equation}\label{lit:counterexample}
+ \mathbb E C_{\rm planted}(t)-\mathbb E C_{\rm free}(t)
+ =\frac{113}{5280}t^2+O(t^3)>0
+\end{equation}
+for small positive $t$. The exact generator calculation is reproduced
+in the audit record; the rerun uses the repository's checker, not an
+independently written replacement.
+
+Our permanent boundary-removal comparison has a different reference
+process and direction. The reference retains an inert stub in the
+root degree. A successful three-clock preparation has discounted mass
+$1/[2(s+3)]$, and a permanently successful exterior event has conditional
+probability at least $1/6$. That exterior event is independent of
+future interior drivers. Positivity therefore gives the lower
+comparison factor $1/[12(s+3)]$ from our preceding note. It neither
+removes the stub nor asserts unconditional ordering of planted/free
+means. The new counterexample does not invalidate this particular
+comparison. Other upstream uniformity statements are not reproved
+by this targeted check.
+
+\input{van_probability_theorem.tex}
+\input{van_arithmetic_theorem.tex}
+
+\section{The actual waiting-event kernel: a sharper analytic target}
+\label{lit:waiting}
+
+This section works with the original model's inert retained states,
+not VAN. It uses the constructions in the preceding working note
+\cite{PriorCritical} as explicit inputs: a positive pointwise critical
+generator eigenfunction $h$, a conservative Doob process, and staged
+integer weights $w(n)=n^{o(1)}$. It supplies additional deductions;
+it does not independently reprove those inputs.
+
+Let $N(y)=n$, $C(y)=k\ge1$, and write
+\[
+ \mathcal F(y)=w(N(y))C(y),\qquad
+ \|f\|_{\mathcal F}=\sup_y\frac{|f(y)|}{\mathcal F(y)}.
+\]
+The space of finite-norm functions is denoted $B_{\mathcal F}$.
+The letter $\mathcal F$ here is a state weight, distinct from the
+scalar transform $F(s)$ in the VAN theorem.
+The retained root keeps its original inert parent stub. A core-clock
+ring may be a null event when the stub is selected.
+
+\subsection{Moderate growth follows from the actual weight construction}
+
+The staged construction has nonincreasing positive exponents $a_n\to0$;
+$w(n)$ is the running maximum of the integer proposals
+$\lfloor j^{a_j}\rfloor$ up to $n$. For $m\ge n\ge2$, every proposal
+with $n\le j\le m$ obeys
+\[
+ j^{a_j}\le (m/n)^{a_n}n^{a_n}
+ \le2(m/n)^{a_n}w(n).
+\]
+Consequently, for every rational $\varepsilon>0$ there is an effective
+constant $K_\varepsilon<\infty$ such that
+\begin{equation}\label{lit:moderate}
+ \frac{w(m)}{w(n)}\le K_\varepsilon(m/n)^\varepsilon
+ \qquad(m\ge n\ge2).
+\end{equation}
+Indeed, choose the effective stage after which $a_n\le\varepsilon$
+and absorb the finite earlier part into the constant. This conclusion
+uses the staged running-maximum construction, not merely the statement
+$w(n)=n^{o(1)}$.
+
+\subsection{Eliminating the waiting interval gives a holomorphic operator}
+
+Let $T$ be the first core-clock ring and
+\[
+ S_t f(y)=\mathbb E_y[f(Y_t);T>t],\qquad
+ Q_s f(y)=\mathbb E_y[e^{-sT}f(Y_T)].
+\]
+Before $T$, the core skeleton stays fixed, the total leaf population
+is a rate-one Yule process, and the independent core clocks have
+constant total rate $k$. Thus
+\[
+ \mathbb E_y N(Y_t)\le ne^t,
+ \qquad \mathbb P(T>t)=e^{-kt}.
+\]
+Using \eqref{lit:moderate} and concavity for $0<\varepsilon\le1$ yields
+\begin{equation}\label{lit:killed}
+ S_t\mathcal F(y)
+ \le K_\varepsilon e^{-(k-\varepsilon)t}\mathcal F(y).
+\end{equation}
+At a core ring population increases by at most one and core count by
+at most one. Since $N\ge2$, the post-ring population is at most
+$3/2$ times the pre-ring population, and the core count at most doubles.
+For $a=\Re s$ and $a+1>\varepsilon$, integration against the
+$\mathrm{Exp}(k)$ density gives
+\begin{equation}\label{lit:Qbound}
+ \|Q_s\|_{B_{\mathcal F}}
+ \le 2K_\varepsilon(3/2)^\varepsilon
+       \sup_{k\ge1}\frac{k}{a+k-\varepsilon}<\infty.
+\end{equation}
+On every compact subset of $\Re s>-1$, one fixed admissible
+$\varepsilon$ works. The same integrals with factors $t^j$ bound
+derivatives in operator norm. Therefore:
+
+\begin{proposition}\label{lit:holomorphic}
+The original waiting-eliminated core-ring kernel $Q_s$ is a bounded
+operator-valued holomorphic family on $B_{\mathcal F}$ for $\Re s>-1$.
+\end{proposition}
+
+This does not prove compactness, an isolated eigenvalue at one, a
+Fredholm determinant, or membership of the critical $h$ in this space.
+
+\subsection{The one-leaf target can be weaker than a global norm bound}
+
+The preceding critical construction gives the exact defect identity
+\begin{equation}\label{lit:escape}
+ h(y)-Q_\mu h(y)=h(y)\mathbb P_y^h(T=\infty).
+\end{equation}
+Equivalently, the defect is the limit of the discounted expectation of
+$h(Y_t)$ on the event $T>t$. If $h\le A\mathcal F$ globally,
+\eqref{lit:killed} makes that limit vanish. A smaller hypothesis suffices.
+
+\begin{proposition}\label{lit:skeleton}
+Fix a core skeleton with $k\ge1$ cores and its stub data. Suppose that,
+over all leaf decorations of this skeleton,
+\[
+ h(y)\le A_{\rm skel}N(y)^p
+ \quad\text{for some }0\le p<k+\mu.
+\]
+Then $Q_\mu h(y)=h(y)$ for every state on this skeleton.
+In particular, a bound on the absolute change caused by adding one
+leaf, uniform over all leaf counts and attachment sites of this fixed
+skeleton, is sufficient.
+\end{proposition}
+\begin{proof}
+Yule moment bounds, for each fixed initial state and each finite $p$,
+give $\mathbb E_y N(Y_t)^p\le B_{y,p}e^{pt}$ before the independent
+core ring. Hence
+\[
+ \mathbb E_y[e^{-\mu t}h(Y_t);T>t]
+ \le A_{\rm skel}B_{y,p}e^{-(\mu+k-p)t}\longrightarrow0.
+\]
+For the last assertion, fix a base leaf decoration and compare it and
+the target decoration with their componentwise maximum. A uniform
+absolute single-leaf increment bound telescopes to
+$h(y)\le A+BN(y)$.
+Take $p=1$, which satisfies $1<k+\mu$ for every $k\ge1$ because
+$\mu>0$.
+\end{proof}
+
+The constants may depend on the core skeleton. Thus removing the
+waiting defect does not require a single bound uniform over all
+skeletons. The missing proof concerns the critical eigenfunction;
+fixed-discount bounds for unnormalized resolvents do not supply it.
+
+More precisely, let
+$W_s(y)=\mathbb E_y\int_0^\infty e^{-st}\mathcal F(Y_t)\,dt$.
+For rational $s>\mu$ and rational $\varepsilon>0$, the certificate
+$V_{s-\varepsilon}\le a_{s-\varepsilon}C$ and
+\eqref{lit:moderate} give
+\[
+ \|W_s\|_{\mathcal F}
+ \le K_\varepsilon(1+s/2)^\varepsilon a_{s-\varepsilon}
+ \quad(0<\varepsilon\le1,\ s-\varepsilon>\mu).
+\]
+The constants are finite at every such $s$. What is not known is
+uniform boundedness of
+$\|W_s\|_{\mathcal F}/W_s(y_0)$ as $s\downarrow\mu$, or a direct
+skeleton-dependent increment bound for a subsequential limit.
+
+\subsection{Why a full-state Harris theorem cannot simply finish the proof}
+
+Non-conservative Harris theorems provide positive left/right
+eigenelements and rank-one convergence under genuine Lyapunov,
+minorization, and comparability hypotheses\cite{BCGM2022}.
+Their usual normalization would induce an invariant probability for
+the conservative $h$-transform. For the full friend-tree state this
+is impossible: every proper jump increases $N$ by one, rates are
+positive, and the constructed process is nonexplosive. Thus
+$N(Y_t)\to\infty$ almost surely. If $\pi$ were invariant, dominated
+convergence would give, for every finite $M$,
+\[
+ \pi(N\le M)=\int\mathbb P_y^h(N(Y_t)\le M)\,\pi(dy)
+ \longrightarrow0,
+\]
+contradicting total mass one. This is an obstruction to that particular
+full-state theorem, not to all useful spectral descriptions.
+
+Swart's first-return characterization applies to an irreducible
+recurrent countable kernel\cite{Swart2019}; Nummelin's splitting
+theorems assume recurrence and minorization\cite{Nummelin1978}.
+An exact recurrent environment quotient could make either relevant.
+The population-increasing full graph cannot be treated as such a
+quotient. Likewise, Keller--Liverani spectral approximation requires
+two-norm estimates and an isolated spectral part\cite{KL1999};
+entrywise convergence of finite cutoffs is insufficient. Finite-type
+Markov renewal theory gives characteristic determinants after an exact
+finite-type closure has been established\cite{KMT2025}.
+
+\input{mellin_gram_partial_fractions.tex}
+
+\subsection{Exact finite diagnostics at denominator 23}
+
+The first rational in the source interval $[0.5650,0.5665]$ with
+smallest possible denominator is $13/23$; no reduced fraction of
+denominator at most 22 lies in that interval. Under this illustrative
+candidate, the local transform $\psi_1(s+2)$ has parameter
+$a=s+1=36/23$. The trigamma shift identity also allows
+$a=-10/23$, since $a+1=13/23$ then differs by an integer shift.
+These are test cases, not a reduction of all possible rational
+exponents to one candidate.
+
+Let $d_n$ be the least integer clearing the coefficients of the
+formal determinant polynomial. The following entries are rounded
+displays of logarithms of exact integers in the accompanying JSON
+record. The relevant sufficient condition is an asymptotic
+upper bound on $\log d_n/e_n$ below the last column.
+
+\begin{center}\small
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+Twist $a$ & Family & Matrix size & $\log d_n/e_n$ & Required limit bound\\
+\midrule
+$36/23$ & Two coordinates & $4\times4$ & $12.2103$ & $3.7723$\\
+$36/23$ & Two coordinates & $9\times9$ & $13.0292$ & $3.7723$\\
+$36/23$ & Five coordinates & $6\times6$ & $12.1354$ & $5.6584$\\
+$36/23$ & Five coordinates & $16\times16$ & $13.8962$ & $5.6584$\\
+$-10/23$ & Five coordinates & $6\times6$ & $9.0567$ & $5.6584$\\
+$-10/23$ & Five coordinates & $16\times16$ & $10.7645$ & $5.6584$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The implementation reproduces the untwisted denominator checks
+$2^4$, $2^{18}3^{16}$ for the two-coordinate matrices and
+$2^{10}$, $2^{45}3^{30}$ for the five-coordinate matrices.
+For example, at $a=36/23$, the two-coordinate $4\times4$
+determinant has exact coefficient clearer
+\[
+ d_2=2\cdot23^4\cdot41^3\cdot59^6.
+\]
+The full run contains 27 finite cases, and checks every determinant
+interpolation at an additional exact point. These observations do
+not prove asymptotic failure. They show that the straightforward
+multivariate lift has not supplied the needed denominator theorem;
+one must establish further cancellation or a better basis and
+then prove its asymptotic estimate.
+
+\section{Arithmetic literature: what transfers and what does not}
+\label{lit:arithmetic}
+
+\subsection{The integral family has a precise antecedent}
+
+Our preceding local family is
+\[
+ I_n(a)=\int_0^1\!\int_0^1
+ \frac{(xy)^{n+a}(1-x)^n(1-y)^n}{(1-xy)^{n+1}}\,dx\,dy.
+\]
+It is exactly the specialization
+\begin{equation}\label{lit:antecedent}
+ I_n(a)=(a+1)^{-2}I_2(-a,0,-a,0)(n)
+\end{equation}
+of the four-parameter generalized Beukers integrals of
+Dougherty-Bliss, Koutschan, and Zeilberger\cite{DBKZ2022}.
+They already derive recurrences for the general family. Our specific
+friend-tree application, explicit identities, and denominator audit
+can remain useful, but this literature check corrects any suggestion
+that the family or its general recurrence method was newly discovered.
+
+\subsection{Recent results sharpen, but do not remove, the arithmetic cost}
+
+Brown's multivariate Mellin framework\cite{Brown2026} organizes
+positive Gram determinants and analytic decay through image geometry.
+The preceding section specializes those objects to the actual local
+trigamma period. Its nonvanishing is rigorous. Its requisite arithmetic
+gap is not yet proved at the relevant rational parameters.
+
+Calegari--Dimitrov--Tang's arithmetic holonomy framework requires
+explicit denominator types, sufficiently large simultaneous
+meromorphic continuation, and a strict analytic/arithmetic gap
+\cite{CDT2025}. It can improve on a naive single approximation
+sequence, but a recurrence and an Ap\'ery limit alone do not meet its
+hypotheses. Zudilin's determinant approach\cite{Zudilin2016} is a
+related reason to retain full families of approximants instead of
+inspecting one scalar error.
+
+Lai--Li's revised Chowla--Milnor result gives a growing lower bound
+for the dimension of a span of reflected Hurwitz-zeta differences
+as the denominator tends to infinity\cite{LaiLi2026}. This is not a
+statement that each prescribed order-two value at denominator $23$
+is irrational. Litsey's November 2026 preprint proves irrationality
+measures for specified trigamma differences at denominators $5$ and
+$7$ and explicitly discusses losses of the gap at several larger
+denominators\cite{Litsey2026}. It does not cover the required individual
+denominator-$23$ value. Its claimed formalization was not audited here;
+we use it as a current research source, not as an independently
+validated proof dependency of our new theorem.
+
+\subsection{The variable of holonomicity matters}
+
+At a fixed rational $a$, auxiliary generating functions
+$\mathcal A_a(z)$ and $\mathcal B_a(z)$ arising from the local
+recurrence are $G$-functions in $z$. The parameter of the desired
+exponent is another variable. For example, the actual local waiting
+term has the form
+\[
+ U(s)=1-(s+1)\psi_1(s+2).
+\]
+It has infinitely many double poles at $s=-2,-3,\ldots$. Therefore
+it is not D-finite as a function of $s$: a meromorphic solution of a
+linear differential equation with rational coefficients can have
+finite-plane singularities only at the finitely many singular points
+of that equation. Thus one cannot apply an $E$- or $G$-function value
+theorem in the exponent variable merely because an auxiliary
+generating function is holonomic in $z$.
+
+\subsection{The still-missing implication for the original exponent}
+
+The original arithmetic target remains an implication of the form
+\begin{equation}\label{lit:transfer-target}
+ \mu\in\mathbb Q
+ \quad\Longrightarrow\quad
+ \text{a nonzero forbidden arithmetic relation among actual critical periods}.
+\end{equation}
+The relation must come from the exact original critical kernel, with
+all truncation, escape, and boundary terms controlled. Irrationality
+of a local trigamma value by itself does not establish this implication.
+Even the first candidate $13/23$ cannot be ruled out just by proving a
+local value irrational, absent a relation forcing that value to be
+rational or otherwise forbidden. There are also infinitely many other
+rational candidates in the certified interval.
+
+The modified VAN theorem demonstrates this implication completely in
+a setting with independent core life histories: the exact Euler--Lotka
+equation specializes to an algebraic value of $F(r)$, contradicted by
+the $E$-function theorem. For the original interacting model, the
+necessary exact finite relation has not been obtained. Effective
+computation of a real number or a sequence of arbitrarily tight
+certified intervals does not establish irrationality.
+
+\section{Mathematical priorities and verification record}
+\label{lit:priorities}
+
+The revised next steps are concrete.
+\begin{enumerate}
+\item For the actual critical function, prove a bound on its
+      single-leaf increments over each fixed core skeleton.
+      Proposition~\ref{lit:skeleton} then removes the waiting escape
+      term. A uniform global weighted bound is sufficient but not
+      necessary for this particular step.
+\item Construct an exact recurrent environment reduction or another
+      nontrivial critical relation. A finite profile approximation must
+      come with a critical-uniform error theorem; its determinant is
+      not automatically zero at $\mu$.
+\item On the arithmetic side, retain the multivariate Mellin family
+      and prove a sharp primewise denominator/content estimate. Its
+      positive Gram structure already supplies nonvanishing. Finite
+      computations at denominator $23$ show that naive enlargement
+      alone is not an immediate proof.
+\item Prove the transfer implication \eqref{lit:transfer-target} for
+      that exact relation. Transcendence would require a stronger
+      specialization theorem excluding every algebraic candidate,
+      not only rational candidates.
+\end{enumerate}
+
+The main new completed theorem in this note is irrationality of the
+modified finite-algebraic-parameter VAN exponents. It is an application
+of classical theorems with a newly written exact model reduction;
+no literature priority claim is made. The original $\mu$ remains open
+with respect to rationality, algebraic irrationality, and transcendence.
+
+The accompanying source bundle contains this note's complete LaTeX,
+our exact-arithmetic checkers, output records, and audit notes.
+\texttt{check\_van\_root.py} certifies 90-step dyadic brackets for
+PAN, DAN, and VAN$(2)$ using only Python rational arithmetic. It also
+checks 1,100 finite instances of the denominator divisibility used in
+the general proof. These computations check formulas and brackets;
+the proofs of the infinite stochastic limit and transcendence of
+$F(r)$ are analytical arguments, not numerical inferences.
+The Gram checker separately distinguishes its default finite tests
+from optional larger determinant calculations. Copyrighted external
+papers are referenced by URL and are not bundled.
+
+\appendix
+\section{A normalization check for determinant criteria}
+
+It is essential to retain degree-sensitive arithmetic normalization.
+A statement that merely assumes $d_N\det Q_N\to0$ and nonzero
+determinants cannot prove irrationality when the determinant degree
+in the putative period grows with $N$. For instance, take
+$\xi_1=1$, $\xi_2=1/2$, $Q_N=\xi_2 I_N$, and $d_N=1$.
+Then $d_N\det Q_N=2^{-N}$ is nonzero and tends to zero, while
+$\dim_{\mathbb Q}\mathbb Q\langle\xi_1,\xi_2\rangle=1$.
+This exposes a missing normalization in Lemma 7.8 as printed in the
+version of \cite{Brown2026} inspected here. We do not use that bare
+statement. The strict normalized capacity/denominator framework of
+Corollary 7.3, and the direct scaled integer contradiction proved in
+our specialization, account for the missing rational denominator
+raised to the determinant degree. This observation concerns that
+standalone formulation, not the validity of every other theorem in
+the paper.
+
+\begin{thebibliography}{99}
+\bibitem{KR2017} P. L. Krapivsky and S. Redner,
+\emph{Emergent Network Modularity}, J. Stat. Mech. (2017), 073405.
+\href{https://arxiv.org/abs/1706.01514}{arXiv:1706.01514}; Section 5.1.
+\bibitem{AB2026} L. Addario-Berry, S. Briend, L. Devroye,
+S. Donderwinkel, C. Kerriou, and G. Lugosi,
+\emph{Random Friend Trees}, Random Structures \& Algorithms 69 (2026), e70082.
+\href{https://doi.org/10.1002/rsa.70082}{doi:10.1002/rsa.70082}.
+\bibitem{Uzay2026} C. Uzay,
+\emph{The random friend tree exponent is not 17/30}, repository,
+snapshot \texttt{88f2f9c8}.
+\href{https://github.com/uzay-eth/friend-tree-exponent/tree/88f2f9c8c3ebc1b4e0c980db6afd97d29f3df176}{Immutable source snapshot}.
+Preprint-level source; accessed November 23, 2026.
+\bibitem{HRKZ2026} H. Hartle, P. L. Krapivsky, S. Redner, and Y. Zhang,
+\emph{Anomalous scaling in redirection networks},
+Phys. Rev. E 114 (2026), 034314.
+\href{https://arxiv.org/abs/2604.01540}{arXiv:2604.01540}; Sections II--III.
+\bibitem{IKM2024} A. Iksanov, K. Kolesko, and M. Meiners,
+\emph{Asymptotic fluctuations in supercritical Crump--Mode--Jagers processes},
+\href{https://arxiv.org/abs/2109.00867}{arXiv:2109.00867v3} (2024);
+Section 2.2, equation (2.13), and the following almost-sure upgrade.
+\bibitem{Olofsson1998} P. Olofsson,
+\emph{The $x\log x$ condition for general branching processes},
+J. Appl. Prob. 35 (1998), 537--544, Theorem 2.1.
+\href{https://www.stat.rice.edu/~olofsson/xlogx.pdf}{Author PDF}.
+\bibitem{Beukers2006} F. Beukers,
+\emph{A refined version of the Siegel--Shidlovskii theorem},
+Ann. of Math. 163 (2006), 369--379; Theorem 1.1.
+\href{https://annals.math.princeton.edu/wp-content/uploads/annals-v163-n1-p08.pdf}{Publisher PDF}.
+\bibitem{PriorCritical} C. D. Long research working notes,
+\emph{Friend-tree irrationality: critical normalization and accelerated Mellin forms},
+November 23, 2026, and its preceding uniformity/computability dependencies.
+These are stated inputs of Section~\ref{lit:waiting}, not independently
+reproved external results.
+\bibitem{EIT} C. D. Long and A.-A. Le Blanc,
+\emph{Algebraic Exponential Integrals} and
+\emph{A Linear Kontsevich--Zagier Theorem for Compact Exponential Periods on the Affine Line},
+2026 working manuscripts supplied in the research context.
+The arithmetic proof here independently uses \cite{Beukers2006}.
+\bibitem{DBKZ2022} R. Dougherty-Bliss, C. Koutschan, and D. Zeilberger,
+\emph{Tweaking the Beukers Integrals in Search of More Miraculous
+Irrationality Proofs \`a la Ap\'ery}, Ramanujan J. 58 (2022), 973--994.
+\href{https://sites.math.rutgers.edu/~zeilberg/mamarim/mamarimPDF/beukers.pdf}{Author PDF}, printed pp. 11--12.
+\bibitem{Brown2026} F. Brown,
+\emph{Mellin transforms, transfinite diameter and rational approximations of integrals},
+\href{https://arxiv.org/abs/2604.20741}{arXiv:2604.20741v1} (2026),
+HTML dated August 24, 2026; Sections 7 and 9.
+\bibitem{CDT2025} F. Calegari, V. Dimitrov, and Y. Tang,
+\emph{Arithmetic holonomy bounds and effective Diophantine approximation},
+\href{https://arxiv.org/abs/2510.04156}{arXiv:2510.04156}; Theorem 2.1.
+\bibitem{Zudilin2016} W. Zudilin,
+\emph{A determinantal approach to irrationality},
+\href{https://arxiv.org/abs/1507.05697}{arXiv:1507.05697v2} (2016).
+\bibitem{LaiLi2026} L. Lai and J. Li,
+\emph{A partial result towards the Chowla--Milnor conjecture},
+\href{https://arxiv.org/abs/2505.12687}{arXiv:2505.12687v3} (2026), Theorem 1.5.
+\bibitem{Litsey2026} S. Litsey,
+\emph{Irrationality measures from L\"owner determinants},
+\href{https://hexagonmath.org/pdf/2610.00401v3}{hexagon:2610.00401v3},
+November 10, 2026; Theorem 1.6 and Section 12.1. Preprint; formal code not audited.
+\bibitem{BCGM2022} V. Bansaye, B. Cloez, P. Gabriel, and A. Marguet,
+\emph{A non-conservative Harris ergodic theorem},
+\href{https://arxiv.org/abs/1903.03946}{arXiv:1903.03946v3} (2022), Theorem 2.1.
+\bibitem{Swart2019} J. M. Swart,
+\emph{Necessary and sufficient conditions for a nonnegative matrix to be strongly $R$-positive},
+\href{https://arxiv.org/abs/1709.09459}{arXiv:1709.09459v2} (2019).
+\bibitem{Nummelin1978} E. Nummelin,
+\emph{Uniform and ratio limit theorems for Markov renewal and semi-regenerative processes on a general state space},
+Ann. Inst. H. Poincar\'e B 14 (1978), 119--143.
+\href{https://numdam.org/item/AIHPB_1978__14_2_119_0.pdf}{Primary PDF}.
+\bibitem{KL1999} G. Keller and C. Liverani,
+\emph{Stability of the spectrum for transfer operators},
+Ann. Scuola Norm. Sup. Pisa (4) 28 (1999), 141--152.
+\href{https://www.numdam.org/item/ASNSP_1999_4_28_1_141_0.pdf}{Primary PDF}.
+\bibitem{KMT2025} K. Kolesko, M. Meiners, and I. Tomic,
+\emph{Asymptotic expansions of solutions to Markov renewal equations and their application to general branching processes},
+\href{https://arxiv.org/abs/2503.05468}{arXiv:2503.05468} (2025).
+\end{thebibliography}
+\end{document}

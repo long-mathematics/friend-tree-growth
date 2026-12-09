@@ -1,0 +1,100 @@
+{
+  "status": "PASS_WITH_STATED_INPUTS",
+  "reviewer": "independent arithmetic_audit subagent",
+  "scope": "Independent mathematical inspection of uniformity closure, prerequisite and computability audits, exact rational reproduction certificate, canonical resolvent series and its two rational truncation errors; bounded-control lower extension separately cold-reviewed.",
+  "formal_verification": false,
+  "source_sha256": {
+    "exit_resolvent_continuation.tex": "31bbd6dbedbe00c0268299a7624e31513304eacb4f2078423f3b67d142fa2a68",
+    "verify_infection_kernel.py": "d6fd0656a72d64cdb8f3310b2b800985574fa0e017db92a600ecd9100daf080c",
+    "uniformity_audit_continuation.tex": "ff40a4411c3a48e831a7a787da95052c266565779bd69b6b4488525a1c330049",
+    "controlled_moments_progress.tex": "517baab29c612fae811e57dd6cb663ffc0cd6d3efbbe8a32c9995370236d43c7",
+    "parent_uniformity_progress.tex": "8110bfd2aae50a1112a47e0e19191ae4028a2cdeeae88bed183bebba6f9fad64",
+    "supersolution_continuation.tex": "904337a41be5cd95c5559426535a93e2591fc7fcbe309bc09a9c64867a2e33a8",
+    "growth_spectral.tex": "b74e61b7da393f846b51bf6d6f36fec649459e96cac016f54e012caa96dec3ae",
+    "environment_locality_bounds.tex": "540fee593de7c76ec767f3f7b995b71bff039c67bcf60e4b09d60f7f14eea243",
+    "uniform_second_moments.tex": "45530de69abef381e9cf83b9b705f2daf9b2eccc8a2c46c21f4c81cb27e3da0d",
+    "growth_computation.tex": "68f29769b70f06f4ec1fc9b81397eca517ef055df58f63fc50d481d447534ec7",
+    "growth_characteristic.tex": "a5b4d4bf8c32048cbbb048c823cdcc82b33995a9a96a29a6e61fff1e64466bb9",
+    "bounded_control_lower_closure.tex": "608bb5a91526984723ee1a3deeeed83b417a64711d2453cd0c079b0e5469a719",
+    "canonical_resolvent_series_closure.tex": "9d789b24db91a373b7d2e41fe196f7c71db582885d7b0134af46883027873ff1",
+    "effective_computability_closure.tex": "fd64ceff195ba16ea1f5073f83af5b2d1a88b8409ab6e4eb8eefd2b26db53551",
+    "tmp/cold_closure_audit.txt": "3b4543196ca25a5cb93b636f98ac6c646b1c613f8cee43cf291c5dd897cd6162"
+  },
+  "exact_arithmetic": {
+    "checker": "verify_infection_kernel.py",
+    "result": "PASS",
+    "discount": "11/20",
+    "finite_degrees": [
+      2,
+      63
+    ],
+    "terms_per_degree": 16,
+    "maximizing_degree": 6,
+    "maximum_finite_upper": "1669075573443141901662377825/1772128093509182310390306279",
+    "uniform_upper": "19/20",
+    "large_degree_threshold": 64,
+    "large_degree_comparison": "7/8 < (15/16)^2 and 15/16 < 19/20",
+    "closure_coefficient_at_M132": "16000/16093 < 1"
+  },
+  "analytical_checks": [
+    "Aggregate target leaf-gain and promotion channels preserve both marginal generators.",
+    "Every newly infected common core starts with exactly one leaf discrepancy.",
+    "Post-infection newborn families are charged; all pre-infection common fringes remain eligible.",
+    "Local discrepancy bound includes all predecessor, infected-neighbor and charged-family feedback.",
+    "Z, R and B have distinct unit-jump channels, so upward intensity bound gives stochastic pure-birth domination.",
+    "Conditional discounted offspring bound implies generation summability without independence.",
+    "Absolute integrated core difference is covered by disjoint charged newborn families, at cost at most two per union promotion.",
+    "Finite-horizon W_T avoids assuming the desired infinite resolvent bound.",
+    "Post-crossing Dynkin comparison gives coefficient 40/[s^2(M+1)] independent of exit mass.",
+    "Hybrid gap plus a sufficiently large fixed M yields the contradiction lambda <= s < lambda.",
+    "Finite-window bounded increments and controlled moments do not assume lambda=mu.",
+    "Gamma-order argument correctly absorbs operator norms in the n*delta_n profile-power error.",
+    "Complete scalar lower tests and computable H(T) upper tests give a terminating two-sided exponent computation.",
+    "Certified H(T) block gives an effective geometric tail for the canonical inert resolvent.",
+    "Bounded predictable-input corollary follows from the resolvent root increment and a constant shift.",
+    "The canonical beta weight is for one specified ringing core and correctly has no additional factor k.",
+    "Successive core-ring positivity gives tail ak times the rational product of 1-1/[a(s+k+j)].",
+    "The adaptive burst cutoff gives discarded row mass at most P^(-k); first-discard accounting gives error R*a*(k+R)*P^(-k).",
+    "The canonical series identity holds as an extended nonnegative equality for every s>0 by Tonelli, not only above the exponent.",
+    "Dovetailing strict lower and upper certificate searches over rational interval pairs avoids any undecidable equality comparison.",
+    "Nested certified intervals define a positive rational series for mu with explicit tail less than 2^(-n).",
+    "Two-stage preparation followed by an independent rate-1/M edge candidate stream gives F_q(t+2) >= p_(M,Q)*exp(-t/M)*F_infty(t), uniformly over adaptive bounded policies.",
+    "Uniform lower and upper controlled mean exponents coincide at mu; in particular each fixed-parent model has mean exponent mu."
+  ],
+  "limitations": [
+    "The coupling and stochastic arguments were checked by mathematical inspection, not a proof assistant.",
+    "The original mean-exponent theorem, lower numerical bracket, and planted-branch comparison remain cited prior inputs.",
+    "The two-sided computation has no proved efficient complexity or practical search-length bound.",
+    "No new numerical enclosure of the exponent is certified by this audit.",
+    "Irrationality and transcendence of the original exponent are not proved."
+  ],
+  "separate_cold_review": {
+    "reviewer": "cold_closure_audit",
+    "file": "bounded_control_lower_closure.tex",
+    "status": "NO_GAP_FOUND",
+    "checks": [
+      "explicit preparation constant",
+      "source-clock split marginal rates",
+      "candidate/descendant independence",
+      "adaptive input and outgoing return effects",
+      "uniform infimum and horizon-dependent policies"
+    ],
+    "standing_input": "The inert newborn exponent is an actual limit equal to mu."
+  },
+  "cold_review_main": {
+    "reviewer": "cold_closure_audit",
+    "source": "tmp/cold_closure_audit.txt",
+    "status": "NO_CONCRETE_GAP_OR_COUNTEREXAMPLE_FOUND",
+    "standing_inputs": [
+      "mu >= 0.565",
+      "mu <= lambda",
+      "strict hybrid exponent gap for each sufficiently large fixed M"
+    ],
+    "expository_clarifications_incorporated": [
+      "finite-many inert stubs completed by union bound",
+      "hereditary exclusion of charged descendants",
+      "Dynkin identity starts at tau_M wedge T"
+    ]
+  },
+  "final_review_note": "Final clarification lines, shortened section titles and Arithmetic citation checked; no mathematical changes or new issues. Source hashes frozen after this review."
+}

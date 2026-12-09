@@ -1,0 +1,194 @@
+\section{Differential transcendence of the physical response}
+\label{dt:section}
+
+The extended prime calculation proves more than the absence of a
+polynomial-coefficient linear recurrence.  The decisive feature is that
+a prime first enters at a large coefficient index and then its valuation
+strictly decreases at every subsequent index in a long interval.  A
+fixed algebraic differential equation cannot produce this pattern.
+We give the formal-series argument explicitly.
+
+\begin{theorem}[Prime-descent criterion]\label{dt:criterion}
+Let $f(z)=\sum_{n\ge0}a_nz^n\in\mathbb Q[[z]]$.  Suppose that for
+infinitely many primes $p$ the following hold:
+\begin{enumerate}
+\item $a_0,\ldots,a_{p-2}\in\mathbb Z_{(p)}$;
+\item $\operatorname{ord}_p(a_{p-1})<0$ and the valuations
+\[
+ \operatorname{ord}_p(a_{p-1}),\operatorname{ord}_p(a_p),
+ \ldots,\operatorname{ord}_p(a_{2p-3})
+\]
+are strictly decreasing.
+\end{enumerate}
+Then $f$ is differentially transcendental over $\mathbb C(z)$: there
+is no nonzero polynomial relation in $f$ and finitely many of its
+formal derivatives with coefficients in $\mathbb C(z)$.
+\end{theorem}
+
+\begin{proof}
+Assume such a relation exists.  After clearing its rational-function
+denominators, it is a finite complex linear combination of distinct
+monomials in $z,f,f',\ldots,f^{(m)}$, each of which has rational
+formal coefficients.  The resulting coefficient equations have a
+finite number of unknowns and rational rows.  Choose a finite maximal
+independent subsystem.  Its nontrivial complex nullspace has a rational
+basis, and all remaining rows lie in its rational row span.  Hence
+there is a nonzero relation
+\[
+ P(z,f,f',\ldots,f^{(m)})=0,
+ \qquad P\in\mathbb Q[z,Y_0,\ldots,Y_m].
+\]
+Among relations of order at most $m$, choose one with minimum total
+degree $D$ in the jet variables $Y_0,\ldots,Y_m$.  Necessarily $D\ge1$.
+Every nonzero partial derivative $P_{Y_j}$ has smaller total degree,
+so its evaluation on the jets of $f$ cannot vanish identically.
+
+For each such partial put
+\[
+ S_j(z)=P_{Y_j}(z,f,\ldots,f^{(m)}),\qquad
+ r_j=\operatorname{ord}_z S_j,
+ \qquad s_j=[z^{r_j}]S_j\ne0.
+\]
+Define
+\begin{equation}\label{dt:separant-polynomial}
+ \nu=\min_j(r_j-j),\qquad
+ C(X)=\sum_{r_j-j=\nu}s_j X^{\underline j},
+\end{equation}
+where $X^{\underline j}=X(X-1)\cdots(X-j+1)$.
+This is a fixed nonzero polynomial over $\mathbb Q$: its summand with
+largest $j$ has strictly larger degree than the other summands.
+
+We first establish an exact triangular coefficient equation.  Put
+$f_{<N}=\sum_{n<N}a_nz^n$ and $\delta=f-f_{<N}$.  Every derivative
+$\delta^{(j)}$ has order at least $N-j$.  Taylor expansion of $P$
+in its jet variables around $f_{<N}$ shows that all terms containing
+at least two tail jets have order at least $2(N-m)$.  Replacing
+$P_{Y_j}(z,f_{<N},\ldots)$ by $S_j$ in the linear terms has an
+error of at least the same order.  If $N>\nu+2m$, these errors do
+not contribute at degree $N+\nu$.  In $S_j\delta^{(j)}$, coefficients
+$a_i$ with $i>N$ start at degree at least $i+r_j-j>N+\nu$.
+The coefficient $a_N$ contributes precisely the polynomial in
+\eqref{dt:separant-polynomial}.  Therefore
+\begin{equation}\label{dt:triangular-equation}
+ C(N)a_N
+ =-[z^{N+\nu}]P(z,f_{<N},f_{<N}',\ldots,f_{<N}^{(m)}).
+\end{equation}
+
+The right side is a polynomial in the earlier rational coefficients.
+For every monomial occurring there, let $i_1,\ldots,i_\ell$ be the
+indices of its coefficient factors, counted with multiplicity.  Since
+$\ell\le D$, each derivative has order at most $m$, and the explicit
+power of $z$ in $P$ is nonnegative,
+\begin{equation}\label{dt:index-budget}
+ i_1+\cdots+i_\ell\le N+\nu+Dm\le N+B,
+ \qquad B=\max(0,\nu+Dm).
+\end{equation}
+Derivative falling-factorial multipliers are integers.
+
+Clear the finitely many denominators in $P$ and $C$ and exclude the
+finitely many primes at which these fixed coefficients are not integral
+or the resulting nonzero integer polynomial $C$ reduces to zero.
+Choose a remaining prime from the hypothesis sufficiently large, and
+let $d=\deg C$.  Use the $d+1$ indices
+\[
+ N=p-1,p,\ldots,p+d-1.
+\]
+They lie in the stated valuation interval, exceed $\nu+2m$, and obey
+$N+B<2p-2$ when $p$ is large enough.  By \eqref{dt:index-budget},
+each monomial on the right of \eqref{dt:triangular-equation} contains
+at most one factor with index at least $p-1$.  All its other factors
+are $p$-integral.  If $N=p-1$, the whole right side is $p$-integral
+whereas $a_N$ is not.  If $N>p-1$, its valuation is at least
+$\operatorname{ord}_p(a_{N-1})$, which is strictly greater than
+$\operatorname{ord}_p(a_N)$ by the hypothesis.  In either case
+\eqref{dt:triangular-equation} forces
+\[
+ C(N)\equiv0\pmod p.
+\]
+The $d+1$ indices are distinct modulo $p$.  A nonzero polynomial of
+degree at most $d$ over $\mathbb F_p$ cannot have that many roots.
+This contradiction proves the criterion.
+\end{proof}
+
+\begin{theorem}[Functional differential transcendence]
+\label{dt:physical-response}
+The following formal series are differentially transcendental over
+$\mathbb C(z)$:
+\[
+ \mathcal D(z)=\sum_{n\ge0}d_nz^n,\qquad
+ \mathcal V(z)=\sum_{n\ge0}v_nz^n,\qquad
+ \mathcal C(z)=\sum_{n\ge0}\frac{v_n}{n!}z^n.
+\]
+The analytic time response $k(t)=(e^{tA}h)(J)$ is differentially
+transcendental over $\mathbb C(t)$, and the physical scalar trigger
+$T(s)$ is differentially transcendental over $\mathbb C(s)$.
+\end{theorem}
+
+\begin{proof}
+For $d_n$ and $v_n$, Lemma~\ref{ds:prime-band} gives $p$-integrality
+below index $p-1$ and
+\[
+ \operatorname{ord}_p(d_n)=\operatorname{ord}_p(v_n)
+ =-(n-p+2),\qquad p-1\le n\le2p-3.
+\]
+These valuations strictly decrease.  Theorem~\ref{dt:criterion}
+applies to $\mathcal D$ and $\mathcal V$.  For coefficients divided
+by $n!$, the first valuation is $-1$ at $n=p-1$, while
+\[
+ \operatorname{ord}_p(d_n/n!)
+ =\operatorname{ord}_p(v_n/n!)=-(n-p+3)
+ \qquad(p\le n\le2p-3).
+\]
+The jump from $-1$ to $-3$, and every subsequent decrease, are strict.
+The criterion therefore also applies to $\mathcal C$ and
+$\sum_{n\ge0}(d_n/n!)t^n$.
+
+The factorial-series realization makes $k(t)$ analytic in a complex
+neighbourhood of zero, with the latter Taylor coefficients, so its
+formal differential transcendence gives the analytic assertion for
+$k$.  The series $\mathcal D$ and $\mathcal V$ are treated formally;
+no convergence assertion for them is used.
+
+For $T$, the Laplace representation gives the complete asymptotic
+expansion
+\[
+ T(s)\sim\sum_{n\ge0}d_n s^{-n-1}\qquad(s\to+\infty).
+\]
+Every fixed number of derivatives has the corresponding differentiated
+expansion.  Indeed split the integral at a small positive $\epsilon$,
+use the Taylor remainder of $k$ on $[0,\epsilon]$, and use
+$|k(t)|\le H e^{\theta t}$ on the remaining interval.  Differentiating
+in $s$ inserts a fixed power of $-t$; the second interval remains
+exponentially small.  These complete expansions are preserved by the
+finite products and sums in an algebraic differential relation.
+
+If $T(s)$ satisfied such a relation, substitution of its expansions
+would give a nonzero formal algebraic differential relation after
+the rational change $z=1/s$ for $z\mathcal D(z)$.  The change of
+derivation $d/ds=-z^2d/dz$ is invertible over the rational-function
+field, so it does not turn a nonzero differential polynomial into
+the zero polynomial.  Multiplication or division by $z$ similarly
+preserves differential algebraicity.  Thus $\mathcal D$ would be
+differentially algebraic, contradicting the criterion.
+\end{proof}
+
+This theorem is about the \emph{functions} and their exact coefficient
+arithmetic.  It strengthens the earlier obstruction to algebraicity of
+the response as a function of the discount.  It does not imply that
+the particular zero $T(\mu)-1=0$ is irrational or transcendental.
+Nor does it prohibit every classical special-function description:
+some classical functions themselves are differentially transcendental.
+The numerical arithmetic of $\mu$ still requires a special-value
+argument or an effective small-form construction.
+
+There is an independent arithmetic cross-check.  The general
+P\'olya--Popken denominator estimate recalled by Krattenthaler and
+Rivoal~\cite[Introduction, equation~(1.2)]{KR} gives
+$\operatorname{den}(a_n)\le\alpha n^{\beta n\log n}$ for a rational
+differentially algebraic formal series, with constants depending on
+the series.  Thus its logarithmic denominator growth is
+$O(n(\log n)^2)=o(n^2)$, incompatible with the quadratic lower bound
+proved here.  This is the general introductory estimate, not the sharper
+result with the splitting hypotheses in their Theorem~1.  The direct
+prime-descent proof above does not require that external denominator
+theorem or the prime number theorem.

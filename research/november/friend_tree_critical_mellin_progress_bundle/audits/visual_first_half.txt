@@ -1,0 +1,30 @@
+Visual audit: first half of critical Mellin progress PDF
+Reviewer: denominator_transfer agent
+Date: 2026-11-23
+
+Inspected the actual rendered PNGs with view_image:
+  review-01.png (pages 1-2)
+  review-02.png (pages 3-4)
+  review-03.png (pages 5-6)
+  review-04.png (pages 7-8)
+  review-05.png (pages 9-10)
+  review-06.png (pages 11-12)
+Directory: rft-derivation/tmp/critical_mellin_progress_qa
+
+Result: PASS. No clipping, overlap, unreadable glyphs, displaced equation
+numbers, or marginal overflow was visible on pages 1-12. Titles, theorem
+labels, table of contents, page numbers, links, mathematical displays,
+boxed identities, and running prose are legible and consistently spaced.
+
+The section and theorem continuations across pages are conventional and
+readable. In particular, the critical martingale/core-ring boundary
+identities on pages 7-8 and the signed-form/integral formulas on pages
+10-12 are fully visible. The long entropy expression on page 12 fits the
+text area. The DOI link on page 10 wraps cleanly.
+
+No evident mathematical or source inconsistency was found during this
+visual review. The displayed certified interval, sign conventions,
+terminal holding index in the weighted tail, and alternating rational
+enclosures agree with the previously audited sources.
+
+No source edits or rebuild were needed or performed.

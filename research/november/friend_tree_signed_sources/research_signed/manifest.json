@@ -1,0 +1,201 @@
+{
+  "title": "Signed constructions for the friend-tree exponent",
+  "date": "2026-11-25",
+  "pdf_pages": 22,
+  "status": "Critical connection and paired nonvanishing established; primitive-normalized small-value estimate remains open. No irrationality or transcendence conclusion for mu.",
+  "upstream": {
+    "uzay-eth/friend-tree-exponent": "56f2d807ba63d19e9cb0e56d7678ae50843d3f6a",
+    "long-mathematics/friend-tree-growth": "5bd25a7d506cb64a8444b86334ab531d295f6c78"
+  },
+  "verification": {
+    "signed_filter_checks": "passed",
+    "pade_orders": 6,
+    "fresh_derivative_order": 12,
+    "paired_height_checks": "passed",
+    "original_tree_exact_checks": 3141,
+    "countermodel_checks": "passed for (23,15), (29,19), (31,20)",
+    "pdf_layout": "compiled twice without warnings or overfull boxes; rendered and visually inspected"
+  },
+  "files": [
+    {
+      "path": "research_signed/README.txt",
+      "bytes": 3649,
+      "sha256": "499483d1bcda009a26da4e103da925557fd9f0a524a4b39e958fde5f57b2c00f"
+    },
+    {
+      "path": "research_signed/derivatives_extended.json",
+      "bytes": 492,
+      "sha256": "6d699eeef126e4ac8accd6685a955fe566c49a990db62d15b3fa6dec92858701"
+    },
+    {
+      "path": "research_signed/friend_tree_signed_constructions.pdf",
+      "bytes": 582909,
+      "sha256": "93b5c7b0de313f7de106eae0cf86c81859e1b53ae7ed9f28ba82993efa85f7f7"
+    },
+    {
+      "path": "research_signed/friend_tree_signed_constructions.tex",
+      "bytes": 13586,
+      "sha256": "12b618d444e920a42e99d109ae93b85b1916236ca2cdf725106c11756170076f"
+    },
+    {
+      "path": "research_signed/full_tree_n12.json",
+      "bytes": 92829,
+      "sha256": "97d48d06513813dffdaf2ad44a4ca5ae85dcceb1e92ba8e387dde40755a9caf7"
+    },
+    {
+      "path": "research_signed/moment_cutoff_checkdata.json",
+      "bytes": 3123,
+      "sha256": "34df31b3c927c60f199db708d2d153d3cf460196292325c402e9e333bf5053d6"
+    },
+    {
+      "path": "research_signed/moment_cutoff_checks.py",
+      "bytes": 11740,
+      "sha256": "ba7d36f38bfa6e388a9f87f537ba8b7d4da100eb101c02e2cc78408cbc083f1b"
+    },
+    {
+      "path": "research_signed/moment_cutoff_section.tex",
+      "bytes": 20813,
+      "sha256": "fdba1d9c7a4621c2bc426c80840baa29d78c337ca6cce3e7f7513379a5e67c6d"
+    },
+    {
+      "path": "research_signed/pade_hankel_section.tex",
+      "bytes": 13165,
+      "sha256": "7e7d268595d3cac1005ff338fcef99d1d401113a1ea69462bb0f955cd8bb58d9"
+    },
+    {
+      "path": "research_signed/pade_probe.json",
+      "bytes": 14737,
+      "sha256": "0ba5fa75ccdf8fda13ff9f06f4a8d6730e365fa1d004d49581da41575716b610"
+    },
+    {
+      "path": "research_signed/pade_probe.py",
+      "bytes": 6775,
+      "sha256": "8a0fe0f47279acc83e8703784c2bce33ff296a68837c769fa0466efc4488917b"
+    },
+    {
+      "path": "research_signed/paired_height_checkdata.json",
+      "bytes": 1353,
+      "sha256": "6f7e418be22762c06c99e43fcb7d874b7cacbed690981953c0619a54061403c1"
+    },
+    {
+      "path": "research_signed/paired_height_checks.py",
+      "bytes": 2742,
+      "sha256": "cf21c6486d81d20ce19804fa9bba4ce53ee347f6d9d6bc471feb9218623ca254"
+    },
+    {
+      "path": "research_signed/paired_height_constraint.tex",
+      "bytes": 7326,
+      "sha256": "ad2ada6c00e7ab1d241923799511ff8d736632a09f472b64e1dfa4cc4e5a6b0d"
+    },
+    {
+      "path": "research_signed/prime_band_countermodel.tex",
+      "bytes": 4410,
+      "sha256": "30c93c7aef189011de554f933b79aed30ab652d0ddfad82c694a06e9b069f9f6"
+    },
+    {
+      "path": "research_signed/prime_band_countermodel_checkdata.json",
+      "bytes": 1055,
+      "sha256": "34faff2c5612190aa7f6dbc381c37a7c17f4f7e6baba26b6a47f573ddadc5d57"
+    },
+    {
+      "path": "research_signed/prime_band_countermodel_checks.py",
+      "bytes": 4472,
+      "sha256": "d05973598544cb4a052aedd203597df42799fb3aa6212ec34e67b73a197701dc"
+    },
+    {
+      "path": "research_signed/signed_factorial_filters.tex",
+      "bytes": 10557,
+      "sha256": "2f4f4ab1eb05f4441a99a52189217e13dc0455c93637edfde422dec9020fddd0"
+    },
+    {
+      "path": "research_signed/signed_filter_checkdata.json",
+      "bytes": 674,
+      "sha256": "f225f7547daddc3cb5b138a331f7fc6b4fcce81d80558e9a82f5575c7e5dbb5a"
+    },
+    {
+      "path": "research_signed/signed_filter_checks.py",
+      "bytes": 3601,
+      "sha256": "05ecfcb5c3b5b4ea1ca840ca6cf24c504c89ffd25b825d0084d71d058c7eedd6"
+    },
+    {
+      "path": "research_signed/star_subleading.json",
+      "bytes": 958,
+      "sha256": "14f8bb0bdb516be57d27f6d21b567702e4d9ab2c698ad23718bdb0509fd949e5"
+    },
+    {
+      "path": "research_signed/star_subleading.py",
+      "bytes": 2574,
+      "sha256": "87d3e1d3c5e9df53a7b27317a649d61231162ad20e868a942b5797dfd6954d43"
+    },
+    {
+      "path": "research_irrationality/README.txt",
+      "bytes": 2889,
+      "sha256": "8e24b4558b6010903efadd8290ec4ef8d5c797d9f18a135e81a00759fc06e38b"
+    },
+    {
+      "path": "research_irrationality/arithmetic_checks.json",
+      "bytes": 2983,
+      "sha256": "92b5b61ef361d7941955d9b0f4a78776457be1515a1f33ffc9b9dad25f2456f0"
+    },
+    {
+      "path": "research_irrationality/denominator_section.tex",
+      "bytes": 14873,
+      "sha256": "6f5ee855b5327831e0cba1037aef2cb3ca369031f4dd76dce4c67de07a78cf24"
+    },
+    {
+      "path": "research_irrationality/factorial_section.tex",
+      "bytes": 9082,
+      "sha256": "5fdddb63e6077319e716146e4171d8c6f35a891eb7aaeab3bcf01f06de71e947"
+    },
+    {
+      "path": "research_irrationality/friend_tree_arithmetic_checks.py",
+      "bytes": 8796,
+      "sha256": "3995fe238d7bc85693d5d35935243b657b1f0c3358609d1389d0d8d9856f0f43"
+    },
+    {
+      "path": "research_irrationality/friend_tree_arithmetic_progress.pdf",
+      "bytes": 594842,
+      "sha256": "448ef2697a7cef0c186cb8512bf9666e20cda3463688f168a96e2cc25f907e8c"
+    },
+    {
+      "path": "research_irrationality/friend_tree_arithmetic_progress.tex",
+      "bytes": 13805,
+      "sha256": "971631bde81e6c3f65c0f5717adac7f27b04e6c5dec846a876e7c6575df914fb"
+    },
+    {
+      "path": "research_irrationality/functional_section.tex",
+      "bytes": 8707,
+      "sha256": "620e48b1f857470ca46a09e0179108d13285b6a2a82495f32d9af073b9ce2ea8"
+    },
+    {
+      "path": "research_irrationality/integer_tilt_checkdata.json",
+      "bytes": 10296,
+      "sha256": "4faa7202641dba364e8bacf2a3f5713078eccee1123bd08d5ee3a22dfe4cdf0d"
+    },
+    {
+      "path": "research_irrationality/integer_tilt_checks.py",
+      "bytes": 14570,
+      "sha256": "f883286178f393bc7c3216e136b834903a88827084ac1cbaf95c6ff2a76f1ba9"
+    },
+    {
+      "path": "research_irrationality/integer_tilt_section.tex",
+      "bytes": 17922,
+      "sha256": "c095aecec2f55aa4758fc7f88e8d1cb52c22ed0ac6b6768546abb059a372c9b7"
+    },
+    {
+      "path": "research_irrationality/manifest.json",
+      "bytes": 2225,
+      "sha256": "ae8a6ec62328b25abd2fa036b47710c7375000017deee00454133fe0e174e7d3"
+    },
+    {
+      "path": "research_irrationality/prime_checkdata.json",
+      "bytes": 2606,
+      "sha256": "814df7c986285a9e38b9c4e1d9503c846ee30872975281f487a82d8eb6313d08"
+    },
+    {
+      "path": "research_irrationality/prime_section.tex",
+      "bytes": 15830,
+      "sha256": "5f6ea583eb4a73658f5e9aca2dbececc7f669aee4b65fb9eb0cc87aa3f282723"
+    }
+  ]
+}

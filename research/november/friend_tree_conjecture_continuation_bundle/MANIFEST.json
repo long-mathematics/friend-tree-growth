@@ -1,0 +1,82 @@
+[
+  {
+    "file": "proofs/friend_tree_conjecture_continuation.pdf",
+    "bytes": 447344,
+    "sha256": "12c929fed714f2f01c47490eb9192be282ed7aacd144eae9f97329bc9d55d824"
+  },
+  {
+    "file": "source/friend_tree_conjecture_continuation.tex",
+    "bytes": 58371,
+    "sha256": "261b25bae4309f8ef7c202ef66eeec6878036c5eceedb184510fd2ced508c587"
+  },
+  {
+    "file": "source/mellin_exceptional_locus.tex",
+    "bytes": 14747,
+    "sha256": "c6dfc1490b6e75008fd89efc0830f39ca1b534e59c008a41fccc94876f9c5b1e"
+  },
+  {
+    "file": "source/mellin_specialization_attempt_pade.tex",
+    "bytes": 18249,
+    "sha256": "55d37ef08f24296172547572c21ec770b15a80d7fac33197f795c4790f82dc36"
+  },
+  {
+    "file": "source/uniform_closure_attempt.tex",
+    "bytes": 15604,
+    "sha256": "902d008037a5dbf24441b6d2e21108cd1a5cbe78bdfac6865830f587007a465c"
+  },
+  {
+    "file": "code/check_mellin_exceptional_locus.py",
+    "bytes": 10273,
+    "sha256": "c3ac16daed73a9c19ffb00bfde3924670711849fe91af8d9d3878c39be7b6b83"
+  },
+  {
+    "file": "code/check_mellin_pade.py",
+    "bytes": 5066,
+    "sha256": "9db36218bf95c9bda15f2eb83b32244d4befe427680d799c4346899e672daa55"
+  },
+  {
+    "file": "code/mellin_polynomial_roots.py",
+    "bytes": 17168,
+    "sha256": "d8aeaa8967d0cbd6706475157f59dbbc4022b96d8bda4c6ee99f93cd5d024386"
+  },
+  {
+    "file": "reports/mellin_exceptional_locus_checks.json",
+    "bytes": 17293,
+    "sha256": "d1ab10770e6f4355713beb72912bae7cfea45ef7e5dc89aba8bd7677a4835dcc"
+  },
+  {
+    "file": "reports/mellin_pade_checks.json",
+    "bytes": 14100,
+    "sha256": "d27126c70540539bb3f2632470661857fcb8b9da1b14216be95787f462f64224"
+  },
+  {
+    "file": "reports/mellin_polynomial_roots_report.json",
+    "bytes": 18614,
+    "sha256": "d2ffeaabd488e8b23f31469511ece856fdd0783d060524c77037eed3dc39825d"
+  },
+  {
+    "file": "prior_notes/friend_tree_boundary_arithmetic_progress.pdf",
+    "bytes": 424853,
+    "sha256": "484bc29e771255aca934b56a36dcbcfefca52fa0efd97d81125312d21a4c7e25"
+  },
+  {
+    "file": "prior_notes/friend_tree_exactness_and_computability.pdf",
+    "bytes": 388739,
+    "sha256": "eb76fc35271d8940f51ab67ed76bcbda2e3f77c6eb149f3d9a4ec1df586c7618"
+  },
+  {
+    "file": "prior_notes/friend_tree_uniform_threshold_continuation.pdf",
+    "bytes": 401974,
+    "sha256": "4a5ceb8046ea0cbaa7b8e388c566c36fca6a843723529529eaae8323032b8842"
+  },
+  {
+    "file": "prior_notes/friend_tree_resolvent_supersolution.pdf",
+    "bytes": 390839,
+    "sha256": "9220c31a35cb8aef5ee0be84f68b35d47b83be83cc1638184bca14525be88c61"
+  },
+  {
+    "file": "prior_notes/friend_tree_eit_arithmetic.pdf",
+    "bytes": 324996,
+    "sha256": "d44225d359fbd420e354fdd7a656ad735736881fa057eddc2aa1674ea8b42e76"
+  }
+]

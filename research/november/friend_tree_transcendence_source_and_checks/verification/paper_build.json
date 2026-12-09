@@ -1,0 +1,11 @@
+{
+  "source": "friend_tree_transcendence_progress.tex",
+  "pdf": "output/pdf/friend_tree_transcendence_progress.pdf",
+  "pages": 11,
+  "bytes": 348454,
+  "sha256": "a113bccbe38f47f7bfe2762773d8ed9039d47fb1c204b275e9bdf4b04862b5b2",
+  "passes": 3,
+  "unresolved_references": false,
+  "overfull_boxes": false,
+  "visual_review": "passed: all 11 pages inspected; final page 9 correction rechecked"
+}

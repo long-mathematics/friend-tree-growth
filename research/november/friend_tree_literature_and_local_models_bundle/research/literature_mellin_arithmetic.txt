@@ -1,0 +1,338 @@
+MELLIN / ARITHMETIC LITERATURE AUDIT
+Date: 2026-11-23
+Agent: /root/mellin_arithmetic_literature
+Scope: primary sources relevant to the actual local friend-tree period and the
+arithmetic transfer problem. Temporary research notes, not a publication.
+
+EXECUTIVE FINDINGS
+
+1. Our generalized Beukers integrals are an exact specialization of an established
+four-parameter family in Dougherty-Bliss–Koutschan–Zeilberger (2021/2022).
+2. Brown's April 2026 Mellin/Gram determinant framework gives particularly concrete
+new local nonvanishing-and-denominator targets. The one-, two-, and five-parameter
+versions are mapped below. Positivity and analytic capacity bounds transfer to our
+rational twist. The decisive denominator estimate remains unproved.
+3. The literal statement of Brown's Lemma 7.8 is missing a degree-sensitive decay
+condition. Do not cite it as sufficient: Q_N=(1/2)I_N is a counterexample. The
+strict normalized Corollary 7.3 framework and the direct proofs below avoid this.
+4. The latest individual trigamma results located do not cover arbitrary rational
+arguments, and especially do not settle a reduced denominator 23 argument.
+5. A local irrationality theorem for psi1(a+1), even if achieved, is not yet an
+irrationality theorem for the friend-tree exponent. A proved critical relation is
+needed that turns mu rational into an arithmetic contradiction involving this
+period, or a different globally defined arithmetic object.
+
+REFERENCE A. EXACT ANTECEDENT / NOVELTY AUDIT
+
+Robert Dougherty-Bliss, Christoph Koutschan, Doron Zeilberger,
+"Tweaking the Beukers Integrals In Search of More Miraculous Irrationality Proofs
+À La Apéry", Ramanujan Journal 58 (2022), 973–994; first posted Jan 13, 2021.
+Author page:
+https://sites.math.rutgers.edu/~zeilberg/mamarim/mamarimhtml/beukers.html
+Primary PDF:
+https://sites.math.rutgers.edu/~zeilberg/mamarim/mamarimPDF/beukers.pdf
+Web refs: turn451923127view0, turn111445990view3, turn787721943view3.
+Locations: printed pp. 11–12 (PDF indices 10–11), definition I_2.
+
+Their family normalizes the double integral with powers x^(-a1)(1-x)^(-a2)
+y^(-b1)(1-y)^(-b2) by B(1-a1,1-a2)B(1-b1,1-b2), and multiplies by
+[xy(1-x)(1-y)/(1-xy)]^n. Therefore our family is exactly
+
+ I_n(a) = (a+1)^(-2) I_2(-a,0,-a,0)(n).
+
+The paper supplies a second-order recurrence framework via holonomic methods,
+and stresses that favorable real asymptotics still require arithmetic divisibility
+lemmas. Thus our explicit recurrence is a useful specialization and verification,
+but the underlying integral family and its recurrence mechanism are not new.
+Our friend-tree application, explicit formulas, and denominator obstruction can
+still be distinct contributions; do not assert novelty beyond what was checked.
+
+REFERENCE B. BROWN 2026 — CENTRAL NEW FRAMEWORK
+
+Francis Brown, "Mellin transforms, transfinite diameter and rational approximations
+of integrals", arXiv:2604.20741v1 (submitted Apr 22, 2026; PDF dated Apr 23).
+https://arxiv.org/abs/2604.20741
+https://arxiv.org/pdf/2604.20741
+Web refs: turn111445990view0, turn848677948view0, turn201954669view0,
+turn201954669view1, turn896250732view1, turn899181392view0.
+Local copy: tmp/literature_sources/brown_mellin_2026.pdf.
+
+Precise locations:
+- Lemma 2.1, p. 6: integer-shift Mellin periods span a fixed finite-dimensional
+  rational vector space.
+- Proposition 3.5, p. 9: determinant equals a Vandermonde-square integral / N!.
+- Theorem 7.2, p. 21: rational row/column clearers and Minkowski give nonzero
+  integer linear forms; Corollary 7.3, p. 22: strict capacity/denominator gap.
+- Remark 7.7, p. 22: optimization exploiting Rhin–Viola cancellations remains open.
+- Sections 9.2–9.5, pp. 25–30: one-, two-, five-parameter zeta(2) examples.
+
+Brown's construction separates the geometry of a Gram determinant from its
+arithmetic denominator. Rational row/column changes and congruences can improve
+the denominator cost. The examples are proof of principle for zeta(2), not a
+theorem about all rationally twisted trigamma periods. The transfer below is our
+explicit derivation, including the missing arithmetic inequalities.
+
+CAUTION ABOUT LEMMA 7.8
+
+Visually inspected printed p. 23 (tmp/literature_sources/brown_mellin_2026.page23.png).
+As written, it assumes d_N det Q_N belongs to Z[xi_1,...,xi_m], d_N|det Q_N|→0,
+and determinant nonzero infinitely often, and concludes dimension >1. Take
+xi_1=1/2, Q_N=xi_1 I_N, d_N=1: its premises hold while the conclusion fails.
+The missing issue is that degree N at a rational number with denominator v has
+denominator v^N. The direct N^2/n^3 decay criteria below explicitly dominate
+this cost. Do not infer invalidity of the strict normalized Corollary 7.3 from
+the standalone lemma; use the latter framework or the direct argument below.
+The introductory unnormalized Criterion 1.3 also should not be used without
+checking the N-th-root decay required by its displayed Minkowski bound.
+
+OUR DERIVATION B1. UNCONDITIONAL POSITIVITY + EXPLICIT ONE-VARIABLE CAPACITY BOUND
+
+Let a>-1 and
+ dnu_a = (xy)^a/(1-xy) dxdy on (0,1)^2,
+ f = xy(1-x)(1-y)/(1-xy),
+ xi_a = psi1(a+1), rho=(5sqrt(5)-11)/2.
+Then nu_a has finite positive mass xi_a and f has image [0,rho]. Define
+ H_N(a)=(I_{i+j}(a))_{0<=i,j<N}.
+The pushforward of nu_a by f has support [0,rho]; hence any nonzero polynomial
+has strictly positive squared integral and H_N is positive definite.
+
+If p_k is the monic Chebyshev polynomial of degree k on [0,rho], then for k>=1
+ sup |p_k| <= 2(rho/4)^k.
+Changing from monomials to monic p_k preserves the Gram determinant. Hadamard
+therefore proves the fully explicit estimate
+
+ 0 < det H_N(a) <= xi_a^N 4^(N-1) (rho/4)^[N(N-1)].
+
+At rational a the entries are rational linear forms in xi_a. Let d_N be any
+positive integer clearing all coefficients of the degree-at-most-N polynomial
+P_N(X)=det(A_{i+j} X+B_{i+j}), with I_k=A_k xi_a+B_k. Then
+
+ limsup_N d_N^(1/N^2) < 4/rho
+
+is sufficient for irrationality of xi_a. Proof: if xi_a=u/v, then
+v^N d_N P_N(xi_a) is a strictly positive integer, whereas the displayed bound
+makes it tend to zero. The v^N and xi_a^N factors are subquadratic in log-scale.
+This is a specialized determinant criterion, not an established denominator bound.
+
+REFERENCE C. ZUDILIN'S EXISTING DETERMINANT CRITERION
+
+Wadim Zudilin, "A determinantal approach to irrationality", Constructive
+Approximation 45 (2017), 301–310; arXiv:1507.05697v2.
+https://arxiv.org/pdf/1507.05697
+Web refs: turn263400799view0, turn810170166academia36.
+Locations: Proposition 2, pp. 1–2; proof pp. 2–3; limitations §5.
+
+For positive moments r_n=A_n xi-B_n, with r_n<=C epsilon^n, nested coefficient
+clearers delta_n dividing delta_(n+1), and delta_n<=C Delta^n, the criterion is
+epsilon Delta^(3/2)/4<1. This uses Hankel nonvanishing and interval capacity.
+With our crude clearers, even Delta>=23 makes this fail at epsilon=rho.
+Thus a direct citation of this criterion does not solve denominator-23 cases;
+one needs sharper determinant content or a better multiparameter family.
+
+OUR DERIVATION B2. EXACT TWO-VARIABLE TRANSFER
+
+Set f1=y(1-x)/(1-xy), f2=x(1-y), so f1*f2=f. Define
+ J_{m,n}(a)=integral f1^m f2^n dnu_a, m,n>=0.
+Beta integration after expanding (1-xy)^(-m-1) gives exactly
+
+ J_{m,n}(a)=n! sum_{k>=0}
+   (k+1)_m / [(k+a+n+1)_(m+1) (k+a+m+1)_(n+1)].
+
+The rational summand has poles at -a-integer, of order at most two, and decays
+as k^(-n-2). Its simple-pole coefficients sum to zero. Partial fractions plus
+the trigamma shift identity prove
+
+ J_{m,n}(a) belongs to Q(a)+Q(a)psi1(a+1).
+
+This establishes the required fixed two-period space directly, not by assuming
+a generic twisted-cohomology rank statement. At a=r/q, substituting x=u^q,y=v^q
+makes dnu_a=q^2 u^(r+q-1)v^(r+q-1)/(1-u^qv^q) dudv and f1,f2 rational.
+Thus these are algebraic Mellin periods in Brown's setting.
+
+Use the monomial basis f1^i f2^j, 0<=i,j<n. The Gram matrix Q_n has size N=n^2,
+entry J_{i+k,j+l}(a), and is positive definite since f1,f2 have an image with
+nonempty interior. Direct elimination shows the image is exactly
+
+ tau={(u,v): 0<=v<=1, 0<=u<=((1-v)/(1+v))^2}.
+
+The weight does not change this image or positivity. Brown Proposition 9.3 bounds
+the square of its rectangular supremal transfinite diameter by 0.023. With
+e_n=n^2(n-1), this gives limsup(det Q_n)^(1/e_n)<=0.023. Therefore a sufficient
+concrete target is
+
+ limsup_n d_n^(1/e_n) < 1/0.023 = 43.4782608...,
+
+where d_n clears coefficients of the polynomial determinant in xi_a. The proof
+under hypothetical xi_a=u/v adds v^(n^2), negligible on the n^3 scale.
+Alternatively use Brown's invertible row/column clearers and Minkowski.
+
+EXPLICIT ENTRY COMPUTATION (implemented in tmp/mellin_brown_probe.py)
+
+For each pole j, let d_j be its multiplicity in the two denominator intervals
+[n+1,n+m+1] and [m+1,m+n+1]. Put
+ P(k)=n!(k+1)_m, Q_j=product_{l!=j}(l-j)^d_l, k_j=-a-j.
+For d_j=2:
+ c2_j=P(k_j)/Q_j,
+ c1_j=c2_j[sum_{h=1}^m 1/(k_j+h)-sum_{l!=j}d_l/(l-j)].
+For d_j=1: c2_j=0, c1_j=P(k_j)/Q_j.
+Then A=sum c2_j, sum c1_j=0, and
+ B=-sum_j[c2_j sum_{h=1}^{j-1}(a+h)^(-2)
+              +c1_j sum_{h=1}^{j-1}(a+h)^(-1)].
+Thus J=A xi_a+B is explicitly and effectively rationally computable.
+
+EXACT FINITE DIAGNOSTIC, NOT AN ASYMPTOTIC THEOREM
+
+The script reproduced Brown's untwisted two-variable coefficient clearers:
+n=2: d=2^4; n=3: d=2^18 3^16.
+For the hypothetical friend-tree value mu=13/23, use a=36/23:
+two-variable n=2: log(d_n)/e_n = 12.210266226955946,
+two-variable n=3: log(d_n)/e_n = 13.029166462091398.
+The target is < -log(.023) = 3.772261...
+One-variable sizes N=2,...,6 have normalized logs about 15.7–16.1, compared
+with target log(4/rho)=3.792353... . These small sizes cannot establish the
+asymptotic answer, but they provide no evidence of an immediate denominator fix.
+Rational changes of the period basis alter coefficient heights by exp(O(N)),
+so this is not the decisive n^3 or N^2-scale issue.
+
+OUR DERIVATION B3. FULL FIVE-PARAMETER TRANSFER
+
+Use Brown's dihedral coordinates
+ u1=x, u2=(1-x)/(1-xy), u3=(1-y)/(1-xy), u4=y, u5=1-xy.
+Every integral of a nonnegative u-monomial against dnu_a still belongs to
+Q(a)+Q(a)xi_a. Indeed the integrand is
+x^(a+s1)y^(a+s4)(1-x)^s2(1-y)^s3/(1-xy)^c,
+where c=s2+s3-s5+1. If c<=0 it is a finite sum of beta products, rational in a.
+If c>0, expand its denominator; beta integration gives a rational k-summand
+with at most double poles at -a-integers and decay k^(-s5-2). The same partial
+fractions argument proves the assertion.
+
+Brown's module M_n has basis 1 and u_i^h u_(i+1)^j, cyclic indices,
+h>=1,j>=0,h+j<=n. Its rank and degree exponent are
+ N_n=1+5n(n+1)/2,
+ e_n=5n(n+1)(2n+1)/6.
+Gram positivity and Brown's geometry still apply with the rational twist:
+limsup(det Q_n)^(1/e_n) <= (.023)^(3/2) = .003488... .
+A sufficient local irrationality target is therefore
+
+ limsup d_n^(1/e_n) < (.023)^(-3/2) = 286.687162... .
+
+Do not transfer Brown's untwisted denominator bounds automatically: the weight
+changes arithmetic and breaks integral dihedral invariance, although it does not
+change the module identities, image geometry, or positivity. This broader module
+is a sensible next arithmetic experiment, but its denominator gap is unproved.
+
+Finite full-module check (exact coefficients, not asymptotic evidence): at n=1,
+N=6,e=5, the untwisted determinant denominator is 2^10, reproducing Brown's
+displayed factorization. At n=2,N=16,e=25 it is 2^45*3^30, also reproducing
+his displayed example. For a=36/23 the normalized logs are respectively
+12.1354096111 and 13.8962406345; the sufficient threshold is
+-1.5 log(.023)=5.6583915946. Shifting to a=-10/23 makes the first normalized
+log 9.0567084257, still above threshold. These are solely finite diagnostics.
+
+REFERENCE D. CALEGARI–DIMITROV–TANG EFFECTIVE FOLLOW-UP
+
+Frank Calegari, Vesselin Dimitrov, Yunqing Tang,
+"Arithmetic holonomy bounds and effective Diophantine approximation",
+arXiv:2510.04156v1, Oct 5, 2025 (SIAM copyright 2026).
+https://arxiv.org/abs/2510.04156
+https://arxiv.org/pdf/2510.04156
+Web refs: turn968266638view0, turn847975392view3.
+Locations: §2.1 and Theorem 2.1 pp. 3–4; Proposition 2.4 pp. 4–5;
+Theorem 5.1 p. 15.
+
+Theorem 2.1 requires Q(x)-linearly independent holonomic functions with specified
+lcm denominator types, a common meromorphic pullback by a holomorphic phi, and
+a strict conformal-size/arithmetic-cost gap. It bounds their possible dimension
+using boundary energy. Thus an Apéry limit and recurrence are not sufficient.
+The quantitative refinement yields an effective irrationality measure 24781 for
+nonzero rational combinations of L(2,chi_-3) and pi^2. It does not assert all
+rational trigamma values irrational. Root separately audited the original
+arXiv:2408.15403 and its denominator-six corollary.
+
+REFERENCE E. LAI–LI 2026 REVISION, LARGE-q DIMENSION RESULT
+
+Li Lai, Jia Li, "A partial result towards the Chowla–Milnor conjecture",
+arXiv:2505.12687v3, Oct 22, 2026; to appear J. London Math. Soc.
+https://arxiv.org/abs/2505.12687
+https://arxiv.org/pdf/2505.12687
+Web refs: turn451923127academia8, turn848677948view1,
+turn818454035view4, turn787721943view4.
+Location: Theorem 1.5, printed p. 3; Conjecture 1.4 and discussion there.
+
+For fixed k>=2 and q→infinity the rational span of
+zeta(k,a/q)-(-1)^k zeta(k,1-a/q), with 1<=a<q/2 and gcd(a,q)=1,
+has dimension at least (1/log 2-o(1))log q. This is a many-values asymptotic
+linear-independence theorem, not irrationality of a specified value such as
+psi1(13/23). The paper separately distinguishes the reflected-sum space and its
+intersection with the reflected-difference space; conjectural disjointness is
+stronger than the proved dimension bound.
+
+REFERENCE F. LITSEY 2026, INDIVIDUAL TRIGAMMA DIFFERENCES
+
+Sean Litsey, "Irrationality measures from Löwner determinants",
+hexagon:2610.00401v3; PDF dated Nov 10, 2026 (initial posting October).
+https://hexagonmath.org/2610.00401v3
+https://hexagonmath.org/pdf/2610.00401v3
+Web refs: turn228148632view2, turn847975392view1, turn847975392view2,
+turn201954669view2.
+Locations: Theorem 1.6 p. 4; Theorem 11.1 p. 65; §12.1 pp. 67–68;
+§13 pp. 68–70 for formalization description.
+
+The paper reports irrationality measures for psi1(k/5)-pi^2/6 and
+psi1(k/7)-pi^2/6, as well as specified Catalan/pi^2 combinations. These are
+differences, not arbitrary individual trigamma values. Its method has three
+quantitative parts: Hermite-interpolation nonvanishing, primewise content, and
+Andréief/energy decay. Theorem 11.1 needs a positive decay-minus-denominator gap.
+Section 12.1 reports negative numerical gaps for q=8,9,10,11,12 in the tested
+geometry, so q=23 is not covered. The claimed Lean formalization was not checked
+in this audit; distinguish a retrieved primary preprint from an independent audit
+of its full proof or proof-assistant dependency chain.
+
+REFERENCE G. FISCHLER–RIVOAL STRUCTURAL RESULTS
+
+Stéphane Fischler, Tanguy Rivoal, "On the values of G-functions",
+Comment. Math. Helv. 89 (2014), 313–341.
+https://www.imo.universite-paris-saclay.fr/~fischler/gvalues.pdf
+Web ref: turn810170166view0.
+Locations: Theorems 1–3 pp. 3–4; discussion immediately following Theorem 3.
+Connection constants belong to the ring of G-values; quotients of real G-values
+are exactly limits of rational coefficient G-approximations. This is structural,
+not an irrationality criterion. The authors explicitly identify overly large
+denominators as the obstruction to converting their approximation construction
+into general irrationality information.
+
+Same authors, "On the denominators of the Taylor coefficients of G-functions",
+Kyushu Math. J. 71 (2017), 287–298.
+https://www.imo.universite-paris-saclay.fr/~fischler/dengfn.pdf
+Web refs: turn810170166view1, turn847975392view0.
+Theorems 1–2 pp. 2–3 give lcm-power times exponential denominator clearers,
+conditional for general G-operators and unconditional for geometric ones.
+This controls denominator shape; it does not supply the sharp growth constant
+required to win the particular q=23 inequality.
+
+ARITHMETIC SCOPE WARNINGS RELEVANT TO THE FINAL USER ANSWER
+
+- The fixed-a auxiliary generating functions in z can be G-functions. This says
+  nothing automatic about arithmetic zeros in the parameter a or s.
+- U(s)=1-(s+1)psi1(s+2) has infinitely many poles in s, so it cannot satisfy a
+  linear ODE with polynomial coefficients; it is not itself an E/G-function in s.
+  Direct use of E-function zero theorems with s as the argument is invalid.
+- Even nonpolynomial G-functions can have rational zeros, e.g.
+  (1-2z)log(1-z) vanishes at z=1/2. Holonomicity is not a zero-exclusion theorem.
+- A reflected sum psi1(r)+psi1(1-r)=pi^2/sin^2(pi r) at rational r is a nonzero
+  algebraic multiple of pi^2, but a generic single trigamma value contains a
+  reflected-difference part not covered by that identity. Do not erase this part.
+- No source checked here proves irrationality/transcendence of the original
+  friend-tree exponent. Modified-model scalar equations discussed by another agent
+  have a separate E-function route, handled by root; those are different exponents.
+
+RECOMMENDED NEXT ARITHMETIC WORK
+
+Compute exact coefficient content of Gram determinants in the full five-coordinate
+module after the q=23 twist, and exploit row/column congruences or alternate
+pole-order filtrations. Establish an asymptotic primewise valuation estimate,
+not a fit to a few determinants. The benchmark inequalities above make success
+or failure falsifiable. In parallel, continue deriving a proved global critical
+relation: local-period irrationality alone does not settle mu.
+
+END OF NOTES

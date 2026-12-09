@@ -1,0 +1,163 @@
+\section{A tighter enclosure for the original exponent}
+\label{occ:section}
+
+The preceding Gold-only numerical note did not incorporate the corrected
+occupation certificate in the repository. The older three-reward H3
+composition is explicitly withdrawn there: its reward solver divided
+one slope by a rate denominator twice. We use the repaired four-reward
+certificate and its independent cold audit. This distinction changes the
+source dependency, not just the number of digits printed.
+\footnote{Pinned revision \texttt{56f2d807}:
+\href{https://github.com/uzay-eth/friend-tree-exponent/blob/56f2d807ba63d19e9cb0e56d7678ae50843d3f6a/round2/proofs/astra-late/source/round2/occupation-quintet-gold2/rationals/repaired/README.md}
+{repaired occupation proof};
+\href{https://github.com/uzay-eth/friend-tree-exponent/blob/56f2d807ba63d19e9cb0e56d7678ae50843d3f6a/round2/reviews/cold/astra/checks/gold2-rational-repair-sol.md}
+{independent repaired-certificate audit}.}
+
+\subsection{Combining the rewards with the sharper cap sum}
+
+Keep the original Gold2 lower and upper potentials $P_-,P_+$ in ticks,
+with nominal exponents
+\[
+ \lambda_-=7071421/12500000,
+ \qquad\lambda_+=28286843/50000000.
+\]
+The joint higher-motif aggregation from the preceding note reduces the
+total per-core errors to
+\[
+ E_-=3628,\qquad E_+=9629/2.
+\]
+This aggregation changes neither potential nor signed local rows; it
+only lowers the upper bound on the sum of their unchanged nonnegative
+caps. The repaired rewards therefore survive the new aggregation. In
+particular, the actual-sibling H3 reward spends only the negative part
+of its signed row, while its nonnegative cap still pays the positive
+part. The singleton and ordered-edge rewards occupy disjoint signed
+slots; the two ordered-edge classes have disjoint payer degrees.
+
+The lower reward sum used here is
+\begin{align*}
+ r_-^{\rm gross}={}&207990.215716345
+ +\frac{39526146756920663734311}{10^{17}}\\
+ &+\frac{1046834122639903380009}{2\cdot10^{16}}
+ +\frac{16363762149897743918379249111}{65029541606195200000000}.
+\end{align*}
+These are respectively the singleton, small-payer edge, larger-payer
+edge, and actual-sibling floors, all in ticks per physical core.
+For the upper potential we use its singleton floor alone,
+\[
+ r_+^{\rm gross}=296272.606830282.
+\]
+The displayed finite decimals are exact rational lower bounds, not
+rounded estimates to be treated as exact expectations. The net rewards
+$r_-=r_-^{\rm gross}-E_-$ and $r_+=r_+^{\rm gross}-E_+$ are positive.
+The conditioned singleton source and authenticated host export record
+the same rational floors.
+\footnote{
+\href{https://github.com/uzay-eth/friend-tree-exponent/blob/56f2d807ba63d19e9cb0e56d7678ae50843d3f6a/round2/proofs/astra-late/source/round2/occupation-quintet-gold2/lifetime/README.md}
+{Singleton reward construction};
+\href{https://github.com/uzay-eth/friend-tree-exponent/blob/56f2d807ba63d19e9cb0e56d7678ae50843d3f6a/round2/proofs/astra-late/source/round2/occupation-quintet-gold2/host/conditioned24.json}
+{authenticated host ceiling and reward export}.}
+
+Let $C$ denote the core count. After restoring these rewards, the
+original pointwise drift comparisons take the form
+\[
+ \mathcal LP_- -\lambda_-P_-\ge R_- -E_-C,
+ \qquad
+ \mathcal LP_+ -\lambda_+P_+\le E_+C-R_+.
+\]
+The inherited physical mean limit has
+$e^{-\mu t}\mathbb EC_t\to k>0$, and the rewards have limiting per-core
+means at least $r_\pm^{\rm gross}$. Integration against $e^{-\mu t}$
+and Ces\`aro averaging make the boundary terms vanish. Positive
+comparability first forces
+$\lambda_-<\mu<\lambda_+$, before any potential ceiling is substituted.
+
+\subsection{Replaying a finite potential ceiling on both sides}
+
+The original global ceilings are
+\[
+ M_-^*=1808603193693,
+ \qquad M_+^*=1808568794159.
+\]
+For each side the published export contains an upper local allocation
+$u_\pm(D,c)$ of that same potential. For $2\le D\le24$ define
+$B_\pm(D,c)=M_\pm^*-u_\pm(D,c)\ge0$, and set $B_\pm=0$ outside.
+The sum of these local savings bounds the reduction in the potential
+ceiling on every physical tree.
+
+Use the original Gold2 upper endpoint $s_*$ as discount. For a given
+side, set $V=0$ after degree 24 and define the following integers
+backwards, first in $D$ and then in $c$:
+\[
+ V(D,c)=\left\lfloor
+ \min_{g\in\{D-c,\ D-c+c/2\}}
+ \frac{B(D,c)+gV(D+1,c)+(D-c)V(D,c+1)/D}
+      {s_*+g+(D-c)/D}\right\rfloor.
+\]
+The actual gain rate of this physical core lies between the two values
+of $g$, even when the external neighbourhood is not Markovian under
+this projection. Its generator residual is affine in that rate, so
+the two corner inequalities certify the entire physical range.
+The exact replay gives
+\[
+ V_-(2,1)=686326891945,
+ \qquad V_+(2,1)=685668119558.
+\]
+There are 299 retained states and 598 exact corner checks per side.
+The independent replay also verifies both smaller cuts, at degrees
+6 and 18, and reproduces the repaired lower certificate exactly when
+its original rounded rewards and original cap error are restored.
+
+Stationary balance for the bounded finite-support score $V$ gives
+\[
+ \pi B\ge\mu V(2,1)+(s_*-\mu)\pi V\ge\mu V(2,1).
+\]
+Therefore the limiting Ces\`aro upper ceiling on potential per core
+is $M^* -\mu V(2,1)$. Keeping $\mu$ here is slightly stronger than
+replacing it by an earlier lower bound and rounding the resulting
+ceiling upwards.
+
+\subsection{Two quadratic inequalities and the new interval}
+
+Combining the signed comparisons with these ceilings proves
+\begin{align}
+ (\mu-\lambda_-)(M_-^*-\mu V_-(2,1))&\ge r_-,\\
+ (\lambda_+-\mu)(M_+^*-\mu V_+(2,1))&\ge r_+.
+ \label{occ:quadratics}
+\end{align}
+On the original Gold2 interval the first left side is strictly
+increasing and the second strictly decreasing; the script verifies
+both derivative signs with exact fractions. Rational bisection of the
+two equality roots, to intervals narrower than $10^{-45}$, yields the
+following outward-rounded enclosure for the original exponent:
+\begin{equation}
+ \boxed{0.56571431618734078716\le\mu
+ \le0.56573665484334081447.}
+ \label{occ:interval}
+\end{equation}
+The width is less than $2.233865600003\cdot10^{-5}$, a reduction of
+$3.8547728\%$ from the preceding Gold-only interval. This still
+certifies only $0.5657$ rounded to four decimal places; precise
+endpoints do not imply equally many known digits of the enclosed number.
+
+The complete exact endpoint fractions and all finite Bellman receipts
+are in \path{occupation_composition.json}. The calculation authenticates
+the original production receipt, the 299-cell ceiling export, and the
+small-payer and sibling receipts by their published SHA-256 digests.
+The old repaired script cannot be replayed unchanged against the
+released singleton prose file because its historical document hash
+differs. Our independent replay instead reads the matching exact reward
+fractions already stored in the authenticated numerical export; no hash
+check is disabled or silently changed. The original multi-gigabyte
+potential tables and physical reward sweeps are inherited, not freshly
+regenerated here.
+
+A useful consequence for Section~\ref{cc:section} is that
+$99/175<\mu$. The original physical trigger therefore exceeds one at
+$99/175$. Comparing with the certified two-core value shows that the
+discarded continuations to three or more cores contribute more than
+\[
+ 1-T_2(99/175)>0.7188067504373154344868.
+\]
+Thus the two-core arithmetic error is tiny while the missing full-tree
+continuation is demonstrably large.

@@ -369,3 +369,5 @@ license and is cited rather than bundled. See
 AI tools assisted with proof exploration, literature checking, code, and
 manuscript preparation. The papers present the arguments and dependencies
 explicitly so they can be checked independently.
+
+[November numerical enclosures, signed pole filters and chronological proof packages](research/november/README.md)

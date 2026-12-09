@@ -1,0 +1,244 @@
+\section{An all-degree resolvent method for any fixed core geometry}
+\label{fc:section}
+
+The following construction eliminates the unbounded leaf populations while
+the core geometry is fixed.  It gives a concrete extension of the two-core
+calculation: the accompanying rational program certifies two different
+three-core phases to more than twenty decimal places.  These are local
+phase probabilities, not a twenty-digit determination of the original
+exponent.  The remaining difficulty is the coupling between arbitrarily
+large core geometries.
+
+\subsection{An exact positive Yule decomposition}
+
+Fix a rooted core tree with vertices \(0,\ldots,k-1\), with root \(0\).
+Let \(c_i\) be its internal degree, increased by one at the root to include
+the exterior parent slot.  Write \(D_i=L_i+c_i\) for its physical degree.
+The root has its fixed exterior mark \(a\), and put \(\lambda=s+a>0\).
+The phase ends at the first promotion of any leaf to a new core.  During
+this phase a gain at vertex \(j\) has rate
+\[
+ L_j+\sum_{i\sim j}\frac1{D_i},
+\]
+and the promotion hazard at \(i\) is \(L_i/D_i\).  These rates are the
+intrinsic rates of the original nineteen-mark construction; the exterior
+root arrow has no intrinsic effect.  Internal permanent marks are not
+read during this gain-only phase.  They can enter a continuation payoff.
+See the original
+\href{https://github.com/uzay-eth/friend-tree-exponent/blob/56f2d807ba63d19e9cb0e56d7678ae50843d3f6a/round2/proofs/astra/source/round2/fringe/finite-kernel.md}
+{nineteen-mark generator} and
+\href{https://github.com/uzay-eth/friend-tree-exponent/blob/56f2d807ba63d19e9cb0e56d7678ae50843d3f6a/round2/proofs/astra/source/round2/finite/gauge/physical-trigger.md}
+{physical trigger} for the ambient process.
+
+Let \(S_j f(D)=f(D+e_j)\), and let
+\[
+ Y=\sum_j(D_j-c_j)(S_j-I)
+\]
+be the generator of independent Yule leaf stocks.  The gain process
+killed at promotion has generator
+\begin{equation}
+ M=Y-kI+B,\qquad
+ B=\frac1{D_0}I+\sum_{i\sim j}^{\mathrm{oriented}}\frac1{D_i}S_j.
+ \label{fc:split}
+\end{equation}
+Indeed, its diagonal core-clock loss is
+\(
+ \sum_i[L_i+\deg_{\rm internal}(i)]/D_i=k-1/D_0.
+\)
+This proves \eqref{fc:split}, including the positive diagonal term at the
+root.
+
+On an invariant orthant \(D_i\ge d_i\ge\max(2,c_i)\), set
+\[
+ b_d=\sum_i\frac{c_i}{d_i},\qquad
+ \kappa_d=k-b_d=\sum_i\left(1-\frac{c_i}{d_i}\right).
+\]
+Then \(B\) is positive, \(\|B\|_\infty\le b_d\), and
+\(R_0=(\lambda+k-Y)^{-1}\) has norm at most \(1/(\lambda+k)\).
+Consequently
+\begin{equation}
+ (\lambda-M)^{-1}
+   =\sum_{n\ge0}(R_0B)^nR_0,\qquad
+ \|R_0B\|_\infty\le\frac{b_d}{\lambda+k}<1.
+ \label{fc:neumann}
+\end{equation}
+This is an exact geometric expansion for a fixed geometry.  In particular,
+its geometric index counts reciprocal core-arrow corrections, rather
+than the total number of leaf gains.
+
+There is an explicit positive kernel for \(R_0\).  If initially the
+nonzero leaf stocks are \(L_i\), let \(r_i\ge0\) for those coordinates,
+and force \(r_i=0\) when \(L_i=0\).  Independence of the Yule chains and
+the substitution \(u=e^{-t}\) give
+\begin{equation}
+ R_0 f(L)=\sum_r f(L+r)
+  \left[\prod_{i:L_i>0}\binom{L_i+r_i-1}{r_i}\right]
+  \operatorname B\left(\lambda+k+\sum_iL_i,\,1+\sum_ir_i\right).
+ \label{fc:beta}
+\end{equation}
+For rational \(\lambda\) every displayed kernel entry is rational.  The
+coefficient algorithm below supplies a finite computation and a global
+error bound without enumerating the unbounded sum in \eqref{fc:beta}.
+
+\subsection{Triangular reciprocal coefficients and their error}
+
+For a bounded payoff \(f\), denote its exact phase potential by
+\[
+ u_f(D)=\mathbb E_D\int_0^\tau e^{-\lambda t}f(D(t))\,dt,
+ \qquad (\lambda-M)u_f=f,
+\]
+where \(\tau\) is the next promotion time.  The payoff
+\(f(D)=1-c_0/D_0\) gives the expected discounted indicator that this
+promotion occurs at the root.
+
+Put \(x_i=1/D_i\).  On a monomial \(x^\alpha\), a gain replaces
+\(x_i\) by \(x_i/(1+x_i)\).  Thus
+\begin{equation}
+ (\lambda-M)x^\alpha
+   =(\lambda+k+|\alpha|)x^\alpha
+      +\text{terms of strictly greater total degree}.
+ \label{fc:triangular}
+\end{equation}
+Here the statement about degree refers to the formal expansion at
+\(x=0\).  It follows directly by substituting
+\((1+x_i)^{-\alpha_i}\) in \eqref{fc:split}; the linear term from
+the Yule part contributes \(\alpha_i x^\alpha\).
+
+If \(f\) is polynomial in the reciprocal degrees, the coefficients of
+\[
+ p_N(x)=\sum_{|\alpha|\le N}A_\alpha x^\alpha
+\]
+are therefore obtained successively by division by
+\(\lambda+k+|\alpha|\).  There are \(\binom{N+k}{k}\) coefficients.
+No convergence of the infinite formal series is needed for the
+certificate: the program checks the residual of this finite polynomial.
+
+For precision, write
+\[
+ T_{m,R}(x)=\sum_{r=0}^R(-1)^r\binom{m+r-1}{r}x^r
+ \quad(m\ge1).
+\]
+Taylor's theorem, with its derivative evaluated at a nonnegative point,
+gives the uniform bound
+\begin{equation}
+ |(1+x)^{-m}-T_{m,R}(x)|
+ \le\binom{m+R}{R+1}x^{R+1},\qquad x\ge0.
+ \label{fc:remainder}
+\end{equation}
+For the monomial of degree \(|\alpha|\), choose
+\(R=N-|\alpha|+1\).  The polynomial part of the residual is evaluated
+by the absolute coefficient sum at \(x_i=1/d_i\).  A Yule remainder at
+coordinate \(i\) is bounded by
+\[
+ |A_\alpha|d^{-\alpha}
+   \binom{\alpha_i+R}{R+1}d_i^{-R},
+\]
+because \((1/x_i-c_i)x_i^{R+1}\le x_i^R\) on the physical orthant.
+An oriented arrow \(i\to j\) contributes at most
+\[
+ |A_\alpha|d^{-\alpha}d_i^{-1}
+   \binom{\alpha_j+R}{R+1}d_j^{-(R+1)}.
+\]
+Terms with the differentiated exponent zero have zero remainder.  All
+these bounds are rational and are included in the checker.
+
+More generally, any bounded approximation \(p\) with a verified residual
+\(\|(\lambda-M)p-f\|_\infty\le\varepsilon\) satisfies
+\begin{equation}
+ \|p-u_f\|_\infty\le\frac{\varepsilon}{\lambda+\kappa_d}.
+ \label{fc:global-error}
+\end{equation}
+To prove this, apply stopped Dynkin to the residual.  Along the invariant
+orthant the promotion hazard is at least \(\kappa_d\).  The remaining
+discounted boundary term vanishes because \(p\) is bounded and
+\(\lambda>0\).  Equivalently, integrate the killed semigroup bound
+\(e^{-(\lambda+\kappa_d)t}\).  This argument also proves uniqueness of
+the bounded phase solution.
+
+\subsection{All low-degree strips, including bare cores}
+
+Fix an integer \(P>\max_i d_i\).  A piece specifies a set \(H\) of high
+coordinates \(D_i\ge P\); all other coordinates take individually
+specified integer values \(d_i\le D_i<P\).  On that piece use a
+total-degree polynomial in \((1/D_i)_{i\in H}\).
+
+Compute the pieces in decreasing order of \(|H|\), and within a fixed
+set \(H\), in decreasing order of every low degree.  A low-coordinate
+gain then has a previously computed successor.  If it reaches \(P\),
+evaluate the already computed larger-dimensional tail polynomial at
+\(x_i=1/P\).  This is exact evaluation of the approximation, so there
+is no unrecorded boundary error.
+
+For a fixed piece the diagonal in the coefficient recursion is
+\begin{equation}
+ \lambda+k+|\alpha|
+ +\sum_{i\notin H}(D_i-c_i)
+ -\frac{\mathbf1_{0\notin H}}{D_0}
+ -\sum_{\substack{i\notin H,\ j\in H\\i\sim j}}\frac1{D_i}.
+ \label{fc:strip-diagonal}
+\end{equation}
+It is positive.  Indeed, the two subtracted sums charge each low source
+at most \(c_i/D_i\le1\), leaving at least \(|H|\) of the term \(k\).
+All other coefficient terms have greater total reciprocal degree.
+Thus this too is a triangular rational calculation.
+
+The same Taylor bound controls shifts of high coordinates, including
+arrows from a low source.  Taking the maximum residual over the finite
+set of pieces yields a uniform bound on \emph{all} physical degrees
+\(D_i\ge d_i\).  Formula \eqref{fc:global-error} then applies globally.
+There is no killing at the degree interface \(P\).
+
+The implementation rounds every computed coefficient to the nearest
+multiple of \(10^{-70}\), avoiding the otherwise growing rational
+denominators.  It subsequently includes these rounding errors in its
+exact rational residual calculation.  The proof therefore concerns the
+actual rounded polynomial, not an ideal unrounded recurrence.  An
+optional payoff callback accepts a polynomial and an independently
+certified uniform payoff error on each piece; that error is added to the
+same residual account.  This interface allows nonconstant continuation
+payoffs to be supplied explicitly.
+
+The number of stored coefficients before any symmetry reduction is
+\begin{equation}
+ \sum_{H\subseteq\{0,\ldots,k-1\}}
+    \binom{N+|H|}{|H|}\prod_{i\notin H}(P-d_i).
+ \label{fc:cost}
+\end{equation}
+This replaces unbounded leaf-population enumeration by a finite degree
+interface and reciprocal coefficients.  The dependence on the number
+of cores remains substantial.
+
+\subsection{Executed three-core certificates}
+
+The supplied programs \texttt{fixed\_core\_phase.py} and
+\texttt{fixed\_core\_all\_degrees.py} use only the Python standard
+library.  At \(s=99/175\), \(a=1/2\), hence \(\lambda=373/350\), take
+\(N=22\) and \(P=24\).  The following are the root-promotion phase
+potentials.  The displayed centers are for orientation; the machine
+receipt contains outward-rounded enclosing endpoints.
+\begingroup\small
+\[
+\begin{array}{c|c|c|c}
+\text{core geometry}&\text{initial degrees}&\text{value near}&
+ \text{certified interval width}\\\hline
+\text{one edge}&(2,2)&0.038539788571612539678896&<7.50\,10^{-25}\\
+\text{root with two children}&(3,2,2)&0.036781111221189547995619&<3.61\,10^{-24}\\
+\text{rooted path}&(2,2,2)&0.036642889511296506958444&<4.50\,10^{-24}
+\end{array}
+\]
+\endgroup
+The two three-core computations used respectively \(62{,}788\) and
+\(64{,}560\) coefficients and took approximately \(10.6\) and \(12.0\)
+seconds in the recorded run.  The two-core value agrees with the
+separately implemented two-strip calculation.  The generic operator
+identity was also checked exactly on \(66\) small states across four
+core geometries.  Lower orders \(8\) and \(16\) were run as numerical
+cross-checks; the reported accuracy rests on the order-22 global residual,
+not on stabilization between orders.
+
+To assemble the original trigger one must still retain promotion
+continuations, old-child copies, and the untriggered newborns, and bound
+the contribution of larger geometries.  This section certifies the
+all-degree phase solver needed inside such an assembly.  It does not
+assert a convergence rate for truncating the number of cores, and none
+of these phase decimals is asserted to be a decimal of \(\mu\).

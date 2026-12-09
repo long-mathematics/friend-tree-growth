@@ -1,0 +1,937 @@
+{
+  "bracket": {
+    "decimal_root_informational_only": "0.5652475842498527874864215681118933648084328517281",
+    "lower": "113/200",
+    "root": "sqrt(49/20)-1",
+    "squared_lower_margin": "31/40000",
+    "squared_upper_margin": "94025884012629521/25000000000000000000",
+    "upper": "2832242711/5000000000"
+  },
+  "checks": [
+    {
+      "name": "monomial_identity_0",
+      "passed": true
+    },
+    {
+      "name": "closed_primitive_0",
+      "passed": true
+    },
+    {
+      "name": "closed_remainder_0",
+      "passed": true
+    },
+    {
+      "name": "integer_coefficients_0",
+      "passed": true
+    },
+    {
+      "name": "remainder_degree_0",
+      "passed": true
+    },
+    {
+      "name": "monomial_identity_1",
+      "passed": true
+    },
+    {
+      "name": "closed_primitive_1",
+      "passed": true
+    },
+    {
+      "name": "closed_remainder_1",
+      "passed": true
+    },
+    {
+      "name": "integer_coefficients_1",
+      "passed": true
+    },
+    {
+      "name": "remainder_degree_1",
+      "passed": true
+    },
+    {
+      "name": "monomial_identity_2",
+      "passed": true
+    },
+    {
+      "name": "closed_primitive_2",
+      "passed": true
+    },
+    {
+      "name": "closed_remainder_2",
+      "passed": true
+    },
+    {
+      "name": "integer_coefficients_2",
+      "passed": true
+    },
+    {
+      "name": "remainder_degree_2",
+      "passed": true
+    },
+    {
+      "name": "monomial_identity_3",
+      "passed": true
+    },
+    {
+      "name": "closed_primitive_3",
+      "passed": true
+    },
+    {
+      "name": "closed_remainder_3",
+      "passed": true
+    },
+    {
+      "name": "integer_coefficients_3",
+      "passed": true
+    },
+    {
+      "name": "remainder_degree_3",
+      "passed": true
+    },
+    {
+      "name": "monomial_identity_4",
+      "passed": true
+    },
+    {
+      "name": "closed_primitive_4",
+      "passed": true
+    },
+    {
+      "name": "closed_remainder_4",
+      "passed": true
+    },
+    {
+      "name": "integer_coefficients_4",
+      "passed": true
+    },
+    {
+      "name": "remainder_degree_4",
+      "passed": true
+    },
+    {
+      "name": "monomial_identity_5",
+      "passed": true
+    },
+    {
+      "name": "closed_primitive_5",
+      "passed": true
+    },
+    {
+      "name": "closed_remainder_5",
+      "passed": true
+    },
+    {
+      "name": "integer_coefficients_5",
+      "passed": true
+    },
+    {
+      "name": "remainder_degree_5",
+      "passed": true
+    },
+    {
+      "name": "monomial_identity_6",
+      "passed": true
+    },
+    {
+      "name": "closed_primitive_6",
+      "passed": true
+    },
+    {
+      "name": "closed_remainder_6",
+      "passed": true
+    },
+    {
+      "name": "integer_coefficients_6",
+      "passed": true
+    },
+    {
+      "name": "remainder_degree_6",
+      "passed": true
+    },
+    {
+      "name": "monomial_identity_7",
+      "passed": true
+    },
+    {
+      "name": "closed_primitive_7",
+      "passed": true
+    },
+    {
+      "name": "closed_remainder_7",
+      "passed": true
+    },
+    {
+      "name": "integer_coefficients_7",
+      "passed": true
+    },
+    {
+      "name": "remainder_degree_7",
+      "passed": true
+    },
+    {
+      "name": "monomial_identity_8",
+      "passed": true
+    },
+    {
+      "name": "closed_primitive_8",
+      "passed": true
+    },
+    {
+      "name": "closed_remainder_8",
+      "passed": true
+    },
+    {
+      "name": "integer_coefficients_8",
+      "passed": true
+    },
+    {
+      "name": "remainder_degree_8",
+      "passed": true
+    },
+    {
+      "name": "monomial_identity_9",
+      "passed": true
+    },
+    {
+      "name": "closed_primitive_9",
+      "passed": true
+    },
+    {
+      "name": "closed_remainder_9",
+      "passed": true
+    },
+    {
+      "name": "integer_coefficients_9",
+      "passed": true
+    },
+    {
+      "name": "remainder_degree_9",
+      "passed": true
+    },
+    {
+      "name": "monomial_identity_10",
+      "passed": true
+    },
+    {
+      "name": "closed_primitive_10",
+      "passed": true
+    },
+    {
+      "name": "closed_remainder_10",
+      "passed": true
+    },
+    {
+      "name": "integer_coefficients_10",
+      "passed": true
+    },
+    {
+      "name": "remainder_degree_10",
+      "passed": true
+    },
+    {
+      "name": "monomial_identity_11",
+      "passed": true
+    },
+    {
+      "name": "closed_primitive_11",
+      "passed": true
+    },
+    {
+      "name": "closed_remainder_11",
+      "passed": true
+    },
+    {
+      "name": "integer_coefficients_11",
+      "passed": true
+    },
+    {
+      "name": "remainder_degree_11",
+      "passed": true
+    },
+    {
+      "name": "monomial_identity_12",
+      "passed": true
+    },
+    {
+      "name": "closed_primitive_12",
+      "passed": true
+    },
+    {
+      "name": "closed_remainder_12",
+      "passed": true
+    },
+    {
+      "name": "integer_coefficients_12",
+      "passed": true
+    },
+    {
+      "name": "remainder_degree_12",
+      "passed": true
+    },
+    {
+      "name": "monomial_identity_13",
+      "passed": true
+    },
+    {
+      "name": "closed_primitive_13",
+      "passed": true
+    },
+    {
+      "name": "closed_remainder_13",
+      "passed": true
+    },
+    {
+      "name": "integer_coefficients_13",
+      "passed": true
+    },
+    {
+      "name": "remainder_degree_13",
+      "passed": true
+    },
+    {
+      "name": "monomial_identity_14",
+      "passed": true
+    },
+    {
+      "name": "closed_primitive_14",
+      "passed": true
+    },
+    {
+      "name": "closed_remainder_14",
+      "passed": true
+    },
+    {
+      "name": "integer_coefficients_14",
+      "passed": true
+    },
+    {
+      "name": "remainder_degree_14",
+      "passed": true
+    },
+    {
+      "name": "monomial_identity_15",
+      "passed": true
+    },
+    {
+      "name": "closed_primitive_15",
+      "passed": true
+    },
+    {
+      "name": "closed_remainder_15",
+      "passed": true
+    },
+    {
+      "name": "integer_coefficients_15",
+      "passed": true
+    },
+    {
+      "name": "remainder_degree_15",
+      "passed": true
+    },
+    {
+      "name": "monomial_identity_16",
+      "passed": true
+    },
+    {
+      "name": "closed_primitive_16",
+      "passed": true
+    },
+    {
+      "name": "closed_remainder_16",
+      "passed": true
+    },
+    {
+      "name": "integer_coefficients_16",
+      "passed": true
+    },
+    {
+      "name": "remainder_degree_16",
+      "passed": true
+    },
+    {
+      "name": "monomial_identity_17",
+      "passed": true
+    },
+    {
+      "name": "closed_primitive_17",
+      "passed": true
+    },
+    {
+      "name": "closed_remainder_17",
+      "passed": true
+    },
+    {
+      "name": "integer_coefficients_17",
+      "passed": true
+    },
+    {
+      "name": "remainder_degree_17",
+      "passed": true
+    },
+    {
+      "name": "monomial_identity_18",
+      "passed": true
+    },
+    {
+      "name": "closed_primitive_18",
+      "passed": true
+    },
+    {
+      "name": "closed_remainder_18",
+      "passed": true
+    },
+    {
+      "name": "integer_coefficients_18",
+      "passed": true
+    },
+    {
+      "name": "remainder_degree_18",
+      "passed": true
+    },
+    {
+      "name": "monomial_identity_19",
+      "passed": true
+    },
+    {
+      "name": "closed_primitive_19",
+      "passed": true
+    },
+    {
+      "name": "closed_remainder_19",
+      "passed": true
+    },
+    {
+      "name": "integer_coefficients_19",
+      "passed": true
+    },
+    {
+      "name": "remainder_degree_19",
+      "passed": true
+    },
+    {
+      "name": "monomial_identity_20",
+      "passed": true
+    },
+    {
+      "name": "closed_primitive_20",
+      "passed": true
+    },
+    {
+      "name": "closed_remainder_20",
+      "passed": true
+    },
+    {
+      "name": "integer_coefficients_20",
+      "passed": true
+    },
+    {
+      "name": "remainder_degree_20",
+      "passed": true
+    },
+    {
+      "name": "monomial_identity_21",
+      "passed": true
+    },
+    {
+      "name": "closed_primitive_21",
+      "passed": true
+    },
+    {
+      "name": "closed_remainder_21",
+      "passed": true
+    },
+    {
+      "name": "integer_coefficients_21",
+      "passed": true
+    },
+    {
+      "name": "remainder_degree_21",
+      "passed": true
+    },
+    {
+      "name": "monomial_identity_22",
+      "passed": true
+    },
+    {
+      "name": "closed_primitive_22",
+      "passed": true
+    },
+    {
+      "name": "closed_remainder_22",
+      "passed": true
+    },
+    {
+      "name": "integer_coefficients_22",
+      "passed": true
+    },
+    {
+      "name": "remainder_degree_22",
+      "passed": true
+    },
+    {
+      "name": "monomial_identity_23",
+      "passed": true
+    },
+    {
+      "name": "closed_primitive_23",
+      "passed": true
+    },
+    {
+      "name": "closed_remainder_23",
+      "passed": true
+    },
+    {
+      "name": "integer_coefficients_23",
+      "passed": true
+    },
+    {
+      "name": "remainder_degree_23",
+      "passed": true
+    },
+    {
+      "name": "monomial_identity_24",
+      "passed": true
+    },
+    {
+      "name": "closed_primitive_24",
+      "passed": true
+    },
+    {
+      "name": "closed_remainder_24",
+      "passed": true
+    },
+    {
+      "name": "integer_coefficients_24",
+      "passed": true
+    },
+    {
+      "name": "remainder_degree_24",
+      "passed": true
+    },
+    {
+      "name": "monomial_identity_25",
+      "passed": true
+    },
+    {
+      "name": "closed_primitive_25",
+      "passed": true
+    },
+    {
+      "name": "closed_remainder_25",
+      "passed": true
+    },
+    {
+      "name": "integer_coefficients_25",
+      "passed": true
+    },
+    {
+      "name": "remainder_degree_25",
+      "passed": true
+    },
+    {
+      "name": "monomial_identity_26",
+      "passed": true
+    },
+    {
+      "name": "closed_primitive_26",
+      "passed": true
+    },
+    {
+      "name": "closed_remainder_26",
+      "passed": true
+    },
+    {
+      "name": "integer_coefficients_26",
+      "passed": true
+    },
+    {
+      "name": "remainder_degree_26",
+      "passed": true
+    },
+    {
+      "name": "monomial_identity_27",
+      "passed": true
+    },
+    {
+      "name": "closed_primitive_27",
+      "passed": true
+    },
+    {
+      "name": "closed_remainder_27",
+      "passed": true
+    },
+    {
+      "name": "integer_coefficients_27",
+      "passed": true
+    },
+    {
+      "name": "remainder_degree_27",
+      "passed": true
+    },
+    {
+      "name": "monomial_identity_28",
+      "passed": true
+    },
+    {
+      "name": "closed_primitive_28",
+      "passed": true
+    },
+    {
+      "name": "closed_remainder_28",
+      "passed": true
+    },
+    {
+      "name": "integer_coefficients_28",
+      "passed": true
+    },
+    {
+      "name": "remainder_degree_28",
+      "passed": true
+    },
+    {
+      "name": "monomial_identity_29",
+      "passed": true
+    },
+    {
+      "name": "closed_primitive_29",
+      "passed": true
+    },
+    {
+      "name": "closed_remainder_29",
+      "passed": true
+    },
+    {
+      "name": "integer_coefficients_29",
+      "passed": true
+    },
+    {
+      "name": "remainder_degree_29",
+      "passed": true
+    },
+    {
+      "name": "monomial_identity_30",
+      "passed": true
+    },
+    {
+      "name": "closed_primitive_30",
+      "passed": true
+    },
+    {
+      "name": "closed_remainder_30",
+      "passed": true
+    },
+    {
+      "name": "integer_coefficients_30",
+      "passed": true
+    },
+    {
+      "name": "remainder_degree_30",
+      "passed": true
+    },
+    {
+      "name": "simple_twisted_identity",
+      "passed": true
+    },
+    {
+      "name": "simple_boundary_formula",
+      "passed": true
+    },
+    {
+      "name": "simple_remainder_formula",
+      "passed": true
+    },
+    {
+      "name": "simple_exceptional_gcd",
+      "passed": true
+    },
+    {
+      "name": "simple_direct_primitive",
+      "passed": true
+    },
+    {
+      "name": "simple_direct_boundary",
+      "passed": true
+    },
+    {
+      "name": "positive_family_operator_identity",
+      "passed": true
+    },
+    {
+      "name": "positive_family_V_boundary",
+      "passed": true
+    },
+    {
+      "name": "positive_family_V_derivative",
+      "passed": true
+    },
+    {
+      "name": "positive_family_direct_primitive",
+      "passed": true
+    },
+    {
+      "name": "positive_family_direct_boundary",
+      "passed": true
+    },
+    {
+      "name": "positive_family_remainder_divisibility",
+      "passed": true
+    },
+    {
+      "name": "positive_family_boundary_divisibility",
+      "passed": true
+    },
+    {
+      "name": "interval_positivity_denominator",
+      "passed": true
+    },
+    {
+      "name": "interval_positivity_constant_numerator",
+      "passed": true
+    },
+    {
+      "name": "interval_positivity_cubic_numerator",
+      "passed": true
+    },
+    {
+      "name": "interval_positivity_sixth_numerator",
+      "passed": true
+    },
+    {
+      "name": "interval_positivity_g_derivative",
+      "passed": true
+    },
+    {
+      "name": "g_negative_at_upper_endpoint",
+      "passed": true
+    },
+    {
+      "name": "explicit_coefficients_c_2",
+      "passed": true
+    },
+    {
+      "name": "nonnegative_coefficients_c_2",
+      "passed": true
+    },
+    {
+      "name": "exact_gcd_c_2",
+      "passed": true
+    },
+    {
+      "name": "explicit_coefficients_c_49/20",
+      "passed": true
+    },
+    {
+      "name": "nonnegative_coefficients_c_49/20",
+      "passed": true
+    },
+    {
+      "name": "exact_gcd_c_49/20",
+      "passed": true
+    },
+    {
+      "name": "exact_friend_tree_bracket",
+      "passed": true
+    },
+    {
+      "name": "nonsquare_rational_parameter",
+      "passed": true
+    }
+  ],
+  "checks_passed": 182,
+  "dependencies": {
+    "python": "3.12.14",
+    "sympy": "1.14.0"
+  },
+  "max_monomial_degree": 30,
+  "monomials": [
+    {
+      "degree": 0,
+      "passed": true
+    },
+    {
+      "degree": 1,
+      "passed": true
+    },
+    {
+      "degree": 2,
+      "passed": true
+    },
+    {
+      "degree": 3,
+      "passed": true
+    },
+    {
+      "degree": 4,
+      "passed": true
+    },
+    {
+      "degree": 5,
+      "passed": true
+    },
+    {
+      "degree": 6,
+      "passed": true
+    },
+    {
+      "degree": 7,
+      "passed": true
+    },
+    {
+      "degree": 8,
+      "passed": true
+    },
+    {
+      "degree": 9,
+      "passed": true
+    },
+    {
+      "degree": 10,
+      "passed": true
+    },
+    {
+      "degree": 11,
+      "passed": true
+    },
+    {
+      "degree": 12,
+      "passed": true
+    },
+    {
+      "degree": 13,
+      "passed": true
+    },
+    {
+      "degree": 14,
+      "passed": true
+    },
+    {
+      "degree": 15,
+      "passed": true
+    },
+    {
+      "degree": 16,
+      "passed": true
+    },
+    {
+      "degree": 17,
+      "passed": true
+    },
+    {
+      "degree": 18,
+      "passed": true
+    },
+    {
+      "degree": 19,
+      "passed": true
+    },
+    {
+      "degree": 20,
+      "passed": true
+    },
+    {
+      "degree": 21,
+      "passed": true
+    },
+    {
+      "degree": 22,
+      "passed": true
+    },
+    {
+      "degree": 23,
+      "passed": true
+    },
+    {
+      "degree": 24,
+      "passed": true
+    },
+    {
+      "degree": 25,
+      "passed": true
+    },
+    {
+      "degree": 26,
+      "passed": true
+    },
+    {
+      "degree": 27,
+      "passed": true
+    },
+    {
+      "degree": 28,
+      "passed": true
+    },
+    {
+      "degree": 29,
+      "passed": true
+    },
+    {
+      "degree": 30,
+      "passed": true
+    }
+  ],
+  "positive_coefficient_examples": [
+    {
+      "c": "2",
+      "exceptional_gcd": "s**2 + 2*s - 1",
+      "p_coefficients": {
+        "0": "82/109",
+        "2": "32/109",
+        "3": "323/109",
+        "6": "2/109"
+      }
+    },
+    {
+      "c": "49/20",
+      "exceptional_gcd": "s**2 + 2*s - 29/20",
+      "p_coefficients": {
+        "0": "1178009/1156040",
+        "2": "26671/1156040",
+        "3": "83977/28901",
+        "6": "490/28901"
+      }
+    }
+  ],
+  "positive_coefficient_interval_certificate": {
+    "g_at_upper_endpoint": "-26671/8000",
+    "interval": [
+      "2",
+      "49/20"
+    ],
+    "shifted_polynomials": [
+      {
+        "at_c_2_plus_t": "2*t**2 + 78*t + 109",
+        "polynomial": "denominator"
+      },
+      {
+        "at_c_2_plus_t": "t**3 + 44*t**2 + 125*t + 82",
+        "polynomial": "constant_numerator"
+      },
+      {
+        "at_c_2_plus_t": "14*t**2 + 209*t + 323",
+        "polynomial": "cubic_numerator"
+      },
+      {
+        "at_c_2_plus_t": "t + 2",
+        "polynomial": "sixth_numerator"
+      },
+      {
+        "at_c_2_plus_t": "3*t**2 + 100*t + 41",
+        "polynomial": "g_derivative"
+      }
+    ]
+  },
+  "schema_version": 1,
+  "scope": [
+    "Polynomial identities, divisibility, gcds and rational comparisons are exact.",
+    "Monomial tests are finite; the accompanying induction proves the general normal form.",
+    "The positivity certificate uses exact polynomial coefficients and an exact endpoint sign.",
+    "No assertion about the original friend-tree exponent is proved by this checker.",
+    "No arithmetic specialization theorem at an algebraic irrational parameter is assumed or checked."
+  ],
+  "simple_example": {
+    "boundary_minus_one": "-c + s**2 + 2*s + 1",
+    "exceptional_gcd": "-c + s**2 + 2*s + 1",
+    "remainder_factorization": "-(s + 2)*(-c + s**2 + 2*s + 1)"
+  },
+  "status": "PASS"
+}

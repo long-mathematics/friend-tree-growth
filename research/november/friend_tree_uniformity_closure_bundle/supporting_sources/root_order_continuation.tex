@@ -1,0 +1,171 @@
+% Root-order continuation. No semigroup monotonicity or exponent equality claimed.
+% Requires standard theorem/proposition/proof environments.
+\section{Two rigorous structural facts about root-order propagation}
+\label{roc:section}
+
+We use the retained friend tree with a permanently inert parent stub at a
+core root and a constant boundary input $q\in[0,1/2]$.  Every real vertex
+has a rate-one clock and chooses one of its full-degree neighbours
+uniformly.  Choosing a real neighbour adds a new leaf there; choosing
+the stub is a null event.  A separate rate-$q$ stream adds leaves at the
+root.  Let $C$ be the number of real cores.
+
+\subsection{The instantaneous core-birth intensity increases pathwise}
+
+For a core $v$, let $D_v$ be its full degree, $L_v$ its number of leaf
+neighbours, and $c_v=D_v-L_v$ its number of core-or-stub neighbours.
+
+\begin{proposition}\label{roc:intensity}
+The instantaneous core-birth intensity is
+\[
+ A(T):=\mathcal L_q C(T)=\sum_{v\text{ a core}}\frac{L_v}{D_v}.
+\]
+It is independent of $q$.  If $T^v$ adds one leaf at a real vertex $v$,
+then
+\[
+ A(T^v)-A(T)=
+ \begin{cases}
+ c_v/[D_v(D_v+1)],&v\text{ a core},\\[2mm]
+ 1/2-1/D_w,&v\text{ a leaf with parent core }w.
+ \end{cases}
+\]
+Both quantities are nonnegative.  Thus $A(T_t)$ is nondecreasing on
+every trajectory, and $t\mapsto\mathbb E_T C(T_t)$ is convex.
+\end{proposition}
+\begin{proof}
+A new core is born precisely when a core chooses one of its leaf
+neighbours.  Adding a leaf at an old core changes only its summand,
+from $L_v/D_v$ to $(L_v+1)/(D_v+1)$.  Adding a leaf at a leaf $v$
+turns $v$ into a degree-two core with one leaf, contributing $1/2$.
+Its parent $w$ loses one leaf neighbour while keeping the same degree,
+so its summand decreases by $1/D_w$.  Since $w$ is a core, $D_w\ge2$.
+Every actual jump is a leaf addition, proving the pathwise assertion.
+The compensator identity
+\[
+ \mathbb E_T C(T_t)=C(T)+\int_0^t\mathbb E_T A(T_u)\,du
+\]
+and finite-time Yule domination prove convexity.
+\end{proof}
+
+This statement compares successive states along one trajectory; it
+does not compare two laws started from different trees.  In particular
+it does not establish $\Delta_{\rm root}P_t^qC\ge0$.
+The $1/2$ in the initial derivative of the earlier root splitting cone
+comes from the newly promoted degree-two core, rather than from the
+boundary input.  That initial cone derivative is therefore independent
+of $q$ as long as the retained root is a core.
+
+Nor can one infer monotonicity by claiming all root-gradient Taylor
+coefficients are positive.  With $q=1/2$ and an initial root carrying
+four leaves, exact generator arithmetic gives
+\[
+ \Delta_{\rm root}\mathcal L_{1/2}^3C
+ =-\frac{55789}{5292000}<0.
+\]
+This is an obstruction to that particular coefficientwise argument,
+not a counterexample to semigroup monotonicity.  It involves no
+population cutoff or approximate matrix exponential.
+
+\subsection{An old-core infection bound that tolerates arbitrary feedback}
+
+Fix the finite initial core skeleton $H$, which is a tree, and call its
+vertices \emph{old cores}.  Write $d_v\ge2$ for the initial full degree
+of an old core $v$ in the smaller tree.  Partition the rest of each
+evolving tree into fringes attached to these old cores: every initial
+leaf and every subsequently born vertex belongs to the unique
+component attached to its nearest old core after the edges of $H$
+are removed.  A fringe is allowed to contain arbitrarily many later
+cores.
+
+Couple two processes starting from $T$ and $T^{\rm root}$ with the same
+constant $q$.  Declare the root infected at time zero.  Declare another
+old core infected at the first time its owned fringe differs between
+the two copies, and keep the declaration thereafter.  Write $\tau_v$
+for its infection time, with $\tau_v=\infty$ if it is never infected.
+
+\begin{proposition}[Uniform domination on the initial skeleton]
+\label{roc:infection}
+There is a coupling under which the ever-infected old-core set is
+connected and is dominated by an irreversible infection process on
+$H$ with the following rule: an infected $v$ transmits along each
+directed old edge $v\to u$ at rate $1/d_v$.
+
+For $s>0$, orient $H$ away from the retained root and let
+$v_0,\ldots,v_k=v$ be the path to an old core $v$.  Then
+\begin{equation}\label{roc:path-bound}
+ \mathbb E e^{-s\tau_v}
+ \le\prod_{j=0}^{k-1}\frac1{1+s d_{v_j}},
+ \qquad e^{-s\infty}:=0.
+\end{equation}
+In particular, if every initial full degree is at most $D\ge2$, then
+for every $s>1-2/D$,
+\begin{equation}\label{roc:discounted-infections}
+ \boxed{
+ \mathbb E\sum_{v\in H}e^{-s\tau_v}
+ \le\frac1{1-(D-1)/(1+sD)}.
+ }
+The bound is independent of the size and shape of $H$, and allows
+arbitrary later degree growth, reinfections, and fringe feedback.
+\end{proposition}
+\begin{proof}
+Let $k_v$ denote the number of old-core neighbours of $v$.  Split its
+rate-one clock into $k_v$ independent streams of rate $1/d_v$, one for
+each directed old edge, and a residual stream of rate $1-k_v/d_v$.
+These rates are nonnegative because $k_v\le d_v$.  At a ring of the
+stream for $v\to u$, copy $i$ chooses $u$ with probability
+$d_v/D_v^i$, where $D_v^i\ge d_v$ is its current full degree.  Couple
+these choices using one uniform mark.  If that copy does not choose
+$u$, it chooses uniformly among its non-old-core neighbours.  The
+residual stream also chooses uniformly among those neighbours.
+An empty residual neighbour set has zero selection probability.
+The inert stub, when present, belongs to this residual set.
+
+This has the correct marginal law: every old-core neighbour is chosen
+at rate $(1/d_v)(d_v/D_v^i)=1/D_v^i$, and the remaining total rate is
+$1-k_v/D_v^i$, distributed uniformly over the $D_v^i-k_v$ other
+neighbours.  Before infection, the two copies' owned fringes and
+degrees coincide, so their residual choices and all fringe clocks
+can be coupled identically.  Common external input is also matched.
+Consequently a previously uninfected old core can first differ only
+at a ring of an incoming old-edge stream from an infected old core.
+There is no other route across the fixed old skeleton.
+
+Now use the same old-edge streams for an irreversible process that
+infects the target at every ring from an infected source, regardless
+of the uniform choice mark.  It contains all actual infected old
+cores.  Since $H$ is a tree, its infection time of $v$ is a sum along
+the unique path of independent exponentials with rates
+$1/d_{v_0},\ldots,1/d_{v_{k-1}}$.  The strong Markov property of the
+independent Poisson streams justifies the statement even though the
+infection times are random.  Taking Laplace transforms proves
+\eqref{roc:path-bound}.
+
+Each nonroot old core has at most $d_v-1$ outward old neighbours,
+because its incoming edge consumes one full-degree port.  The root
+has the same bound because its inert stub consumes one port.  Hence
+the total path weight passed from any vertex to the next generation
+is at most
+\[
+ \frac{d_v-1}{1+s d_v}
+ \le\frac{D-1}{1+sD}=:m_D(s),
+\]
+where the ratio is increasing in $d_v$.  Summing generation weights
+and the geometric series proves~\eqref{roc:discounted-infections}
+when $m_D(s)<1$, equivalently $s>1-2/D$.
+\end{proof}
+
+For example, $D=4$ permits every $s>1/2$, giving the explicit bound
+$(1+4s)/(4s-2)$.  At $s=113/200$ this is $163/13$.
+Thus bounded-degree regions of the initial skeleton are already
+subcritical below the known friend-tree exponent, without any
+unproved one-Yule-family assumption.  Only vertices of full degree
+at least five need an additional latency gain for this propagation
+estimate.
+
+The theorem does \emph{not} bound the total core reward caused by
+those infections.  An old core may already carry a large common
+fringe before its infection.  Charging that entire fringe to a
+newborn reward would require an additional estimate and is not
+justified by the infection count.  For the same reason, this result
+does not by itself prove a uniform leaf-resolvent bound, root
+semigroup monotonicity, or $\lambda=\mu$.

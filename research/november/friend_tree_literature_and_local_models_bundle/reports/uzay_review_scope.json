@@ -1,0 +1,59 @@
+{
+  "checked_snapshot": "88f2f9c8c3ebc1b4e0c980db6afd97d29f3df176",
+  "snapshot_timestamp_utc": "2026-11-23T05:56:49Z",
+  "previous_pinned_snapshot": "ba2ec2e1935e0858e6bae2b40a9ee07c9b5665aa",
+  "commits_ahead": 67,
+  "source_url": "https://github.com/uzay-eth/friend-tree-exponent/tree/88f2f9c8c3ebc1b4e0c980db6afd97d29f3df176",
+  "current_review_scope": [
+    "revised existence argument",
+    "revised almost-sure exponent argument",
+    "weighted versus unweighted planted comparison",
+    "rerun of published boundary counterexample checker"
+  ],
+  "not_claimed": "No fresh rerun of all seven current verification suites; the small checker rerun is not an independently written implementation.",
+  "prior_motif_upper_verification": {
+    "F": "16784520759/10000000000",
+    "G": "1312364901/5000000000",
+    "V": "1080087147/10000000000",
+    "H": "695307433/5000000000",
+    "c0": "2989767809/10000000000",
+    "c1": "20674280349/5000000000",
+    "J": "338409055893/5000000000",
+    "eta": "24776800469/2500000000000000",
+    "nu": "1133/2000",
+    "nu_star": "5855965132053781/10337140174500000",
+    "status": "PASS",
+    "original_exact_inequalities": 17329108,
+    "original_tree_checks": 37,
+    "measured_vertex_rows": 484138,
+    "binary_sha256": "3a4aef888a5b567a8ada05f9546f98c979d361da9f9b33ba6e794eb91fb30abe",
+    "instrumented_source_sha256": "85b57e1eaafdac0d23887df400dc0e898e7bfe8574f9a939f40b5abb1015d83c",
+    "original_source_hashes": {
+      "cert_format.h": "dcc294ee613b5fbd581431acc32bce8e1576358e45acb3b2c7a022f6a04eca6d",
+      "cert_build.c": "647447b2ca0258a104cfe05adfe87396c449e8bdb37ee0624dd62b15778d07e2",
+      "cert_verify_gmp.c": "b073ec9cca6518e131f32858c8aefedea6a4ba76d6daa41a09c686214392a5f2"
+    },
+    "scope": "Finite certificate and algebra; the jump-count proof is in the note.",
+    "nu_star_decimal": "0.566497603128133047839226628647280901782261112744476308349203",
+    "parent_f1": "261553463/156250000",
+    "parent_f2": "16739563623/10000000000",
+    "f_newborn": "999925601/1000000000",
+    "g_inf_newborn": "-130024703/2500000000",
+    "parent_bud_limit": "9479299189/10000000000",
+    "chi_newborn": "4739578599/5000000000",
+    "boundary_remainder": "0"
+  },
+  "boundary_checker": {
+    "sha256": "1545176f862e268b8e9d73cec62a9eb2d4acc4845f8aa8db604eb03f2ec47915",
+    "free_count": "3",
+    "free_slope": "9/5",
+    "free_curvature": "1583/1650",
+    "planted_count": "3",
+    "planted_slope": "9/5",
+    "planted_curvature": "13229/13200",
+    "curvature_difference": "113/2640",
+    "t_squared_coefficient": "113/5280"
+  },
+  "boundary_interpretation": "The unconditional planted<=free ordering fails. The independent exterior no-return lower comparison retaining an inert stub is a different statement and survives the targeted audit.",
+  "Brown_provenance_note": "The official arXiv HTML displays August 24, 2026; a downloaded PDF inspected by another reviewer displays April 23, 2026. The bibliography now identifies the August date as the HTML date."
+}

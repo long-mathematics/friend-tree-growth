@@ -1,0 +1,448 @@
+% Working research fragment.  This proves functional and approximation
+% statements; it does not prove the proposed arithmetic specialization.
+% Requires amsmath, amssymb, amsthm, hyperref and theorem/proposition/remark.
+% Labels are prefixed msa:.
+
+\section{An explicit attempt at Mellin specialization}
+\label{msa:section}
+
+Write
+\[
+ J(a)=\int_0^1x^a e^{x-1}\,dx,\qquad
+ F_a(z)=\int_0^1x^a e^{zx}\,dx\qquad(a>-1).
+\]
+The proposed arithmetic statement is that $J(a)$ is transcendental whenever
+$a>-1$ is real algebraic.  A standalone proof of the rational case is
+given below.  The results also isolate two additional facts:
+the irrational-parameter functions have no functional algebraic
+degeneracy, and a natural explicit Pad\'e construction supplies nonzero
+linear forms with exact remainder bounds.  The latter bounds do not
+prove the arithmetic statement.
+
+\subsection{Functional algebraic independence}
+
+\begin{proposition}\label{msa:functional-independence}
+For every real irrational $a>-1$, the functions $F_a(z)$ and $e^z$ are
+algebraically independent over $\mathbb C(z)$.
+\end{proposition}
+
+\begin{proof}
+Put $b=a+1>0$.  Substitution gives, as $R\to\infty$,
+\[
+ F_a(-R)=R^{-b}\int_0^R t^{b-1}e^{-t}\,dt
+ =\Gamma(b)R^{-b}+O(e^{-R}/R).
+\]
+Suppose that a nonzero polynomial relation exists.  Clearing its
+rational-function denominators and collecting powers of $e^z$ gives
+\[
+ \sum_{k=k_0}^{K}e^{kz}A_k(z,F_a(z))=0,
+ \qquad A_{k_0}\ne0,
+ \qquad A_k\in\mathbb C[z,Y].
+\]
+Divide by $e^{k_0z}$ and evaluate at $z=-R$.  The terms with $k>k_0$
+are exponentially small times a power of $R$.  On writing
+$A_{k_0}(z,Y)=\sum_jp_j(z)Y^j$, every nonzero $p_j$ contributes the
+leading power
+\[
+ \operatorname{lc}(p_j)(-1)^{\deg p_j}\Gamma(b)^j
+ R^{\deg p_j-bj}.
+\]
+These real exponents are distinct for distinct $j$, since $b$ is
+irrational.  The largest one consequently has nonzero coefficient and
+cannot be cancelled by the exponentially small terms.  This is a
+contradiction.
+\end{proof}
+
+The same proof applies to finitely many parameters $a_1,\ldots,a_r>-1$
+if $1,a_1+1,\ldots,a_r+1$ are linearly independent over $\mathbb Q$:
+the functions $e^z,F_{a_1}(z),\ldots,F_{a_r}(z)$ are algebraically
+independent over $\mathbb C(z)$.  This is a theorem about functions,
+not about their values at $z=1$.
+
+\subsection{Exact Pad\'e forms for the normalized value}
+
+For $b>1$, define the entire function
+\[
+ H_b(z)={}_1F_1(1;b;z)=\sum_{k\ge0}\frac{z^k}{(b)_k}.
+\]
+Here $(b)_k=b(b+1)\cdots(b+k-1)$ and $(b)_0=1$.  Expanding
+$e^{x-1}$ in powers of $1-x$ and evaluating the beta integrals gives
+\begin{equation}\label{msa:kummer-normalization}
+ H_b(-1)=(b-1)J(b-2).
+\end{equation}
+In particular $b=a+2$ is the relevant Kummer parameter.
+
+\begin{proposition}[Rational specialization]\label{msa:rational-case}
+For every rational $a>-1$, the number $J(a)$ is transcendental.
+\end{proposition}
+
+\begin{proof}
+Put $b=a+2>1$.  The function $H_b$ is an $E$-function.  Here is the
+denominator verification in this special case.  Write $b=u/v$ with
+positive coprime integers $u,v$, and express its $E$-coefficients as
+\[
+ c_k=\frac{k!}{(b)_k}
+ =\frac{v^kk!}{u(u+v)\cdots(u+(k-1)v)}.
+\]
+For a prime $p\nmid v$, counting a single residue class modulo $p^r$
+shows that the denominator valuation of $c_k$ is at most
+$\lfloor\log(u+vN)/\log p\rfloor$ for every $k\le N$.
+For $p\mid v$ the denominator valuation is zero.  Thus all $c_k$ with
+$k\le N$ are cleared by
+$\operatorname{lcm}(1,\ldots,u+vN)=\exp(O_b(N))$.
+Also $c_k=O_b(k^{1-b})$, and the differential equation below establishes
+holonomicity.  These are the required $E$-function conditions.
+
+The pair $(1,H_b)$ satisfies a first-order homogeneous system whose
+only possible finite pole is $0$, since
+\[
+ zH_b'(z)=(z-b+1)H_b(z)+(b-1).
+\]
+The function $H_b$ is entire and not a polynomial, so it is
+transcendental over $\mathbb C(z)$: an entire algebraic function is
+a polynomial.  The Siegel--Shidlovskii theorem, in the form of
+Theorem~1.1 of Beukers' paper cited below, applies to $(1,H_b)$ at the
+ordinary nonzero algebraic point $z=-1$.  It gives that $H_b(-1)$ is
+transcendental.  Equation~\eqref{msa:kummer-normalization} proves the
+claim because $b-1$ is a nonzero rational number.
+\end{proof}
+
+For $n\ge0$, set
+\begin{align}
+ Q_n(b,z)&=\sum_{j=0}^n(-1)^j\binom nj
+                  (b+n)_{n-j}z^j,\label{msa:Q}\\
+ P_n(b,z)&=[Q_n(b,z)H_b(z)]_{\le n},\label{msa:P}
+\end{align}
+where the last notation means the Taylor polynomial through degree $n$.
+
+\begin{proposition}\label{msa:pade-exact}
+The following identity holds as an identity of analytic functions wherever
+the displayed parameters are regular:
+\begin{equation}\label{msa:exact-remainder}
+ (b)_n\bigl(Q_n(b,z)H_b(z)-P_n(b,z)\bigr)
+ =\frac{(-1)^nn!z^{2n+1}}{(b+n)_{n+1}}
+ {}_1F_1(n+1;b+2n+1;z).
+\end{equation}
+Furthermore
+\[
+ (b)_nP_n(b,z),\ (b)_nQ_n(b,z)\in\mathbb Z[b,z].
+\]
+As a rational function of the formal parameter $b$, the coefficient of
+$z^n$ in $P_n$ is exactly $n!/(b)_n$.  Consequently $(b)_n$ is the
+minimal monic polynomial denominator that clears all coefficients of
+$P_n$ in $\mathbb Q(b)[z]$.
+\end{proposition}
+
+\begin{proof}
+For $k\ge n$, the coefficient of $z^k$ in $Q_nH_b$ is
+\[
+ \sum_{j=0}^n(-1)^j\binom nj
+       \frac{(b+n)_{n-j}}{(b)_{k-j}}
+ =\frac{(-1)^n(k-2n)_n}{(b)_k}.
+\]
+For example, this follows by expressing the sum as the terminating
+Vandermonde sum
+\[
+ \frac{(b+n)_n}{(b)_k}
+ {}_2F_1(-n,1-b-k;1-b-2n;1).
+\]
+The coefficient therefore vanishes for $n<k\le2n$.  At
+$k=2n+1+r$, it is
+\[
+ \frac{(-1)^nn!}{(b)_{2n+1}}
+ \frac{(n+1)_r}{(b+2n+1)_r\,r!}.
+\]
+Summing gives~\eqref{msa:exact-remainder}.  At $k=n$ the same formula
+is $n!/(b)_n$.
+
+Every coefficient of $P_n$ is a sum of terms
+$(-1)^j\binom nj(b+n)_{n-j}/(b)_{k-j}$ with $k-j\le n$.
+Multiplication by $(b)_n$ makes each such term an integer polynomial in
+$b$.  The assertion for $Q_n$ is immediate.  Finally the coefficient
+$n!/(b)_n$ has numerator a nonzero rational constant, so any polynomial
+clearing all coefficients must be divisible by $(b)_n$.
+\end{proof}
+
+\subsection{Nonzero forms and explicit two-sided errors}
+
+Put
+\[
+ \mathcal Q_n(b)=(b)_nQ_n(b,-1),\qquad
+ \mathcal P_n(b)=(b)_nP_n(b,-1).
+\]
+For $b>1$, all terms defining $\mathcal Q_n(b)$ are positive.  Define
+the linear form
+\[
+ L_n(b)=(b-1)\mathcal Q_n(b)J(b-2)-\mathcal P_n(b).
+\]
+Equation~\eqref{msa:exact-remainder} gives
+\begin{equation}\label{msa:linear-form}
+ L_n(b)=\frac{(-1)^{n+1}n!}{(b+n)_{n+1}}
+ {}_1F_1(n+1;b+2n+1;-1).
+\end{equation}
+The Kummer factor is the expectation of $e^{-X_n}$ for
+$X_n\sim\operatorname{Beta}(n+1,b+n)$.  Thus
+\begin{equation}\label{msa:bounds}
+ \frac{e^{-1}n!}{(b+n)_{n+1}}
+ \le |L_n(b)|\le
+ \frac{n!}{(b+n)_{n+1}},
+ \qquad \operatorname{sgn}L_n(b)=(-1)^{n+1}.
+\end{equation}
+These are nonzero forms for every $n$, including at every algebraic
+parameter.  They give alternating upper and lower algebraic
+approximants
+\[
+ \frac{\mathcal P_n(b)}{(b-1)\mathcal Q_n(b)}
+\]
+to $J(b-2)$, with the error bounds obtained by dividing
+\eqref{msa:bounds} by $(b-1)\mathcal Q_n(b)$.
+
+\begin{proposition}\label{msa:asymptotics}
+For fixed real $b>1$, as $n\to\infty$,
+\begin{align}
+ |L_n(b)|&\sim e^{-1/2}\sqrt\pi\,2^{-b}
+                  4^{-n}n^{-1/2},\label{msa:R-asymp}\\
+ \mathcal Q_n(b)&\sim
+                  \frac{e^{1/2}}{\Gamma(b)}\Gamma(2n+b).
+                  \label{msa:Q-asymp}
+\end{align}
+The convergence is uniform for $b$ in any compact subinterval of
+$(1,\infty)$.
+\end{proposition}
+
+\begin{proof}
+The beta variable above has mean tending to $1/2$ and variance tending
+to zero, uniformly on such a compact interval.  Its Kummer factor
+therefore tends to $e^{-1/2}$.  Stirling's formula gives
+\[
+ \frac{n!}{(b+n)_{n+1}}
+ =\frac{\Gamma(n+1)\Gamma(n+b)}{\Gamma(2n+b+1)}
+ \sim\sqrt\pi\,2^{-b}4^{-n}n^{-1/2}.
+\]
+For the denominator, divide its sum by $(b)_{2n}$:
+\[
+ \frac{\mathcal Q_n(b)}{(b)_{2n}}
+ =\sum_{j=0}^n\frac{\binom nj}{(b+2n-j)_j}.
+\]
+For each fixed $j$ the summand tends to $2^{-j}/j!$.  Since $b>1$,
+it is bounded above by $1/j!$.  Dominated convergence, also uniform on
+compact parameter intervals, proves that the sum tends to $e^{1/2}$.
+\end{proof}
+
+\paragraph{What the bounds establish, and what they do not.}
+These forms have geometric smallness after clearing the polynomial
+denominator in $b$, while their coefficients have factorial growth:
+\[
+ \log |L_n(b)|=-n\log4+O(\log n),\qquad
+ \log\mathcal Q_n(b)=2n\log n+O(n).
+\]
+Suppose, for example, that $b$ is a real quadratic algebraic integer
+and that the desired value is algebraic, and let $K$ be a number field
+containing both $b$ and $J(b-2)$.
+The displayed coefficients are algebraic integers, and a fixed integer
+clears the denominator of that hypothetical value.  At every embedding
+the coefficients admit bounds of size $\exp(2n\log n+O_K(n))$.
+The elementary field-norm argument therefore only supplies a possible
+lower bound for a nonzero form on the scale
+\[
+ \exp\{-2([K:\mathbb Q]-1)n\log n-O_K(n)\}.
+\]
+The actual geometric remainder in~\eqref{msa:R-asymp} is much larger
+than this bound already when $[K:\mathbb Q]=2$.  These estimates yield
+no contradiction.  This is not a theorem excluding all Pad\'e proofs:
+large common ideals after algebraic specialization, a different family
+of approximants, or an arithmetic bound using additional structure
+could improve the comparison.  The minimal-denominator assertion above
+is over $\mathbb Q(b)$; it makes no assertion about that possible
+improvement at one algebraic $b$.
+
+\subsection{A quantitative denominator obstruction for every irrational algebraic parameter}
+
+The failure of $E$-arithmetic can be quantified even without using
+the classification of hypergeometric $E$-functions.
+
+\begin{proposition}\label{msa:quadratic-denominators}
+Let $b>1$ be a real algebraic irrational number, put $K=\mathbb Q(b)$
+and $d=[K:\mathbb Q]\ge2$, and let $G$ be the Galois group of the
+normal closure, acting transitively on the $d$ conjugates of $b$.
+Write $\delta$ for the proportion of elements of $G$ that fix none
+of those conjugates.  Let
+\[
+ c_n=\frac{n!}{(b)_n},\qquad
+ (c_n)=\mathfrak n_n\mathfrak d_n^{-1},
+ \qquad (\mathfrak n_n,\mathfrak d_n)=1
+\]
+be its decomposition into coprime integral numerator and denominator
+ideals in $\mathcal O_K$.  Then
+\begin{equation}\label{msa:ideal-growth}
+ \liminf_{n\to\infty}
+ \frac{\log N_{K/\mathbb Q}\mathfrak d_n}{n\log n}
+ \ge d\delta\ge1.
+\end{equation}
+Consequently any nonzero $u_n\in\mathcal O_K$ for which $u_nc_n$ is
+integral satisfies
+\begin{equation}\label{msa:clearing-house}
+ \liminf_{n\to\infty}
+ \frac{\log\max_\sigma|\sigma(u_n)|}{n\log n}
+ \ge\delta\ge\frac1d.
+\end{equation}
+The same lower bound holds for the logarithm of any positive rational
+integer clearing $c_n$.  In a quadratic field $\delta=1/2$.
+\end{proposition}
+
+\begin{proof}
+Choose a positive integer $q$ such that $\beta=qb$ is integral.
+Exclude the finitely many rational primes dividing $q$, the field
+discriminant, or the index $[\mathcal O_K:\mathbb Z[\beta]]$.
+For any remaining prime $p$ whose Frobenius permutation is a
+derangement, the minimal polynomial of $\beta$ has no linear factor
+modulo $p$.  Consequently $\beta+qk$ is a unit at every prime ideal
+$\mathfrak p$ above $p$, for every rational integer $k$.
+Since
+\[
+ c_n=\frac{q^nn!}{\prod_{k=0}^{n-1}(\beta+qk)},
+\]
+we have $v_{\mathfrak p}(c_n)=v_p(n!)$.  The product of the norms of
+the primes above $p$ is $p^d$, because $p$ is unramified.  Thus these
+primes contribute $d\,v_p(n!)\log p$ to
+$\log N\mathfrak n_n$.
+
+The natural-density Chebotarev theorem gives density $\delta$ to
+the derangement primes.  Combined with the ordinary prime number
+theorem and partial summation, it gives
+\[
+ \sum_{\substack{p\le n\\p\text{ a nonexceptional derangement prime}}}
+ v_p(n!)\log p
+ =(\delta+o(1))n\log n.
+\]
+For completeness, the terms $\lfloor n/p\rfloor$ give the main term
+by partial summation from the density $\delta$ and the prime number
+theorem.  The error in replacing them by $n/p$ is $O(n)$, and the
+terms for powers $p^r$ with $r\ge2$ have total $O(n)$.  Removing any
+fixed finite set of primes changes the sum by $O(n)$.
+Consequently
+\[
+ \log N\mathfrak n_n\ge(d\delta+o(1))n\log n.
+\]
+None of the conjugates of $b$ is a nonpositive integer.  The gamma
+ratio asymptotic, applied to each of the finitely many conjugates,
+therefore gives
+\[
+ N_{K/\mathbb Q}(c_n)
+ =\prod_{\sigma:K\hookrightarrow\mathbb C}
+   \frac{\Gamma(n+1)\Gamma(\sigma(b))}{\Gamma(n+\sigma(b))}
+ =C_b n^{d-\operatorname{Tr}_{K/\mathbb Q}b}(1+O_b(n^{-1})),
+ \qquad C_b\ne0.
+\]
+Thus $\log|N(c_n)|=O_b(\log n)$, and comparison of numerator and
+denominator ideal norms proves~\eqref{msa:ideal-growth}.
+If $u_nc_n$ is integral and $u_n$ is integral, the ideal $(u_n)$ is
+divisible by $\mathfrak d_n$.  Hence
+\[
+ \max_\sigma|\sigma(u_n)|^d\ge|N(u_n)|\ge N\mathfrak d_n,
+\]
+which proves the bound by $\delta$ in~\eqref{msa:clearing-house}
+and its rational-integer case.
+
+Finally $\delta\ge1/d$ follows directly from Burnside's lemma.
+For a uniform element of $G$, let $F$ be its number of fixed points.
+Transitivity gives $\mathbb EF=1$, while
+$\mathbb E[F(F-1)]$ is the number of orbits on ordered pairs of
+distinct points, so is at least one.  Since
+\[
+ F(F-1)\le d(F-1)_+,\qquad
+ \mathbb E(F-1)_+=\mathbb P(F=0)=\delta,
+\]
+we get $1\le d\delta$.  This proves both universal lower bounds.
+\end{proof}
+
+This obstruction applies to even a \emph{single} coefficient of the
+$E$-normalized expansion $H_b(z)=\sum c_nz^n/n!$.  In particular its
+denominators fail both an exponential bound and Siegel's weaker
+subfactorial bound.  The assertion is about coefficient arithmetic;
+it supplies no lower bound for the special value $J(b-2)$ itself.
+
+\subsection{Why mixed arithmetic Gevrey functions do not give a shortcut}
+
+Fischler--Rivoal's 2024 mixed-function conjectures concern sums of an
+$E$-function and the appropriate summation of an arithmetic Gevrey
+series of order one.  Their Section~2 observes that such mixed
+functions satisfy $E$-operators.  The natural function $H_b$ with
+irrational $b>1$ is outside this functional class.  Indeed its minimal
+homogeneous differential equation is
+\[
+ zH_b''+(b-z)H_b'-H_b=0.
+\]
+The equation has local exponents $0,1-b$ at zero.  Its order is
+minimal: a homogeneous first-order equation $H_b'=r(z)H_b$ would,
+when combined with its inhomogeneous first-order equation above,
+make $H_b$ rational, contrary to its being entire and nonpolynomial.
+The irrational local exponent is incompatible with the rational
+local exponents at zero of an $E$-operator.  The same restriction
+holds for any right factor because its local solutions are also
+solutions of the full operator.  This rational-exponent property is
+recorded explicitly in Section~1 of Fischler--Rivoal's 2016 paper.
+Accordingly, those conjectures do not directly imply the proposed
+Mellin specialization, even if assumed.  This does not exclude an
+alternative representation of one numerical value; no such
+representation has been established here.
+
+\subsection{Scope of the literature checked}
+
+Murty--Saha's incomplete-gamma theorem assumes rational parameters;
+their concluding questions explicitly ask about allowing nonrational
+algebraic roots in the coefficient denominators.  Their theorem about
+the unnormalized value does not, merely by division by $e$, imply the
+normalized assertion about $J$.
+
+Ivankov's 1991 Kummer paper fixes an imaginary quadratic field $I$;
+its Theorem~1 assumes an irrational parameter in $I$ and a nonzero
+evaluation point in $I$ (as well as a nonintegral rational numerator
+parameter).  These hypotheses do not include the real quadratic
+irrational parameter considered here.  The real-quadratic theorem in
+Ivankov's 2019 paper concerns the ratio of two ${}_0F_1$-type values
+at a particular parameter and argument; its function is different
+from ${}_1F_1(1;b;-1)$ above.  Neither result establishes the required
+specialization.  Functional algebraic independence, including
+Proposition~\ref{msa:functional-independence}, does not remove their
+arithmetic hypotheses.
+
+\paragraph{Primary sources inspected.}
+\begin{itemize}
+\item M.~Ram Murty and E.~Saha, \emph{Transcendental values of the
+incomplete gamma function and related questions}, Arch.~Math.~105
+(2015), 271--283; Theorem~1, Corollary~1, and Section~5.
+\url{https://mrammurty-ai.github.io/Ekata-Ram-IncompleteGamma.pdf}
+\item P.~L.~Ivankov, \emph{Lower bounds for linear forms in the values
+of Kummer functions with an irrational parameter}, Math.~Notes 49
+(1991), 152--157; Theorem~1 in the original Russian paper,
+Mat.~Zametki 49:2 (1991), 55--63.
+\url{https://www.mathnet.ru/links/dd6bde6c68898e456311d07dc0507ffd/mzm2888.pdf}
+\item P.~L.~Ivankov, \emph{On the values of hypergeometric function
+with parameter from quadratic field}, Chebyshevskii Sb.~20:2 (2019),
+178--185; Section~2 and Theorem~1.
+\url{https://www.mathnet.ru/eng/cheb761}
+\item F.~Beukers, \emph{A refined version of the Siegel--Shidlovskii
+theorem}, Ann.~Math.~163 (2006), 369--379; Theorem~1.1.
+\url{https://annals.math.princeton.edu/wp-content/uploads/annals-v163-n1-p08.pdf}
+\item H.~Lenstra, \emph{The Chebotarev Density Theorem}, Theorem~3.1
+and its natural-density convention.  Apply it to the union of
+Frobenius conjugacy classes acting without fixed points on the
+conjugates of $b$.
+\url{https://websites.math.leidenuniv.nl/algebra/Lenstra-Chebotarev.pdf}
+\item S.~Fischler and T.~Rivoal, \emph{Arithmetic theory of
+$E$-operators}, J.~\'Ec.~polytech.~Math.~3 (2016), 31--65;
+Section~1, page~33, for the local solution form with rational
+exponents at zero.
+\url{https://www.imo.universite-paris-saclay.fr/~stephane.fischler/ateo.pdf}
+\item S.~Fischler and T.~Rivoal, \emph{Relations between values of
+arithmetic Gevrey series, and applications to values of the Gamma
+function}, J.~Number Theory~261 (2024), 36--54; Section~2 for the
+mixed-function class and its $E$-operator requirement.
+\url{https://rivoal.perso.math.cnrs.fr/articles/ssmixte.pdf}
+\end{itemize}
+
+\paragraph{Status.}
+No transcendence or irrationality statement for $J(a)$ at a real
+algebraic irrational $a$ is proved here.  In particular, these results
+do not settle the quadratic case or the original friend-tree exponent.

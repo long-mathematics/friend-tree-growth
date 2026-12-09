@@ -1,0 +1,221 @@
+\section{A convergent rational factorial series for the physical trigger}
+\label{fs:section}
+
+This section concerns the original nineteen-mark, degree-two trigger.  It
+does not replace the friend-tree rates by a comparison process.  We use
+the positive residual construction and its supersolution as explicit
+inputs, and give the remaining uniformization argument here.
+
+Write $J=J_{1/2}$ for the initial planted newborn.  A state $S$ is a
+finite marked planted fringe, $n(S)$ is its population with the exterior
+slot omitted, $D_o(S)$ is its root's full degree, and $a(S)$ is its
+permanent root mark.  Thus $0<a(S)\le1/2$ and $D_o(S)\le n(S)$.
+Let
+\[
+ h(S)=\frac12\mathbf1_{\{S\text{ is a virgin newborn}\}},
+ \qquad A=\widehat R.
+\]
+Here $\widehat R$ retains the intrinsic friend-tree evolution, the two
+old-child copy terms, and all direct newborn productions from promoters
+of degree greater than two.  Direct degree-two newborn productions are
+removed. More explicitly, write $D=D_o(S)$, let $L$ be the root's
+number of leaf children, let $Y$ range over its immediate core children,
+and let $Y^+$ denote $Y$ with one additional root leaf. Then
+\begin{align*}
+ (Af)(S)={}&(\mathcal L^0f)(S)-a(S)f(S)\\
+ &+\sum_Y\left[\left(a(Y)-\frac1D\right)f(Y)
+                         +\frac1D f(Y^+)\right]
+ +\frac LD\mathbf1_{\{D>2\}}f(J_{1/\min(D,20)}).
+\end{align*}
+Here $\mathcal L^0$ is the intrinsic generator on the whole planted
+tree. A new leaf attaches to an internal vertex $w$ at rate
+$\sum_{u\sim w,\ u\in S}1/d_u$, with the exterior parent omitted from
+the sum but retained in the root's full degree. A promoted leaf is
+assigned the permanent mark $1/\min(d_u,20)$ from its parent $u$.
+The total intrinsic rate is $n(S)-1/D$. On reachable marked states
+$a(Y)\ge1/D$, because degrees do not decrease.
+In particular its off-diagonal entries are nonnegative, every
+off-diagonal transition increases population by at most one, and its
+diagonal satisfies
+\begin{equation}\label{fs:diagonal}
+ A(S,S)\ge -a(S)-n(S)+\frac1{D_o(S)}.
+\end{equation}
+The inequality allows for any nonnegative self-production term.  At the
+initial newborn the exact diagonal is $A(J,J)=-2$.
+
+The physical scalar trigger and its critical equation are
+\[
+ T(s)=\int_0^\infty e^{-st}(e^{tA}h)(J)\,dt,
+ \qquad T(\mu)=1.
+\]
+The input residual estimate supplies a positive score $\widetilde W$
+and rational constants $\theta<\mu$ and $H<\infty$ such that
+\begin{equation}\label{fs:weight-input}
+ h\le\widetilde W,\qquad
+ A\widetilde W\le\theta\widetilde W,
+ \qquad \widetilde W(J)\le H.
+\end{equation}
+The inequalities are pointwise generator inequalities, with the stopped
+first-moment construction justifying their semigroup use.  One may take
+$\theta=5641/10000$ and $H=50000$ from the published physical-trigger
+comparison.  Indeed its comparison column has maximum one, minimum at
+least $126364920098/10^{12}$, contraction at most $99909/100000$, and
+initial weight at most five.  Its resolvent column is consequently
+bounded by
+\[
+ \frac{5}{(126364920098/10^{12})(1-99909/100000)}<50000.
+\]
+Only the explicit input \eqref{fs:weight-input} is needed below.
+
+For a scalar or operator $X$, write
+$(X)^{\overline n}=X(X+I)\cdots(X+(n-1)I)$, with the empty product
+equal to the identity.  Put $b=5/2$ and define the rational numbers
+\begin{equation}\label{fs:coefficients}
+ v_n=\bigl[(A+bI)^{\overline n}h\bigr](J),\qquad c_n=v_n/n!.
+\end{equation}
+Each coefficient is a finite calculation: after $n$ factors only states
+of population at most $n+2$ can occur.
+
+\begin{theorem}[Positive factorial-series realization]\label{fs:theorem}
+The coefficients in \eqref{fs:coefficients} obey
+\begin{equation}\label{fs:coefficient-bounds}
+ \frac12(1/2)_n\le v_n\le H(\theta+b)_n.
+\end{equation}
+For every $t\ge0$ and every real $s>\theta$,
+\begin{align}
+ (e^{tA}h)(J)
+   &=e^{-bt}\sum_{n=0}^\infty c_n(1-e^{-t})^n,
+       \label{fs:time-series}\\
+ T(s)&=\sum_{n=0}^\infty\frac{v_n}{(s+b)_{n+1}}.
+       \label{fs:laplace-series}
+\end{align}
+Both are convergent series with strictly positive terms.  If
+\[
+ T_N(s)=\sum_{n=0}^{N-1}\frac{v_n}{(s+b)_{n+1}},
+\]
+then the exact two-sided tail bounds are
+\begin{equation}\label{fs:tail}
+ \frac1{2(s+2)}\frac{(1/2)_N}{(s+b)_N}
+ \ \le\ T(s)-T_N(s)\ \le\
+ \frac{H}{s-\theta}\frac{(\theta+b)_N}{(s+b)_N}.
+\end{equation}
+In particular these are fully rational bounds at every rational
+$s>\theta$.
+\end{theorem}
+
+\begin{proof}
+For positivity it is important to use the population accessible at each
+factor, rather than incorrectly claim that $A+bI$ is positive on the
+entire state space.  Start with the row $w_0=\mathrm{ev}_J$ and set
+\[
+ w_{j+1}=w_j\{A+(b+j)I\}.
+\]
+Inductively $w_j$ is a finitely supported nonnegative row supported on
+$n(S)\le j+2$.  On this support \eqref{fs:diagonal} gives
+\[
+ A(S,S)+b+j
+ \ge -\frac12-(j+2)+\frac1{D_o(S)}+\frac52+j
+ =\frac1{D_o(S)}>0.
+\]
+All other entries are nonnegative, proving the induction.  Therefore
+$v_n=w_nh\ge0$.  Retaining only the path that remains at $J$ in every
+factor gives $v_n\ge h(J)\prod_{j<n}(b+j-2)=\frac12(1/2)_n$.
+The supersolution gives
+\[
+ w_{j+1}\widetilde W
+ =w_jA\widetilde W+(b+j)w_j\widetilde W
+ \le(\theta+b+j)w_j\widetilde W.
+\]
+Since $h\le\widetilde W$, induction proves the upper bound in
+\eqref{fs:coefficient-bounds}.
+
+To prove the time identity without assuming boundedness of $A$, first
+kill a residual lineage upon its first intrinsic transition to population
+$M+1$.  Retain every type reachable within population $M$, and denote
+the resulting finite matrix by $A_M$.  Killing keeps the original
+negative diagonal and removes positive outgoing entries; it does not
+alter the preceding accessible-population argument.  The finite-matrix
+binomial identity is
+\[
+ e^{tA_M}
+ =e^{-bt}\sum_{n=0}^\infty
+       \frac{(A_M+bI)^{\overline n}}{n!}(1-e^{-t})^n.
+\]
+For completeness, the matrix series converges in norm for $|z|<1$,
+since its coefficient norms are bounded by a scalar rising factorial
+divided by $n!$.  It solves
+$(1-z)G'(z)=(A_M+bI)G(z)$ and $G(0)=I$, hence equals
+$\exp(-(A_M+bI)\log(1-z))$.  Substituting $z=1-e^{-t}$ proves the
+displayed identity.
+
+After left evaluation at $J$ and right evaluation on $h$, all coefficients
+in this finite-matrix identity are nonnegative.  Increasing $M$ reveals
+additional nonnegative paths, and for each fixed $n$ the coefficient is
+exactly $v_n$ once $M\ge n+2$.  The killed positive first-moment
+semigroups increase to the full residual semigroup, by the given
+nonexplosive construction and monotone exhaustion of its finite
+lineages.  Monotone convergence therefore proves
+\eqref{fs:time-series}.  The coefficient bound also directly shows
+convergence for every finite $t$, since $0\le1-e^{-t}<1$.
+
+Tonelli's theorem now permits termwise Laplace integration.  With
+$u=e^{-t}$,
+\[
+ \int_0^\infty e^{-(s+b)t}(1-e^{-t})^n\,dt
+ =\int_0^1u^{s+b-1}(1-u)^n\,du
+ =\frac{n!}{(s+b)_{n+1}}.
+\]
+This proves \eqref{fs:laplace-series}.  For $d>a>0$, the elementary
+telescoping identity
+\[
+ \frac{(a)_n}{(d)_n}-\frac{(a)_{n+1}}{(d)_{n+1}}
+ =(d-a)\frac{(a)_n}{(d)_{n+1}}
+\]
+and $(a)_n/(d)_n\to0$ give
+\[
+ \sum_{n=N}^\infty\frac{(a)_n}{(d)_{n+1}}
+ =\frac1{d-a}\frac{(a)_N}{(d)_N}.
+\]
+Apply this with $(a,d)=(1/2,s+b)$ and
+$(a,d)=(\theta+b,s+b)$ to obtain \eqref{fs:tail}.
+\end{proof}
+
+\begin{corollary}[Critical rational approximations]\label{fs:critical}
+At the original exponent,
+\[
+ 1=\sum_{n=0}^\infty\frac{v_n}{(\mu+5/2)_{n+1}},
+ \qquad 0<1-T_N(\mu)\longrightarrow0.
+\]
+The lower bound in \eqref{fs:tail} is of order $N^{-\mu-2}$ and its
+upper bound is of order $N^{\theta-\mu}$.  These statements establish a
+convergent rational-function characteristic with a strict positive
+remainder.  They make no assertion that its denominator-cleared values
+are small integer forms.
+\end{corollary}
+
+\section{The physical trigger has no positive spectral-measure realization}
+\label{hs:section}
+
+The following exact finite calculation tests a possible route through
+Stieltjes continued fractions.  Let $d_j=(A^jh)(J)$.  Expanding the
+original marked-tree generator gives
+\[
+ (d_0,d_1,d_2,d_3,d_4)
+ =\left(\frac12,-1,\frac73,-\frac{767}{144},
+               \frac{52673}{4320}\right).
+\]
+These calculations involve only finitely many types of population at
+most six.  They are reproduced by the exact rational script accompanying
+this note.  In particular
+\begin{equation}\label{hs:negative-hankel}
+ \det(d_{i+j})_{0\le i,j\le2}=-\frac{61}{207360}<0.
+\end{equation}
+Consequently the time response $(e^{tA}h)(J)$ cannot be represented by
+a nonnegative measure as $\int_{\mathbb R}e^{\lambda t}\,d\nu(\lambda)$
+with its first four derivatives given by the corresponding moments.
+Such a representation would make every matrix $(d_{i+j})$ positive
+semidefinite, since its quadratic forms would be integrals of squares.
+This obstruction concerns the actual degree-two trigger, rather than
+the free-tree mean or an auxiliary dormant response.  It rules out this
+positive spectral-measure justification for Pad\'e convergence; it does
+not rule out other signed approximation methods.

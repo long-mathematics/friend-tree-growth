@@ -1,0 +1,319 @@
+% Independent audit fragment.  Earlier finalized notes are unchanged.
+% The new closure proof itself is in exit_resolvent_continuation.tex.
+% Requires the usual theorem/lemma/proposition/proof environments.
+\section{Independent checks of the uniformity argument}
+\label{uac:section}
+
+This section records the parts of the new disagreement argument that
+require particular care.  The exact rational checks described below
+certify its scalar reproduction bound.  The coupling and the preceding
+probabilistic inputs remain mathematical proofs reviewed by inspection;
+they have not been verified in a proof assistant.
+
+\subsection{Why the aggregate-channel coupling has the correct law}
+
+For a real core $v$, write $D_v$ for its full degree and $L_v$ for its
+number of real leaf neighbours.  The compressed core-tree generator has
+the following separate transitions:
+\[
+ \text{one leaf gained at }v\quad\text{at rate}\quad
+ a_v=L_v+\sum_{w\sim v:\,w\text{ a real core}}\frac1{D_w},
+ \qquad
+ \text{one core child born at }v\quad\text{at rate}\quad
+ b_v=\frac{L_v}{D_v}.
+\]
+An inert neighbour contributes to $D_v$ but not to the sum in $a_v$.
+A core-child birth replaces one leaf by a core carrying one leaf and
+leaves $D_v$ unchanged.  The source identity of a leaf gain is absent
+from the tree state.  Consequently these transition channels may be
+driven by separate Poisson random measures.  Doing so gives the exact
+original tree law, even though it does not retain the original
+rate-one source-clock representation as part of the coupling.
+
+Couple the two aggregate leaf-gain rates at each common core maximally,
+and likewise couple their promotion rates maximally.  At a common
+uninfected core all local state is equal.  If it has exactly one
+infected neighbour $u$, its sole discrepant transition rate is therefore
+\[
+ \left|\frac1{D_u^+}-\frac1{D_u^-}\right|.
+\]
+Its first discrepancy is exactly one leaf gain.  Distinct targets have
+distinct leaf-gain channels.  This observation is essential: a coupling
+that uses a common source clock can make a new child and transmit an
+infection at the same ring, and a drift bound alone would then not give
+the unit-jump domination used below.
+
+\begin{lemma}[The local auxiliary process really has unit upward jumps]
+\label{uac:unit-jumps}
+Mark a common core $u$ at the moment it first differs by one leaf.
+Let $d\ge2$ be its common full degree immediately before that event,
+or the smaller initial full degree for the initially marked root.
+Freeze its then-existing common core neighbours.  Let $Z$ be the
+absolute degree difference at $u$, let $R$ count union promotions at
+$u$ after it is marked, and let $B$ count its frozen outward neighbours
+that have subsequently been infected.  A simultaneous promotion in
+both copies counts once in $R$.  All families born in these promotions
+are charged and never explored as further infection vertices.
+
+Then $V=Z+R+B$ starts at one.  With the aggregate-channel coupling,
+every upward jump of $V$ has size one, and its conditional total upward
+intensity is at most $V+5/2$.  Thus $V$ is stochastically dominated by
+the pure birth process $Y$ with
+\[
+ Y_0=1,\qquad n\longrightarrow n+1\quad\text{at rate }n+5/2.
+\]
+The assertion is conditional on the entire joint history at the
+infection time and is uniform in the pre-existing finite component.
+\end{lemma}
+\begin{proof}
+The infected common-core set is connected.  Each newly infected core
+has a unique infected predecessor, since the underlying common
+core graph is a tree.  At most $d-1$ other frozen core neighbours can
+be infected from $u$.  At the initial root its inert parent stub
+provides the missing port instead of a predecessor.
+
+Express the leaf-gain rate as
+\[
+ a_u=D_u-c_{\mathrm{stub},u}
+       -\sum_{w\sim u:\,w\text{ a real core}}
+                         \left(1-\frac1{D_w}\right).
+\]
+The fixed stub term cancels.  Uninfected frozen neighbours cancel
+as well.  The predecessor and the $B$ other infected frozen neighbours
+each contribute at most $1/2$ in absolute difference, since their real
+core degrees are at least two.  Each union promotion contributes at
+most one: for a paired child the difference of the two reciprocal
+degrees is at most $1/2$; for a child present in only one copy its
+combined leaf/core-neighbour contribution has modulus
+$1-1/D_w\le1$.  All feedback from these charged families is included.
+Hence
+\[
+ |a_u^+-a_u^-|\le Z+R+\frac{1+B}{2}.
+\]
+This bounds the upward intensity of $Z$; the other leaf-gain mismatches
+can decrease $Z$.
+
+The union promotion rate is $\max(b_u^+,b_u^-)\le1$, which bounds the
+intensity of $R$.  Both degrees of $u$ are at least $d$, so the
+infection intensity of each still-uninfected frozen neighbour is at most
+\[
+ \frac{Z}{d(d+Z)}.
+\]
+The total intensity of $B$ is therefore at most
+$(d-1)Z/[d(d+Z)]\le1$.
+
+An increase of $Z$ occurs in $u$'s leaf-gain channel, an increase of $R$
+in its promotion channel, and an increase of $B$ in a different core's
+leaf-gain channel.  These are distinct channels, so they do not occur
+simultaneously.  The total upward rate is at most
+\[
+ Z+R+\frac{1+B}{2}+1+1
+ \le V+\frac52.
+\]
+The usual thinning comparison for integer-valued processes, allowing
+arbitrary downward jumps of $V$, gives the domination by $Y$.  Localize
+at a finite population bound first; nonexplosion of the two marginal
+tree processes removes the localization.  No monotonicity of the
+core-count semigroup under leaf additions is used.
+\end{proof}
+
+\subsection{The frontier and reward accounting}
+
+An old common fringe need not be small at the time an infection reaches
+its attachment vertex.  The argument does not charge such a fringe to
+a newborn reward.  Instead, every currently existing common core
+neighbour is frozen into the local frontier at the infection time.
+If infected later, that neighbour starts its own auxiliary process.
+Only core children born after the parent's infection are charged as
+newborn families.  Once charged, an entire family is excluded from the
+frontier, but its return arrivals continue to affect its infected
+parent and are included in $R$ above.
+
+Let $\tau_v$ denote the infection time of an explored common core.
+For its degree $d$ at infection, Lemma~\ref{uac:unit-jumps} gives the
+conditional expected discounted offspring bound
+\[
+ \mathbb E\left[
+ \sum_{w:\,w\text{ infected directly from }v}
+       e^{-s(\tau_w-\tau_v)}
+       \,\middle|\,\mathcal F_{\tau_v}\right]
+ \le m_d(s),\qquad
+ m_d(s)=\frac{d-1}{d}\,
+       \mathbb E\int_0^\infty e^{-st}\frac{Y_t}{d+Y_t}\,dt.
+\]
+The inequality follows by compensating the distinct first-infection
+channels, dropping their survival indicators, and using that
+$z\mapsto z/(d+z)$ is increasing.  Independence of the children or of
+the auxiliary processes at different vertices is unnecessary.
+If $m(s):=\sup_{d\ge2}m_d(s)<1$, conditioning generation by generation
+therefore yields
+\[
+ \mathbb E\sum_v e^{-s\tau_v}\le\sum_{j\ge0}m(s)^j
+ =\frac1{1-m(s)}.
+\]
+
+Every common explored core contributes one in each copy and cancels
+in their core-count difference.  Every other potentially noncancelling
+core belongs to a unique charged family.  At a union promotion there
+are at most two such newborn families.  If $W_T(s)$ is the supremum of
+the newborn discounted core reward through time $T$, each has
+conditional future reward at most $W_T(s)$, under its own marginal
+law.  Each infected core has union promotion intensity at most one.
+Consequently the time-integrated absolute discrepancy satisfies
+\[
+ \int_0^T e^{-st}
+ \left|P_t^\infty C(y^+)-P_t^\infty C(y)\right|dt
+ \le \frac{2W_T(s)}{s[1-m(s)]}.
+\]
+This stronger absolute-integral form justifies using the bound inside
+a finite-horizon Duhamel formula.  Taking a supremum over initial
+states after this estimate does not interchange a supremum with an
+integral.
+
+\subsection{Exact scalar certificate and dependency checks}
+
+The program \texttt{verify\_infection\_kernel.py} uses rational
+arithmetic throughout its assertions.  At $s_0=11/20$, the discounted
+occupation weights of $Y$ are
+\[
+ w_1=\frac{20}{81},\qquad
+ \frac{w_{n+1}}{w_n}=\frac{20n+50}{20n+81},\qquad
+ \sum_{n\ge1}w_n=\frac{20}{11}.
+\]
+Thus dropping the positive terms with $n>16$ gives the upper bound
+\[
+ m_d(s_0)\le\frac{d-1}{d}
+ \left(\frac{20}{11}-d\sum_{n=1}^{16}\frac{w_n}{d+n}\right).
+\]
+For $2\le d\le63$ the largest of these exact bounds occurs at $d=6$
+and equals
+\[
+ \frac{1669075573443141901662377825}
+      {1772128093509182310390306279}<\frac{19}{20}.
+\]
+For $d\ge64$, $\mathbb EY_t=(7/2)e^t-5/2$ and $s_0>1/2$ give
+\[
+ m_d(s_0)\le
+ \int_0^\infty e^{-t/2}
+       \min\{1,(7/2)e^t/d\}\,dt
+ \le4\sqrt{\frac7{2d}}
+ \le\sqrt{\frac78}<\frac{15}{16}<\frac{19}{20}.
+\]
+The two final strict inequalities are checked by rational squaring.
+Since $m_d$ decreases with $s$, $m(s)<19/20$ for every $s\ge11/20$.
+The resulting discrepancy constant is $40W_T(s)/s$.
+
+The following proof dependencies were checked separately.
+\begin{itemize}
+\item The finite-window supersolution uses the earlier connected-common-
+vertex coupling, with unmatched-vertex expectation at most $e^{2t}$.
+Its bounded-increment assertion does not depend on the new infection
+argument or on $\lambda=\mu$.
+\item The controlled moment estimate uses the correct Young constant
+$\frac2pK_p[((p-2)K_p)/(p\eta)]^{(p-2)/2}$.  Its population forcing
+has exponent $p/2$, which is strictly below $pa$ for $a>\lambda>1/2$.
+It is uniform over predictable inputs in $[0,1/2]$.
+\item The fixed-parent inverse-occupation threshold $p<2/d$ and the
+resulting interpolation are not replaced by an unproved monotonicity
+statement.  The hybrid growth bound uses that interpolation and the
+stopped likelihood argument only under the temporary hypothesis
+$\lambda>\mu$.
+\item With the new gradient bound, restoring the post-crossing input
+has finite-horizon coefficient $40/[s^2(M+1)]$.  It is below one for
+$s\ge11/20$ and $M\ge132$.  One can first choose $M$ large enough
+also to satisfy $1/(M+1)<\lambda-\mu$ under a hypothetical gap, then
+choose $s<\lambda$ sufficiently close to $\lambda$ that the hybrid
+transform is finite.  No uniform control of the earlier hybrid
+prefactors in $M$ is required.
+\item The finite-profile power estimate $n\delta_n$ already accounts
+for the possible norm $\|\mathcal K_s\|\le1/s>1$: its proof uses
+monotonicity of $\mathbb E\eta(G_j)$ for gamma variables of increasing
+shape.  There is no missing power of $1/s$ in that estimate.
+\item The existing lower scalar tests and rational-time computations
+of $H(T)$ give two terminating strict semidecision procedures after
+the equality of thresholds is proved.  This establishes effective
+computability, without a practical search-length or complexity bound.
+It gives no arithmetic classification of the exponent.
+\end{itemize}
+
+\subsection{A size-biased structural lemma under the hypothetical gap}
+\label{uac:size-biased}
+
+The following consequence was derived independently while auditing
+the old obstruction.  The new closure excludes its hypothesis for
+the friend-tree model; it is retained to clarify what the earlier
+estimates alone would have forced and what size biasing did not prove.
+
+\begin{proposition}[Early escape under terminal core-size bias]
+\label{uac:early-escape}
+Suppose temporarily that $\mu<\lambda$, and choose newborn
+environments $x_t$ with
+$F_{x_t}(t)=\exp(\lambda t+o(t))$.  Define
+\[
+ \frac{d\mathbb Q_t}{d\mathbb P_{x_t}}
+ =\frac{C_t}{F_{x_t}(t)}.
+\]
+For any fixed integer $M\ge2$, let $\tau_M$ be the first time the
+external parent's degree exceeds $M$, taking $\tau_M=0$ if it starts
+above $M$.  For any fixed $\varepsilon\in(0,1)$,
+\[
+ \limsup_{t\to\infty}\frac1t
+ \log\mathbb Q_t\{\tau_M>\varepsilon t\}<0.
+\]
+The same assertion holds for the retained root's crossing time of any
+fixed degree threshold.  With reciprocal degree zero at an inert
+parent, both occupation integrals satisfy
+\[
+ \mathbb E_{\mathbb Q_t}\int_0^t\frac{du}{D_p(u)}=o(t),
+ \qquad
+ \mathbb E_{\mathbb Q_t}\int_0^t\frac{du}{D_u(u)}=o(t).
+\]
+\end{proposition}
+\begin{proof}
+The old-component future bound implies, for every
+$A\in\mathcal F_r$,
+\[
+ \mathbb E_x[C_t\mathbf1_A]
+ \le H(t-r)\mathbb E_x[C_r\mathbf1_A].
+\]
+The bounded-parent survival theorem supplies $K_M<\infty$ and
+$\gamma_M<\lambda$ with $L_M(r)\le K_Me^{\gamma_Mr}$.
+Apply the preceding bound at $r=\varepsilon t$, with
+$A=\{\tau_M>\varepsilon t\}$, to obtain
+\[
+ \mathbb Q_t(A)
+ \le\frac{H((1-\varepsilon)t)L_M(\varepsilon t)}
+           {F_{x_t}(t)}.
+\]
+Its upper exponential rate is at most
+$-\varepsilon(\lambda-\gamma_M)<0$.
+The bounded-retained-root theorem gives the same reasoning for that
+root's degree threshold.
+
+Full degrees are nondecreasing and at least two.  On paths whose
+parent crosses by $\varepsilon t$,
+\[
+ \frac1t\int_0^tD_p(u)^{-1}du
+ \le\frac\varepsilon2+\frac1{M+1}.
+\]
+On the other paths add the upper bound
+$\tfrac12\mathbf1_{\{\tau_M>\varepsilon t\}}$.
+Take $\mathbb Q_t$ expectations, then let $t\to\infty$, then
+$M\to\infty$ and $\varepsilon\downarrow0$.  This proves the parent
+statement; the root statement is identical.
+\end{proof}
+
+By Jensen's inequality, any fixed penalty with $a,b\ge0$ would
+therefore preserve the uniform exponent along these near-maximizers:
+\[
+ \mathbb E_{x_t}\left[
+ C_t\exp\left\{-a\int_0^tD_p(u)^{-1}du
+                 -b\int_0^tD_u(u)^{-1}du\right\}\right]
+ =\exp(\lambda t+o(t)).
+\]
+This concerns a sequence of actual laws whose initial environment and
+terminal size bias depend on $t$.  Multiplying an expectation by an
+occupation penalty does not by itself suppress the corresponding
+transition channel under the original law.  Thus this statement alone
+does not identify the penalized mean with the fixed-parent reference
+mean and was not a proof of $\lambda=\mu$.

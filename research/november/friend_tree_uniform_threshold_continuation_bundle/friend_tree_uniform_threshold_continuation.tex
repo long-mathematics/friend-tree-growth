@@ -1,0 +1,1330 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype,booktabs}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black,citecolor=blue!50!black]{hyperref}
+\hypersetup{pdftitle={Friend-tree resolvents: constructive completeness at the uniform threshold},pdfauthor={Research note prepared for Christopher D. Long}}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\title{Friend-tree resolvents:\\constructive completeness at\\the uniform growth threshold}
+\author{Research note prepared for Christopher D. Long}
+\date{November 22, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+This continuation proves that finite nonnegative resolvent supersolutions
+with uniformly bounded boundary-leaf increments exist exactly at discounts
+above the uniform newborn growth exponent $\lambda$.  An effective
+finite-time construction and the exact eliminated waiting-event kernel
+produce them throughout that range.  The same threshold is the growth
+bound of the inert semigroup in the core-count weighted norm.  An
+undamped positive kernel series computes the actual resolvent with an
+explicit pointwise error; its boundary increment is uniformly sublinear
+in the initial core count.  A correlated local comparison and a small
+constant per-core correction to the existing rational motif potential
+improve the certified upper bound to $0.5664485422$.  A separate
+likelihood reduction replaces arbitrary bounded-degree parent exteriors
+by finitely many autonomous reference models at a polynomial cost in
+time.  The equality $\lambda=\mu$, with $\mu$ the original mean exponent,
+remains unproved.
+\end{abstract}
+\tableofcontents
+\newpage
+
+\section{Results, notation, and the remaining equality}
+
+The original random friend tree of Krapivsky and Redner~\cite{KR} grows
+by attaching a new vertex to a uniformly selected neighbour of a
+uniformly selected existing vertex.  In continuous time every real
+vertex has a rate-one clock.  A core is a vertex of degree at least two,
+and $C$ denotes the core count.  We use the existing mean exponent
+$\mu$, whose existence is established in the pinned repository
+of Can Uzay~\cite{Uzay}.
+
+The main numerical conclusion of this continuation is
+\begin{equation}\label{main:bracket}
+ \boxed{\mu\le\lambda\le
+ \beta:=\frac{2832242711}{5000000000}=0.5664485422.}
+\end{equation}
+The number $\lambda$ is a uniform exponent, defined below.  Its equality
+with $\mu$ is not assumed.  The original upper endpoint was $0.5665$;
+the preceding supersolution note~\cite{Supersolution} improved it to
+$0.566497603128133\ldots$.  The new bound in~\eqref{main:bracket} comes
+from additional exact inequalities against the same rational certificate
+and a known per-core correction.  It is not a simulation estimate.
+
+The general construction is more informative than that numerical
+improvement.  We prove:
+\begin{enumerate}
+\item A finite nonnegative function $U$ satisfying
+$(s-\mathcal L_\infty)U\ge C$ and
+$\sup_y[U(y^+)-U(y)]_+<\infty$ exists if and only if $s>\lambda$.
+For every rational $s>\lambda$, an effective finite-time search
+constructs such a function and an explicit uniform increment bound.
+\item Writing $P_t$ for the inert semigroup,
+\[
+ \lambda=\lim_{t\to\infty}\frac1t
+       \log\sup_y\frac{P_tC(y)}{C(y)}.
+\]
+This is a weighted operator norm growth statement, with no strong
+continuity or spectral mapping assertion.
+\item Given a linearly bounded supersolution, the undamped
+waiting-kernel series converges to the actual resolvent with a known
+product error.  Its finite truncations have certified rational errors.
+\item Arbitrary low-degree parent environments admit a likelihood
+comparison to finitely many explicit reference laws with only a
+polynomial loss in the time horizon.
+\end{enumerate}
+The unresolved identification $\lambda=\mu$ is therefore the remaining
+growth comparison for the earlier two-sided exponent-computation
+programme.  These results do not determine $\mu$ or its arithmetic nature.
+
+\subsection{Inert states and the eliminated kernel}
+
+An inert state $y$ is a finite rooted real tree with one inert parent
+stub at its root.  The stub contributes one to the root's degree, sends
+no arrivals, and produces a null event when selected by the root.
+The root is a core.  Write $y^+$ for the addition of one leaf at that
+root.  An ordinary vertex addition can occur at any real vertex and
+changes $C$ by zero or one.
+
+In the core representation, let $k=C(y)$ and let $\ell_i$ be the leaf
+count at core $i$.  At that core the full degree is
+$D_i=\ell_i+\deg_H(i)+\mathbf1_{\{i=\mathrm{root}\}}$.  The leaf-gain
+rate is $\ell_i+\sum_{j\sim_H i}D_j^{-1}$, and the promotion rate is
+$\ell_i/D_i$.  A promotion replaces one leaf by a new core carrying
+one leaf.
+
+Let $\mathcal L_Y$ be the generator of independent leaf-family Yule
+growth, and let $\mathcal Jf$ sum the expected post-ring value over
+all $k$ core-clock sources, including null selections.  Then
+\[
+ \mathcal L_\infty=\mathcal L_Y+\mathcal J-kI,\qquad
+ R_sg(y)=\int_0^\infty e^{-(s+k)t}\mathbb E_y[g(Y_t)]\,dt,
+\]
+where $Y_t$ in this display is the leaf-only process.  Put
+\[
+ Q_s=R_s\mathcal J,\qquad h_s(y)=\frac{k}{s+k},\qquad
+ \mathcal T_sf=h_s+Q_sf.
+\]
+The positive operator $Q_s$ is the exact discounted transition through
+one core-clock ring after eliminating all preceding leaf events.
+Its row mass is $k/(s+k)$.
+
+The preceding note~\cite{Supersolution} proves that a nonnegative
+generator supersolution $F\le aC$ obeys $F\ge\mathcal T_sF$, and
+\[
+ (s-\mathcal L_\infty)\mathcal T_sF
+ =C+\mathcal J(F-\mathcal T_sF)\ge C.
+\]
+If all ordinary-addition increments of $F$ have modulus at most $B$,
+its lifted function satisfies
+\[
+ |\mathcal T_sF(y^+)-\mathcal T_sF(y)|
+ \le B\left(\max\{1,s^{-1}\}+\frac2{s+1}\right).
+\]
+Those identities are also used below.
+
+\subsection{The uniform exponent and effective finite-time inputs}
+
+For a newborn tag $x$, let $F_x(t)$ be its expected retained descendant
+core count, including the tag.  The environment includes the full
+finite exterior and allows the inert boundaries used in finite-profile
+approximations.  Define
+\[
+ G(t)=\sup_xF_x(t),\qquad H(t)=1+\int_0^tG(r)\,dr.
+\]
+Every old retained component with $c$ initial cores has mean at most
+$cH(t)$: each initial core creates new core children at intensity at
+most one, and every such child starts a newborn environment.
+Conditioning at a time split gives $G(t+u)\le H(t)G(u)$, hence
+\[
+ H(t+u)\le H(t)H(u),\qquad G(t)\le H(t)\le1+tG(t),\qquad H(t)\le e^t.
+\]
+Subadditivity gives
+\begin{equation}\label{main:lambda}
+ \lambda=\lim_{t\to\infty}\frac{\log G(t)}t
+ =\lim_{t\to\infty}\frac{\log H(t)}t
+ =\inf_{T>0}\frac{\log H(T)}T.
+\end{equation}
+The original finite-seed mean is also bounded by a constant times
+$H(t)$, so $\mu\le\lambda$.
+
+Each $H(T)$ for rational $T>0$ is computable with certified error.
+We use the finite-profile locality result from~\cite{Exactness}:
+pruning a newborn exterior at depth $R$ or its first degree at least
+$M$ yields finitely many profiles and, uniformly on $[0,T]$, mean error
+at most
+\[
+ e^T\left(\frac{T^R}{R!}+\frac{e^T-1}{M}\right).
+\]
+For a fixed profile with $n$ initial real vertices, kill the process
+above population $N$.  Yule domination bounds the discarded mean by
+\[
+ \frac{n(n+1)e^{2T}-ne^T}{N}.
+\]
+The remaining finite rational generator is evaluated by uniformization.
+Finally $G$ is nondecreasing and $e^T$-Lipschitz on $[0,T]$, so finite
+rational grid quadrature computes $H(T)$.  These procedures need not
+be efficient; their role is a certified terminating calculation at
+every fixed time and precision.
+
+For the strict-threshold argument, $K_s$ denotes the different
+\emph{tagged-child} operator:
+\[
+ (K_sf)(x)=\mathbb E_x\sum_{\text{future children }v}
+                       e^{-s\tau_v}f(x_v).
+\]
+It advances one core generation, whereas $Q_s$ advances one core-clock
+ring.  Every future generation-$m$ birth measure is bounded by
+$t^{m-1}dt/(m-1)!$ from the rate-one potential genealogy.
+
+% New finite-horizon construction: complete above the uniform mean exponent.
+\section{Constructive continuation down to the uniform growth threshold}
+\label{sc:section}
+
+The previous explicit seed supplies a certificate above $\nu_*$.  A
+separate argument proves that supersolutions with bounded ordinary-birth
+increments can be constructed at every discount above the uniform mean
+exponent $\lambda$ from the preceding note.  The equality $\lambda=\mu$
+is not assumed and is not proved here.
+
+Let $P_t$ denote the inert-boundary semigroup.  An ordinary vertex
+addition means a single leaf birth, which changes the core count by
+either zero or one.
+Write $G(t)$ for the supremum of newborn retained means over finite
+environments and $H(t)=1+\int_0^tG(r)\,dr$.  The already proved facts are
+\[
+ H(t+u)\le H(t)H(u),\qquad
+ \lambda=\lim_{t\to\infty}\frac{\log H(t)}t,
+ \qquad \mathbb E_y^\infty C(t)\le C(y)H(t).
+\]
+Each $H(T)$ for rational $T>0$ is effectively computable by the certified
+finite-profile and finite-population reductions.
+
+\begin{lemma}[Finite-time sensitivity]
+\label{sc:sensitivity}
+Let $\psi$ be any function with ordinary-birth increments bounded in
+absolute value by $J$.  Assuming the expectations below exist, for every
+ordinary vertex addition $y\mapsto y'$ and every $t\ge0$,
+\begin{equation}\label{sc:sensitivity-bound}
+ |P_t\psi(y')-P_t\psi(y)|\le J e^{2t}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Couple the two full vertex processes using common rate-one clocks at
+common vertices and maximal couplings of their neighbour choices.
+Initially all vertices of $y$ are common, and the added vertex is
+unmatched.  Match newly born vertices only when their source event and
+target agree in both copies; otherwise use distinct new labels.
+The common vertices consequently induce a connected tree containing the
+whole initial $y$.  Each component of unmatched vertices attaches to
+this common tree through exactly one edge.
+
+Let $Z(t)$ be the total number of unmatched vertices across both copies.
+An unmatched vertex clock rings at rate one and creates at most one
+new unmatched vertex.  At a common vertex, the probability of a
+neighbour-choice mismatch is
+\[
+ \frac{\max(a,b)}{d_0+\max(a,b)}\le\frac{a+b}{2},
+\]
+where $d_0\ge1$ is the number of shared neighbours (counting the shared
+inert stub at the root) and $a,b$ are the two counts of unmatched
+neighbours.  The inequality follows directly for the integer cases
+$a+b=1$ and $a+b\ge2$, and is trivial when $a+b=0$.
+Summing over common vertices bounds the mismatch rate by half the
+number of common--unmatched edges, and hence by $Z(t)/2$.
+Each such mismatch creates at most two unmatched vertices.  Inert-stub
+selections can only reduce these increments.  Hence
+\[
+ \frac{d}{dt}\mathbb EZ(t)\le2\mathbb EZ(t),
+ \qquad Z(0)=1,
+\]
+so $\mathbb EZ(t)\le e^{2t}$.
+
+At any time the two trees can each be built from their common connected
+tree by ordinary leaf additions, with total number of additions $Z(t)$.
+The common tree still contains the initial rooted core and inert stub,
+so all those intermediate states are legal.  Telescoping the jump bound
+gives $|\psi(X_t')-\psi(X_t)|\le JZ(t)$.  Taking expectations proves
+\eqref{sc:sensitivity-bound}.
+\end{proof}
+
+\begin{theorem}[A finite time-window supersolution]
+\label{sc:window}
+Let $s,T>0$, and suppose a certified rational $q<1$ satisfies
+\begin{equation}\label{sc:time-test}
+ e^{-sT}H(T)\le q.
+\end{equation}
+Define
+\begin{equation}\label{sc:window-U}
+ \boxed{U_{s,T}(y)=\frac1{1-q}
+                \int_0^T e^{-st}\mathbb E_y^\infty C(t)\,dt.}
+\end{equation}
+Then $U_{s,T}$ is nonnegative and, for computable $s,T$, effectively
+computable at every finite state.  It satisfies
+\begin{equation}\label{sc:window-properties}
+ (s-\mathcal L_\infty)U_{s,T}\ge C,
+ \qquad
+ |U_{s,T}(y')-U_{s,T}(y)|
+ \le B_{s,T}:=\frac1{1-q}\int_0^T e^{(2-s)t}\,dt
+\end{equation}
+for every ordinary vertex addition.  The final integral equals
+$(e^{(2-s)T}-1)/(2-s)$ when $s\ne2$, and $T$ when $s=2$.
+Moreover
+\begin{equation}\label{sc:window-linear}
+ 0\le U_{s,T}(y)\le a_{s,T}C(y),\qquad
+ a_{s,T}:=\frac1{1-q}\int_0^T e^{-st}H(t)\,dt.
+\end{equation}
+The elementary bound $H(t)\le e^t$ permits the explicit replacement
+$a_{s,T}\le\int_0^T e^{(1-s)t}dt/(1-q)$ whenever only an upper
+constant is needed.
+\end{theorem}
+\begin{proof}
+The finite-horizon resolvent identity gives
+\[
+ (s-\mathcal L_\infty)
+      \int_0^T e^{-st}P_tC\,dt
+ =C-e^{-sT}P_TC.
+\]
+It is justified pointwise by finite state localization and Yule
+domination.  The conditional old-core mean bound gives
+$P_TC(y)\le C(y)H(T)$.
+The right side of the resolvent identity is consequently at least
+$(1-q)C$, proving the supersolution inequality.
+Lemma~\ref{sc:sensitivity} applied to $\psi=C$, $J=1$ proves the
+increment estimate after integration.  The old-core mean bound also
+gives \eqref{sc:window-linear}.
+
+At a fixed finite initial state, rational finite-state generator
+truncations compute $P_tC$ uniformly over $[0,T]$: the real population
+is dominated by a Yule process, and $C\le N$ gives an explicit
+discarded-population error.  Uniformization supplies rational intervals
+for the matrix-exponential entries.  Time quadrature is effective as
+well, since $0\le\mathcal L_\infty C\le N$ and
+$\mathbb E N(t)\le N(0)e^t$ bound its finite-horizon derivative.
+Thus the integral defining $U_{s,T}$ is computable with certified error.
+\end{proof}
+
+\begin{corollary}[Completeness above $\lambda$]
+\label{sc:complete-lambda}
+For every rational $s>\lambda$, a search over positive integer $T$ and
+certified upper approximations of $H(T)$ eventually verifies
+\eqref{sc:time-test} with $q=1/2$, and hence constructs a supersolution
+with a uniform
+ordinary-birth increment at $s$.
+\end{corollary}
+\begin{proof}
+Since $s>\lambda$, $e^{-sT}H(T)\to0$.  Thus the strict inequality in
+\eqref{sc:time-test} holds for sufficiently large integer $T$ with
+$q=1/2$.  Dovetailing the positive integers $T$ and approximation
+precisions eventually certifies that strict inequality.  The preceding
+theorem then supplies the explicit function and increment bound.
+\end{proof}
+
+\paragraph{Optional weighted window.}
+For any $\chi$ satisfying $mC\le\chi\le AC$ and ordinary-birth jump
+bound $J$, the same proof gives
+\[
+ U^\chi_{s,T}
+ =\frac1{m(1-q)}\int_0^T e^{-st}P_t\chi\,dt,
+ \qquad \frac A m e^{-sT}H(T)\le q<1.
+\]
+This has $(s-\mathcal L_\infty)U^\chi_{s,T}\ge C$ and jump bound
+$J\int_0^T e^{(2-s)t}dt/[m(1-q)]$.  The motif potential remains useful
+for explicit certified thresholds and quantitative choices of weights;
+it is not required for the finite-time-window existence argument.
+
+\begin{corollary}[Lift through the eliminated waiting-event kernel]
+\label{sc:kernel-lift}
+With $U_{s,T}$ as above and $k=C(y)$, define
+\begin{equation}\label{sc:kernel-lift-def}
+ \widetilde U_{s,T}(y)
+ =\mathcal T_sU_{s,T}(y)
+ =\frac{k}{s+k}+Q_sU_{s,T}(y).
+\end{equation}
+Then $0\le\widetilde U_{s,T}\le U_{s,T}$,
+$(s-\mathcal L_\infty)\widetilde U_{s,T}\ge C$, and a single boundary
+leaf has the uniform effect
+\begin{equation}\label{sc:kernel-lift-gradient}
+ |\widetilde U_{s,T}(y^+)-\widetilde U_{s,T}(y)|
+ \le B_{s,T}\left[\max\{1,1/s\}+\frac2{s+1}\right].
+\end{equation}
+The function $\widetilde U_{s,T}$ is effectively computable pointwise.
+Consequently the eliminated-kernel construction is complete above
+$\lambda$.
+\end{corollary}
+\begin{proof}
+The resolvent-superharmonic identity gives
+$U_{s,T}\ge\mathcal T_sU_{s,T}$ and
+\[
+ (s-\mathcal L_\infty)\widetilde U_{s,T}
+ =C+\mathcal J(U_{s,T}-\widetilde U_{s,T})\ge C.
+\]
+The one-step ordinary-birth coupling estimate applied with jump bound
+$B_{s,T}$ gives
+\[
+ |\Delta\widetilde U_{s,T}|
+ \le B_{s,T}\left[\frac{k}{s+k-1}+\frac2{s+k}\right],
+\]
+which implies \eqref{sc:kernel-lift-gradient}.  The denominator
+$s+k-1$ is positive for all $s>0$, $k\ge1$.
+
+For computability, truncate the eliminated Yule burst at a total-leaf
+threshold $M$.  If the initial leaf total is $\ell$, the discarded
+$Q_s$ row mass is at most
+\[
+ \varepsilon_M=
+ \frac{k}{k+s}\prod_{j=\ell}^{M-1}\frac{j}{j+k+s}.
+\]
+The state after a core ring has at most $k+1$ cores, so
+\eqref{sc:window-linear} bounds the discarded value by
+$a_{s,T}(k+1)\varepsilon_M\to0$.  The finitely many retained terminal
+values $U_{s,T}(z)$ are computable by Theorem~\ref{sc:window}.  This
+supplies certified approximation at every finite initial state.
+\end{proof}
+
+\begin{corollary}[Exact feasibility threshold]\label{sc:threshold}
+The set of discounts admitting a finite nonnegative supersolution with
+a uniformly bounded positive boundary-leaf increment is exactly
+$(\lambda,\infty)$.
+\end{corollary}
+\begin{proof}
+Construction above proves feasibility for every $s>\lambda$.
+Conversely, such a supersolution at $s$ gives a uniformly bounded
+potential $W_s=\sum_{n\ge0}K_s^n\mathbf1$ by stopped Dynkin.
+Specifically, if $M$ bounds the positive boundary increment and $x_\infty$
+is the inert newborn state, then
+\[
+ 1\le W_s(x)\le B:=sU_s(x_\infty)+M/2<\infty,
+ \qquad K_sW_s=W_s-1.
+\]
+It follows that
+$v_m(s):=\sup_xK_s^m\mathbf1(x)\le B(1-B^{-1})^m<1$
+for sufficiently large $m$ (with the zero-kernel case treated directly).
+
+Each $v_m$ is continuous.  More explicitly, on $s,s'\ge a>0$,
+\[
+ |v_m(s')-v_m(s)|\le\frac{m}{a^{m+1}}|s'-s|.
+\]
+Indeed the expected generation-$m$ birth measure in every environment
+is dominated by $t^{m-1}dt/(m-1)!$ from the potential genealogy; apply
+the mean-value bound to the two Laplace factors and then take suprema.
+There is consequently some $s'\in(0,s)$ with $v_m(s')<1$.
+Submultiplicativity of the powers gives a uniformly finite sum
+$K:=\sum_n v_n(s')$.  Tonelli yields
+$\sup_x\int_0^\infty e^{-s't}\mathbb E_x C(t)dt\le K/s'$.
+Monotonicity of the core count then implies $G(t)\le K e^{s't}$.
+Hence $\lambda\le s'<s$, proving the strict necessity.
+\end{proof}
+
+\begin{theorem}[The inert weighted operator growth rate]
+\label{sc:inert-norm}
+Let
+\[
+ \mathcal B_C=\{f:\|f\|_C:=\sup_y |f(y)|/C(y)<\infty\},
+ \qquad
+ M_\infty(t)=\sup_y\frac{P_tC(y)}{C(y)}.
+\]
+Then $P_t$ is a bounded positive operator on $\mathcal B_C$ and
+\begin{equation}\label{sc:inert-norm-equality}
+ \|P_t\|_{C\to C}=M_\infty(t),\qquad
+ \boxed{\lambda=
+ \lim_{t\to\infty}\frac{\log M_\infty(t)}t
+ =\inf_{T>0}\frac{\log M_\infty(T)}T.}
+\end{equation}
+These are operator norm growth statements; no strong continuity or
+spectral mapping assertion on $\mathcal B_C$ is needed.
+\end{theorem}
+\begin{proof}
+Positivity and $|f|\le\|f\|_CC$ give
+$|P_tf|\le\|f\|_CP_tC$, with equality in the operator norm for
+$f=C$.  Core-count Yule domination gives
+$1\le M_\infty(t)\le e^t$.  The semigroup identity gives
+$M_\infty(t+u)\le M_\infty(t)M_\infty(u)$, so local boundedness and
+subadditivity yield a limit
+\[
+ \gamma:=\lim_{t\to\infty}\frac{\log M_\infty(t)}t
+        =\inf_{T>0}\frac{\log M_\infty(T)}T.
+\]
+The old-core mean bound $M_\infty(t)\le H(t)$ gives $\gamma\le\lambda$.
+
+Conversely, fix $s>\gamma$.  There are $T>0$ and a rational $q<1$ with
+$e^{-sT}M_\infty(T)\le q$.  The finite time-window proof uses only
+the inequality $P_TC\le qe^{sT}C$, so it applies with
+$M_\infty(T)$ replacing $H(T)$.  It supplies a finite nonnegative
+supersolution with the same uniform ordinary-birth increment bound.
+Corollary~\ref{sc:threshold} implies $s>\lambda$.  Since this holds
+for every $s>\gamma$, it follows that $\lambda\le\gamma$.
+No effective computation of $M_\infty(T)$ is asserted or required for
+this equality; the effective search above continues to use $H(T)$.
+\end{proof}
+
+\paragraph{The exact remaining distinction.}
+This establishes a complete constructive supersolution hierarchy above
+the \emph{uniform} exponent $\lambda$.
+
+The unresolved equality $\lambda=\mu$ therefore cannot be bypassed by
+merely improving the approximation of a fixed-discount kernel.  The
+construction above removes any further existence issue for bounded-
+increment supersolutions once a discount is known to lie above
+$\lambda$; it does not identify $\lambda$ with the pointed exponent.
+
+% Continuation of supersolution_local.tex; the original certificate is unchanged.
+\section{A sharper certified threshold from the same rational tables}
+\label{cont:section}
+
+The same certificate supports a stronger conclusion than the uniform
+reserve divided by the coarse global comparison constant.  Retaining the
+vertex type when comparing reserve with potential gives
+\begin{equation}\label{cont:threshold}
+ \boxed{\displaystyle
+ \nu_\dagger=\frac{841268197075281}{1485071445500000}
+ =0.56648331608856659549851940103173978911440863738565\ldots .}
+\end{equation}
+This is a certified upper bound on the mean-growth exponent and a new
+threshold for the constructed resolvent supersolutions.  It does not
+identify the exact exponent or establish supersolutions at every
+$s>\mu$.
+
+\subsection{A correlated upper weight for each vertex type}
+
+Use the original finite endpoint sets $\mathcal P,\mathcal W$, vertical
+middle set $H_u$, cherry-middle set $C_u$, and endpoint measure $\mu_v$.
+For a bottom endpoint label $w\in\mathcal W$, define the rational table
+\begin{align}
+ R(w)=\max\bigl\{&0,\ \max_{p\in\mathcal P}g[p,w],\notag\\
+ &\max_{u\in H_u,\ p\in\mathcal P}
+       \bigl(g[u,w]+h_V[p,u,w]\bigr)\bigr\}.
+ \label{cont:R}
+\end{align}
+The argument $u$ of $g[u,w]$ is the inner endpoint label of the same
+middle vertex that appears in $h_V[p,u,w]$.  Thus this expression keeps
+the common parent in the incoming edge and vertical motif together.
+For each supported cherry middle state $u$, put
+\[
+ H^+(u)=\max\{0,\max_{w_1,w_2\in\mathcal W}h_C[u,w_1,w_2]\}.
+\]
+For any actual core triple $v=(L,k,h)$, define
+\begin{equation}\label{cont:Q}
+ Q(v)=f(v)+h\sum_{w\in\mathcal W}\mu_v(w)R(w)
+       +\mathbf1_{v\in C_u}\binom{k}{2}H^+(v).
+\end{equation}
+Here the vertex projection and all endpoint interpolation rules are
+exactly those of the original certificate.
+
+Let $W(v)$ be the grouped contribution to $\Phi$ obtained by assigning
+each edge and vertical motif to its bottom core and each cherry to its
+middle core.  Then
+\begin{equation}\label{cont:pointwise}
+ W(v)\le Q(v).
+\end{equation}
+Indeed, if the incoming parent does not support a vertical motif, the
+incoming contribution is bounded by the edge part of~\eqref{cont:R}.
+If it does, the same fixed inner parent enters both terms, giving the
+joint part of~\eqref{cont:R}.  All endpoint interpolation is multilinear
+with nonnegative weights, so interpolation of the corner maxima remains
+an upper bound.  Each of the $\binom{k}{2}$ cherries is similarly bounded
+by $H^+(v)$.
+
+Unlike a bound using absolute table suprema,~\eqref{cont:Q} uses signed
+positive maxima, keeps the common parent, and uses the actual tail
+parameter $t=24/(L+k+h)$.  Exact evaluation gives
+\begin{equation}\label{cont:A}
+ \sup_v Q(v)=\bar A:=\frac{8424600447}{5000000000}
+       =1.6849200894.
+\end{equation}
+The supremum is at the non-root overflow type and $t=0$.
+For reference, the integer numerators of $R(\mathrm{INF})$ and
+$R(T_1(13,1))$, at scale $10^{10}$, are respectively $65007061$ and
+$25340030$.
+Thus $mC\le\Phi\le\bar A C$, and the same bounds hold for $\chi$.
+Already the uniform reserve gives
+\[
+ \mu\le\nu-\eta/\bar A
+ =\frac{2386243299812281}{4212300223500000}
+ =0.56649411798799839272662422562483336\ldots .
+\]
+The type-dependent comparison improves this further.
+
+\subsection{Comparison with the actual vertex reserve}
+
+Let $B_f(v;T)$ be the exact assigned vertex term in the original motif
+decomposition, and let
+\[
+ \delta(v;T)=\nu f(v)-B_f(v;T).
+\]
+The unchanged verified edge, vertical, and cherry inequalities imply
+\begin{equation}\label{cont:assigned-drift}
+ \mathcal L\Phi(T)\le\nu\Phi(T)-\sum_{v\in K(T)}\delta(v;T).
+\end{equation}
+The continuation checker re-evaluates all $484138$ original vertex rows
+with exact rational arithmetic and compares each row's reserve with the
+matching $Q$ value.  It obtains
+\begin{equation}\label{cont:epsilon}
+ \delta(v;T)\ge\eta,
+ \qquad
+ \delta(v;T)\ge\varepsilon Q(v),
+ \qquad
+ \varepsilon=\frac{24776800469}{1485071445500000}>0.
+\end{equation}
+Both the minimum reserve $\eta$ and the minimum ratio $\varepsilon$
+occur at the inner triple $(L,k,h)=(0,1,1)$.  Its upper weight is
+\begin{equation}\label{cont:qstar}
+ Q_*:=Q(0,1,1)=\frac{2970142891}{5000000000}
+ =\frac\eta\varepsilon.
+\end{equation}
+
+Here is why these finite comparisons cover every actual state.
+For an inner triple, the assigned vertex term is exactly the tested
+local row.  In the outer unsaturated box, only the external incoming
+leaf-gain rate varies; both its endpoints are checked, while $Q(v)$ is
+fixed.  On the leaf-count tail, the vertex value is constant and the
+assigned row is bilinear in the promotion fraction $b$ and endpoint
+parameter $t$.  The enclosing rectangle is
+\[
+ b\in\left[\frac{801}{801+k+h},1\right],\qquad
+ t\in\left[0,\frac{24}{801+k+h}\right].
+\]
+The post-promotion edge uses the child-count label $k+1$, while the
+weight $Q(v)$ uses the pre-promotion label $k$ at exactly the same $t$.
+Since $Q(v)$ is affine in $t$, the expression
+$\delta-\varepsilon Q$ is bilinear in $(b,t)$.  Its four corner values
+are precisely those checked.  The exact $L=800$ boundary is checked
+separately, with its actual pre-promotion $Q$ value.
+
+For overflow $k>150$, use
+$b\in[0,1]$, $t\in[0,24/(151+h)]$ and the clamped label $13$.
+Again $\delta-\varepsilon Q$ is bilinear and the four corners are
+checked.  These are the same analytic-tail rectangles as the original
+certificate; the continuation keeps the correct common $t$ when
+forming each reserve-to-weight ratio.  This proves~\eqref{cont:epsilon}
+for all finite trees, not just the finite list of triples.
+
+Summing~\eqref{cont:epsilon}, using~\eqref{cont:pointwise}, yields
+\begin{equation}\label{cont:full-drift}
+ \boxed{\mathcal L\Phi\le(\nu-\varepsilon)\Phi
+       =\nu_\dagger\Phi.}
+\end{equation}
+Consequently, for $n\ge3$,
+\begin{equation}\label{cont:finite-n}
+ \mathbb E C(T_n)\le
+ \frac{14606753031}{2989767809}
+ \prod_{j=3}^{n-1}\left(1+\frac{\nu_\dagger}{j}\right).
+\end{equation}
+No new potential tables, floating-point optimization, or changed motif
+inequalities are needed for this improvement.
+
+\subsection{The extended supersolution range}
+
+Apply the exact auxiliary-parent cancellation from the previous
+construction, leaving the parent row unbounded and retaining the
+vertex reserves on the component.  The limiting grouped weights still
+obey $W_\infty(v)\le Q(v)$, and the limiting assigned reserves obey
+both inequalities in~\eqref{cont:epsilon}.  For
+$\nu_\dagger<s\le\nu$, put $r=(\nu-s)/\varepsilon\in[0,1)$.
+Then, vertex by vertex,
+\[
+ \delta-(\nu-s)W_\infty
+ \ge\delta-(\nu-s)Q
+ \ge(1-r)\delta
+ \ge\eta(1-r).
+\]
+It follows that the denominator
+\begin{equation}\label{cont:denominator}
+ \widehat d_s=
+ \begin{cases}
+  \eta+Q_*(s-\nu),&\nu_\dagger<s\le\nu,\\
+  \eta+m(s-\nu),&s\ge\nu
+ \end{cases}
+\end{equation}
+is positive and gives the explicit supersolution
+\begin{equation}\label{cont:seed}
+ \boxed{\displaystyle
+ \widehat F_s(y)=\frac{\chi(y)}{\widehat d_s},\qquad
+ (s-\mathcal L_\infty)\widehat F_s\ge C.}
+\end{equation}
+Its uniform ordinary-arrival increment bound is $J/\widehat d_s$, and
+its global growth bound is $(\bar A/\widehat d_s)C$, with no additive
+correction.  Therefore the previously proved waiting-kernel lift and
+boundary-leaf estimate apply on the larger range $s>\nu_\dagger$.
+
+For $s\in[\nu_\dagger,\nu]$, the inner row $(0,1,1)$ attains equality
+in the denominator bound, since it simultaneously realizes both minima.
+Thus this affine denominator is sharp for this particular rowwise upper
+weight comparison.  Further improvement must sharpen that comparison,
+use structural relations between neighbouring types, or alter the
+potential; rechecking the same ratio against the same envelope cannot
+improve its bottleneck.
+
+\subsection{Reproducibility}
+
+The source \texttt{continuation\_certificate\_bounds.py} reads the
+unchanged binary with mandatory SHA256 verification, computes
+\eqref{cont:R} and the cherry maxima using signed integer arithmetic,
+and rechecks the $484138$ vertex rows using Python's exact
+\texttt{fractions.Fraction}.  Its JSON report gives all row-category
+counts, minima and maximizing states, the exact ratios and constants,
+and the source and binary hashes.  The earlier full GMP verification of
+all other motif inequalities is inherited; it is not rerun or replaced
+by these additional vertex comparisons.
+
+\section{A constant per-core correction improves the bound further}
+\label{corr:section}
+
+The main numerical improvement of this continuation is the following
+exact rational pair:
+\begin{equation}\label{corr:parameters}
+ \boxed{\displaystyle
+ \beta=\frac{2832242711}{5000000000}=0.5664485422,
+ \qquad
+ \tau=\frac{5294970481}{100000000000000}=0.00005294970481.}
+\end{equation}
+Define the corrected full-tree and inert-component potentials by
+\[
+ \Phi_\tau(T)=\Phi(T)+\tau C(T),\qquad
+ \chi_\tau(y)=\chi(y)+\tau C(y).
+\]
+This leaves the original certificate unchanged and adds a known
+multiple of the core count to its evaluated potential.
+
+\begin{theorem}[Corrected drift certificate]\label{corr:theorem}
+With
+\begin{equation}\label{corr:zeta}
+ \zeta=\frac{199752266575452391}
+               {1200500000000000000000000000}>0,
+\end{equation}
+one has, for every finite full tree and every finite inert component,
+\begin{equation}\label{corr:drifts}
+ \boxed{\begin{aligned}
+  \mathcal L\Phi_\tau&\le\beta\Phi_\tau-\zeta C,\\
+  \mathcal L_\infty\chi_\tau&\le\beta\chi_\tau-\zeta C.
+ \end{aligned}}
+\end{equation}
+Consequently the established mean-growth exponent satisfies
+$\mu\le\beta=0.5664485422$.
+\end{theorem}
+\begin{proof}
+Let $b_v=L_v/D_v$ be the promotion rate at core $v$; only a promotion
+increases $C$, so $\mathcal LC=\sum_v b_v$.
+Using the unchanged assigned-vertex drift decomposition gives
+\begin{align*}
+ \beta\Phi_\tau-\mathcal L\Phi_\tau
+ &\ge\sum_v\left[\delta(v;T)-(\nu-\beta)W(v)
+                      +\tau(\beta-b_v)\right]\\
+ &\ge\sum_v\left[\delta(v;T)-(\nu-\beta)Q(v)
+                      +\tau(\beta-b_v)\right],
+\end{align*}
+since $\beta<\nu$ and $W(v)\le Q(v)$.
+Thus it suffices to check the finite vertex-row inequalities
+\begin{equation}\label{corr:rows}
+ \delta_i-(\nu-\beta)Q_i+\tau(\beta-b_i)\ge\zeta.
+\end{equation}
+All $484138$ rows pass in exact rational arithmetic.  In particular,
+$b_i$ is the same promotion fraction used in the original vertex row:
+it is $L/D$ for exact states, the checked endpoint of
+$[801/(801+k+h),1]$ on the leaf tail, and a checked endpoint of $[0,1]$
+on the overflow tail.
+
+The left side of~\eqref{corr:rows} is affine in the external leaf-gain
+rate and bilinear in the tail parameters $(b,t)$, as before; the added
+term $\tau(\beta-b)$ is affine in $b$.  The same enclosing-rectangle
+argument therefore preserves the uniform reserve $\zeta$ for every
+actual state.  Summing proves the first inequality in~\eqref{corr:drifts}.
+
+For the inert component, retain the auxiliary parent's exact assigned
+vertex term before applying the other rows.  Adding $\tau C$ adds
+$\tau(D-1)/D$ to that assigned parent term and adds the same limiting
+$\tau$ to its actual exterior promotion contribution.  They cancel
+together with the original parent contribution.  Removing the parent's
+own weight $f_1+\tau$ leaves $\chi+\tau C$.  The retained vertex rows
+still have reserve at least $\zeta$, proving the second inequality.
+\end{proof}
+
+The correction was found through a one-dimensional feasible-interval
+calculation.  At fixed rational $\beta$, every row gives the linear
+constraint
+\[
+ \delta_i-(\nu-\beta)Q_i+\tau(\beta-b_i)\ge0.
+\]
+Rows with $b_i<\beta$ impose lower bounds on $\tau$, and rows with
+$b_i>\beta$ impose upper bounds.  Exact intersection of all these
+intervals at~\eqref{corr:parameters} gives
+\[
+ \frac{763278221264673581}{14415721236665000000000}
+ \le\tau\le
+ \frac{32452312724432471239}{612865341021362000000000}.
+\]
+The displayed rational $\tau$ lies inside this interval.  The lower
+constraint is the outer row $(L,k,h)=(143,150,1)$, at its larger incoming
+rate endpoint, with $b=143/294$.  The upper constraint is the analogous
+row $(795,150,1)$, with $b=795/946$.  The minimum residual in
+\eqref{corr:rows} is $\zeta$, attained at the former row.  Floating-point
+arithmetic was used only to propose a rational target; the reproduced
+fixed-parameter check uses exact arithmetic throughout.  No assertion
+that the chosen pair is an exact optimizer is needed.
+
+The pointwise and jump bounds become
+\begin{equation}\label{corr:comparison}
+ (m+\tau)C\le\chi_\tau\le(\bar A+\tau)C,
+ \qquad |\Delta\chi_\tau|\le J+\tau.
+\end{equation}
+The jump statement follows because an ordinary arrival changes $C$ by
+zero or one.  For every $s\ge\beta$, set
+\begin{equation}\label{corr:seed}
+ D_s=\zeta+(m+\tau)(s-\beta),\qquad
+ \boxed{\displaystyle F_s^{\mathrm{corr}}(y)=\frac{\chi_\tau(y)}{D_s}.}
+\end{equation}
+Then $D_s\ge\zeta>0$ and
+\begin{equation}\label{corr:seed-bounds}
+ \boxed{\begin{aligned}
+ (s-\mathcal L_\infty)F_s^{\mathrm{corr}}&\ge C,\\
+ F_s^{\mathrm{corr}}&\le\frac{\bar A+\tau}{D_s}C,\\
+ |\Delta F_s^{\mathrm{corr}}|&\le\frac{J+\tau}{D_s}.
+ \end{aligned}}
+\end{equation}
+This follows directly from~\eqref{corr:drifts} and the lower comparison
+in~\eqref{corr:comparison}.  It includes the endpoint $s=\beta$.
+The same waiting-event kernel therefore constructs
+$U_s=\mathcal T_sF_s^{\mathrm{corr}}$ with
+\[
+ |U_s(y^+)-U_s(y)|
+ \le\frac{J+\tau}{D_s}
+       \left(\max\{1,1/s\}+\frac2{s+1}\right).
+\]
+For optional extension just below $\beta$, replace $m+\tau$ in $D_s$
+by $\bar A+\tau$ and require $D_s>0$.  The primary evaluator uses the
+simpler displayed range $s\ge\beta$.
+
+Finally, the corrected finite-size bound is
+\begin{equation}\label{corr:finite-n}
+ \mathbb E C(T_n)\le
+ \frac{14606753031/10^{10}+\tau}{m+\tau}
+ \prod_{j=3}^{n-1}\left(1+\frac\beta j\right),\qquad n\ge3.
+\end{equation}
+The comparison constant is evaluated at the deterministic three-vertex
+initial tree, which has exactly one core.
+
+The exact row report records original and corrected minima separately
+for inner rows, outer rows, the exact $L=800$ boundary, the leaf tail,
+and overflow.  The corrected evaluator is
+\texttt{CorrectedSupersolution} in
+\texttt{continuation\_supersolution.py}; the accompanying finite checks
+exercise $s=\beta$, $s=\beta+10^{-7}$, and $s=\nu$, including exact
+generator inequalities and waiting-kernel intervals.
+
+% Effective convergence of the undamped eliminated-kernel iterations.
+\section{An effective undamped series for the minimal resolvent}
+\label{smr:section}
+
+The bounded-gradient construction and pointwise computation of the
+minimal resolvent are distinct questions.  The former was supplied by
+the explicit seed and its kernel refinement.  The latter admits an
+undamped positive series with an effective error bound whenever a
+linearly bounded supersolution is available.
+
+\begin{theorem}[Certified convergence of the undamped kernel series]
+\label{smr:theorem}
+Fix $s>0$ and let $F$ be a finite nonnegative supersolution satisfying
+\[
+ (s-\mathcal L_\infty)F\ge C,
+ \qquad 0\le F(y)\le aC(y)
+\]
+for a known finite $a>0$.  Put $c=1/a$, $k=C(y)$, and
+\[
+ h_s(y)=\frac{k}{s+k},\qquad
+ L_n=\sum_{j=0}^{n-1}Q_s^jh_s,\qquad
+ F_n=\mathcal T_s^nF=L_n+Q_s^nF.
+\]
+Then, for every finite state $y$,
+\begin{align}
+ L_n(y)&\uparrow V_s(y):=
+      \mathbb E_y^\infty\int_0^\infty e^{-st}C(t)\,dt,\label{smr:series}\\
+ F_n(y)&\downarrow V_s(y),\label{smr:upper}\\
+ 0\le F_n(y)-L_n(y)
+ &=Q_s^nF(y)\le F(y)
+       \prod_{j=0}^{n-1}\left(1-\frac{c}{s+k+j}\right)\label{smr:product}\\
+ &\le F(y)\left(\frac{s+k}{s+k+n}\right)^c.\label{smr:power}
+\end{align}
+For rational $s,a$, the product in \eqref{smr:product} is rational.
+Thus effective pointwise evaluation of $F$ and of finite kernel
+expressions yields certified evaluation of the minimal resolvent.
+\end{theorem}
+\begin{proof}
+Eliminating the pure Yule waiting events gives
+$F\ge h_s+Q_sF$.  Since $F\le ak$,
+\[
+ h_s(y)=\frac{k}{s+k}\ge\frac{F(y)}{a(s+k)},
+ \qquad
+ Q_sF(y)\le\left(1-\frac{c}{s+k}\right)F(y).
+\]
+The displayed factor is nonnegative on the state space; alternatively,
+one may harmlessly enlarge $a$ to ensure $c\le s$.
+
+Every core ring sends a $k$-core state to a state with either $k$ or
+$k+1$ cores.  Define
+$p_n(k)=\prod_{j=0}^{n-1}(1-c/(s+k+j))$.  This is increasing in $k$.
+If $Q_s^nF\le p_n(C)F$, positivity therefore gives
+\[
+ Q_s^{n+1}F(y)
+ \le p_n(k+1)Q_sF(y)
+ \le p_n(k+1)\left(1-\frac{c}{s+k}\right)F(y)
+ =p_{n+1}(k)F(y).
+\]
+Induction proves \eqref{smr:product}.  Finally
+\[
+ p_n(k)\le
+ \exp\left(-c\sum_{j=0}^{n-1}\frac1{s+k+j}\right)
+ \le\left(\frac{s+k}{s+k+n}\right)^c\longrightarrow0.
+\]
+
+The core-ring process is nonexplosive: its rate is the current core
+count, which increases by at most one at a ring.  Its successive ring
+times tend to infinity almost surely.  Splitting the nonnegative
+discounted reward integral at those times gives
+$V_s=\sum_{j\ge0}Q_s^jh_s$ by monotone convergence, and
+$L_n\le V_s\le F_n$.  The product error tends to zero, proving both
+limits and their certified bounds.
+\end{proof}
+
+\paragraph{Finite calculation and the two independent errors.}
+Choose an integer $P\ge2$.  At a visited state with $j$ cores and
+$\ell$ leaves, retain only bursts whose final total leaf count is
+strictly below $\lceil P(\ell+j+s)\rceil$.  Write
+$Q_s^{[P]}\le Q_s$ for this finite truncation, and let
+$L_n^{[P]}=\sum_{r<n}(Q_s^{[P]})^rh_s$.
+
+Here is the explicit tail bound.  Write $\alpha=s+j$ and
+$M=\lceil P(\ell+\alpha)\rceil$.  For $\ell\ge1$, the discounted
+probability of reaching $M$ leaves before the next core ring is
+\[
+ q_{\ell,M}=\prod_{v=\ell}^{M-1}\frac{v}{v+\alpha}
+ \le\left(\frac{\ell+\alpha}{M+\alpha}\right)^\alpha
+ \le P^{-\alpha}.
+\]
+Indeed $\log(1+\alpha/v)\ge\alpha/(v+\alpha)$ and
+\[
+ \sum_{v=\ell}^{M-1}\frac1{v+\alpha}
+ \ge\int_\ell^M\frac{dx}{x+\alpha}
+ =\log\frac{M+\alpha}{\ell+\alpha}.
+\]
+When $\ell=0$, there is no Yule growth before the next core ring, so
+the discarded tail is zero.  The discarded $Q_s$ row mass is
+$(j/(s+j))q_{\ell,M}$, and is consequently at most
+$P^{-(j+s)}\le P^{-(k+s)}$.
+At the first discarded ring there are at most $k+n$ cores, and the
+discarded continuation is bounded by $F\le a(k+n)$.  There are at most
+$n$ possible depths of that first discarded ring, and all preceding
+retained path masses are at most one.  Therefore
+\[
+ 0\le L_n(y)-L_n^{[P]}(y)
+ \le n a(k+n)P^{-(k+s)}.
+\]
+Consequently a completely finite lower approximation has the upper
+error
+\begin{equation}\label{smr:finite-error}
+ 0\le V_s(y)-L_n^{[P]}(y)
+ \le F(y)p_n(k)+n a(k+n)P^{-(k+s)}.
+\end{equation}
+Replacing the final factor $P^{-(k+s)}$ by $P^{-k}$ gives a rational
+upper bound for rational input data.  All retained burst weights and
+$h_s$ values are rational when $s$ is rational, so $L_n^{[P]}(y)$ is
+then a finite exact rational calculation.  A computable value $F(y)$
+in the error term can be replaced by any certified upper enclosure.
+One first makes the explicit
+product error small, then chooses $P$ to control the finite-burst
+error.  No assertion of practical efficiency is intended: when $a$ is
+large, the exponent $c=1/a$ makes the certified outer convergence slow.
+
+\paragraph{Application to the explicit seed and to the window.}
+For the corrected seed $F=(\chi+\tau C)/D_s$, with
+$\chi\le\bar A C$, one may take $a=(\bar A+\tau)/D_s$, so
+$c=D_s/(\bar A+\tau)$.  For the finite time-window supersolution,
+one may take any certified upper bound on $a_{s,T}$.  Thus the same
+exact series computes $V_s$ for every $s>\lambda$ after the complete
+window search succeeds.
+
+\paragraph{What the limit does not supply.}
+Although every fixed $F_n$ is a generator supersolution, the estimates
+above do not give a uniform boundary-leaf increment for the limit
+$V_s$: bounds on the increments of the individual iterates may grow
+with $n$.  Uniform convergence in the $C$-weighted norm is not asserted
+either, since $p_n(k)\to1$ as $k\to\infty$ for fixed $n$.
+The bounded-gradient seed, one-step refinement, or finite window should
+therefore still be used for the boundary certificate.
+
+\begin{proposition}[Sublinear sensitivity of the true resolvent]
+\label{smr:sublinear}
+Suppose that, uniformly over finite inert component states,
+\begin{equation}\label{smr:growth-hypothesis}
+ P_tC(y)\le K C(y)e^{\alpha t}\qquad(t\ge0),
+\end{equation}
+where $K<\infty$ and $\alpha<s<2$.  Put
+$\theta=(2-s)/(2-\alpha)\in(0,1)$.  For a single boundary-leaf
+addition $y\mapsto y^+$, with $C(y^+)=C(y)=k$, the canonical resolvent
+satisfies
+\begin{equation}\label{smr:sublinear-bound}
+ |V_s(y^+)-V_s(y)|
+ \le D_{s,\alpha,K} k^\theta,\qquad
+ D_{s,\alpha,K}:=\frac1{2-s}+\frac{2K}{s-\alpha}.
+\end{equation}
+At $s=2>\alpha$, the analogous estimate is
+\begin{equation}\label{smr:log-bound}
+ |V_2(y^+)-V_2(y)|
+ \le\frac{\log k+2K}{2-\alpha}.
+\end{equation}
+For $s>2$, the uniform bound $|V_s(y^+)-V_s(y)|\le1/(s-2)$ holds.
+\end{proposition}
+\begin{proof}
+Split the defining discounted integral at a deterministic $T\ge0$.
+Finite-time sensitivity gives $|P_tC(y^+)-P_tC(y)|\le e^{2t}$.
+For the remaining time, apply \eqref{smr:growth-hypothesis} separately
+to the two initial states.  Consequently
+\[
+ |\Delta V_s(y)|
+ \le \int_0^T e^{(2-s)t}\,dt
+      +\frac{2Kk}{s-\alpha}e^{-(s-\alpha)T}.
+\]
+For $s<2$, choose $T=(\log k)/(2-\alpha)$.  The two terms are bounded
+respectively by $k^\theta/(2-s)$ and
+$2Kk^\theta/(s-\alpha)$, proving \eqref{smr:sublinear-bound}.
+The same choice gives \eqref{smr:log-bound} at $s=2$.
+For $s>2$, integrate the finite-time sensitivity estimate directly over
+$[0,\infty)$.
+\end{proof}
+
+For every $s>\lambda$ with $s<2$, choose
+$\alpha\in(\lambda,s)$.  The computable $H(T)$ block bounds supply
+effective constants satisfying \eqref{smr:growth-hypothesis}: if
+$H(T)\le e^{\alpha T}$, then submultiplicativity and $H(r)\le e^r$
+permit $K=e^{\max\{1-\alpha,0\}T}$.
+The explicit motif Lyapunov certificate also supplies such a pair
+$(\alpha,K)$ directly from its growth coefficient and comparison
+constants.
+
+Since $V_s(y)\ge k/s$, \eqref{smr:sublinear-bound} implies the uniform
+sublinearity condition from the discount-margin criterion.  Explicitly,
+for every $\varepsilon>0$,
+\[
+ [\Delta V_s(y)]_+
+ \le\varepsilon V_s(y)
+ +(1-\theta)D_{s,\alpha,K}
+       \left(\frac{\theta D_{s,\alpha,K}s}{\varepsilon}\right)
+                ^{\theta/(1-\theta)}.
+\]
+This is a property of the \emph{minimal} resolvent, proved only above
+$\lambda$.  It does not assert a uniformly bounded gradient for
+$s\le2$, nor does it identify $\lambda$ with $\mu$.
+
+% A new proved reduction, not a proof that the frozen-input exponent is mu.
+\section{Polynomial likelihood reduction of a bounded-degree parent}
+\label{plc:section}
+
+Let $Y_t$ be the retained descendant component of a newborn tag, viewed
+with its parent edge replaced by an inert stub.  Let $D_t$ be the full
+degree of its real external parent.  Fix $M\ge2$ and an initial degree
+$d\in\{2,\ldots,M\}$, and stop both coordinates at
+\[
+ \tau_M=\inf\{t:D_t=M+1\}.
+\]
+Before this stopping time, the parent's degree-increase intensity is
+\[
+ \lambda_p(t)=\sum_{v\sim p}\frac1{D_v(t)}\le D_t\le M.
+\]
+The sum includes real leaf neighbours, which contribute one, and
+inert neighbours, which contribute zero.  Since the tag is a real
+neighbour, $\lambda_p(t)>0$ at every finite state.
+There are at most $K=M+1-d$ parent degree increases before stopping.
+
+\begin{theorem}[A finite family of reference laws with polynomial loss]
+\label{plc:theorem}
+There is a reference law $\mathbb Q_d$ for $(Y,D)$, depending only on
+$d$ and $M$, with time-dependent generator before stopping
+\begin{align}
+ \mathcal G_t^{\rm ref}f(y,d)
+ &=\mathcal L_\infty f(\cdot,d)(y)
+   +\frac1d\{f(y^+,d)-f(y,d)\}\notag\\
+ &\quad+\frac1{(1+t)^2}\{f(y,d+1)-f(y,d)\},
+ \label{plc:reference-generator}
+\end{align}
+such that every actual finite exterior with parent degree $d$ satisfies
+the following bound.  For every $T\ge0$ and every nonnegative measurable
+functional $Z$ of the stopped retained-and-degree path through time $T$,
+\begin{equation}\label{plc:domination}
+ \mathbb E_{
+m actual} Z
+ \le e\,[M(1+T)^2]^K\,\mathbb E_{\mathbb Q_d} Z.
+\end{equation}
+Thus arbitrary exterior histories with a bounded-degree parent can be
+replaced by one of finitely many explicit reference models at a
+polynomial, rather than exponential, cost in the time horizon.
+\end{theorem}
+\begin{proof}
+Use the full finite-tree birth process until $\tau_M$.  A parent degree
+increase is exactly one leaf addition at the parent, with total rate
+$\lambda_p(t)$.  Change this single transition channel to the rate
+$h(t)=(1+t)^{-2}$ and leave every other transition rate unchanged.
+Both the original and the modified processes are nonexplosive: the
+modified total real birth rate is at most the original population plus
+one.  The usual finite-horizon counting-process change of measure gives
+the actual law relative to the modified law with density
+\[
+ Z_T^{\rm RN}
+ =\exp\!\left\{\int_0^{T\wedge\tau_M}
+                     (h(t)-\lambda_p(t))\,dt\right\}
+   \prod_{j:\,\sigma_j\le T\wedge\tau_M}
+        \frac{\lambda_p(\sigma_j-)}{h(\sigma_j)}.
+\]
+Here $\sigma_j$ are the parent degree-increase times, including the
+stopping increase when it occurs before $T$.  Localization in total
+population first reduces the calculation to bounded finite-state
+intensities.  Alternatively, the density follows directly by taking
+the ratio of the finite jump-history densities and then passing to the
+nonexplosive limit.
+
+There are at most $K$ factors in the product,
+$\lambda_p\le M$, and $\int_0^\infty h(t)dt=1$.  Hence pathwise
+\[
+ Z_T^{\rm RN}\le e\,[M(1+T)^2]^K.
+\]
+
+It remains to identify the marginal law of the retained coordinates
+under the modified full process.  A parent degree increase changes only
+$D$, and now has deterministic hazard $h(t)$.  A parent selection of the
+tag creates one retained root leaf at rate $1/D$.  All other retained
+transitions have exactly the inert generator $\mathcal L_\infty$.
+Every remaining exterior transition changes neither $Y$ nor $D$.
+Thus the pair $(Y,D)$ has precisely the autonomous generator
+\eqref{plc:reference-generator}; in particular its law no longer depends
+on the rest of the initial exterior.  This proves
+\eqref{plc:domination}.
+\end{proof}
+
+The reference degree chain is driven by an independent inhomogeneous
+Poisson clock with integrated hazard one, stopped after $K$ jumps.
+The input $1/D_t$ is nonincreasing, changes at most $K$ times, and is
+eventually constant on every path that does not reach the stopping
+state.  For example, taking
+$Z=C(Y_T)\mathbf1_{\{T<\tau_M\}}$ gives a uniform bound for the part
+of the tagged mean that remains behind a low-degree parent.
+
+More generally one may use
+$h(t)=\eta(1+t)^{-\beta}$ with $\eta>0$ and $\beta>1$.
+The likelihood factor is then at most
+\[
+ \exp\!\left(\frac{\eta}{\beta-1}\right)
+ \max\left\{1,\frac M\eta(1+T)^\beta\right\}^K.
+\]
+Thus the total reference jump intensity can be made arbitrarily small
+without introducing an exponential loss in~$T$.
+
+\paragraph{Limitation.}
+The theorem does not establish that these eventually frozen-input
+reference models have exponent $\mu$.  Their retained component can
+already be large when the input changes, so pointwise finiteness of
+each finite-seed inert resolvent does not control the necessary
+compositions uniformly.  The theorem also stops at the high-degree
+crossing; it does not justify restarting the high-parent newborn
+estimate from the old retained component at that crossing.  Those
+issues remain separate from the polynomial likelihood reduction.
+
+\subsection{An exponential occupation bound after the root is large}
+
+\begin{proposition}[Uniform inverse-degree exponential moment]
+\label{plc:occupation}
+Suppose a retained root starts with full degree $D_0\ge H\ge2$ and
+receives incoming leaves at predictable intensity at least
+$\rho\in(0,1]$.  The other incoming events may be arbitrary events of
+the usual core process.  Put
+\[
+ c_\rho=1+\frac3\rho,\qquad
+ \kappa_\rho=\frac\rho3,\qquad
+ A_{H,\rho}=\frac{\log(c_\rho H)+1}{\kappa_\rho H}.
+\]
+Then
+\begin{equation}\label{plc:occupation-mean}
+ \mathbb E\int_0^\infty\frac{dt}{D_t}\le A_{H,\rho}.
+\end{equation}
+For every $p>0$ with $pA_{H,\rho}<1$,
+\begin{equation}\label{plc:occupation-exponential}
+ \boxed{
+ \mathbb E\exp\!\left(p\int_0^\infty\frac{dt}{D_t}\right)
+ \le\frac1{1-pA_{H,\rho}}.
+ }
+\end{equation}
+The estimates are uniform over all finite internal environments, initial
+leaf counts and other permitted inputs.  They also hold with the
+integrals stopped at any stopping time up to which the lower immigration
+bound remains valid.
+\end{proposition}
+\begin{proof}
+The root degree is nondecreasing, so $D_t\ge H$.  Lower-couple its
+leaf count with the birth--death chain $X$ started at zero, with births
+at rate $x+\rho$ and deaths at rate one whenever $x>0$.  A rate-$\rho$
+stream is extracted from the incoming leaves, the leaf births are
+coupled by their Poisson random measures, and the comparison loses
+one leaf at every root clock ring.  Actual root leaf losses occur at
+most once at such a ring.  This is the same comparison used in the
+parent-stabilization lemma of~\cite{Exactness}.  Its reciprocal estimate gives
+\[
+ \mathbb E\frac1{D_t}
+ \le\mathbb E\min\left\{\frac1H,\frac1{X_t+1}\right\}
+ \le\min\left\{\frac1H,c_\rho e^{-\kappa_\rho t}\right\}.
+\]
+Integrating the last bound, with the two terms equal at
+$t=\log(c_\rho H)/\kappa_\rho$, proves
+\eqref{plc:occupation-mean}.
+
+The same bound applies conditionally after every stopping time: the
+root degree is still at least $H$, the comparison chain may be restarted
+at zero below its actual leaf count, and the remaining input still has
+intensity at least $\rho$.  For
+$I=\int_0^\infty D_t^{-1}dt$, iterated conditioning in the ordered
+time integrals therefore gives the Khasminskii bounds
+\[
+ \mathbb E I^n\le n!A_{H,\rho}^n\qquad(n\ge0).
+\]
+Summing the nonnegative exponential series proves
+\eqref{plc:occupation-exponential}.  With a stopping time, insert the
+indicator that the input lower bound is still in force; the same
+conditional argument only decreases the integrals.
+\end{proof}
+
+In particular, $A_{H,\rho}\to0$ as $H\to\infty$ for fixed $\rho$.
+Thus any prescribed exponential moment is uniformly finite once the
+root degree is sufficiently large.
+
+For a frozen parent with $d$ real core neighbours, suppose every
+neighbour already has degree at least $H$.  Each receives immigration
+at rate $1/d$.  Applying the same conditional occupation argument to
+the sum of the $d$ reciprocal degrees gives
+\[
+ \mathbb E\exp\!\left(
+ p\int_0^\infty\sum_{i=1}^d\frac{dt}{D_i(t)}\right)
+ \le \frac1{1-pdA_{H,1/d}}
+ \qquad\text{when }pdA_{H,1/d}<1.
+\]
+No independence between the neighbours is needed for this last bound.
+This controls inverse likelihood factors associated with suppressing
+parent degree gains after all neighbouring roots are large.  It does
+not control the earlier low-degree portion without an additional
+argument.
+
+\section{Verification, reproducibility, and the next target}
+
+\subsection{What the computations establish}
+
+The initial motif tables and their analytic tail rules are those of
+the repository at revision
+\begin{center}\small
+\texttt{ba2ec2e1935e0858e6bae2b40a9ee07c9b5665aa}.
+\end{center}
+The earlier exact GMP run verified $17329108$ original inequalities
+and $37$ finite-tree drift checks.  This continuation retains the
+unchanged edge, vertical, and cherry inequalities, and re-evaluates
+all $484138$ vertex rows with their matching grouped upper weights
+and promotion fractions.  The decisive corrected comparisons use
+exact rational arithmetic.
+
+The fixed-parameter check at the displayed rational $\beta,\tau$
+passes all $484138$ rows.  A repeat execution of the same checker
+agrees on $\beta,\tau,\zeta$; it is not a second independent
+implementation.  The new evaluator passed $60$ exact generator
+inequalities on $20$ component states at three discounts, including
+$s=\beta$, plus $103$ ordinary leaf increments, $94$ promotion
+increments, and $14$ nested kernel intervals.
+
+The actual-resolvent calculator additionally passed $54$ small-depth
+closed-form recurrence checks, $18$ exact original-kernel mass
+identities, $18$ omitted-mass checks, $54$ interval-consistency checks,
+and $9$ monotonicity checks under increasing the burst cutoff.
+Those finite checks validate the implementation.  The all-state
+certificate extension, connected-backbone coupling, resolvent
+identities, and likelihood comparison are the mathematical proofs
+in the preceding sections.
+
+The addendum bundle contains the current scripts and reports,
+this compilable TeX source and PDF, the preceding two proof notes,
+and the minimal pinned upstream sources and licenses.  It avoids
+duplicating the large certificate binary.  The README explains how
+to use the checked binary from the preceding bundle or regenerate
+and fully verify it from the included upstream sources.
+Every evaluator checks the pinned binary SHA256 before using it.
+
+The new scripts are:
+\begin{itemize}
+\item \texttt{continuation\_certificate\_bounds.py}: the correlated
+grouped bound, vertex comparisons, and exact per-core correction.
+\item \texttt{continuation\_supersolution.py}: the corrected seed
+and one-ring kernel interval.
+\item \texttt{continuation\_verify\_evaluator.py}: finite exact
+generator and increment checks.
+\item \texttt{continuation\_resolvent\_series.py}: the finite
+undamped lower series and its certified error.
+\end{itemize}
+Small-depth actual-resolvent intervals can be very wide because
+the uniform majorant is conservative.  They are rigorous enclosures,
+not claimed high-precision numerical estimates.
+
+\subsection{The exact outstanding growth comparison}
+
+The construction of boundary-controlled supersolutions is now complete
+above $\lambda$, and the true resolvent has an effective undamped
+series there.  The outstanding comparison is
+\[
+ \boxed{\lambda=\mu.}
+\]
+The distinction is the order of the supremum over environments and
+the long-time limit.  The existing pointwise exponent theorem does
+not justify interchanging them.
+
+The low-parent likelihood reduction gives a finite list of concrete
+reference models for the bounded-degree part of that comparison.
+Their parent degree changes at most finitely many times and their
+incoming rate is eventually constant on paths that never exit.
+One must still control their retained growth through late input
+changes and through the old-component state at a high-degree crossing.
+The high-degree exponential occupation estimate supplies an ingredient
+for such comparisons, but no completed combination is asserted.
+
+If the equality $\lambda=\mu$ is proved, the complete upper search
+in this note joins the earlier complete pointed lower tests to give
+arbitrary-precision rational brackets for $\mu$.  Arithmetic
+specialization would remain a separate step; none of the rational
+certificate parameters or computable series here implies that
+$\mu$ is rational, irrational, or transcendental.
+
+\begin{thebibliography}{9}
+\bibitem{KR}
+P. L. Krapivsky and S. Redner,
+\emph{Emergent Network Modularity},
+J. Stat. Mech. (2017), 073405.
+\href{https://arxiv.org/abs/1706.01514}{arXiv:1706.01514}.
+
+\bibitem{Uzay}
+Can Uzay, \emph{The random friend tree exponent is not 17/30},
+\href{https://github.com/uzay-eth/friend-tree-exponent}{friend-tree-exponent repository},
+revision \texttt{ba2ec2e1935e0858e6bae2b40a9ee07c9b5665aa}.
+The original code is MIT licensed; the original prose and proofs
+are CC BY 4.0, as recorded in the included upstream license.
+
+\bibitem{Supersolution}
+\emph{Resolvent supersolutions with uniform boundary control for the
+random friend tree}, preceding research note prepared for
+Christopher D. Long, November 22, 2026.  Included in the addendum
+bundle as \texttt{friend\_tree\_resolvent\_supersolution.pdf}.
+
+\bibitem{Exactness}
+\emph{The friend-tree exponent: exact pressure and the remaining
+computability theorem}, preceding research note prepared for
+Christopher D. Long, November 22, 2026.  Included in the addendum
+bundle as \texttt{friend\_tree\_exactness\_and\_computability.pdf}.
+\end{thebibliography}
+\end{document}

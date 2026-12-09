@@ -1,0 +1,190 @@
+\section{A necessary height condition for the paired construction}
+\label{ph:section}
+
+The paired continued-fraction criterion has an additional constraint
+coming from the actual generator's rational coefficients.  This is
+stronger than a generic resultant estimate, but does not by itself
+make the criterion impossible.
+
+Use the notation of Section~\ref{hp:section}.  In particular
+$\widetilde R_j=\lambda_j(Q_j-P_j)$ is primitive in $\mathbb Z[s]$,
+$D_j=n_j$, and $H_j$ is the maximum height of the two primitive
+residual polynomials.  The height here does not include their
+continued-fraction numerator or denominator cofactors.  Define
+\[
+ L_i=\operatorname{lcm}(1,\ldots,\max\{i+2,20\}),\qquad
+ B_D=\prod_{i=1}^D L_i,\qquad B_0=1.
+\]
+
+\begin{proposition}[A constraint imposed by the paired Bezout identity]
+\label{ph:constraint}
+For every $j\ge1$, with $D=D_j$, the paired primitive error satisfies
+\begin{equation}
+ \boxed{\quad
+ \varepsilon_j\ge
+ \frac{1}{2H_j(D+1)^2\,8^D D!\,B_D}.
+ \quad}
+ \label{ph:explicit-bound}
+\end{equation}
+Consequently, as $j\to\infty$,
+\begin{equation}
+ -\log\varepsilon_j
+ \le\log H_j+\left(\frac12+o(1)\right)D_j^2.
+ \label{ph:quadratic-bound}
+\end{equation}
+In particular the sufficient transcendence condition
+\eqref{hp:transcendental-target} can hold only if
+\begin{equation}
+ \log H_j=o(D_j^2).
+ \label{ph:necessary-height}
+\end{equation}
+Neither this subquadratic height condition nor a contrary quadratic
+height lower bound is established here.  If the sufficient criterion
+is required only along a chosen infinite subsequence, the necessary
+condition \eqref{ph:necessary-height} is likewise required only along
+that same subsequence.
+\end{proposition}
+
+\begin{proof}
+Write the formal reciprocal as
+\begin{equation}
+ \frac1{1-T(s)}=\sum_{k\ge0} f_k s^{-k},\qquad f_0=1.
+ \label{ph:formal-reciprocal}
+\end{equation}
+Only formal operations at infinity are used in this identity.
+
+We first control the denominators of its coefficients.  A term in
+$d_{k-1}=(A^{k-1}h)(J)$ uses $k-1$ row-generator entries and the
+terminal score $h\in\{0,1/2\}$.  At the $i$th generator factor,
+numbered from one, the source population is at most $i+1$.  Every
+degree denominator is at most this population, and every permanent
+mark denominator is at most twenty.  Each row entry is a sum of
+rational rates with those denominators.  Its denominator therefore
+divides $L_i$; the slightly larger cutoff $i+2$ is harmless.
+Assign the terminal factor $1/2$ to $L_k$.  This proves
+\begin{equation}
+ B_k d_{k-1}\in\mathbb Z\qquad(k\ge1).
+ \label{ph:moment-denominator}
+\end{equation}
+No product of two degree reciprocals is introduced by a single
+generator entry.
+
+Expanding the reciprocal as $1+T+T^2+\cdots$ gives, for $k\ge1$,
+\[
+ f_k=\sum_{\substack{r_1+\cdots+r_\ell=k\\r_i\ge1,\ \ell\ge1}}
+       d_{r_1-1}\cdots d_{r_\ell-1}.
+\]
+The factors $L_i$ are nested by divisibility.  Consequently
+$B_aB_b\mid B_{a+b}$: the factors $L_1,\ldots,L_b$ in the second
+product divide $L_{a+1},\ldots,L_{a+b}$ term by term.
+Every summand in the displayed composition expansion therefore has
+denominator dividing $B_{r_1}\cdots B_{r_\ell}$, which in turn divides
+$B_k$.  Hence
+\begin{equation}
+ B_k f_k\in\mathbb Z\quad(k\ge0),
+ \qquad B_D f_k\in\mathbb Z\quad(0\le k\le D).
+ \label{ph:reciprocal-denominator}
+\end{equation}
+
+There is also a simple magnitude bound.  On a planted state of
+population $n\ge2$, the sum of absolute row entries of $A$ is at most
+$3n+2\le4n$.  For example, intrinsic off-diagonal rates total at most
+$n$, the diagonal loss is at most $n+1/2$, all copy rates total at
+most $(n-1)/2$, and the retained direct-production rate is at most
+one.  Numbering the factors from zero in the next product, every
+source at factor $i$ has population at most $i+2$.  Taking absolute
+values of the finite path sum therefore gives
+\[
+ |d_n|\le\frac12\prod_{i=0}^{n-1}4(i+2)
+          =\frac12\,4^n(n+1)!.
+\]
+For a composition of $k$, the product of the corresponding factorials
+$r_i!$ is at most $k!$.  There are $2^{k-1}$ compositions of $k$.
+The preceding reciprocal expansion consequently implies the convenient
+bound
+\begin{equation}
+ |f_k|\le8^k k!\qquad(k\ge0).
+ \label{ph:reciprocal-magnitude}
+\end{equation}
+
+The continued-fraction approximation at infinity implies that
+$Q_jT-P_j$ has strictly negative degree.  Since
+$R_j=Q_j-P_j=Q_j(1-T)+(Q_jT-P_j)$, taking polynomial parts after
+multiplication by \eqref{ph:formal-reciprocal} yields
+\begin{equation}
+ \lambda_jQ_j
+ =\operatorname{polynomial\ part}
+       \left(\widetilde R_j\sum_{k\ge0}f_ks^{-k}\right).
+ \label{ph:cofactor-recovery}
+\end{equation}
+Only $f_0,\ldots,f_D$ enter the right side.  Equations
+\eqref{ph:reciprocal-denominator} and \eqref{ph:cofactor-recovery}
+therefore show that both
+$B_D\lambda_jQ_j$ and $B_D\lambda_{j-1}Q_{j-1}$ lie in
+$\mathbb Z[s]$.
+
+Scale the exact adjacent-convergent identity to obtain
+\[
+ \widetilde R_j(\lambda_{j-1}Q_{j-1})
+ -\widetilde R_{j-1}(\lambda_jQ_j)
+ =(-1)^j\lambda_j\lambda_{j-1}.
+\]
+The left side has coefficients in $B_D^{-1}\mathbb Z$ and is the
+displayed nonzero constant.  Hence
+\begin{equation}
+ |\lambda_j\lambda_{j-1}|\ge B_D^{-1}.
+ \label{ph:scaled-bezout}
+\end{equation}
+This step retains the primitive scaling; setting either scaling
+factor to one would lose the arithmetic constraint.
+
+If $\widetilde R_i(s)=\sum_{u=0}^{n_i}r_us^u$, formula
+\eqref{ph:cofactor-recovery}, $0<\mu<1$, and
+\eqref{ph:reciprocal-magnitude} imply, for $i=j-1,j$,
+\[
+ |\lambda_iQ_i(\mu)|
+ \le H_j\sum_{u=0}^{D}\sum_{k=0}^{u}|f_k|
+ \le H_j(D+1)^2\,8^D D!.
+\]
+Evaluate the scaled Bezout identity at $\mu$ and use
+\eqref{ph:scaled-bezout}.  It follows that
+\[
+ B_D^{-1}
+ \le\varepsilon_j
+     \bigl(|\lambda_{j-1}Q_{j-1}(\mu)|
+            +|\lambda_jQ_j(\mu)|\bigr)
+ \le2\varepsilon_jH_j(D+1)^2\,8^D D!,
+\]
+which proves \eqref{ph:explicit-bound}.
+
+The prime number theorem gives
+$\log L_i=\psi(\max\{i+2,20\})=i+o(i)$, so
+$\log B_D=(1/2+o(1))D^2$.  Taking logarithms of
+\eqref{ph:explicit-bound} and using $\log D!=O(D\log D)$ gives
+\eqref{ph:quadratic-bound}.  Finally, if
+$\log H_j\ge cD_j^2$ along any infinite subsequence with $c>0$,
+then along that subsequence
+\[
+ \frac{-\log\varepsilon_j}{D_j+\log(1+H_j)}
+ \le 1+\frac{1/2+o(1)}{c}.
+\]
+This contradicts the proposed divergence to infinity.  Therefore
+that divergence necessarily entails \eqref{ph:necessary-height}.
+\end{proof}
+
+The result does not rule out the irrationality criterion
+\eqref{hp:irrational-target}.  For the stronger transcendence
+criterion it specifies how much primitive content cancellation is
+needed: the residual polynomial heights would have to be
+subquadratic on the logarithmic degree scale, in addition to the
+required decay of their critical values.  No finite table of Pad\'e
+approximants establishes either asymptotic requirement.
+
+\paragraph{Finite verification.}
+The accompanying \texttt{paired\_height\_checks.py} checks the stepwise
+denominator budgets and reciprocal magnitude bound through the
+thirteen available moment coefficients.  For all six computed Pad\'e
+pairs, it reconstructs the scaled denominator from the primitive
+residual and the reciprocal coefficients, verifies the constant
+Bezout identity, and checks that $B_D$ clears its constant.
+These calculations do not establish an asymptotic height estimate.

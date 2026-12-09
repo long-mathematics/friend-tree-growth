@@ -1,0 +1,652 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype,booktabs}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black,citecolor=blue!50!black]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Qbar}{\overline{\mathbb Q}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\EE}{\mathscr E}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\Spec}{\operatorname{spec}}
+\newcommand{\rising}[2]{(#1)_{#2}}
+\title{Exact waiting reduction in the friend tree:\\obstructions to finite EIT closure}
+\author{Research note prepared for Christopher D. Long}
+\date{November 22, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We sum the first waiting phase of the original random friend tree exactly.
+The total discounted promotion probability is rational, but the reciprocal
+parent-degree input seen by the newborn core equals
+\(H(s)=(s+2)\psi_1(s+2)-1\).
+Its infinitely many rational poles exclude a representation as a finite
+family of compact polynomial exponential integrals with rational algebraic
+parameter data. We also prove that the functions
+\(C,\LL C,\LL^2C,\ldots\) are linearly independent on finite trees, by an
+explicit sequence of nonzero residues on star states. Thus an exact finite
+linear generator closure containing the core count is impossible.
+These results do not exclude a special finite scalar equation for the
+growth exponent. They identify cancellations or a different exact
+reduction that such an equation would require. No characteristic equation
+in the requested EIT class, irrationality theorem, or transcendence
+theorem for the original exponent is obtained.
+\end{abstract}
+
+\paragraph{Inputs and scope.}
+The growth rule is the isotropic redirection model of
+Krapivsky--Redner \cite{KR}. We take from the pinned repository
+\cite{Uzay} the existence of the mean exponent and the bracket
+\[
+ \E C_n=n^{\mu+o(1)},\qquad
+ I=\left[\frac{113}{200},\frac{1133}{2000}\right]\ni\mu.
+\]
+Those inputs are preprint-level results; their large certificate suites
+are not rerun here. The elementary waiting and generator results below
+do not depend on the bracket or the existence theorem.
+The arithmetic witness discussion uses the transfer theorem in the
+working EIT II manuscript \cite{EIT} and its parameter-family
+consequence in the preceding note \cite{Finite}. No claim of priority
+is made for the new derivations.
+
+\section{The finite target and the exact core generator}
+
+Write \(\EE\) for the finite linear class
+\begin{equation}\label{eq:class}
+ D(s)=\sum_{j=1}^{J}\int_{A_j(s)}^{B_j(s)}
+ r_j(s,x)e^{q_j(s,x)}\,dx
+ +\sum_{\nu=1}^{L}c_\nu(s)e^{\beta_\nu(s)},
+\end{equation}
+where \(q_j,r_j\in\Qbar(s)[x]\) and the other data are in
+\(\Qbar(s)\). Integrands are entire in \(x\), so the integrals are
+independent of the paths between their endpoints.
+The intended target is an exact nonzero \(D\in\EE\) with \(D(\mu)=0\),
+followed by exclusion of its algebraic-zero witness from \(I\).
+
+Give every vertex a rate-one clock. A ringing vertex chooses a uniform
+neighbour and adds a leaf at that neighbour. Let \(K\) be the tree induced
+by the core vertices, and let
+\[
+ L_i=\text{number of leaves at }i,\quad
+ c_i=\deg_K(i),\quad D_i=L_i+c_i.
+\]
+There are two types of transitions:
+\begin{align}
+ L_i&\longmapsto L_i+1
+ &&\text{at rate }g_i=L_i+\sum_{j\sim_Ki}\frac1{D_j},\label{eq:gain}\\
+ (L_i,c_i)&\longmapsto(L_i-1,c_i+1)
+ &&\text{at rate }b_i=\frac{L_i}{D_i}.\label{eq:bud}
+\end{align}
+The second transition adds a core child with leaf count one and core
+degree one. Its old parent retains the same full degree.
+For the core count \(C=|K|\), put
+\[
+ B=\sum_{i\in K}b_i,\qquad \LL C=B.
+\]
+The population is \(n=|K|+\sum_iL_i\), and
+\(\sum_i g_i+B=n\).
+
+For a bounded function of the state immediately after the next promotion, let
+\(J_s f\) be its discounted expectation. Define the leaf-only generator
+\[
+ (\LL_0h)(K,L)=\sum_i g_i\{h(K,L+e_i)-h(K,L)\}
+\]
+and the promotion operator
+\[
+ (\mathcal Bh)(K,L)=\sum_i b_i h(\operatorname{bud}_i(K,L)).
+\]
+The first-step identity is exactly
+\begin{equation}\label{eq:resolvent}
+ (s+B-\LL_0)J_s f=\mathcal Bf,
+\end{equation}
+or, in coordinates,
+\[
+ (s+n)(J_sf)(K,L)
+ =\sum_i g_i(J_sf)(K,L+e_i)
+  +\sum_i b_i f(\operatorname{bud}_i(K,L)).
+\]
+This eliminates holding times, but the leaf vector remains unbounded.
+
+\section{The first waiting phase can be summed exactly}
+
+Let \(S_k\) be the star with \(k\ge2\) leaves.
+Before its first promotion, the leaf population \(L(t)\) is a Yule
+process starting from \(k\), with birth rate \(n\) at population \(n\).
+The centre's first clock ring is independent of this process and causes
+promotion. Thus
+\[
+ \tau\sim\operatorname{Exp}(1),\qquad N=L(\tau-).
+\]
+At promotion the old centre has degree \(N\), and the newborn core has
+one leaf and one core neighbour.
+
+\begin{proposition}[Exact first-promotion kernel]\label{prop:kernel}
+For \(s>0\) and \(n\ge k\),
+\begin{equation}\label{eq:kernel}
+ J_s(k,n):=\E_{S_k}[e^{-s\tau};N=n]
+ =\frac1{n+s+1}\prod_{j=k}^{n-1}\frac{j}{j+s+1}
+ =\frac{\Gamma(n)\Gamma(k+s+1)}
+        {\Gamma(k)\Gamma(n+s+2)}.
+\end{equation}
+It has row sum
+\begin{equation}\label{eq:rowsum}
+ \sum_{n=k}^\infty J_s(k,n)=\frac1{s+1}.
+\end{equation}
+For each fixed \(s>0\), the matrix \(J_s(k,n)\), \(k,n\ge2\), has
+infinite rank.
+\end{proposition}
+\begin{proof}
+At leaf population \(j\), the total rate is \(j+1\), the leaf gain rate
+is \(j\), and the promotion rate is one. Discounting the holding time
+therefore gives the factors in \eqref{eq:kernel}.
+Equation \eqref{eq:rowsum} is the Laplace transform of \(\tau\).
+Equivalently, if
+\(a_n=\prod_{j=k}^{n-1}j/(j+s+1)\), then
+\(a_n-a_{n+1}=(s+1)J_s(k,n)\), and \(a_n\to0\).
+Every square block with indices \(2,\ldots,M+1\) is upper triangular
+with diagonal \(1/(k+s+1)\). Its determinant is nonzero, proving
+unbounded rank.
+\end{proof}
+
+For $s>0$ and $|z|<1$, the marked generating function also has an exact
+integral (with $z=1$ obtained by a limit):
+\begin{equation}\label{eq:pgf}
+ \sum_{n=k}^\infty J_s(k,n)z^n
+ =z^k\int_0^1\frac{x^{s+k}}{(1-z+zx)^k}\,dx.
+\end{equation}
+Indeed the Yule generating function is
+\(
+ \E z^{L(t)}
+ =[e^{-t}z/(1-(1-e^{-t})z)]^k
+\);
+integrate against \(e^{-(s+1)t}\,dt\) and put \(x=e^{-t}\).
+The variable power \(x^s\) in \eqref{eq:pgf} is not part of
+\eqref{eq:class}.
+
+\begin{remark}
+Infinite rank rules out a finite-rank representation of the complete
+post-promotion environment kernel. It does not exclude scalar
+cancellation; the rational row sum \eqref{eq:rowsum} is already an
+example of such cancellation.
+\end{remark}
+
+\section{The first environmental coefficient is trigamma}
+
+Start now from \(T_3=S_2\).
+Immediately after promotion, the newborn core has gain rate
+\(1+1/N\), by \eqref{eq:gain}. The first nonconstant environmental
+coefficient is therefore
+\[
+ H(s)=\E_{T_3}\!\left[\frac{e^{-s\tau}}N\right].
+\]
+
+\begin{theorem}[Exact reciprocal-degree transform]\label{thm:H}
+For \(\Re s>-2\),
+\begin{equation}\label{eq:H}
+ H(s)=(s+2)\sum_{j=0}^\infty\frac1{(s+2+j)^2}-1
+      =(s+2)\psi_1(s+2)-1.
+\end{equation}
+In particular,
+\begin{equation}\label{eq:Hdiff}
+ (s+2)^2H(s+1)-(s+2)(s+3)H(s)+1=0,
+\end{equation}
+and
+\begin{equation}\label{eq:H0}
+ H(0)=\frac{\pi^2}{3}-3.
+\end{equation}
+\end{theorem}
+\begin{proof}
+For real \(s>0\), \eqref{eq:kernel} gives
+\(J_s(2,n)=(s+2)\mathrm B(n,s+2)\).
+Positivity permits summation under the beta integral:
+\begin{align*}
+ H(s)
+ &=(s+2)\int_0^1(1-t)^{s+1}
+   \sum_{n=2}^\infty\frac{t^{n-1}}n\,dt\\
+ &=(s+2)\int_0^1(1-t)^{s+1}
+   \left(\frac{-\log(1-t)}t-1\right)\,dt\\
+ &=(s+2)\int_0^1u^{s+1}
+   \left(\frac{-\log u}{1-u}-1\right)\,du.
+\end{align*}
+Expanding \(1/(1-u)\) and integrating gives \eqref{eq:H}.
+The last integral is holomorphic for \(\Re s>-2\):
+near zero its size is controlled by
+\(u^{\Re s+1}(1+|\log u|)\), and near one its bracket is
+\(O(1-u)\). The expectation has the same domain. For instance the
+Yule law gives
+\[
+ \E[1/L(t)]
+ =\frac{p}{1-p}+\frac{p^2\log p}{(1-p)^2},\qquad p=e^{-t},
+\]
+with its continuous value \(1/2\) at \(t=0\); it is \(O(e^{-t})\)
+at infinity. Analytic continuation proves the formula on that
+half-plane. Shifting the series by one proves \eqref{eq:Hdiff}.
+At \(s=0\), \eqref{eq:H} gives \eqref{eq:H0}.
+\end{proof}
+
+The discounted transform of the newborn's immediate gain rate is
+\begin{equation}\label{eq:gaintransform}
+ \E[e^{-s\tau}(1+1/N)]=\frac1{s+1}+H(s).
+\end{equation}
+Thus \(H\) is forced by the next transition of the original process.
+
+For any star seed \(S_k\), the same calculation gives a finite
+trigamma normal form. Put
+\[
+ H_k(s)=\sum_{n=k}^\infty\frac{J_s(k,n)}n,\qquad
+ p_k(s)=\frac{(s+2)_{k-1}}{(k-1)!}.
+\]
+Then
+\begin{equation}\label{eq:Hk}
+ H_k(s)=p_k(s)\psi_1(s+2)
+ -p_k(s)\sum_{n=1}^{k-1}\frac{(n-1)!}{n(s+2)_n}.
+\end{equation}
+The second term is a polynomial: each \((s+2)_n\) divides
+\((s+2)_{k-1}\). Equivalently,
+\begin{equation}\label{eq:Hkrec}
+ H_{k+1}(s)=\frac{s+k+1}{k}H_k(s)-\frac1{k^2}.
+\end{equation}
+Consequently any finite rational linear combination of the \(H_k\)'s
+has the form \(A(s)\psi_1(s+2)+B(s)\), with \(A,B\in\Qbar(s)\).
+It belongs to \(\EE\) only if \(A\equiv0\), as follows below.
+In that case the result is rational. Thus this finite star span alone
+cannot supply a nonzero EIT characteristic equation whose algebraic
+zeros are absent from an interval containing its root: a nonzero
+rational function has only algebraic zeros.
+
+\section{An analytic obstruction to the requested class}
+
+\begin{lemma}[Finite singularity set]\label{lem:singular}
+Every \(D\in\EE\) is single-valued and holomorphic outside a finite
+set of algebraic parameter values. The same holds for finite sums and
+products of such functions.
+\end{lemma}
+\begin{proof}
+Exclude the finitely many poles of all rational input data.
+In each integral make the substitution
+\(x=A_j(s)+(B_j(s)-A_j(s))t\), \(0\le t\le1\).
+The new integrand is holomorphic in \(s\), locally uniformly for
+\(t\) in a compact interval. Integration preserves holomorphy.
+The endpoint exponential terms, finite sums, and finite products
+have the same property.
+\end{proof}
+
+\begin{theorem}[Failure of finite EIT closure]\label{thm:obstruction}
+Neither \(H(s)\) nor \(1/(s+1)+H(s)\) agrees with a function of
+\(\EE\) on any nonempty open positive interval. The conclusion still
+holds for finite sums and products, and for data on a fixed finite
+algebraic cover of the parameter line.
+\end{theorem}
+\begin{proof}
+Formula \eqref{eq:H} continues meromorphically to the plane.
+At \(s=-2\),
+\[
+ H(s)=\frac1{s+2}-1+O(s+2).
+\]
+At \(s=-m\), \(m\ge3\), its principal part is
+\begin{equation}\label{eq:poles}
+ -\frac{m-2}{(s+m)^2}+\frac1{s+m}.
+\end{equation}
+Thus it has infinitely many nonremovable finite poles.
+If an expression in \(\EE\) agreed with it on a positive interval,
+the identity theorem would extend that agreement to the connected
+complement of the two singularity sets. At any pole of \(H\) outside
+the finite input-singularity set, this would force a holomorphic
+function to have the principal part \eqref{eq:poles}, a contradiction.
+Adding \(1/(s+1)\) does not affect these poles.
+
+For algebraic input data on a fixed finite cover, work on its smooth
+connected normalization. The expression is holomorphic outside
+finitely many points; pullbacks of the infinitely many poles of \(H\)
+remain poles. Ramification multiplies their orders and cannot remove
+them. The same argument applies.
+\end{proof}
+
+This proves the assertion after \eqref{eq:Hk}: a nonzero rational
+\(A(s)\) cancels only finitely many poles of \(\psi_1(s+2)\), and a
+rational \(B\) has only finitely many poles.
+
+\begin{corollary}[Positive finite star combinations]
+Suppose the rational functions $a_2,\ldots,a_K$ are regular and
+nonnegative on $I$, and some $a_k(s_0)>0$ at a point $s_0\in I$.
+For rational $R$, neither $\sum_{k=2}^K a_kH_k$ nor
+$R-\sum_{k=2}^K a_kH_k$ belongs to $\EE$.
+\end{corollary}
+\begin{proof}
+Their trigamma coefficient, up to sign, is
+$A(s)=\sum_k a_k(s)p_k(s)$. Since $p_k(s_0)>0$, this coefficient
+is nonzero at $s_0$, hence is not identically zero. The pole
+argument applies.
+\end{proof}
+This excludes a direct finite positive combination of these star
+coefficients as an EIT characteristic expression. It does not exclude
+a different expression with the same distinguished zero.
+
+\paragraph{A further conditional refinement.}
+Assuming the finite algebraic-zero theorem from EIT II and
+\cite{Finite}, \(H\) is not even a quotient \(F/G\), where
+\(F,G\in\EE\) and \(G\not\equiv0\). At all but finitely many negative
+integer poles of \(H\), such an identity would force \(G=0\);
+this contradicts the finite algebraic-zero theorem.
+The elementary finite-singularity argument alone does not justify a
+general quotient claim: \(1/(e^s-1)\) has infinitely many poles.
+The refinement here is specific to infinitely many \emph{algebraic}
+poles and denominators in the linear class.
+
+\paragraph{Scope of the obstruction.}
+A coefficient outside \(\EE\) does not prevent a different
+characteristic equation from belonging to \(\EE\).
+For example \(H(s)>0\) for \(s>0\), so
+\(H(s)(e^s-2)=0\) and \(e^s-2=0\) have the same positive roots.
+Likewise \eqref{eq:Hdiff} cancels all poles identically; being an
+identity for every \(s\), it selects no exponent. A successful
+derivation must identify a nontrivial global cancellation or a
+nonvanishing factor that can be removed while preserving the
+characteristic condition.
+
+\section{The next waiting phase remains interacting}
+
+With two core vertices, let their leaf counts be \(a,b\ge1\).
+Before the next promotion,
+\[
+ g_1=a+\frac1{b+1},\qquad
+ g_2=b+\frac1{a+1},\qquad
+ B=\frac a{a+1}+\frac b{b+1}.
+\]
+If \(U_{a,b}(s)\) is the discounted probability of the next promotion,
+then
+\begin{equation}\label{eq:two}
+ (s+a+b+2)U_{a,b}
+ =\left(a+\frac1{b+1}\right)U_{a+1,b}
+ +\left(b+\frac1{a+1}\right)U_{a,b+1}
+ +\frac a{a+1}+\frac b{b+1}.
+\end{equation}
+This is an exact infinite recurrence, not a finite characteristic
+equation for \(\mu\).
+
+There is also a precise failure of independent-coordinate factorization:
+\begin{equation}\label{eq:commutator}
+ g_1(a,b)g_2(a+1,b)-g_2(a,b)g_1(a,b+1)
+ =\frac{(a-b)(ab-1)}
+ {(a+1)(a+2)(b+1)(b+2)}.
+\end{equation}
+For \(a=2,b=1\), it is \(1/72\).
+The two histories have the same successive total holding rates, so
+the discrepancy survives discounting. A nonzero scalar Doob
+conjugation multiplies both history products by the same endpoint
+ratio and cannot remove it. Thus the two leaf coordinates cannot
+both be changed to independent pure-birth rates by such a
+conjugation.
+
+\section{No finite exact linear generator closure}
+
+The next result concerns the original process globally, rather than
+a particular choice of degree moments.
+
+\begin{theorem}[Infinite observable dimension]\label{thm:infinite}
+The functions
+\[
+ C,\LL C,\LL^2C,\LL^3C,\ldots
+\]
+on finite core states are linearly independent over \(\mathbb R\).
+There is no finite-dimensional generator-invariant space containing
+the core count.
+\end{theorem}
+
+We prove a more explicit residue formula. A gain at \(i\) changes \(B\)
+by \(c_i/[D_i(D_i+1)]\); a promotion at \(i\) changes it by
+\(1/2-1/D_i\). Hence
+\begin{equation}\label{eq:LB}
+ \LL B=\sum_i\left\{
+ \frac{g_i c_i}{D_i(D_i+1)}
+ +\frac{L_i}{D_i}\left(\frac12-\frac1{D_i}\right)
+ \right\}.
+\end{equation}
+Restrict to the star \(S_d\). Each fixed iterate is a rational function
+of the integer \(d\), interpreted by its unique rational extension.
+Indeed a finite number of births affects only finitely many symbolic
+core states; only the original hub has degree depending on \(d\).
+For sufficiently large integers \(d\) all these symbolic transitions
+are valid physical transitions.
+
+The first restrictions are
+\begin{align}
+ C(S_d)&=(\LL C)(S_d)=1,\notag\\
+ (\LL^2 C)(S_d)&=\frac12-\frac1d,\label{eq:small}\\
+ (\LL^3 C)(S_d)&=\frac16+\frac5{2(d+1)}-\frac5{6d}+\frac1{d^2}.
+ \notag
+\end{align}
+
+\begin{lemma}[A new pole at every order]\label{lem:residue}
+For every integer \(j\ge0\), all iterates preceding
+\(\LL^{j+2}C\) are regular at \(d=-j\), while
+\begin{equation}\label{eq:residue}
+ \Res_{d=-j}(\LL^{j+2}C)(S_d)
+ =(-1)^{j+1}(5/2)_j\ne0.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Expand \(\LL^{j+2}C=\LL^{j+1}B\) into generator histories.
+After \(h\) births, the diagonal generator rate is
+\(-(d+1+h)\), a polynomial in \(d\).
+The original hub has degree \(d+a\), where \(a\) counts its leaf gains;
+other degrees do not depend on \(d\).
+
+Before any promotion, its gain rate is \(d+a\), its promotion rate
+is one, and \(B=1\). Thus a denominator \(d+j\) requires both
+\(j\) gains at the original hub and at least one promotion.
+Only \(j+1\) generator factors are available. A contributing history
+must have exactly those \(j\) gains and one promotion, with no
+diagonal factors or other births. An intermediate transition rate
+cannot yet have the denominator \(d+j\); the pole occurs in the
+terminal \(B\), which equals
+\[
+ B_{\mathrm{terminal}}=\frac32-\frac1{d+j}.
+\]
+
+Suppose promotion occurs after \(a\) of the \(j\) gains.
+Before promotion, hub gain rates are \(d+r\).
+After promotion the child still has degree two, so they are
+\(d+r-1/2\). The history weight is
+\[
+ W_a(d)=
+ \prod_{r=0}^{a-1}(d+r)
+ \prod_{r=a}^{j-1}(d+r-\tfrac12).
+\]
+Consequently the residue is \(-\sum_{a=0}^jW_a(-j)\).
+Every summand has sign \((-1)^j\), proving nonvanishing.
+More explicitly,
+\[
+ W_a(-j)=(-1)^j j!\frac{(3/2)_{j-a}}{(j-a)!},
+ \qquad
+ \sum_{b=0}^j\frac{(3/2)_b}{b!}=\frac{(5/2)_j}{j!},
+\]
+which gives \eqref{eq:residue}.
+The same event count shows that fewer generator factors cannot
+produce a denominator vanishing at \(d=-j\).
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{thm:infinite}]
+In a nontrivial relation \(\sum_{k=0}^m a_k\LL^kC=0\), choose the
+largest \(m\) with \(a_m\ne0\).
+If \(m\ge2\), restriction to all sufficiently large integer stars
+gives a rational identity in \(d\). At \(d=-(m-2)\), only its
+highest term has the nonzero pole in Lemma \ref{lem:residue}.
+This is impossible.
+For \(m\le1\), stars give \(a_0+a_1=0\), while the four-vertex path
+has \(C=2\) and \(B=1\), giving \(2a_0+a_1=0\).
+Thus both coefficients vanish.
+
+If a finite-dimensional invariant space contained \(C\), the
+restriction of \(\LL\) to that space would satisfy a nonzero
+characteristic polynomial, giving a forbidden relation
+\(p(\LL)C=0\).
+\end{proof}
+
+The theorem excludes a finite exact system of constant-coefficient
+linear first-moment equations valid for every initial tree.
+It does not exclude a finite differential or special-function
+description of a single seed's mean, nor a scalar identity for its
+growth exponent. A finite algebraic matrix generator, if it existed,
+would in any case have algebraic eigenvalues; finite-dimensional
+closure alone would not be a transcendence mechanism.
+
+\section{The finite arithmetic step remains available}
+
+For a genuine nonzero candidate \(D\in\EE\), the finite arithmetic
+argument in \cite{Finite} can be sharpened.
+Work over a number field \(k\) containing its coefficients.
+Outside a finite algebraic exceptional set, reduce each phase at
+exponential scale one:
+\[
+ r_j=R_j'+q_j'R_j+\rho_j,\qquad
+ \deg\rho_j\le d_j-2.
+\]
+Constant and linear phases reduce to endpoint exponentials.
+Collecting equal exponential arguments gives
+\[
+ D(s)=F_s(1)+\sum_{\nu=0}^h b_\nu(s)e^{\gamma_\nu(s)},\qquad
+ F_s(z)=\sum_j\int_{A_j(s)}^{B_j(s)}
+          \rho_j(s,x)e^{zq_j(s,x)}\,dx.
+\]
+For algebraic \(a\) on the generic stratum, EIT II gives
+\[
+ D(a)=0\quad\Longleftrightarrow\quad
+ b_\nu(a)=0\ \text{for all }\nu,\quad F_a\equiv0.
+\]
+The earlier multiplicity lemma gives a finite moment test. Let
+\[
+ M_n(s)=\sum_j\int_{A_j(s)}^{B_j(s)}
+              \rho_j(s,x)q_j(s,x)^n\,dx,
+\]
+and let
+\[
+ N=\sum_j(d_j-1)+
+ \left|\{0\}\cup\{q_j(A_j),q_j(B_j):j\}\right|,
+ \qquad K=\binom N2.
+\]
+Then \(F_a\equiv0\) if and only if \(M_0(a),\ldots,M_K(a)\) vanish.
+These moments are ordinary polynomial integrals and belong to \(k(s)\).
+
+Choose a nonzero polynomial \(E\in k[s]\) covering input poles,
+reduction poles, degree drops, and collisions of generically distinct
+exponential arguments. Rather than choosing one nonzero numerator,
+form
+\begin{equation}\label{eq:gcd}
+ G=\gcd\left(
+ \operatorname{num}b_0,\ldots,\operatorname{num}b_h,
+ \operatorname{num}M_0,\ldots,\operatorname{num}M_K
+ \right),
+\end{equation}
+omitting identically zero entries. If all entries vanish identically,
+then \(D\equiv0\) and it is not a characteristic function.
+Otherwise the algebraic zeros outside $E=0$ are exactly the roots of \(G\)
+outside $E=0$.
+After taking the coefficient-field norm and clearing denominators,
+\begin{equation}\label{eq:witness}
+ P(s)=c\,\operatorname{Norm}_{k/\mathbb Q}(E(s)G(s))\in\mathbb Z[s],
+ \qquad c\in\mathbb Q^\times
+\end{equation}
+with $c$ chosen to clear denominators, is a nonzero witness containing
+every algebraic zero of \(D\).
+Exceptional roots at which the original data are regular may instead
+be specialized and checked separately. A norm can introduce
+extraneous candidates from other embeddings, so keeping the chosen
+number-field embedding may improve interval exclusion.
+
+Therefore
+\[
+ D(\mu)=0,\quad D\not\equiv0,\quad
+ P\text{ has no root in }I
+ \quad\Longrightarrow\quad \mu\text{ is transcendental}.
+\]
+No \(D\) for the original exponent has been derived in this note, so
+there is no specific witness polynomial on which to run the final
+Sturm check.
+
+A finite determinant with entries in \(\EE\) is not automatically in
+the \emph{linear} class: its expansion has products of periods.
+A separate reduction or an appropriate polynomial-period theorem is
+needed before applying the displayed linear witness criterion.
+
+\section{Verification and the remaining mathematical target}
+
+The companion script \texttt{verify\_friend\_generator.py} enumerates
+the full symbolic core-state generator, independently of the residue
+formula. It checks iterates through order five and obtains
+\[
+ -1,\quad \frac52,\quad-\frac{35}{4},\quad\frac{315}{8}
+\]
+at the successive new poles, with \(3,8,23,76\) expanded states.
+It also checks the finite history sums for \(j=0,\ldots,10\).
+These finite checks support the proof; the all-orders result is
+Lemma \ref{lem:residue}.
+
+The companion script \texttt{verify\_friend\_waiting.py} checks the
+rational first-promotion kernels and their telescoping tails, finite
+triangular minors, the two-core discrepancy, and the trigamma
+formulas against independently formed sums and integrals.
+Numerical evaluations are validation of identities, not new bounds
+on \(\mu\).
+
+The exact spectral condition from the preceding renewal note
+\cite{Renewal} remains
+\[
+ A_m(s)=(\mathcal K_s^m1)(T_3,r),\qquad
+ r(s)=\limsup_{m\to\infty}A_m(s)^{1/m},\qquad r(\mu)=1.
+\]
+Fixed-population compressions of \(\mathcal K_s\) are nilpotent,
+because a transfer strictly increases population. Their determinants
+\(\det(I-\mathcal K_s^{\mathrm{trunc}})\) equal one and do not supply a
+characteristic equation for the limiting exponent.
+
+The required new result is an exact reduction of this global condition
+to a nonzero \(D\in\EE\), with the root in \(I\) preserved.
+The calculations here prove that reducing every environmental
+coefficient separately to \(\EE\), or closing finitely many linear
+observables, cannot accomplish that. Global cancellation, a removable
+nonvanishing factor, or a different exact scalar identity remains
+possible and unproved.
+
+\begin{thebibliography}{9}
+\bibitem{KR}
+P.\ L.\ Krapivsky and S.\ Redner,
+\emph{Emergent Network Modularity},
+J.\ Stat.\ Mech.\ (2017), 073405.
+\href{https://arxiv.org/abs/1706.01514}{arXiv:1706.01514}.
+
+\bibitem{Uzay}
+C.\ Uzay, \emph{The random friend tree exponent is not 17/30},
+research repository, pinned revision
+\texttt{ba2ec2e1935e0858e6bae2b40a9ee07c9b5665aa}.
+\href{https://github.com/uzay-eth/friend-tree-exponent/tree/ba2ec2e1935e0858e6bae2b40a9ee07c9b5665aa}{Repository}.
+
+\bibitem{EIT}
+C.\ D.\ Long and A.-A.\ Le Blanc,
+\emph{A Linear Kontsevich--Zagier Theorem for Compact Exponential
+Periods on the Affine Line}, EIT II, working manuscript,
+revision \texttt{92db79eedeb064694ff20e9201d73fc2bc0857f4}.
+\href{https://github.com/long-mathematics/exponential-integral-theorem/blob/92db79eedeb064694ff20e9201d73fc2bc0857f4/papers/02-compact-polynomial-line-kz/linear-kz-affine-line.tex}{Pinned source}.
+
+\bibitem{Finite}
+\emph{EIT for characteristic equations: parameter loci and controlled
+limits}, research note prepared for Christopher D.\ Long,
+November 22, 2026. Preceding companion note,
+\texttt{eit\_characteristic\_equations.pdf}.
+
+\bibitem{Renewal}
+\emph{Exact renewal characterizations of the random friend-tree
+exponent}, research note prepared for Christopher D.\ Long,
+November 22, 2026. Preceding companion note,
+\texttt{friend\_tree\_exact\_characterizations.pdf}.
+\end{thebibliography}
+\end{document}
+

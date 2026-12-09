@@ -1,0 +1,396 @@
+\section{Interaction expansion around the independent IR--0 model}
+\label{ir:section}
+
+There is a useful exactly solvable reference process that retains arbitrarily
+many cores. Multiply every core-to-core leaf-send rate by a parameter
+$\eta\in[0,1]$, retaining leaf gains and leaf promotions at their original
+rates. Then $\eta=1$ is the original model. At $\eta=0$, core-neighbour
+choices do nothing, and the reproduction processes of distinct cores are
+independent after their birth. This is exactly the repository's IR--0
+model, not its signed zero-mark gauge and not a leaf-priority model.
+
+\subsection{An existing high-precision reference point}
+
+The state of one core is $x=(D,c)$, where $D$ is its total degree and $c$
+its core degree. Its number of leaves is $L=D-c$. Its generator is
+\begin{equation}
+ (Gf)(D,c)=(D-c)\bigl(f(D+1,c)-f(D,c)\bigr)
+ +\frac{D-c}{D}\bigl(f(D,c+1)-f(D,c)\bigr).
+ \label{ir:G}
+\end{equation}
+The second transition creates an independent newborn $J=(2,1)$.
+States with $D=c$ are absorbing for this individual. Write
+$b(D,c)=(D-c)/D$ and
+\[
+ H_s(x)=\mathbb E_x\int_0^\infty e^{-st}b(X_t)\,dt.
+\]
+The CMJ characteristic equation is $H_s(J)=1$. The archived independent
+check reports the bracket
+\begin{gather*}
+ 0.482266918323368718268897622913549185185240982589329346611091<\mu_0,
+ \\[-2pt]
+ \mu_0<0.482266918323368718268897622913549185185240982589329346611092.
+\end{gather*}
+Its endpoint signs use degree cutoff $32768$, core-degree cutoff $112$,
+and a degree-$24$ inverse-degree expansion with a proved residual
+majorant. This is a source-reported certificate, not a fresh replay here.
+The cold audit also checks a one-sided derivative argument independently.
+The numerical source uses the recurrence
+\[
+ \left(s+D-c+\frac{D-c}{D}\right)H_s(D,c)
+ =\frac{D-c}{D}+(D-c)H_s(D+1,c)
+  +\frac{D-c}{D}H_s(D,c+1).
+\]
+\footnote{See
+\href{https://github.com/uzay-eth/friend-tree-exponent/blob/56f2d807ba63d19e9cb0e56d7678ae50843d3f6a/round2/reviews/cold/fable/checks/cold-check-2-gpt-6.2-sol.md}
+{the independent IR--0 endpoint certificate}, and
+\href{https://github.com/uzay-eth/friend-tree-exponent/blob/56f2d807ba63d19e9cb0e56d7678ae50843d3f6a/round2/proofs/fable/src/ir0_complex.py}
+{the model definition and characteristic recurrence}.}
+
+\subsection{The first interaction coefficient without a closure}
+
+Set $h=H_{\mu_0}$, so $h(J)=1$ and
+\[
+ (\mu_0-G)h=b,\qquad
+ 0\le h\le1/\mu_0.
+\]
+Define $r(D,c)=1/D$ and $q(D,c)=h(D+1,c)-h(D,c)$.
+For a finite core tree $\mathcal T$ let
+\[
+ \Phi(\mathcal T)=\sum_{v\text{ core}}h(D_v,c_v),\qquad
+ \Psi(\mathcal T)
+ =\sum_{u\sim v\text{ ordered core edge}}r(D_u,c_u)q(D_v,c_v).
+\]
+If $\mathcal L_\eta$ is the full tree generator, direct application of the
+birth rule gives the exact identity
+\begin{equation}
+ \mathcal L_\eta\Phi=\mu_0\Phi+\eta\Psi.
+ \label{ir:drift}
+\end{equation}
+This identity uses the actual edge states. It does not replace neighbour
+degrees by independent stationary samples or their means.
+
+Let $P_t$ be the one-core semigroup of \eqref{ir:G}. Define the discounted
+parent \emph{postbirth} measure $\nu$ by
+\begin{equation}
+ \nu(f)=\mathbb E_J\int_0^\infty e^{-\mu_0t}b(X_t)
+              f(D_t,c_t+1)\,dt.
+ \label{ir:nu}
+\end{equation}
+It is a probability measure because $H_{\mu_0}(J)=1$.
+The exact stable edge integral is
+\begin{equation}
+ N=\int_0^\infty e^{-\mu_0a}
+ \left[(\nu P_a r)(P_aq)(J)+(\nu P_a q)(P_ar)(J)\right]da.
+ \label{ir:N}
+\end{equation}
+The corresponding stable individual integral is
+\begin{equation}
+ D_0=\int_0^\infty e^{-\mu_0a}(P_ah)(J)\,da
+     =-\left.\partial_s H_s(J)\right|_{s=\mu_0}>0.
+ \label{ir:D}
+\end{equation}
+Consequently the natural first interaction response is the explicitly
+computable ratio $N/D_0$. Only four one-core semigroup observables occur in
+\eqref{ir:N}; a four-dimensional state table is unnecessary.
+
+To verify \eqref{ir:N}, assign the contribution of an edge to its parent.
+At an individual birth time $t$, the parent moves to $(D_t,c_t+1)$ and the
+newborn starts at $J$. At $\eta=0$, their subsequent reproduction chains
+are independent. At edge age $a$, its two directed contributions therefore
+have expectations
+\[
+ (P_ar)(D_t,c_t+1)(P_aq)(J)
+ +(P_aq)(D_t,c_t+1)(P_ar)(J).
+\]
+Discount by $e^{-\mu_0(t+a)}$, sum over parent births, and apply the
+compensator $b(X_t)dt$. This gives \eqref{ir:N}. All functions are bounded;
+the absolute integrals are finite since $\mu_0>0$. Equation \eqref{ir:D}
+is the resolvent identity $R_{\mu_0}^2b=-\partial_sR_sb|_{\mu_0}$.
+
+More precisely, starting with one newborn, the finite-time linear response
+deduced from \eqref{ir:drift} is
+\begin{equation}
+ \left.\partial_\eta\mathbb E_\eta\Phi(\mathcal T_t)
+ \right|_{\eta=0}
+ =\int_0^t e^{\mu_0(t-u)}\mathbb E_0\Psi(\mathcal T_u)\,du.
+ \label{ir:finite-response}
+\end{equation}
+One can first stop at finite population and time and then pass to the
+limit using the linear birth-rate moment bounds. The independent
+reproduction renewal theorem, applied to the parent-assigned edge
+characteristic, makes its leading secular coefficient $N/D_0$.
+If the leading exponent and amplitude admit a differentiable perturbation
+with uniform asymptotics at $\eta=0$, then
+\begin{equation}
+ \mu'(0)=N/D_0.
+ \label{ir:slope}
+\end{equation}
+Neither differentiability of the full exponent family nor a convergence
+radius reaching $\eta=1$ is claimed in this section. The finite-time
+identity and the independent-process integral are valid without those
+extra assertions.
+
+\subsection{A real obstruction to the naive eigenfunction norm}
+
+The IR--0 eigenfunction vanishes at every sterile state $(D,D)$.
+Take a path of $n$ cores, with one leaf at each endpoint and no leaves at
+the interior cores. Each core has total degree two. Then
+\[
+ \Phi=2,
+ \qquad \Psi=(n-2)h(3,2)+h(3,1)-1.
+\]
+Here $h(3,2)>0$. Thus no finite uniform constant $M$ can satisfy
+$|\Psi|\le M\Phi$ on all finite core trees. Multiplying the interaction
+parameter by a small positive number does not repair this particular
+norm failure: the interaction reactivates the arbitrarily many sterile
+interior cores. This is an obstruction to this proposed perturbation
+estimate, not to analytic perturbation in a different function space.
+
+Also, the unrenormalized population resolvent at fixed $s=\mu(1)$ is
+critical at $\eta=1$. Its ordinary Neumann expansion cannot provide a
+bounded inverse at that point. This observation does not rule out an
+analytic series for the moving root $\mu(\eta)$, a pole-subtracted
+resolvent, or the intrinsically killed kernels used elsewhere in this
+note. Those are the appropriate objects for a continuation proof.
+
+\subsection{A preliminary deterministic experiment}
+
+The companion \texttt{ir0\_first\_interaction.py} evaluates
+\eqref{ir:N} using the actual independent-core generator, a finite degree
+cutoff, and four matrix-exponential observables. It uses the archived
+inverse-degree expansion only for a numerical proposal for $h$.
+At degree cutoffs $32,64,128,256$ it gives the respective response ratios
+\[
+ 0.1713791841,\quad0.1722431015,\quad0.1725891127,\quad0.1727277654.
+\]
+The degree-$128$ run took about $5.3$ seconds. Its estimate for $D_0$ was
+$2.2171189826314244$. The discounted postbirth measure has retained mass
+only $0.90020918$ at that cutoff and $0.92870076$ at degree $256$;
+omitted states are still a real error
+source, even though their reciprocal-degree rewards are smaller.
+The time horizon was $60$; Simpson quadrature used step $0.1$ for the
+first three runs and $0.05$ for the degree-$256$ run, which took $22.9$
+seconds. Repeating the degree-$128$ calculation with step $0.05$ gave
+$0.1725890604$, a change of approximately $5.23\cdot10^{-8}$.
+This supplies a separate quadrature diagnostic, not a proved error bound.
+These particular numbers are floating-point diagnostics, not certified
+digits of $\mu'(0)$ or $\mu$. The following computation replaces the
+uncontrolled degree tails by proved bounds for the secular coefficient.
+A controlled higher interaction hierarchy is still needed before using
+this expansion at $\eta=1$.
+
+\subsection{An all-degree certificate for the first interaction coefficient}
+\label{ir:certificate}
+
+The positive recurrence computation described below proves
+\begin{equation}
+ \boxed{
+ 0.17272343573778082138
+ <\frac{N}{D_0}<
+ 0.17312973716644478245.}
+ \label{ir:certified-response}
+\end{equation}
+In particular, this first interaction secular coefficient rounds to
+$0.173$ at three decimal places. Every total-degree and core-degree exit
+is included in the enclosure. The computation places no cutoff on the
+number of independent individuals in the CMJ genealogy. It certifies
+the coefficient defined by \eqref{ir:N}--\eqref{ir:D}, independently of
+the unproved identification with $\mu'(0)$.
+
+The inputs from the archived IR--0 certificate are only
+\[
+ s_-:=\frac{482266918323}{10^{12}}<\mu_0<
+ s_+:=\frac{482266918324}{10^{12}},\qquad H_{\mu_0}(J)=1.
+\]
+All remaining tail bounds and arithmetic were recomputed here.
+The final numerator and denominator enclosures are
+\begin{align*}
+ 0.38295693617632786676&<N<0.38384067898472551406,\\
+ 2.21706961072612179285&<D_0<2.21716835668850364983.
+\end{align*}
+
+\paragraph{Positivity of the one-leaf response.}
+The inequality $q(D,c)\ge0$ follows by coupling two individual chains in
+coordinates $(L,c)$, initially $(D+1-c,c)$ and $(D-c,c)$.
+Use common leaf-gain and promotion clocks at the minimum of the two
+corresponding rates, with additional clocks for the rate differences.
+The order $L_+\ge L_-$ and $c_+\ge c_-$ is preserved. Indeed, when
+$L_+=L_-$ the larger $c$ makes the promotion rate smaller, so an exclusive
+promotion cannot violate the leaf-count order. When $c_+=c_-$ the larger
+$L$ makes the promotion rate larger, so an exclusive promotion cannot
+violate the core-degree order. Leaf gains preserve the order as well.
+The cumulative offspring counts are $c_t-c_0$. Their difference is
+nonnegative at every time, and integration by parts gives
+\[
+ q(D,c)=\mu_0\int_0^\infty e^{-\mu_0t}
+             \mathbb E(c_+(t)-c_-(t))\,dt\ge0.
+\]
+The boundary term vanishes since individual promotion rates are at most
+one. Also $q\le1/s_-$.
+
+\paragraph{Exact inverse-degree barriers.}
+Fix $s>0$ and a degree boundary $M$. Construct polynomials $p_j(c)$ with
+$\deg p_j\le j$ such that
+\[
+ F(D,c)=\frac1s+\sum_{j=1}^m p_j(c)D^{-j}
+\]
+cancels the coefficients through $D^{-m}$ in $(s-G)F-b$.
+The coefficient equation at order $j$ is triangular on polynomials,
+with operator $s+j-\Delta_c$. The implementation solves it with exact
+rationals. Put $p=m+1$ and $a=3p$. After multiplying the residual by
+$(1+1/D)^m$, write its exact numerator as
+\[
+ \sum_{j\ge p,\ 0\le r\le p}\gamma_{jr}c^rD^{-j}.
+\]
+The code verifies these degree restrictions by exact coefficient
+cancellation. Set
+\[
+ A=\sum_{j,r}|\gamma_{jr}|M^{p-j}a^{r-p},\qquad
+ W_{k}(D,c)=\left(\frac{c+3k}{D}\right)^k.
+\]
+For all $D\ge M$ and $1\le c\le D$,
+\begin{equation}
+ |(s-G)F-b|\le A W_p,
+ \qquad |H_s-F|\le\frac A{s}W_p.
+ \label{ir:H-tail}
+\end{equation}
+The second assertion follows from $GW_k\le0$. To see that inequality,
+divide by $W_k$ at a live state:
+\[
+ \frac{GW_k}{W_k}
+ =(D-c)\left[\left(\frac D{D+1}\right)^k-1
+ +\frac1D\left(\left(1+\frac1{c+3k}\right)^k-1\right)\right]\le0.
+\]
+Here the two bracketed terms are bounded above by $-1/(D+1)$ and
+$1/(2D)$, respectively. The finite inequalities
+$(1+1/(3k))^k<3/2$ are also checked exactly for every used $k$.
+At an absorbing state the generator is zero. On $D\ge M$, both $F$ and
+$W_p$ are bounded, this region is invariant, and stopped Dynkin followed
+by bounded convergence proves \eqref{ir:H-tail}.
+
+For $s=s_-$, write $p_j(c)=\sum_r p_{jr}c^r$ and set
+\[
+ B_j=\sum_r |p_{jr}|[3(j+1)]^{r-j-1}.
+\]
+Since $D^{-j}-(D+1)^{-j}\le jD^{-j-1}$, the function
+\begin{equation}
+ \begin{aligned}
+ Z_q(D,c)&=\sum_{j=1}^m jB_jW_{j+1}(D,c)
+ +\frac{2A}{s_-}W_p(D,c)+\frac{s_+-s_-}{s_-^2},\\
+ Q_\infty(D,c)&=\min\{1/s_-,Z_q(D,c)\}.
+ \end{aligned}
+ \label{ir:q-tail}
+\end{equation}
+majorizes the true $q$ on $D\ge M$ and is superharmonic for $G$.
+The last term controls changing $s_-$ to $\mu_0$:
+$0\le H_{s_-}-H_{\mu_0}\le(s_+-s_-)/s_-^2$ at every state, and
+the difference of two numbers in this interval has magnitude at most
+its width. A minimum of two superharmonic functions for a Markov generator
+is again superharmonic. Moreover,
+\begin{equation}
+ Q_\infty(D,c+1)\le\frac32Q_\infty(D,c).
+ \label{ir:shift-q}
+\end{equation}
+Each weight in \eqref{ir:q-tail} has this property, and the positive sum
+and the minimum with a constant preserve it.
+
+On the finite domain $D<M$, $c<C$, positive backward recurrences enclose
+$H_{\mu_0}$, using \eqref{ir:H-tail} at $D=M$, the unconditional interval
+$[0,1/s_-]$ at $c=C$, and exact value zero at absorption. Subtraction
+and $q\ge0$ enclose $q$ at each retained state. Extend $Q_\infty$ to a
+global superharmonic majorant $\overline q$ as follows. At $c\ge C,D<M$
+use an upward-rounded constant at least $1/s_-$. At a retained absorbing
+state use its upper $q$ bound. At a live retained state use
+\[
+ \overline q(D,c)=\max\left\{q_{\rm upper}(D,c),
+ \frac{D\overline q(D+1,c)+\overline q(D,c+1)}{D+1}\right\},
+\]
+rounding upward. Boundary evaluations of the analytic function are rounded
+upward before this recurrence. This gives $G\overline q\le0$ throughout
+the countable state space, with the analytic definition retained on
+$D\ge M$.
+
+\paragraph{Pair and parent resolvents.}
+For two independent individuals define
+\[
+ \mathcal Q(x,y)=\int_0^\infty e^{-\mu_0t}
+      \bigl[(P_tr)(x)(P_tq)(y)+(P_tq)(x)(P_tr)(y)\bigr]dt.
+\]
+Since $r=1/D$ is also superharmonic, independence gives the global bound
+\begin{equation}
+ 0\le\mathcal Q(x,y)\le
+ \frac{r(x)\overline q(y)+\overline q(x)r(y)}{s_-}.
+ \label{ir:pair-bound}
+\end{equation}
+Its positive backward equation is
+\[
+ (\mu_0-G_x-G_y)\mathcal Q(x,y)=r(x)q(y)+q(x)r(y).
+\]
+Solve it on the product of the finite individual domains, taking zero as
+the lower exit value and \eqref{ir:pair-bound} as the upper exit value.
+The upper and lower sources use the enclosed values of $q$; the discount
+uses $s_-$ or $s_+$ in the appropriate direction.
+
+Finally let
+\[
+ V(x)=\mathbb E_x\int_0^\infty e^{-\mu_0t}b(X_t)
+                \mathcal Q((D_t,c_t+1),J)\,dt,
+ \qquad N=V(J).
+\]
+For a degree-boundary state $x=(D,c)$, \eqref{ir:pair-bound},
+\eqref{ir:shift-q}, $b\le1$, and superharmonicity give
+\begin{equation}
+ 0\le V(x)\le
+ \frac{r(x)\overline q(J)+(3/2)Q_\infty(x)r(J)}{s_-^2}.
+ \label{ir:parent-bound}
+\end{equation}
+At a core-degree exit use $V\le1/s_-^3$, rounded upward.
+The last positive backward solve is
+\[
+ (\mu_0-G)V(D,c)=b(D,c)\mathcal Q((D,c+1),J).
+\]
+These two equations exactly implement \eqref{ir:N}. They do not replace
+an exterior continuation by zero in the upper bound.
+
+\paragraph{Denominator and arithmetic.}
+The Laplace transform $H_s(J)$ is decreasing and convex. With
+$\delta=10^{-5}$, its exact value at $\mu_0$ and two enclosed evaluations
+give
+\[
+ \frac{1-H^{\rm upper}_{s_++\delta}(J)}
+      {\delta+s_+-s_-}
+ \le D_0\le
+ \frac{H^{\rm upper}_{s_--\delta}(J)-1}{\delta}.
+\]
+These evaluations use degree boundary $512$, core-degree boundary $64$,
+and expansion order $16$.
+
+For the numerator, $M=256$, $C=24$, and $m=12$ give $5611$ retained
+individual states and $31{,}483{,}321$ pair states. All polynomial and
+barrier calculations use exact Python fractions. The finite recurrences
+use a grid of width $2^{-52}$; multiplication and division are exact
+unsigned $128$-bit integer operations, rounded outward after each
+recurrence. Explicit input and value guards keep every intermediate
+strictly below $2^{125}$. The computation took about $8.6$ seconds,
+including the two denominator evaluations; the integer pair solve took
+about $3.7$ seconds.
+
+The standalone sources are \path{ir0_response_certificate.py} and
+\path{ir0_pair_integer.cpp}; neither imports repository-local modules
+or requires downloaded data. Compile with
+\begin{verbatim}
+g++ -O3 -std=c++17 ir0_pair_integer.cpp -o ir0_pair_integer
+python ir0_response_certificate.py --degree 256 --cap 24 --order 12
+\end{verbatim}
+Do not disable assertions. The receipt
+\path{ir0_response_certificate_256.json} records exact rational
+endpoints and the inherited $\mu_0$ bracket.
+
+The remaining difficulty is now precise. This section certifies the first
+interaction secular coefficient while resumming independent reproduction.
+It does not give a norm bound for the higher interaction hierarchy,
+prove differentiable spectral perturbation of the full tree process, or
+continue that hierarchy to $\eta=1$. The bare-path calculation above
+rules out one particular uniform eigenfunction-weight estimate; it does
+not rule out weighted or pole-subtracted continuation methods.

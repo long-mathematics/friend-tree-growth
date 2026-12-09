@@ -1,0 +1,196 @@
+\section{Quadratic scalar certification through primal--dual defects}
+\label{pd:section}
+
+This section supplies an exact a posteriori certificate for the original
+friend-tree critical equation. It also reports a finite experiment that
+separates arithmetic error from the unresolved full-domain boundary error.
+The experiment does not certify new decimal places of $\mu$.
+
+\subsection{The bounded inverse needed by the certificate}
+
+Use the unmarked planted shapes and the signed zero-gauge equation from the
+repository. Write
+\[
+ V_s=(s-L^0)^{-1},\qquad
+ (C f)(S)=\frac1{D_o}\sum_{Y\text{ immediate core child}}f(Y),\qquad
+ \Delta f(S)=f(S^+)-f(S).
+\]
+Put $b(S)=L_o/D_o$, $B_s=s-L^0-C\Delta$, and
+$T_s=\Delta V_sC$. The inherited unlimited coupling certificate gives
+\begin{equation}
+ \|T_s\|_{\infty\to\infty}\le
+ \rho:=\frac{8600511260}{10^{10}}<1
+ \qquad\left(s\ge\frac{565658}{10^6}\right).
+ \label{pd:rho}
+\end{equation}
+This is an all-shape bound, not a norm observed on a finite truncation.
+The original-model sign theorem gives
+\[
+ U_s(J)>1\Longleftrightarrow s<\mu,\qquad
+ U_s(J)=1\Longleftrightarrow s=\mu,
+ \qquad U_s=B_s^{-1}b,
+\]
+and, on $[.565658,.565798]$,
+\begin{equation}
+ |s-\mu|\le471522\,|1-U_s(J)|.
+ \label{pd:root-factor}
+\end{equation}
+These inputs are inherited, not reproved here.\footnote{
+\href{https://github.com/uzay-eth/friend-tree-exponent/blob/56f2d807ba63d19e9cb0e56d7678ae50843d3f6a/round2/proofs/astra/source/round2/influence/zero/pair/README.md}
+{Unlimited signed-kernel contraction};
+\href{https://github.com/uzay-eth/friend-tree-exponent/blob/56f2d807ba63d19e9cb0e56d7678ae50843d3f6a/round2/proofs/astra/source/round2/influence/zero/critical.md}
+{critical sign transfer and quantitative inverse factor}.}
+
+For any bounded forcing $r$, define
+\[
+ H=(I-T_s)^{-1}\Delta V_s r,\qquad
+ e=V_s(r+C H).
+\]
+Since $\|V_s\|\le1/s$, $\|\Delta\|\le2$, and $\|C\|\le1$,
+\begin{equation}
+ \|B_s^{-1}r\|_\infty
+ \le K_s\|r\|_\infty,\qquad
+ K_s:=\frac1s+\frac{2}{s^2(1-\rho)}.
+ \label{pd:inverse}
+\end{equation}
+The inverse is interpreted through the intrinsic integral formula.
+For bounded scores in the generator domain, stopped Dynkin identifies it with
+the pointwise equation. A finite-support score is in this domain:
+intrinsic transitions increase size by one, so $L^0g$ is bounded and has
+finite support; $C\Delta g$ is bounded.
+
+\subsection{An exact product-of-defects identity}
+
+Let $g$ be a bounded approximate score in this domain, and let $y$ be a
+finitely supported signed row on planted shapes. Define
+\[
+ r=b-B_sg,\qquad d=e_J^*-yB_s,\qquad
+ z=g(J)+yr.
+\]
+Each generator row has finite support, so $d$ and $yr$ are finite exact
+expressions. No numerical intrinsic occupation integral is required to
+evaluate this correction.
+
+\begin{proposition}[Primal--dual scalar enclosure]
+\label{pd:main}
+If $\|r\|_\infty\le\varepsilon_p$ and $\|d\|_1\le\varepsilon_d$, then
+\begin{equation}
+ U_s(J)-z=d\,B_s^{-1}r,\qquad
+ |U_s(J)-z|\le K_s\varepsilon_p\varepsilon_d.
+ \label{pd:product}
+\end{equation}
+Consequently, for $s\in[.565658,.565798]$,
+\begin{equation}
+ |s-\mu|
+ \le471522\left(|1-z|+K_s\varepsilon_p\varepsilon_d\right).
+ \label{pd:mu}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Set $e=U_s-g$. Then $B_se=r$ and $e=B_s^{-1}r$ by bounded uniqueness.
+Because $y$ has finite support,
+\[
+ U_s(J)-g(J)-yr
+ =e_J^*e-yB_se
+ =(e_J^*-yB_s)e.
+\]
+Apply the $\ell^1$--$\ell^\infty$ bound and \eqref{pd:inverse}, then
+\eqref{pd:root-factor}.
+\end{proof}
+
+If both defects are $O(\varepsilon)$, the corrected scalar error is
+$O(\varepsilon^2)$. For example, throughout the stated window,
+\[
+ \varepsilon_p,\varepsilon_d\le2\cdot10^{-14}
+ \quad\Longrightarrow\quad
+ 471522 K_s\varepsilon_p\varepsilon_d<10^{-20}.
+\]
+This last inequality only controls the defect term in \eqref{pd:mu};
+the explicit scalar residual $|1-z|$ must also be controlled.
+The required defects are full-domain defects. Small residuals restricted
+to a finite state set do not satisfy the hypothesis.
+
+\subsection{A computable full-domain test with finite proposals}
+
+Represent an unmarked planted fringe as $(L,\{Y_1,\ldots,Y_k\})$.
+Its degree is $D=1+L+k$ and its real-vertex size is
+$n=1+L+\sum_j n(Y_j)$. The exact intrinsic transition rates are:
+root gain $L+\sum_jD(Y_j)^{-1}$, root promotion $L/D$, all intrinsic
+child transitions, and an incoming gain at each child at rate $1/D$.
+Their total is $n-1/D$.
+
+Thus a full row of $B_s$ is
+\begin{equation}
+ B_sg(S)=
+ \left(s+n-\frac1D\right)g(S)
+ -\sum_{S'}q^0(S,S')g(S')
+ -\frac1D\sum_Y\bigl(g(Y^+)-g(Y)\bigr).
+ \label{pd:row}
+\end{equation}
+The program enumerates all shapes through size $N$, solves the two finite
+linear systems only to obtain proposals, and rounds the primal and dual
+proposals to rational grids. All final residuals and the scalar correction
+are calculated with exact fractions.
+
+Extend $g$ by zero beyond size $N$. For every larger shape,
+$g(S)=L^0g(S)=0$, so
+\[
+ r(S)=b(S)+(C\Delta g)(S).
+\]
+Moreover $b+C1=1-1/D<1$. It follows that the entire missing domain obeys
+\begin{equation}
+ |r(S)|\le\max\{1,\|\Delta g\|_\infty\}.
+ \label{pd:outside}
+\end{equation}
+The gradient norm is a finite maximum: $\Delta g$ vanishes whenever
+$n(S)>N$. The complete dual defect is also finite, supported through
+size $N+1$. These observations turn the finite proposal into an honest
+unlimited-model enclosure.
+
+At $s=.565728$, the exact-arithmetic audit gives:
+\[
+\begin{array}{c|r|c|c|c|c}
+N&\text{states}&g(J)\text{ approximately}
+&\varepsilon_p&\varepsilon_d&K_s\varepsilon_p\varepsilon_d\\\hline
+8&199&.53812042013979&1&.3761280599941&17.45989401915\\
+10&1204&.57860117466714&1&.3353734588377&15.56806223985
+\end{array}
+\]
+The interior primal defects are below $7\cdot10^{-14}$, and the
+interior dual defects are below $3\cdot10^{-11}$. The full errors are
+nevertheless dominated by the boundary. In fact zero extension forces
+the global primal defect to approach one along larger one-core stars,
+where $b\to1$ and $C=0$. Extra arithmetic precision cannot reduce it.
+
+This experiment gives broad valid intervals for the full $U_s(J)$;
+it gives no new trial sign or exponent endpoint. Its constructive
+purpose is the reusable product certificate \eqref{pd:product}: a
+future global primal continuation and dual tail model can be checked
+against a concrete sufficient condition for twenty-digit accuracy.
+
+\subsection{Quadratic inverse iteration and its actual cost}
+
+On the bounded gradient space, the formal inverse can be doubled:
+\[
+ X_0=I,\qquad
+ X_{j+1}=X_j\bigl(2I-(I-T_s)X_j\bigr).
+\]
+Induction gives
+\[
+ X_j=\sum_{k=0}^{2^j-1}T_s^k,\qquad
+ I-(I-T_s)X_j=T_s^{2^j}.
+\]
+Hence its norm error satisfies
+\[
+ \|(I-T_s)^{-1}-X_j\|
+ \le\frac{\rho^{2^j}}{1-\rho}.
+\]
+This is genuine quadratic convergence of the inverse residual.
+It is not a nine-call implementation of the full friend-tree evaluator:
+the powers contain increasingly complicated all-shape occupation
+kernels. The identity becomes computationally useful only when these
+compositions admit an accurate finite representation with certified
+compression defects. The primal--dual formulation explicitly records
+the defects instead of assuming that truncation preserves this rate.
+

@@ -1,0 +1,11 @@
+ROOT AUDIT — 2026-11-23
+
+Confirmed exact CMJ independence for modified VAN, first-hit recurrence, moment hypotheses, positive-event inheritance and total-leaf clock conversion. Independently checked the E-function construction and rational specialization proof; two additional reviewers agreed. New theorem is for modified VAN, not original IR. No discrete-time mean or L1 assertion.
+
+Read the current source README and revised boundary comparison; reran the published Fraction counterexample checker and saved exact output in uzay_review_scope.json. Prior motif verification counts come from the saved executed report; all seven current suites were not rerun.
+
+Read the Gram coefficient formulas, the positive determinant proof and normalized denominator criteria. Finite exact output is not an asymptotic denominator proof. Brown standalone Lemma7.8 was not used; the note contains a rational counterexample to its printed unnormalized formulation. Official HTML date and downloaded PDF date are distinct and explicitly tracked.
+
+PDF built twice with no overfull, underfull, undefined-reference or other LaTeX warnings. All22 pages reviewed in paired renders by two reviewers. After the final two small precision edits, root re-viewed pages13–14 and21–22: clean, legible, no clipping or overlap.
+
+Open original-model targets remain: critical skeleton-dependent leaf increment bound or global weighted control; an exact arithmetic critical relation; quantitative denominators and specialization nonvanishing.

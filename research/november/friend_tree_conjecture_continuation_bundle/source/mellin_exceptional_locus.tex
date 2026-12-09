@@ -1,0 +1,370 @@
+% Mellin arithmetic continuation, November 23, 2026.
+% Fragment: amsmath, amssymb, amsthm; theorem/proposition/corollary/proof.
+% Labels have prefix mex:. The arithmetic input at rational parameters is
+% the rational Mellin-specialization theorem proved in the companion EIT note.
+
+\section{Exact exceptional loci for a Mellin--exponential packet}
+\label{mex:section}
+
+The following finite reduction distinguishes a genuine arithmetic target
+from a false unrestricted transcendence conjecture. Set
+\[
+ J(s)=\int_0^1x^s e^{x-1}\,dx,\qquad
+ I_p(s)=\int_0^1x^s p(x)e^{x-1}\,dx
+ \quad(s>-1),
+\]
+where $p(x)=\sum_{n=0}^N p_nx^n\in\mathbb Q[x]$. The rational
+Mellin-specialization theorem already established in the companion EIT
+arithmetic note gives
+\begin{equation}\label{mex:rational-input}
+ a\in\mathbb Q,\quad a>-1
+ \quad\Longrightarrow\quad J(a)\notin\overline{\mathbb Q}.
+\end{equation}
+The results below use this theorem only for rational $a$.
+All statements about arbitrary algebraic $a$ that require a further
+specialization theorem are explicitly conditional.
+
+\subsection{A denominator-free polynomial normal form}
+
+Write $(u)_{\underline k}=u(u-1)\cdots(u-k+1)$ and
+$(u)_{\overline k}=u(u+1)\cdots(u+k-1)$, with both empty products equal
+to one. Define
+\[
+ C_n(s)=(-1)^n(s+1)_{\overline n},\qquad R_0(s,x)=0,
+\]
+and, for $n\ge1$,
+\begin{equation}\label{mex:monomial-primitive}
+ R_n(s,x)=\sum_{k=0}^{n-1}
+  (-1)^k(s+n)_{\underline k}x^{n-1-k}.
+\end{equation}
+Put
+\begin{align}
+ R_p(s,x)&=\sum_{n=0}^Np_nR_n(s,x),\notag\\
+ C_p(s)&=\sum_{n=0}^Np_n(-1)^n(s+1)_{\overline n},\label{mex:reduced-coefficient}\\
+ B_p(s)&=R_p(s,1)
+ =\sum_{n=1}^Np_n\sum_{k=0}^{n-1}
+       (-1)^k(s+n)_{\underline k}.
+ \label{mex:boundary-coefficient}
+\end{align}
+These are polynomials with rational coefficients. If $p\in\mathbb Z[x]$,
+they have integer coefficients; the reduction introduces no denominators.
+
+\begin{proposition}[Exact one-dimensional reduction]
+\label{mex:normal-form}
+For every real $s>-1$,
+\begin{equation}\label{mex:integral-normal-form}
+ \boxed{I_p(s)=B_p(s)+C_p(s)J(s).}
+\end{equation}
+More precisely, over $\mathbb Q[s,x]$ one has the identity
+\begin{equation}\label{mex:twisted-normal-form}
+ p(x)=x\partial_x R_p(s,x)+(s+1+x)R_p(s,x)+C_p(s).
+\end{equation}
+It is the unique representation of $p$ with a polynomial primitive and
+an $x$-independent remainder. If $p\ne0$ has degree $N$, then
+$C_p\ne0$ and $\deg C_p=N$.
+\end{proposition}
+\begin{proof}
+For the operator
+\[
+ T_sR=x\partial_xR+(s+1+x)R
+\]
+we have $T_sx^{n-1}=x^n+(s+n)x^{n-1}$. Hence the recurrences
+\[
+ R_n=x^{n-1}-(s+n)R_{n-1},\qquad
+ C_n=-(s+n)C_{n-1}
+\]
+give $x^n=T_sR_n+C_n$, beginning with $R_0=0$, $C_0=1$.
+They also give the displayed closed formulas. The degree in $x$ of
+$T_sR$ is $1+\deg_xR$ for every nonzero polynomial $R$, so no
+nonzero $T_sR$ is constant. This proves uniqueness. Finally,
+\[
+ \frac{d}{dx}\{x^{s+1}e^{x-1}R_p(s,x)\}
+ =x^se^{x-1}T_sR_p(s,x).
+\]
+At zero the expression in braces tends to zero for $s>-1$; at one
+it equals $R_p(s,1)$. Integration proves
+\eqref{mex:integral-normal-form}. The highest-degree term in
+$C_p$ is $(-1)^Np_Ns^N$, which proves the final assertion.
+\end{proof}
+
+\subsection{An effectively computable exceptional polynomial}
+
+For $p\ne0$, form the monic greatest common divisor
+\begin{equation}\label{mex:gcd}
+ G_p(s)=\gcd_{\mathbb Q[s]}\bigl(C_p(s),B_p(s)-1\bigr).
+\end{equation}
+If $p=0$, take $G_p=1$; then $I_p(s)=1$ has no solutions.
+The gcd is always a nonzero polynomial and is computed by exact
+rational arithmetic.
+
+\begin{theorem}[Exact rational-root classification]
+\label{mex:rational-classification}
+For every rational $a>-1$,
+\begin{equation}\label{mex:rational-equivalence}
+ I_p(a)=1\quad\Longleftrightarrow\quad G_p(a)=0.
+\end{equation}
+For every real $a>-1$, irrespective of its arithmetic nature,
+$G_p(a)=0$ implies $I_p(a)=1$. Thus $G_p$ exactly describes the
+specializations where the integral is a twisted boundary term equal
+to one, and describes all rational critical roots. In particular,
+all real critical roots outside the real zero set of $G_p$ are irrational.
+\end{theorem}
+\begin{proof}
+The normal form gives
+\[
+ I_p(a)-1=B_p(a)-1+C_p(a)J(a).
+\]
+If $a$ is rational and $C_p(a)\ne0$, an equality $I_p(a)=1$
+would put $J(a)$ in $\mathbb Q$, contrary to
+\eqref{mex:rational-input}. Hence a rational critical root has
+$C_p(a)=B_p(a)-1=0$. This is equivalent to $G_p(a)=0$.
+Conversely, the two coefficient equalities give $I_p(a)=1$
+for every real $a>-1$ directly from the integral identity.
+\end{proof}
+
+For a full algebraic-root classification, the following is a precise,
+weaker target than transcendence of every individual Mellin value:
+\begin{equation}\tag{MS}\label{mex:minimal-conjecture}
+ a\in\overline{\mathbb Q}\cap(-1,\infty)
+ \quad\Longrightarrow\quad J(a)\notin\mathbb Q(a).
+\end{equation}
+Condition \textup{(MS)} is known here when $a$ is rational. Its extension
+to algebraic irrational $a$ is an additional arithmetic conjecture, not
+a consequence of the polynomial reduction or the existing EIT theorem.
+
+\begin{corollary}[Conditional exact algebraic-root classification]
+\label{mex:algebraic-classification}
+Assume \textup{(MS)}. For every algebraic real $a>-1$,
+\[
+ I_p(a)=1\quad\Longleftrightarrow\quad G_p(a)=0.
+\]
+Consequently every real critical root outside the zero set of $G_p$
+is transcendental. If an isolating interval for such a root contains
+no real zero of $G_p$, the arithmetic conclusion follows from a finite
+exact polynomial computation.
+\end{corollary}
+\begin{proof}
+If $C_p(a)\ne0$, then $I_p(a)=1$ forces
+$J(a)=(1-B_p(a))/C_p(a)\in\mathbb Q(a)$, contradicting
+\textup{(MS)}. The rest is identical to the preceding proof.
+\end{proof}
+
+The same formulas work coefficientwise for $p(s,x)\in\mathbb Q[s,x]$;
+the reduced coefficients are still polynomials in $s$. For rational
+functions of $s$, first clear their specified denominators and exclude
+their poles. If the two residual coefficients vanish identically, the
+characteristic residual itself is identically zero and supplies no
+isolating equation. Otherwise their gcd is nonzero and gives the same
+explicit finite witness for an \emph{exact} characteristic equation in
+this packet. A finite approximation to such an equation is insufficient.
+
+\subsection{Effective roots and decidable rationality in the finite class}
+
+\begin{theorem}[A complete algorithm for the positive polynomial class]
+\label{mex:effective-positive-root}
+Let $p\in\mathbb Q[x]$ be strictly positive on $[0,1]$. Then
+$I_p(s)=1$ has exactly one real root $\alpha>-1$, and $\alpha$ is
+effectively computable to arbitrary prescribed accuracy from $p$.
+Its rationality is decidable, unconditionally:
+\[
+ \alpha\in\mathbb Q
+ \quad\Longleftrightarrow\quad
+ G_p\text{ has a rational root in }(-1,\infty).
+\]
+If $G_p$ has any real root in $(-1,\infty)$, that root is $\alpha$;
+real-root isolation gives an exact algebraic representation of it.
+If $G_p$ has no real root there, $\alpha$ is irrational unconditionally
+and transcendental under \textup{(MS)}.
+\end{theorem}
+\begin{proof}
+Differentiation under the integral gives
+$I_p'(s)=\int_0^1x^s\log(x)p(x)e^{x-1}\,dx<0$ for $s>-1$.
+Strict positivity at zero and continuity imply
+$I_p(s)\to+\infty$ as $s\downarrow-1$. If
+$M_p=\sum_{m=0}^N|p_m|$, then $I_p(s)\le M_p/(s+1)$, so
+$I_p(s)\to0$ as $s\to+\infty$. Continuity therefore gives a
+unique root.
+
+Here is an explicit certified evaluation procedure at any rational
+$r>-1$. For $L\ge0$, put
+\[
+ S_L(r)=\sum_{n=0}^L\frac1{n!}
+             \sum_{m=0}^N\frac{p_m}{r+n+m+1}\in\mathbb Q.
+\]
+Termwise integration of the exponential series gives
+\begin{equation}\label{mex:effective-tail}
+ \left|I_p(r)-e^{-1}S_L(r)\right|
+ \le \frac{M_p}{r+1}
+      \frac{L+2}{(L+1)(L+1)!}.
+\end{equation}
+Indeed, bound each inner sum in absolute value by $M_p/(r+1)$,
+use $e^{-1}<1$, and bound the factorial tail by a geometric series
+with first term $1/(L+1)!$ and ratio $1/(L+2)$.
+Rational upper and lower bounds for $e^{-1}$ are obtained by
+reciprocating certified bounds from the exponential series.
+Thus \eqref{mex:effective-tail} gives converging rational enclosures
+for $I_p(r)$.
+
+First test the exact polynomial equality $G_p(r)=0$.
+If it holds, $r=\alpha$. Otherwise the rational-root classification
+proves $I_p(r)\ne1$, so successive certified enclosures eventually
+determine its strict sign relative to one. Searching the rational
+points $-1+2^{-k}$ and positive integers produces a strict bracket,
+unless an exact rational root is found first. Certified bisection
+then gives intervals of any prescribed width containing $\alpha$.
+Every step terminates by the established strict sign or by the exact
+polynomial equality test.
+
+The polynomial $G_p$ is nonzero. Its rational roots are determined
+by a finite exact computation, proving the rationality decision.
+Its real roots and their positions relative to $-1$ are likewise
+effectively determined by real algebraic root isolation. Every
+admissible root is a root of $I_p-1$, so uniqueness identifies it
+with $\alpha$. If there is no admissible real root, there is no
+admissible rational root; the unconditional irrationality and the
+conditional transcendence follow from the preceding theorems.
+\end{proof}
+
+Thus effective computability and a finite rationality decision are
+both established for this entire finite polynomial Mellin class.
+The additional assertion that all its nonexceptional roots are
+transcendental is precisely where \textup{(MS)} is needed.
+This theorem applies to the original friend-tree exponent only if
+an exact reduction to this class is proved; no such reduction has
+been established.
+
+\subsection{A positive rational kernel with an algebraic irrational root}
+
+\begin{proposition}[An explicit counterexample inside the friend-tree bracket]
+\label{mex:positive-counterexample}
+For every rational $c>0$, set
+\[
+ p_c(x)=c(1-x)+2x^2+x^3.
+\]
+This fixed polynomial is strictly positive on $[0,1]$, and the equation
+$I_{p_c}(s)=1$ has the unique real solution
+\begin{equation}\label{mex:explicit-algebraic-root}
+ \boxed{s=\sqrt c-1\qquad(s>-1).}
+\end{equation}
+For $c=49/20$, this is the algebraic irrational number
+\[
+ \alpha=\sqrt{49/20}-1
+ =0.5652475842498528\ldots,
+\]
+which lies strictly between $0.5650$ and $0.5664485422$.
+\end{proposition}
+\begin{proof}
+With $b=\sqrt c>0$, direct differentiation gives
+\begin{equation}\label{mex:explicit-primitive}
+ \frac{d}{dx}\left[
+ x^b e^{x-1}\{b(1-x)+x^2\}\right]
+ =x^{b-1}e^{x-1}\{c(1-x)+2x^2+x^3\}.
+\end{equation}
+The primitive is zero at $x=0$ and one at $x=1$, proving the
+claimed critical identity. Because $p_c>0$,
+\[
+ I_{p_c}'(s)=\int_0^1x^s\log(x)p_c(x)e^{x-1}\,dx<0.
+\]
+Thus the solution is unique. Alternatively, the exact normal form is
+\begin{align*}
+ B_{p_c}(s)-1&=(s+1)^2-c,\\
+ C_{p_c}(s)&=-(s+2)\{(s+1)^2-c\},\\
+ G_{p_c}(s)&=(s+1)^2-c,
+\end{align*}
+and therefore
+\begin{equation}\label{mex:factorization}
+ I_{p_c}(s)-1
+ =\{(s+1)^2-c\}\{1-(s+2)J(s)\}.
+\end{equation}
+The second factor is strictly negative for $s>-1$, since
+$e^{x-1}>x$ on $0<x<1$ implies $J(s)>1/(s+2)$.
+Finally, the two stated bracket inequalities follow by adding one
+and squaring positive rational quantities. The fraction $49/20$
+is not a square in $\mathbb Q$, so its positive square root is irrational.
+\end{proof}
+
+\begin{proposition}[The counterexample can have nonnegative coefficients]
+\label{mex:positive-coefficients}
+For rational $2\le c\le49/20$, put
+\[
+ D_c=2c^2+70c-39,\qquad g(c)=c^3+44c^2-147c+78,
+\]
+and
+\begin{equation}\label{mex:nonnegative-family}
+ \widetilde p_c(x)=
+ \frac{c(c-1)(c+39)-g(c)x^2+(14c^2+153c-39)x^3+cx^6}{D_c}.
+\end{equation}
+All its coefficients are nonnegative, its constant coefficient is
+positive, and $I_{\widetilde p_c}(s)=1$ has the unique real root
+$s=\sqrt c-1$ in $s>-1$. In particular,
+\[
+ \widetilde p_2(x)=\frac{82+32x^2+323x^3+2x^6}{109}
+\]
+has root $\sqrt2-1$, while
+\begin{equation}\label{mex:bracket-nonnegative-example}
+ \widetilde p_{49/20}(x)=
+ \frac{1178009}{1156040}
+ +\frac{26671}{1156040}x^2
+ +\frac{83977}{28901}x^3
+ +\frac{490}{28901}x^6
+\end{equation}
+has the algebraic irrational root $\alpha$ inside the friend-tree bracket.
+For these two examples the exceptional polynomials are exactly
+$s^2+2s-1$ and $s^2+2s-29/20$, respectively.
+\end{proposition}
+\begin{proof}
+Let $\mathcal D=x\partial_x+x$ and define
+\[
+ V_c(x)=(1-x)
+ \bigl\{(c-1)(c+39)+c(c+39)x-8cx^2+cx^3\bigr\}.
+\]
+Direct polynomial expansion gives
+\[
+ \widetilde p_c=\frac{(c-\mathcal D^2)V_c}{D_c},\qquad
+ V_c(1)=0,\qquad -V_c'(1)=D_c.
+\]
+With $b=\sqrt c$, the polynomial
+$R=(bV_c-\mathcal DV_c)/D_c$ satisfies
+$(b+\mathcal D)R=\widetilde p_c$ and $R(1)=1$.
+Therefore $x^b e^{x-1}R(x)$ is a primitive of
+$x^{b-1}e^{x-1}\widetilde p_c(x)$ with boundary difference one.
+This proves the critical identity.
+
+For the stated range of $c$, $D_c$, $c(c-1)(c+39)$,
+$14c^2+153c-39$, and $c$ are positive. Also $g$ is increasing
+there, because $g'(c)=3c^2+88c-147>0$, whereas
+$g(49/20)=-26671/8000<0$. Thus $-g(c)>0$ throughout the
+range. Positivity of the integral's amplitude makes the Mellin
+transform strictly decreasing and proves uniqueness.
+Substitution in \eqref{mex:reduced-coefficient}--\eqref{mex:gcd}
+gives the two stated monic gcds by rational polynomial division.
+\end{proof}
+
+Moreover
+$\widetilde p_c(x)e^{x-1}=e^{-1}\sum_{n\ge0}a_nx^n$
+has $a_n\in\mathbb Q_{>0}$ for every $n$, because the polynomial
+has a positive constant term and nonnegative coefficients. Hence
+positivity of the entire infinite coefficient sequence does not
+remove the algebraic exceptional specializations either.
+
+Under $x=e^{-t}$, the example is the positive Laplace kernel
+\[
+ I_{p_c}(s)=\int_0^\infty e^{-st}
+ \underbrace{e^{-t}p_c(e^{-t})e^{e^{-t}-1}}_{k_c(t)>0}\,dt.
+\]
+It can therefore be used as the expected reproduction intensity in
+a one-type age-dependent branching model. When $c>1$, the critical
+root is positive. Positivity, rational polynomial data, a unique
+Mellin--Laplace critical root, and an exponential factor do not
+imply transcendence. In this example the failure is exactly detected
+by the computable exceptional polynomial $G_{p_c}$.
+
+\paragraph{Consequence for the friend-tree problem.}
+This is a comparison example, not an equation for the original
+friend-tree exponent $\mu$. It shows what a defensible Mellin extension
+must retain: the twisted boundary terms and their common-zero locus.
+For a genuine exact friend-tree reduction to $I_p(s)=1$, the rational
+conclusion would be unconditional after checking $G_p$; a transcendence
+conclusion would additionally require \textup{(MS)} (or an adequate
+model-specific specialization theorem). No such reduction for the
+original infinite environment kernel is asserted here.

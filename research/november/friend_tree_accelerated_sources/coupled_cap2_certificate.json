@@ -1,0 +1,307 @@
+{
+  "quantity": "(K_cap2(s) times all-ones)(newborn mark)",
+  "scope": "All physical degrees retained; intrinsic promotions to three cores killed; every retained child copy included.",
+  "s": "99/175",
+  "order": 22,
+  "cutoff": 24,
+  "verification": "Exact rational global coupled-generator residual; independent reconstruction from candidate star functions.",
+  "resolvent_norm_bound": "700/431",
+  "global_residual_bound": "1.914552476912040186581701227223180176091E-24",
+  "global_uniform_error_bound": "3.109481981063638354077008953726742745391E-24",
+  "worst": [
+    20,
+    "phase",
+    [
+      2,
+      [
+        0,
+        0
+      ]
+    ]
+  ],
+  "results": [
+    {
+      "root_mark_denominator": 2,
+      "lower": "0.4479044985244374985421693612319231736393707071988793520814480895172301",
+      "upper": "0.4479044985244374985421755801958853009160788612167868055669388699655827",
+      "width": "6.21896396212727670815401790746E-24",
+      "width_below_1e_minus_20": true
+    },
+    {
+      "root_mark_denominator": 20,
+      "lower": "0.6740670224085828151562346919753007060761500158468942558005411508289281",
+      "upper": "0.6740670224085828151562409109392628333528581698648017092860319312772807",
+      "width": "6.21896396212727670815401790746E-24",
+      "width_below_1e_minus_20": true
+    }
+  ],
+  "rows": [
+    {
+      "root_mark_denominator": 2,
+      "phase_residual_bound": "1.68903730108234592657010456672E-24",
+      "phase_worst": [
+        2,
+        [
+          0,
+          0
+        ]
+      ],
+      "star_residual_bound": "2.15267266106233400590263252948E-25",
+      "star_worst": "tail",
+      "seconds": 3.8046514689995092
+    },
+    {
+      "root_mark_denominator": 3,
+      "phase_residual_bound": "1.77135308181670087092976912129E-24",
+      "phase_worst": [
+        2,
+        [
+          0,
+          0
+        ]
+      ],
+      "star_residual_bound": "1.54144944302384689400970195917E-25",
+      "star_worst": "tail",
+      "seconds": 3.493308106997574
+    },
+    {
+      "root_mark_denominator": 4,
+      "phase_residual_bound": "1.81318303665536744353572754945E-24",
+      "phase_worst": [
+        2,
+        [
+          0,
+          0
+        ]
+      ],
+      "star_residual_bound": "1.31769336328122579414020037684E-25",
+      "star_worst": "tail",
+      "seconds": 3.508622943998489
+    },
+    {
+      "root_mark_denominator": 5,
+      "phase_residual_bound": "1.83746838517880144780739670305E-24",
+      "phase_worst": [
+        2,
+        [
+          0,
+          0
+        ]
+      ],
+      "star_residual_bound": "1.26480664230307557725755363951E-25",
+      "star_worst": "tail",
+      "seconds": 3.6159231449964864
+    },
+    {
+      "root_mark_denominator": 6,
+      "phase_residual_bound": "1.85493289692579609511310786873E-24",
+      "phase_worst": [
+        2,
+        [
+          0,
+          0
+        ]
+      ],
+      "star_residual_bound": "1.24220686821900497901861110829E-25",
+      "star_worst": "tail",
+      "seconds": 3.5929702300018107
+    },
+    {
+      "root_mark_denominator": 7,
+      "phase_residual_bound": "1.86705276468437001671150911327E-24",
+      "phase_worst": [
+        2,
+        [
+          0,
+          0
+        ]
+      ],
+      "star_residual_bound": "1.22778910726278724900325920639E-25",
+      "star_worst": "tail",
+      "seconds": 3.6995346269977745
+    },
+    {
+      "root_mark_denominator": 8,
+      "phase_residual_bound": "1.87601844746970086731631488860E-24",
+      "phase_worst": [
+        2,
+        [
+          0,
+          0
+        ]
+      ],
+      "star_residual_bound": "1.21816803934254227414365187085E-25",
+      "star_worst": "tail",
+      "seconds": 3.5799658779978927
+    },
+    {
+      "root_mark_denominator": 9,
+      "phase_residual_bound": "1.88294850115154704381538993319E-24",
+      "phase_worst": [
+        2,
+        [
+          0,
+          0
+        ]
+      ],
+      "star_residual_bound": "1.21463131218106777208170859532E-25",
+      "star_worst": "tail",
+      "seconds": 3.560774967998441
+    },
+    {
+      "root_mark_denominator": 10,
+      "phase_residual_bound": "1.88847391150373738430538879895E-24",
+      "phase_worst": [
+        2,
+        [
+          0,
+          0
+        ]
+      ],
+      "star_residual_bound": "1.21662221481164944245018340915E-25",
+      "star_worst": "tail",
+      "seconds": 3.6626016090012854
+    },
+    {
+      "root_mark_denominator": 11,
+      "phase_residual_bound": "1.89303650755330311632425836716E-24",
+      "phase_worst": [
+        2,
+        [
+          0,
+          0
+        ]
+      ],
+      "star_residual_bound": "1.21892979642369256409087304959E-25",
+      "star_worst": "tail",
+      "seconds": 3.6667233900006977
+    },
+    {
+      "root_mark_denominator": 12,
+      "phase_residual_bound": "1.89689664464798276784033997735E-24",
+      "phase_worst": [
+        2,
+        [
+          0,
+          0
+        ]
+      ],
+      "star_residual_bound": "1.22134772179558339884425870402E-25",
+      "star_worst": "tail",
+      "seconds": 3.593243415998586
+    },
+    {
+      "root_mark_denominator": 13,
+      "phase_residual_bound": "1.90016736008731559873292893143E-24",
+      "phase_worst": [
+        2,
+        [
+          0,
+          0
+        ]
+      ],
+      "star_residual_bound": "1.22376238295550535062796771522E-25",
+      "star_worst": "tail",
+      "seconds": 3.665628664999531
+    },
+    {
+      "root_mark_denominator": 14,
+      "phase_residual_bound": "1.90301312062863190380428528605E-24",
+      "phase_worst": [
+        2,
+        [
+          0,
+          0
+        ]
+      ],
+      "star_residual_bound": "1.22611205631771772658943463085E-25",
+      "star_worst": "tail",
+      "seconds": 4.0134233130011125
+    },
+    {
+      "root_mark_denominator": 15,
+      "phase_residual_bound": "1.90556607078549278615395839756E-24",
+      "phase_worst": [
+        2,
+        [
+          0,
+          0
+        ]
+      ],
+      "star_residual_bound": "1.22836463915826489044136181774E-25",
+      "star_worst": "tail",
+      "seconds": 4.045415893000609
+    },
+    {
+      "root_mark_denominator": 16,
+      "phase_residual_bound": "1.90780443576470900228476618002E-24",
+      "phase_worst": [
+        2,
+        [
+          0,
+          0
+        ]
+      ],
+      "star_residual_bound": "1.23050514929008092595039669626E-25",
+      "star_worst": "tail",
+      "seconds": 3.9168114890017023
+    },
+    {
+      "root_mark_denominator": 17,
+      "phase_residual_bound": "1.90978358592316098579803544008E-24",
+      "phase_worst": [
+        2,
+        [
+          0,
+          0
+        ]
+      ],
+      "star_residual_bound": "1.23252853393380527034814640268E-25",
+      "star_worst": "tail",
+      "seconds": 4.034473596999305
+    },
+    {
+      "root_mark_denominator": 18,
+      "phase_residual_bound": "1.91154650564156236170548007686E-24",
+      "phase_worst": [
+        2,
+        [
+          0,
+          0
+        ]
+      ],
+      "star_residual_bound": "1.23443545260859172765837288313E-25",
+      "star_worst": "tail",
+      "seconds": 4.105961709999974
+    },
+    {
+      "root_mark_denominator": 19,
+      "phase_residual_bound": "1.91312709761442146825019033334E-24",
+      "phase_worst": [
+        2,
+        [
+          0,
+          0
+        ]
+      ],
+      "star_residual_bound": "1.23622976882547319111235500323E-25",
+      "star_worst": "tail",
+      "seconds": 3.9565786799976195
+    },
+    {
+      "root_mark_denominator": 20,
+      "phase_residual_bound": "1.91455247691204018658170122723E-24",
+      "phase_worst": [
+        2,
+        [
+          0,
+          0
+        ]
+      ],
+      "star_residual_bound": "1.23791704494296747190697548704E-25",
+      "star_worst": "tail",
+      "seconds": 3.870961343996896
+    }
+  ],
+  "seconds": 71.39787087399964
+}

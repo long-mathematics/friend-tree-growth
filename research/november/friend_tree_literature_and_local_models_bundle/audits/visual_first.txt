@@ -1,0 +1,7 @@
+VISUAL QA — first twelve pages
+
+Verdict: PASS.
+
+Inspected review-01.png through review-06.png, covering PDF pages 1–12, using the image viewer. All body text, theorem statements, displayed equations, equation numbers, citations, contents entries, and page numbers are legible. No clipped content, overlapping text, missing mathematical glyphs, or materially harmful widows/orphans were observed. Page and section transitions preserve readable statements and proofs; margins and spacing are consistent. No edits requested.
+
+Scope: visual layout only, pages 1–12 of output/pdf/friend_tree_literature_and_local_models.pdf. This is not a fresh mathematical audit or inspection of pages 13–22.

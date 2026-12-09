@@ -1,0 +1,157 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,microtype}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=MidnightBlue,urlcolor=MidnightBlue,
+ pdftitle={Accelerated numerical methods for the friend-tree exponent},
+ pdfauthor={Research note prepared for Christopher D. Long}}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Accelerated friend-tree numerics}
+\fancyhead[R]{\small 25 November 2026}
+\fancyfoot[C]{\thepage}
+\setlength{\headheight}{14pt}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\title{Accelerated numerical methods\\for the friend-tree exponent}
+\author{Research note prepared for Christopher D. Long}
+\date{25 November 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+We tighten the enclosure for the original friend-tree growth exponent to
+\[
+ [0.56571431618734078716,\,0.56573665484334081447]
+\]
+by combining the repository's repaired occupation rewards with sharper joint motif
+aggregation and stationary potential ceilings. This is an improvement
+of about $3.85\%$ in width over the preceding Gold-only calculation,
+but still gives four correctly rounded decimal places of the exponent.
+
+For accelerated computation, we construct a rational residual method
+that sums unbounded leaf growth for any fixed core geometry. A complete
+coupled system with at most two cores, including all retained copy and
+newborn cycles, is certified to an interval narrower than $9\cdot10^{-24}$.
+Fixed-phase values and derivatives are cached across the entire exponent
+window by a five-node interpolation with exact operator remainders.
+
+For the unrestricted problem, a primal--dual identity makes the scalar
+error a product of two global defects. A new local inverse estimate and
+nine-node interpolation show that nine pairs of globally certified
+$10^{-13}$ defects would give an exponent enclosure narrower than
+$10^{-20}$. Those nine witnesses have not been constructed. All-degree
+phase accuracy and conditional error budgets are explicitly separated
+from accuracy of the original exponent.
+\end{abstract}
+\clearpage
+\setcounter{tocdepth}{1}
+\tableofcontents
+\clearpage
+
+\section{Result, scope, and the unresolved numerical target}
+
+The original random friend tree chooses a vertex uniformly, chooses
+one of its neighbours uniformly, and attaches a new leaf to that
+neighbour. If $C_n$ counts vertices of degree at least two, the exponent
+considered here is the original $\mu$ in $\mathbb E C_n\asymp n^\mu$.
+We use two equivalent critical equations from the source repository:
+\[
+ T(\mu)=1 \quad\text{(positive physical trigger)},\qquad
+ U_\mu(J)=1 \quad\text{(bounded signed zero-gauge score)}.
+\]
+The first is useful for positive retained-sector calculations. The
+second has the bounded inverse needed for global residual certification.
+They are different functions, though their real critical point is the same.
+The exact source revisions used in this note are
+\href{https://github.com/uzay-eth/friend-tree-exponent/tree/56f2d807ba63d19e9cb0e56d7678ae50843d3f6a}
+{Uzay \texttt{56f2d807}} and
+\href{https://github.com/long-mathematics/friend-tree-growth/tree/5bd25a7d506cb64a8444b86334ab531d295f6c78}
+{Long \texttt{5bd25a7d}}. The original-model existence and effective
+computability inputs are inherited from those repositories.
+
+Our new enclosure is
+\[
+ \boxed{0.56571431618734078716\le\mu
+ \le0.56573665484334081447.}
+\]
+The endpoint precision must not be mistaken for precision of $\mu$.
+Every number in this interval rounds to $0.5657$ at four decimal places,
+but they do not all round alike at five. The present work does not
+claim twenty digits of $\mu$, irrationality, or transcendence.
+
+The genuinely faster calculation is the all-degree phase resolvent:
+leaf counts are summed analytically and certified by a global residual,
+rather than terminated at a large degree. Coupled core geometries remain
+the hard part. In fact, the full return missing from the now accurate
+two-core sector is greater than $0.7188$ at the chosen rational discount.
+The final global certificate therefore requires a nonzero continuation
+on arbitrarily large geometries. More digits in a killed sector cannot
+substitute for this continuation.
+
+\input{occupation_composition.tex}
+\input{fixed_core_phase_section.tex}
+\input{coupled_cap2_section.tex}
+\input{phase_interpolation.tex}
+\input{primal_dual_section.tex}
+\input{nine_node_section.tex}
+
+\IfFileExists{root_local_section.tex}{\input{root_local_section.tex}}{}
+\IfFileExists{tree_message_section.tex}{\input{tree_message_section.tex}}{}
+\input{ir0_interaction_section.tex}
+\IfFileExists{ir0_response_section.tex}{\input{ir0_response_section.tex}}{}
+
+\section{Reproducibility and the next actual computation}
+
+The source archive includes exact receipts, the finite proposal files,
+Python checkers, GMP C++ pilots, and the proof sources. The phase and
+residual certificates use exact rational arithmetic on the final
+rounded proposals. Floating-point stability between two runs is not
+their error estimate. The separately labelled IR--0 quadrature probes
+are diagnostics and are not used to certify the original exponent.
+
+The principal commands, from the extracted directory, are:
+\begin{verbatim}
+python3 occupation_composition.py
+python3 fixed_core_all_degrees.py
+python3 phase_interpolation.py
+python3 coupled_cap2_certificate.py
+python3 coupled_cap2_certificate.py --trigger
+python3 nine_node_budget.py
+\end{verbatim}
+The archive's README gives the additional proposal-generation commands
+and dependencies. The coupled checker uses the supplied finite star
+proposals, and reconstructs and checks their coupled two-core
+continuations independently. Rebuilding the proposals needs GMP; the
+principal exact Python checks need only the standard library.
+
+There are now two distinct tasks. The local phase kernels can be
+computed, differentiated, and reused to substantially more than twenty
+decimal places. The remaining global task is to construct a bounded
+score and a dual continuation whose defects are small on \emph{every}
+finite tree. A successful candidate can be checked against
+Section~\ref{nn:section}, which includes the complete critical-point,
+interpolation, and root-isolation error budget. Until those defects
+are established, neither a stable extrapolated decimal nor quadratic
+iteration on a finite killed model is a twenty-digit calculation of
+the original $\mu$.
+
+\appendix
+\section*{Appendix: the inherited joint-cap improvement}
+The following proof and its receipt are reproduced from the preceding
+numerical note. They justify the cap errors used in
+Section~\ref{occ:section}; they are not a second new computation in
+this report. The weaker interval at the end of the appendix is
+superseded by \eqref{occ:interval}.
+\input{gold2_joint_reaggregation.tex}
+\end{document}

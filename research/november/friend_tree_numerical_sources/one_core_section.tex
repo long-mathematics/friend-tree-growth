@@ -1,0 +1,185 @@
+\section{A complete certified one-core block and its critical connection}
+\label{oc:section}
+
+The star certificates can be assembled into a finite matrix while retaining
+every total degree and every untriggered direct-newborn generation. This
+gives both a complete computable lower model and an exact interface to
+the missing multicore continuations.
+
+\subsection{Nineteen rows, with no degree truncation}
+
+For $i=2,\ldots,20$, put $\lambda_i=s+1/i$ and define
+\[
+ \pi_{i,D}=\prod_{k=2}^{D-1}
+       \frac{k-1}{\lambda_i+k-1/k},\qquad
+ \omega_{i,D}=\pi_{i,D}\frac{1-1/D}{\lambda_i+D-1/D}.
+\]
+The empty product is one. Let $K^\star(s)$ have columns indexed by
+$j=2,\ldots,20$, with
+\[
+ K^\star_{ij}=\omega_{i,j}\quad(2\le j<20),\qquad
+ K^\star_{i,20}=\pi_{i,20}c_{20}(\lambda_i).
+\]
+Its entries count direct offspring produced by the original particle
+before its first intrinsic promotion or death. Set
+\[
+ k_i=K^\star_{i2}=\frac{1}{2(s+1/i+3/2)},\qquad
+ C^\star=K^\star-ke_2^{\mathsf T},\qquad
+ v^\star=(I-C^\star)^{-1}k.
+\]
+The value $T_\star(s)=v^\star_2$ is the physical scalar trigger in the
+positive subprocess that discards each source particle at its first
+intrinsic promotion. Its independently produced newborns are retained
+and evolve by the same rule. Thus all nineteen marks, all leaf gains,
+all total degrees and all retained generations are present. Old-child
+copies cannot occur before the discarded source first promotes.
+
+The ordinary full row sum obeys
+$\sum_j K^\star_{ij}=c_2(\lambda_i)\le1/(1+\lambda_i)<1$.
+The computed, stronger bound at $s_0=14141/25000=0.56564$ is
+\[
+ \|C^\star(s_0)\|_\infty
+ \le q_0<0.26108564118057432142.
+\]
+Monotonicity of the chronological weights gives the same bound for
+every $s\ge s_0$. In particular
+\begin{equation}
+ \|(I-C^\star(s))^{-1}\|_\infty
+ \le\frac{1}{1-q_0}<1.353337.
+ \label{oc:inverse-bound}
+\end{equation}
+
+\subsection{Outward integer iteration}
+
+The program computes rational lower and upper endpoints for every
+matrix entry, then rounds them outwards to multiples of $10^{-70}$.
+If $B$ bounds the largest forcing entry and $q<1$ bounds every upper
+row sum, the initial vector box $[0,B/(1-q)]$ contains the exact
+solution. Iterating $k+Cv$ with floors for the lower endpoint and
+ceilings for the upper endpoint preserves containment by positivity.
+The stopping width includes the asymptotic tail certificate, entry
+rounding and all uncompleted newborn generations. No floating-point
+linear solve is used for the certificate.
+
+At asymptotic order $48$, tail cutoff $96$, and $400$ box iterations,
+the complete one-core response satisfies
+\begin{align*}
+ T_\star(s_0)&\in[\ell_\star,u_\star],\qquad
+                u_\star-\ell_\star=9\cdot10^{-70},\\
+ T_\star(s_0)&=0.23874151221939855536815883776263325962\ldots .
+\end{align*}
+The last displayed decimal is descriptive; the exact rational endpoints
+are in \path{one_core_solver_receipt.json}.
+Each nineteen-row calculation took approximately one second in this
+workspace. This is a value of a specified lower model, not of $\mu$.
+
+\subsection{Retaining a first-promotion continuation}
+
+The inequalities in Section~\ref{sb:section} give a larger nonnegative
+matrix $C^+(s)$. For $3\le j<20$, replace the corresponding entry by
+\[
+ C^+_{ij}=\omega_{i,j}
+             \left(1+\frac{1-2/j}{\lambda_i}\right).
+\]
+Column two remains zero. In column twenty use
+\[
+ C^+_{i,20}=\pi_{i,20}
+ \left[
+  \left(1+\frac1{\lambda_i}\right)c_{20}(\lambda_i)
+  -\frac2{\lambda_i}m_{20}(\lambda_i)
+  +\frac{c_{20}(\lambda_i)/20-m_{20}(\lambda_i)}{\lambda_i+31/20}
+ \right].
+\]
+This retains a lower bound for subsequent direct births of the original
+root, and, in the high-degree tail, copies of its first child while
+that child remains virgin. It does not enclose the entire continuation.
+
+For the true newborn response $v_i=f_s(J_{1/i})$, positivity and the
+proved continuation inequalities give $v\ge k+C^+v$.
+The verified row bound $\|C^+(s_0)\|_\infty<0.491637$ therefore gives
+\[
+ T(s)\ge T_+(s):=e_2^{\mathsf T}(I-C^+(s))^{-1}k
+ \qquad(s\ge s_0).
+\]
+The same integer enclosure algorithm proves
+\begin{align*}
+ T_+(s_0)&\in[\ell_+,u_+],\qquad
+              u_+-\ell_+=1.2\cdot10^{-69},\\
+ T_+(s_0)&=0.27488875071132603566267068131905481946\ldots .
+\end{align*}
+Thus a nonzero continuation increases the retained return by about
+$0.03615$. These are rigorous lower comparisons for the full transform;
+the narrow intervals enclose the comparisons themselves.
+
+\subsection{The exact missing quantity}
+
+Let $V_D^{1/i}$ be the two-core state immediately after a first
+promotion at degree $D$, as in Section~\ref{sb:section}. Define
+\begin{equation}
+ z_i(s)=\sum_{D\ge2}\omega_{i,D}(s)
+                   f_s(V_D^{1/i}).
+ \label{oc:missing-vector}
+\end{equation}
+Grouping the positive chronological expansion by the first intrinsic
+promotion gives, for the full physical response,
+\begin{equation}
+ v=k+C^\star v+z,\qquad
+ \boxed{\quad T(s)=T_\star(s)+
+       e_2^{\mathsf T}(I-C^\star(s))^{-1}z(s).\quad}
+ \label{oc:schur}
+\end{equation}
+At degree two, the forcing is the terminal trigger payoff $1/2$;
+it is not an untriggered birth with payoff $v_2$. This explains the
+deleted column and ensures that \eqref{oc:schur} connects to the
+original equation $T(\mu)=1$.
+
+The critical missing contribution is substantial. Since
+$s_0<\mu$, $T_\star$ is strictly decreasing, and $T(\mu)=1$,
+\[
+ T(\mu)-T_\star(\mu)>1-u_\star
+ >0.76125848778060144463.
+\]
+The improved lower comparison is also decreasing, and still satisfies
+\[
+ T(\mu)-T_+(\mu)>1-u_+
+ >0.72511124928867396433.
+\]
+These statements quantify the contribution not captured by the respective
+lower comparisons. They do not assert that the remainder is small.
+
+\subsection{A concrete accuracy requirement for the next solver}
+
+Suppose an approximation $\widetilde z(s)$ to
+\eqref{oc:missing-vector} has a componentwise absolute error at most
+$\varepsilon$, with the other matrix quantities evaluated exactly.
+Then \eqref{oc:inverse-bound} and \eqref{oc:schur} give
+\[
+ |T(s)-\widetilde T(s)|\le\frac{\varepsilon}{1-q_0}.
+\]
+Errors in the already computable matrix quantities can be included
+separately by the same positive interval iteration.
+The original virgin first-holding-time identity implies that
+$(s+2)T(s)$ is nonincreasing. Consequently
+\[
+ |s-\mu|\le(s+2)|T(s)-1|.
+\]
+If a candidate $s$ lies in the new certified bracket and satisfies
+$\widetilde T(s)=1$, this proves
+\begin{equation}
+ |s-\mu|\le\frac{U+2}{1-q_0}\varepsilon
+ <3.473\varepsilon,
+ \label{oc:root-sensitivity}
+\end{equation}
+where $U$ is the new upper endpoint from
+\eqref{jr:final-interval}. Thus a sufficient boundary accuracy for
+absolute root error below $10^{-20}$ is, for example,
+$\varepsilon\le2.87\cdot10^{-21}$, with a small separate allowance
+for matrix-evaluation and root-solve errors. Certifying rounding to
+twenty decimal places additionally requires the final interval to lie
+within one decimal rounding cell.
+
+The remaining mathematical and computational task is a two-sided,
+uniformly certified evaluation of $z(s)$ near the critical point.
+Its input states have two cores, but their future evolution produces
+arbitrarily many cores. The lower continuations above are useful
+starting data; they do not supply the missing upper estimate.

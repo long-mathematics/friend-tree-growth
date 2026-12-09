@@ -1,0 +1,202 @@
+% Effective convergence of the undamped eliminated-kernel iterations.
+\section{An effective undamped series for the minimal resolvent}
+\label{smr:section}
+
+The bounded-gradient construction and pointwise computation of the
+minimal resolvent are distinct questions.  The former was supplied by
+the explicit seed and its kernel refinement.  The latter admits an
+undamped positive series with an effective error bound whenever a
+linearly bounded supersolution is available.
+
+\begin{theorem}[Certified convergence of the undamped kernel series]
+\label{smr:theorem}
+Fix $s>0$ and let $F$ be a finite nonnegative supersolution satisfying
+\[
+ (s-\mathcal L_\infty)F\ge C,
+ \qquad 0\le F(y)\le aC(y)
+\]
+for a known finite $a>0$.  Put $c=1/a$, $k=C(y)$, and
+\[
+ h_s(y)=\frac{k}{s+k},\qquad
+ L_n=\sum_{j=0}^{n-1}Q_s^jh_s,\qquad
+ F_n=\mathcal T_s^nF=L_n+Q_s^nF.
+\]
+Then, for every finite state $y$,
+\begin{align}
+ L_n(y)&\uparrow V_s(y):=
+      \mathbb E_y^\infty\int_0^\infty e^{-st}C(t)\,dt,\label{smr:series}\\
+ F_n(y)&\downarrow V_s(y),\label{smr:upper}\\
+ 0\le F_n(y)-L_n(y)
+ &=Q_s^nF(y)\le F(y)
+       \prod_{j=0}^{n-1}\left(1-\frac{c}{s+k+j}\right)\label{smr:product}\\
+ &\le F(y)\left(\frac{s+k}{s+k+n}\right)^c.\label{smr:power}
+\end{align}
+For rational $s,a$, the product in \eqref{smr:product} is rational.
+Thus effective pointwise evaluation of $F$ and of finite kernel
+expressions yields certified evaluation of the minimal resolvent.
+\end{theorem}
+\begin{proof}
+Eliminating the pure Yule waiting events gives
+$F\ge h_s+Q_sF$.  Since $F\le ak$,
+\[
+ h_s(y)=\frac{k}{s+k}\ge\frac{F(y)}{a(s+k)},
+ \qquad
+ Q_sF(y)\le\left(1-\frac{c}{s+k}\right)F(y).
+\]
+The displayed factor is nonnegative on the state space; alternatively,
+one may harmlessly enlarge $a$ to ensure $c\le s$.
+
+Every core ring sends a $k$-core state to a state with either $k$ or
+$k+1$ cores.  Define
+$p_n(k)=\prod_{j=0}^{n-1}(1-c/(s+k+j))$.  This is increasing in $k$.
+If $Q_s^nF\le p_n(C)F$, positivity therefore gives
+\[
+ Q_s^{n+1}F(y)
+ \le p_n(k+1)Q_sF(y)
+ \le p_n(k+1)\left(1-\frac{c}{s+k}\right)F(y)
+ =p_{n+1}(k)F(y).
+\]
+Induction proves \eqref{smr:product}.  Finally
+\[
+ p_n(k)\le
+ \exp\left(-c\sum_{j=0}^{n-1}\frac1{s+k+j}\right)
+ \le\left(\frac{s+k}{s+k+n}\right)^c\longrightarrow0.
+\]
+
+The core-ring process is nonexplosive: its rate is the current core
+count, which increases by at most one at a ring.  Its successive ring
+times tend to infinity almost surely.  Splitting the nonnegative
+discounted reward integral at those times gives
+$V_s=\sum_{j\ge0}Q_s^jh_s$ by monotone convergence, and
+$L_n\le V_s\le F_n$.  The product error tends to zero, proving both
+limits and their certified bounds.
+\end{proof}
+
+\paragraph{Finite calculation and the two independent errors.}
+Choose an integer $P\ge2$.  At a visited state with $j$ cores and
+$\ell$ leaves, retain only bursts whose final total leaf count is
+strictly below $\lceil P(\ell+j+s)\rceil$.  Write
+$Q_s^{[P]}\le Q_s$ for this finite truncation, and let
+$L_n^{[P]}=\sum_{r<n}(Q_s^{[P]})^rh_s$.
+
+Here is the explicit tail bound.  Write $\alpha=s+j$ and
+$M=\lceil P(\ell+\alpha)\rceil$.  For $\ell\ge1$, the discounted
+probability of reaching $M$ leaves before the next core ring is
+\[
+ q_{\ell,M}=\prod_{v=\ell}^{M-1}\frac{v}{v+\alpha}
+ \le\left(\frac{\ell+\alpha}{M+\alpha}\right)^\alpha
+ \le P^{-\alpha}.
+\]
+Indeed $\log(1+\alpha/v)\ge\alpha/(v+\alpha)$ and
+\[
+ \sum_{v=\ell}^{M-1}\frac1{v+\alpha}
+ \ge\int_\ell^M\frac{dx}{x+\alpha}
+ =\log\frac{M+\alpha}{\ell+\alpha}.
+\]
+When $\ell=0$, there is no Yule growth before the next core ring, so
+the discarded tail is zero.  The discarded $Q_s$ row mass is
+$(j/(s+j))q_{\ell,M}$, and is consequently at most
+$P^{-(j+s)}\le P^{-(k+s)}$.
+At the first discarded ring there are at most $k+n$ cores, and the
+discarded continuation is bounded by $F\le a(k+n)$.  There are at most
+$n$ possible depths of that first discarded ring, and all preceding
+retained path masses are at most one.  Therefore
+\[
+ 0\le L_n(y)-L_n^{[P]}(y)
+ \le n a(k+n)P^{-(k+s)}.
+\]
+Consequently a completely finite lower approximation has the upper
+error
+\begin{equation}\label{smr:finite-error}
+ 0\le V_s(y)-L_n^{[P]}(y)
+ \le F(y)p_n(k)+n a(k+n)P^{-(k+s)}.
+\end{equation}
+Replacing the final factor $P^{-(k+s)}$ by $P^{-k}$ gives a rational
+upper bound for rational input data.  All retained burst weights and
+$h_s$ values are rational when $s$ is rational, so $L_n^{[P]}(y)$ is
+then a finite exact rational calculation.  A computable value $F(y)$
+in the error term can be replaced by any certified upper enclosure.
+One first makes the explicit
+product error small, then chooses $P$ to control the finite-burst
+error.  No assertion of practical efficiency is intended: when $a$ is
+large, the exponent $c=1/a$ makes the certified outer convergence slow.
+
+\paragraph{Application to the explicit seed and to the window.}
+For the corrected seed $F=(\chi+\tau C)/D_s$, with
+$\chi\le\bar A C$, one may take $a=(\bar A+\tau)/D_s$, so
+$c=D_s/(\bar A+\tau)$.  For the finite time-window supersolution,
+one may take any certified upper bound on $a_{s,T}$.  Thus the same
+exact series computes $V_s$ for every $s>\lambda$ after the complete
+window search succeeds.
+
+\paragraph{What the limit does not supply.}
+Although every fixed $F_n$ is a generator supersolution, the estimates
+above do not give a uniform boundary-leaf increment for the limit
+$V_s$: bounds on the increments of the individual iterates may grow
+with $n$.  Uniform convergence in the $C$-weighted norm is not asserted
+either, since $p_n(k)\to1$ as $k\to\infty$ for fixed $n$.
+The bounded-gradient seed, one-step refinement, or finite window should
+therefore still be used for the boundary certificate.
+
+\begin{proposition}[Sublinear sensitivity of the true resolvent]
+\label{smr:sublinear}
+Suppose that, uniformly over finite inert component states,
+\begin{equation}\label{smr:growth-hypothesis}
+ P_tC(y)\le K C(y)e^{\alpha t}\qquad(t\ge0),
+\end{equation}
+where $K<\infty$ and $\alpha<s<2$.  Put
+$\theta=(2-s)/(2-\alpha)\in(0,1)$.  For a single boundary-leaf
+addition $y\mapsto y^+$, with $C(y^+)=C(y)=k$, the canonical resolvent
+satisfies
+\begin{equation}\label{smr:sublinear-bound}
+ |V_s(y^+)-V_s(y)|
+ \le D_{s,\alpha,K} k^\theta,\qquad
+ D_{s,\alpha,K}:=\frac1{2-s}+\frac{2K}{s-\alpha}.
+\end{equation}
+At $s=2>\alpha$, the analogous estimate is
+\begin{equation}\label{smr:log-bound}
+ |V_2(y^+)-V_2(y)|
+ \le\frac{\log k+2K}{2-\alpha}.
+\end{equation}
+For $s>2$, the uniform bound $|V_s(y^+)-V_s(y)|\le1/(s-2)$ holds.
+\end{proposition}
+\begin{proof}
+Split the defining discounted integral at a deterministic $T\ge0$.
+Finite-time sensitivity gives $|P_tC(y^+)-P_tC(y)|\le e^{2t}$.
+For the remaining time, apply \eqref{smr:growth-hypothesis} separately
+to the two initial states.  Consequently
+\[
+ |\Delta V_s(y)|
+ \le \int_0^T e^{(2-s)t}\,dt
+      +\frac{2Kk}{s-\alpha}e^{-(s-\alpha)T}.
+\]
+For $s<2$, choose $T=(\log k)/(2-\alpha)$.  The two terms are bounded
+respectively by $k^\theta/(2-s)$ and
+$2Kk^\theta/(s-\alpha)$, proving \eqref{smr:sublinear-bound}.
+The same choice gives \eqref{smr:log-bound} at $s=2$.
+For $s>2$, integrate the finite-time sensitivity estimate directly over
+$[0,\infty)$.
+\end{proof}
+
+For every $s>\lambda$ with $s<2$, choose
+$\alpha\in(\lambda,s)$.  The computable $H(T)$ block bounds supply
+effective constants satisfying \eqref{smr:growth-hypothesis}: if
+$H(T)\le e^{\alpha T}$, then submultiplicativity and $H(r)\le e^r$
+permit $K=e^{\max\{1-\alpha,0\}T}$.
+The explicit motif Lyapunov certificate also supplies such a pair
+$(\alpha,K)$ directly from its growth coefficient and comparison
+constants.
+
+Since $V_s(y)\ge k/s$, \eqref{smr:sublinear-bound} implies the uniform
+sublinearity condition from the discount-margin criterion.  Explicitly,
+for every $\varepsilon>0$,
+\[
+ [\Delta V_s(y)]_+
+ \le\varepsilon V_s(y)
+ +(1-\theta)D_{s,\alpha,K}
+       \left(\frac{\theta D_{s,\alpha,K}s}{\varepsilon}\right)
+                ^{\theta/(1-\theta)}.
+\]
+This is a property of the \emph{minimal} resolvent, proved only above
+$\lambda$.  It does not assert a uniformly bounded gradient for
+$s\le2$, nor does it identify $\lambda$ with $\mu$.

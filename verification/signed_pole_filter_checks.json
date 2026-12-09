@@ -1,0 +1,91 @@
+{
+  "status": "PASS",
+  "total_checks": 1843,
+  "checks": {
+    "actual_full_tree_reward_below_envelope": 105,
+    "cancelled_initial_pole_location": 1,
+    "conditional_depth_polynomial_domination": 334,
+    "constant_weight_cancellation_identity": 1,
+    "elementary_symmetric_majorant": 820,
+    "filter_forces_early_weights_zero": 35,
+    "forced_zero_respects_weight_lower_bound": 20,
+    "forced_zero_weight_upper_bound": 20,
+    "forced_zero_weights_normalized": 20,
+    "independent_envelope_coefficient_formula": 105,
+    "invalid_inputs_rejected": 12,
+    "polynomial_weight_bypass_identity": 1,
+    "polynomial_weights_sum_to_one": 1,
+    "prescribed_rational_zero_exact": 20,
+    "rational_factorial_majorant": 40,
+    "rational_factorial_scale_bound": 105,
+    "remaining_generations_have_only_allowed_degrees": 56,
+    "terminal_diagonal_residue_sign": 21,
+    "terminal_matrix_triangular": 35,
+    "terminal_residue_inverse": 91
+  },
+  "max_births": 6,
+  "arithmetic": "Exact integers and fractions.Fraction",
+  "prescribed_zero_examples": [
+    {
+      "N": 2,
+      "q": "113/200",
+      "weights": [
+        "1049054244049/7425535000",
+        "-1041628709049/7425535000"
+      ],
+      "l1_norm": "1045341476549/3712767500",
+      "residual_at_q": "0"
+    },
+    {
+      "N": 3,
+      "q": "113/200",
+      "weights": [
+        "0",
+        "2167220206582154143/3574220686500000",
+        "-2163645985895654143/3574220686500000"
+      ],
+      "l1_norm": "2165433096238904143/1787110343250000",
+      "residual_at_q": "0"
+    },
+    {
+      "N": 4,
+      "q": "113/200",
+      "weights": [
+        "0",
+        "0",
+        "6892047443778167168990401/1806556731347350000000",
+        "-6890240887046819818990401/1806556731347350000000"
+      ],
+      "l1_norm": "6891144165412493493990401/903278365673675000000",
+      "residual_at_q": "0"
+    },
+    {
+      "N": 5,
+      "q": "113/200",
+      "weights": [
+        "0",
+        "0",
+        "0",
+        "31258561773764895856574247628207/989211889518049665000000000",
+        "-31257572561875377806909247628207/989211889518049665000000000"
+      ],
+      "l1_norm": "31258067167820136831741747628207/494605944759024832500000000",
+      "residual_at_q": "0"
+    },
+    {
+      "N": 6,
+      "q": "113/200",
+      "weights": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "191646625638002580621420101728270514449/590417342238000853993500000000000",
+        "-191646035220660342620566108228270514449/590417342238000853993500000000000"
+      ],
+      "l1_norm": "191646330429331461620993104978270514449/295208671119000426996750000000000",
+      "residual_at_q": "0"
+    }
+  ],
+  "scope": "Finite checks of terminal residue inversion, constant-weight pole filters, conditional depth envelopes, sharp weight-cost examples, and a polynomial-weight bypass. The all-budget proofs are written in the manuscript. Prescribed rational zeros are not nonvanishing witnesses; no irrationality proof or new mu bracket is claimed."
+}

@@ -1,0 +1,115 @@
+{
+  "research_date": "2026-11-23",
+  "files": [
+    {
+      "path": "LICENSE.txt",
+      "size_bytes": 1231,
+      "sha256": "841335d1536d954297c266590b8c4b6603dca4bb3fc04bc50beaf45d882d5ddd"
+    },
+    {
+      "path": "README.txt",
+      "size_bytes": 4246,
+      "sha256": "4abd93585bdaee7934460176f7dfa3efd26b3b28814f697cda14e7fb5be63e3a"
+    },
+    {
+      "path": "audits/actual_kernel_audit.txt",
+      "size_bytes": 9323,
+      "sha256": "851d9471cb1a48eb79d0a40e78f71e9e15d2bd6ce480da7f7fbb497351e49202"
+    },
+    {
+      "path": "audits/root_audit.txt",
+      "size_bytes": 1516,
+      "sha256": "7fff2382eee2ae4c7f1432e98d0ee240d75ce51dc23c416ab829a049ec596e98"
+    },
+    {
+      "path": "audits/van_irrationality_cold_audit.txt",
+      "size_bytes": 6453,
+      "sha256": "202ac60b127330bfde1681950ecfe0ba1600362ddafad871920cf74f2afcfecb"
+    },
+    {
+      "path": "audits/van_probability_audit.txt",
+      "size_bytes": 5823,
+      "sha256": "7567e830630ff382f64706e37a8056f0e3ddef4fa3504bdf01cf273c358ebcc3"
+    },
+    {
+      "path": "audits/visual_first.txt",
+      "size_bytes": 697,
+      "sha256": "ee4efa00b4005d9cc2ab8937e8474298bfca836e5b9d9cdb7859b84c256acef9"
+    },
+    {
+      "path": "audits/visual_second.txt",
+      "size_bytes": 2522,
+      "sha256": "2beff06e5356b78117e3d9db2a2664a705291ea3efe9dcb3fc388cbd75ec89db"
+    },
+    {
+      "path": "code/check_mellin_gram_denominators.py",
+      "size_bytes": 13372,
+      "sha256": "77724634bf80ceea523a9c3dbe46b7f6a3fd03b4490b49001a4e0e8fbd70ad3a"
+    },
+    {
+      "path": "code/check_van_root.py",
+      "size_bytes": 4035,
+      "sha256": "bf4dd269a3ec24152b201bf81d323bb69ac34f04747a14badc8626d761af0b94"
+    },
+    {
+      "path": "proofs/friend_tree_literature_and_local_models.pdf",
+      "size_bytes": 419549,
+      "sha256": "99fa0e1b6098336e56a40832198e07081a0acda52e67f544bcb7513bb0c2c77d"
+    },
+    {
+      "path": "reports/mellin_gram_denominator_report.json",
+      "size_bytes": 40217,
+      "sha256": "16680139db6a2fd0553f4d4f1c1939d631cd297877c5ba5b686a40c0c06e5312"
+    },
+    {
+      "path": "reports/prior_motif_upper_certificate_verification.json",
+      "size_bytes": 1418,
+      "sha256": "24df44f5b15b0a6c134895b2c95f819b00a51748fa142c22fa6d70479b2d27d9"
+    },
+    {
+      "path": "reports/uzay_review_scope.json",
+      "size_bytes": 3020,
+      "sha256": "a9063962dbdc69eae3608428956fa99ca3c583c750eb3ca1bf79c22ca062eca4"
+    },
+    {
+      "path": "reports/van_root_checks.json",
+      "size_bytes": 30751,
+      "sha256": "ab6bd0250d28979dbe234aa7947c0aa8211c9e30577be9e7cc7e4cb68a001fd4"
+    },
+    {
+      "path": "research/literature_branching_spectral.txt",
+      "size_bytes": 30858,
+      "sha256": "f1374e3e866488b4fc7e9db641bb6970d32f2403ceedab08e5335c813f118c91"
+    },
+    {
+      "path": "research/literature_friend_tree.txt",
+      "size_bytes": 19542,
+      "sha256": "f0912f74590a3ee67099758171535b986aaa8935c33ca3cbcd5466c36bb2ec8e"
+    },
+    {
+      "path": "research/literature_mellin_arithmetic.txt",
+      "size_bytes": 17647,
+      "sha256": "16790cafc2f20cf3cd6d9c7384d8386bd762115d47323e64db242384b885fdf8"
+    },
+    {
+      "path": "source/friend_tree_literature_and_local_models.tex",
+      "size_bytes": 29524,
+      "sha256": "afa3804765b94bb43676db85d05018ce530753672ddfbeda8c637a7bcc24bc32"
+    },
+    {
+      "path": "source/mellin_gram_partial_fractions.tex",
+      "size_bytes": 8547,
+      "sha256": "61e388b2b50806e5118336e5ec15ac8d4a666a13ed5b5c658859aedddf462701"
+    },
+    {
+      "path": "source/van_arithmetic_theorem.tex",
+      "size_bytes": 9350,
+      "sha256": "6f3c258c05dd9ff34e08df1c0ad1f6cdbd8ef0ed8d4ebd9723971df2998bcb4d"
+    },
+    {
+      "path": "source/van_probability_theorem.tex",
+      "size_bytes": 16865,
+      "sha256": "9d7a00cd25c4b6814f31350c5d785d999b0b4063b6db196367b4599a5eff5301"
+    }
+  ]
+}

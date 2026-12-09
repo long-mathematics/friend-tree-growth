@@ -1,0 +1,71 @@
+Independent cold audit of accelerated_mellin_continuation.tex
+Reviewer: arithmetic_witness
+Date: 2026-11-23
+
+RESULT: PASS for the mathematical identities and stated scope reviewed.
+No mathematical source was edited. No PDF was built.
+
+INTEGRAL NORMALIZATION
+Each beta integral B(t+a,n+1) contributes n!/(t+a)_(n+1).
+Their product times binomial(t-1,n) is exactly
+n! product_{j=1}^n(t-j)/(t+a)_(n+1)^2 = R_n(t;a).
+Summing the binomial generating function gives the displayed double
+integral with weight (xy)^a/(1-xy) and the nth power of
+xy(1-x)(1-y)/(1-xy). There is no missing factorial or power of xy.
+At n=0 it reduces to psi_1(a+1), as required.
+
+PARTIAL FRACTIONS AND SIGNS
+The double-pole coefficient is (-1)^n c_(n,k). Differentiating the
+remaining factor gives the stated d_(n,k), including the signs of the
+two harmonic sums. The sum of d coefficients is zero. Summation of
+the simple poles leaves -sum d*H_k^(1), giving exactly
+A_n psi_1(a+1)-B_n=(-1)^n I_n. The newborn U(s) form and its alternating
+rational enclosure directions agree with this identity. The example
+a=36/23 gives A_1=141/23 and B_1=10205/3481.
+
+EXPONENTIAL RATES
+The maximization of z^2(1-z)/(1+z), z=sqrt(xy), gives r=(sqrt(5)-1)/2
+and rho=r^5. The positive weight supplies the matching lower nth-root
+bound. The entropy calculation for A_n has the same critical ratio
+r and maximum -5 log r; the fixed shift a contributes only a polynomial
+factor. Thus I_n, A_n, and the ratio error have the displayed root rates.
+
+RECURRENCE / DIFFERENTIAL EQUATION
+Independently substituted the displayed P+,P0,P-,u0,u1,u2 and cleared
+the rational telescoper using the exact ratios
+R_(n+1)/R_n=(n+1)(t-n-1)/(t+a+n+1)^2,
+R_(n-1)/R_n=(t+a+n)^2/[n(t-n)], and
+R_n(t+1)/R_n(t)=t(t+a)^2/[(t-n)(t+a+n+1)^2].
+Sympy returned the zero polynomial in n,a,t after exact clearing.
+The t=1 and infinity boundary terms vanish for every n>=1. Translation
+invariance of the total double-pole coefficient proves the A recurrence;
+the B recurrence then follows without an irrationality assumption.
+The ODE coefficient at z^0 vanishes. Its z^1 terms are respectively zero
+and 2a^2(2a^2+6a+5), matching the stated inhomogeneous equation.
+
+CONTINUATION AND G-FUNCTION SCOPE
+The combined generating function has coefficients (-1)^n I_n. The
+slit-plane integral is correctly normalized and uniformly dominated on
+compact subsets away from the cut. The substitution x=u^q,y=v^q gives
+the stated q^2 Jacobian and powers r0+q-1. The common clearers are nested
+and exponential for fixed rational a; together with the recurrence and
+coefficient bounds they do imply G-function status. This does not prove
+irrationality of the connection coefficient psi_1(a+1), as the note states.
+
+DENOMINATORS
+F_n(q) is a valid clearer of every c_(n,k), and k=0 has exactly this
+denominator. The derivative binomial identity gives the d clearer
+F_n Lambda_n. The shifted harmonic terms are cleared by L_n and L_n^2;
+F_n T_n^2 therefore clears the final coefficients. The distinction
+between this sufficient clearer and the primitive denominator of the
+sums is correctly maintained. The odd-prime power n=ell^m argument is
+valid because binomial(2n,n) is an ell-adic unit; the asserted exact
+primitive denominator when q is an ell-power follows.
+
+INDEPENDENT FINITE CHECKS
+For a=0,1,1/2,36/23,2/3, recomputed A,B,c,d directly with Fraction.
+Passed 80 A/B recurrence identities (n=1..8), 200 denominator-check
+groups (n=0..9), and simple-pole cancellation in every recomputed row.
+These checks supplement the all-parameter proof and symbolic certificate.
+The audit did not independently verify the external recent-paper claim;
+the primary formulas proved within this fragment do not depend on it.

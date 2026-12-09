@@ -1,0 +1,23 @@
+{
+  "status": "PASS",
+  "scope": "Finite exact algebra only; no proof of uniform upper completeness.",
+  "checks": {
+    "lyapunov_small_state_corners": 16,
+    "lyapunov_tail_polynomial_identities": 1,
+    "independent_hitting_matrix_entries": 600,
+    "universal_restart_obstruction": 1,
+    "first_return_polynomial_identities": 1,
+    "second_moment_block_recursions": 171
+  },
+  "total_checks": 790,
+  "universal_restart_lower_feedback": "313642000000/299737392669",
+  "comparison_hitting_examples": [
+    {
+      "M": 3,
+      "H": 5,
+      "s": "1133/2000",
+      "value": "4432875339121248998409218240000000000/13342585664809395825802532346479184599"
+    }
+  ],
+  "open_hypothesis": "sup_x [V_s(x+root_leaf)-V_s(x)]_+ < infinity for s>mu"
+}

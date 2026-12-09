@@ -1,0 +1,49 @@
+Root mathematical and delivery audit, November 23, 2026
+
+Status: new statements reviewed; irrationality of mu remains unproved.
+
+I read the complete critical-generation proof and checked the following:
+the independent holding-time sandwich; the embedded-mean exponent;
+the terminal holding factor in each occupation coefficient; termination
+of the staged integer-weight construction without an assumed effective
+asymptotic rate; the weighted-tail product and its monotonicity index;
+and the permanent exterior event used for the strict lower h bound.
+The locally finite generator permits the subsequential limit. The total
+Doob rate lambda+mu is linear in population, which proves conservativity
+and the true martingale identity. I specifically requested that the
+first-core stopping boundary be retained; it is now an explicit escape
+probability. No effective eigenfunction limit or uniqueness is inferred.
+
+I checked the Mellin partial-fraction normalization, its signs, positive
+double integral, entropy/root rates, and denominator arguments. I also
+checked the n=0,1 terms in the differential equation and the rational
+two-variable substitution. Independent review supplied a zero-polynomial
+symbolic certificate for the universal recurrence. The primitive claim
+is limited to the stated odd-prime-power subsequences; the general
+displayed clearer is only sufficient, not asserted primitive.
+
+I checked the finite quadrature proof using the cyclic G-self-adjoint
+matrix G^{-1}B, and the positive rational atomic/beta construction.
+The rational-exponent completion agrees with the actual computed prefix
+but is explicitly not asserted to obey friend-tree dynamics. The P6
+counterexample concerns all-state concavity, not a disproof of the
+edge-start Hausdorff conjecture. The conditional endpoint-exponent
+argument uses logarithmic asymptotics only, without a hidden regular-
+variation assumption.
+
+External source check: opened the current author-hosted Calegari,
+Dimitrov, Tang paper. Its Corollary B covers psi_1(m/6), and its
+introduction discusses additional arithmetic information in analytic
+continuation beyond the elementary denominator/radius inequality.
+No general rational-trigamma irrationality theorem is assumed here.
+
+The original mean exponent, computability, uniform resolvent certificate,
+and permanent boundary-removal construction are expressly dependencies
+on the prior working notes, included with the bundle. This continuation
+is not an independent re-audit of those entire earlier proofs, external
+peer review, or a proof-assistant formalization.
+
+The standalone 23-page PDF compiled twice with no warnings. All pages
+were rendered and independently visually inspected in two halves;
+I additionally inspected the title, contents, critical eigenfunction,
+weighted tail, and core-boundary pages. No layout defect was observed.

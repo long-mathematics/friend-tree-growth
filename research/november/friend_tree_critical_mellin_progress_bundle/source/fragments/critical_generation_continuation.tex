@@ -1,0 +1,448 @@
+% New critical normalization for the ACTUAL inert friend tree.
+% Requires standard theorem/proposition/lemma/corollary/remark environments.
+% Labels use cgc:. No arithmetic classification is asserted.
+\section{An effective critical normalization and a conservative Doob process}
+\label{cgc:section}
+
+This section constructs an actual critical eigenfunction without assuming
+that $A_{m+1}^\infty(\mu)/A_m^\infty(\mu)$ converges, or that the
+unweighted resolvent diverges at $\mu$.  The construction uses the
+locally finite proper-birth generator, rather than interchanging limits
+in an infinite-row tagged-generation kernel.  Its weights are integers,
+and every finite population calculation remains rational at a rational
+discount.  The result is an analytic normalization for the arithmetic
+problem; it does not by itself exclude a rational exponent.
+
+The inputs from the earlier work are precisely the inert mean growth
+$F_\infty(t)=\exp(\mu t+o(t))$ with $1/2<\mu<3/5$; effective
+two-sided computation of $\mu$; terminating uniform certificates
+$V_t\le a_tC$ for rational $t>\mu$; and the permanent boundary-removal
+construction with discounted preparation/survival factor
+$\gamma_s=1/[12(s+3)]$.  The uniformity closure is used for the two
+effectivity assertions, not as an unproved critical ratio-limit theorem.
+
+\subsection{The proper-birth coefficients}
+
+Work in the actual inert newborn model, with its single original stub
+retained at the original root.  Let $y_0$ be the root with its sole real
+leaf.  At a state $y$ of real population $n$, write $C(y)$ for its core
+count, $d(y)$ for its root degree including the stub, and
+\[
+ \lambda(y)=n-\frac1{d(y)}.
+\]
+Deleting null rings gives the proper-birth generator
+\begin{equation}\label{cgc:generator}
+ (Gf)(y)=\sum_z b(y,z)[f(z)-f(y)],\qquad
+ \sum_zb(y,z)=\lambda(y).
+\end{equation}
+Every summation here is finite, every proper rate is rational, and
+$N(z)=N(y)+1$ whenever $b(y,z)>0$.  In particular
+\begin{equation}\label{cgc:rate-bounds}
+ n-\tfrac12\le\lambda(y)\le n.
+\end{equation}
+The state class below is the reachable class of $y_0$, so it has only
+finitely many states at each real population.
+
+Let $Y_n$ be the embedded state at real population $n$ and set
+\[
+ c_n=\mathbb E_{y_0}C(Y_n),\qquad n\ge2.
+\]
+These are positive rational numbers computed by finitely many rational
+proper-birth transitions.  For a general initial state $y$ of population
+$n_0$, define its discounted occupation coefficient
+\begin{equation}\label{cgc:occupation}
+ z_n(s;y)=\mathbb E_y\left[
+ \frac{C(Y_n)}{s+\lambda(Y_n)}
+ \prod_{j=n_0}^{n-1}\frac{\lambda(Y_j)}{s+\lambda(Y_j)}
+ \right],\qquad n\ge n_0.
+\end{equation}
+The expectation is over the embedded proper-birth path.  Each $z_n$ is
+a positive rational function of $s>0$, and
+\[
+ V_s(y)=\sum_{n\ge n_0}z_n(s;y)
+\]
+as an equality of extended nonnegative quantities.
+
+\begin{lemma}[The inert embedded mean has the original exponent]
+\label{cgc:embedded-mean}
+The established continuous-time mean exponent implies
+\begin{equation}\label{cgc:cn-exponent}
+ c_n=n^{\mu+o(1)}.
+\end{equation}
+For each fixed $s>0$ there are positive constants $a_s,b_s$ such that
+\begin{equation}\label{cgc:occupation-comparison}
+ a_s c_n n^{-s-1}\le z_n(s;y_0)
+                  \le b_s c_n n^{-s-1}.
+\end{equation}
+For $0<s\le1$, one may take $a_s=1/4$.
+\end{lemma}
+
+\begin{proof}
+Construct the entire embedded tree sequence from independent transition
+marks, and use independent mean-one exponentials $E_j$ for its holding
+times $E_j/\lambda(Y_j)$.  The rate bounds sandwich its population
+between pure-birth populations $N^-(t)$ and $N^+(t)$ with rates
+$n-1/2$ and $n$, respectively.  These two comparison populations depend
+only on the exponentials, so they are independent of the embedded
+core-count sequence.  Since core counts are nondecreasing,
+\[
+ C(Y_{N^-(t)})\le C(Y_{N(t)})\le C(Y_{N^+(t)}).
+\]
+
+Fix $0<\varepsilon<1$.  At $t_+=(1+\varepsilon)\log n$,
+$N^-(t)-1$ dominates a rate-one Yule process started from one.  Its
+geometric distribution gives
+$\Pr(N^-(t_+)<n)\le n e^{-t_+}=n^{-\varepsilon}$.
+Therefore
+\[
+ F_\infty(t_+)\ge c_n(1-n^{-\varepsilon}).
+\]
+For $t_-=(1-\varepsilon)\log n$, pathwise monotonicity gives
+\[
+ F_\infty(t_-)\le c_n+
+ \mathbb E[N^+(t_-);N^+(t_-)>n].
+\]
+For each fixed integer $r$, the elementary Yule distribution gives
+$\mathbb E[N^+(t)^r]=O_r(e^{rt})$.  Hence the last tail is
+$O_r(n^{1-r\varepsilon})$; take $r>2/\varepsilon$.  Using
+$F_\infty(t)=\exp(\mu t+o(t))$ in these two bounds gives
+\[
+ \mu(1-\varepsilon)\le
+ \liminf_n\frac{\log c_n}{\log n}\le
+ \limsup_n\frac{\log c_n}{\log n}
+ \le\mu(1+\varepsilon).
+\]
+Letting $\varepsilon\downarrow0$ proves \eqref{cgc:cn-exponent}.
+
+In \eqref{cgc:occupation}, the pathwise lower holding bound is
+\[
+ \frac1{s+n}
+ \prod_{j=2}^{n-1}\frac{j-1/2}{s+j-1/2}.
+\]
+Since $\log(1+x)\le x$ and
+$\sum_{j=2}^{n-1}(j-1/2)^{-1}\le\log(2n)$, this is at least
+$2^{-s}(1+s/2)^{-1}n^{-s-1}$.  It is at least
+$\tfrac14 n^{-s-1}$ when $0<s\le1$.
+The corresponding upper bound is
+\[
+ \frac1{s+n-1/2}\prod_{j=2}^{n-1}\frac{j}{s+j}
+ \le 2^{s+1}e^{s^2/2} n^{-s-1},
+\]
+using $\log(1+x)\ge x-x^2/2$ and
+$\sum_{j=2}^{\infty}j^{-2}\le1$.  Multiply these deterministic
+bounds by $C(Y_n)$ and take expectations.
+\end{proof}
+
+In particular $z_n(\mu;y_0)=n^{-1+o(1)}$.  This does not decide
+whether its unweighted sum converges, but every positive power tilt
+$\sum_n n^\varepsilon z_n(\mu;y_0)$ diverges.
+
+\subsection{Integer weights with an effective subpower envelope}
+
+\begin{theorem}[Critical amplification without new denominators]
+\label{cgc:weights}
+There are computable nondecreasing positive integers $w(n)$ and
+computable increasing integer checkpoints $M_j$ such that
+\begin{align}
+ &w(n)=n^{o(1)},\label{cgc:subpower}\\
+ &\sum_{n=2}^{M_j}w(n)z_n(\mu;y_0)>j.
+       \label{cgc:checkpoints}
+\end{align}
+Moreover the subpower bound is effective: for every positive rational
+$\varepsilon$, one can compute an integer $B_\varepsilon$ with
+\begin{equation}\label{cgc:effective-envelope}
+ w(n)\le B_\varepsilon n^\varepsilon\qquad(n\ge2).
+\end{equation}
+For the integer reward $F(y)=w(N(y))C(y)$, let
+\[
+ W_s(y)=\mathbb E_y\int_0^\infty e^{-st}F(Y_t)\,dt.
+\]
+Then $W_s(y)<\infty$ for every $s>\mu$ and every reachable $y$,
+whereas $W_\mu(y_0)=\infty$.
+\end{theorem}
+
+\begin{proof}
+The previous work proves that $\mu$ is computable.  Thus each
+$z_n(\mu;y_0)$ is a positive computable real with certified rational
+enclosures.  Construct the weights in consecutive stages $j=1,2,\ldots$.
+Initially the preceding weight is one.  During stage $j$, at each new
+index $n$, use
+\[
+ w(n)=\max\{w(n-1),\lfloor n^{1/(j+1)}\rfloor\}.
+\]
+Continue until a certified rational lower bound for the sum of
+$w(n)z_n(\mu;y_0)$ over this stage exceeds one.  The stage stops:
+by Lemma~\ref{cgc:embedded-mean}, the sum with
+$\lfloor n^{1/(j+1)}\rfloor$ diverges.  One may, for example, compute
+each new weighted summand with absolute error less than $2^{-n-j}$;
+the cumulative error is finite and does not prevent certification.
+Let $M_j$ be the last index of stage $j$.  This gives
+\eqref{cgc:checkpoints}, and all integer roots and finite comparisons
+are effective.
+
+Given $\varepsilon>0$, choose $J$ with $1/(J+1)\le\varepsilon$.
+Let $B_\varepsilon$ be the last weight before stage $J$, or one if
+$J=1$.  All earlier weights are at most $B_\varepsilon$.  During
+stage $J$ and every later stage, every newly proposed weight is at
+most $n^\varepsilon$.  Thus
+$w(n)\le\max\{B_\varepsilon,n^\varepsilon\}
+\le B_\varepsilon n^\varepsilon$.
+This proves the effective envelope and \eqref{cgc:subpower}.
+
+The occupation expansion gives
+\[
+ W_s(y_0)=\sum_{n\ge2}w(n)z_n(s;y_0).
+\]
+Equations \eqref{cgc:cn-exponent},
+\eqref{cgc:occupation-comparison}, and \eqref{cgc:subpower} show
+convergence for $s>\mu$.  The checkpoints force divergence at
+$s=\mu$.  If $y$ is reachable from $y_0$, choose a finite proper-birth
+path to it and let $p_y(s)>0$ be that path's discounted probability.
+The strong Markov property gives
+$W_s(y_0)\ge p_y(s)W_s(y)$, proving finiteness for every such $y$.
+\end{proof}
+
+The weights use the already established computability of $\mu$.
+They do not determine its arithmetic nature.  Their purpose is to
+remove the possible finiteness of the original critical Green function
+without changing its abscissa or adding denominators to its finite
+occupation sums.
+
+For comparison, a shorter nonuniform construction chooses rational
+$U_n$ with $n^\mu\le U_n\le2n^\mu$ and sets
+$\widehat w(n)=\max_{2\le j\le n}\lceil U_j/c_j\rceil$.
+Then $\widehat w(n)=n^{o(1)}$ and
+$\sum_{n\le N}\widehat w(n)z_n(\mu;y_0)
+\ge\tfrac14\sum_{n\le N}1/n$.
+The stage construction above is preferable when an effective subpower
+envelope is needed; an effective rate in \eqref{cgc:cn-exponent} has
+not been assumed.
+
+\subsection{Certified evaluation above the critical discount}
+
+Let $W_{s,N}(y)$ denote the weighted reward killed when population first
+exceeds $N$.  It is computed by the same finite rational generator
+inverse as before, with the integer vector $F$ in place of $C$.
+
+\begin{proposition}[An effective weighted population tail]
+\label{cgc:weighted-tail}
+Suppose $\mu<t<s$ are rational and a finite certificate gives
+$V_t(z)\le a_t C(z)$ for every retained state.  Choose
+$\varepsilon=1/k\le\min\{1,(s-t)/2\}$, and compute
+$B_\varepsilon$ from \eqref{cgc:effective-envelope}.  Put
+\[
+ R_{n_0,n}(s,t)=\prod_{j=n_0}^{n}\frac{j+t}{j+s}.
+\]
+Whenever $N\ge n_0$ and
+$N+1\ge\varepsilon(1+t)/(s-t-\varepsilon)$,
+\begin{equation}\label{cgc:weighted-tail-bound}
+ 0\le W_s(y)-W_{s,N}(y)
+ \le B_\varepsilon a_t C(y)
+     \left\lceil(N+1)^{1/k}\right\rceil
+     R_{n_0,N+1}(s,t).
+\end{equation}
+The right side is rational and tends to zero.  Consequently $W_s(y)$
+is effectively computable at each rational $s>\mu$.
+\end{proposition}
+
+\begin{proof}
+For each fixed embedded path, the ratio of its $s$-discounted and
+$t$-discounted occupation terms, including the terminal holding factor,
+is
+\[
+ \prod_{j=n_0}^{n}
+ \frac{\lambda(Y_j)+t}{\lambda(Y_j)+s}
+ \le R_{n_0,n}(s,t).
+\]
+Hence $z_n(s;y)\le R_{n_0,n}(s,t)z_n(t;y)$.
+For $0<\varepsilon\le1$, concavity gives
+$(1+1/n)^\varepsilon\le1+\varepsilon/n$.
+It follows that $n^\varepsilon R_{n_0,n}(s,t)$ is nonincreasing as
+soon as $(s-t-\varepsilon)n\ge\varepsilon(1+t)$.
+Bound every factor $w(n)R_{n_0,n}(s,t)$ for $n>N$ by its displayed
+envelope at $N+1$, sum $z_n(t;y)\le V_t(y)$, and use the certified
+linear bound.  The product decays as $n^{-(s-t)}$, so the rational
+upper bound tends to zero.  Searches for rational $t\in(\mu,s)$
+and its finite upper certificate terminate by the earlier computability
+theorem.
+\end{proof}
+
+\subsection{A positive critical eigenfunction with explicit local bounds}
+
+\begin{theorem}[Actual critical generator and semigroup eigenfunction]
+\label{cgc:critical-h}
+There is a strictly positive function $h$ on the reachable inert state
+space, normalized by $h(y_0)=1$, with
+\begin{equation}\label{cgc:h-eigen}
+ Gh=\mu h.
+\end{equation}
+For each fixed state $y$, explicit positive rational constants
+$\ell_y,u_y$ can be obtained from finite proper-birth paths such that
+\begin{equation}\label{cgc:local-bounds}
+ 0<\ell_y\le h(y)\le u_y<\infty.
+\end{equation}
+Moreover
+\begin{equation}\label{cgc:semigroup-h}
+ \mathbb E_y[e^{-\mu t}h(Y_t)]=h(y)
+ \qquad(t\ge0).
+\end{equation}
+Thus $e^{-\mu t}h(Y_t)$ is a true nonnegative martingale, and the
+Doob transform has proper-birth rates
+\begin{equation}\label{cgc:Doob}
+ b^h(y,z)=b(y,z)\frac{h(z)}{h(y)},\qquad
+ \sum_z b^h(y,z)=\lambda(y)+\mu.
+\end{equation}
+This transformed process is conservative and nonexplosive.
+\end{theorem}
+
+\begin{proof}
+For rational $s$ with $\mu<s\le1$, set
+$h_s(y)=W_s(y)/W_s(y_0)$.  A prescribed finite birth path from
+$y_0$ to $y$ has discounted probability $p_y(s)$, a positive rational
+function of $s$.  As above,
+\[
+ h_s(y)\le p_y(s)^{-1}\le p_y(1)^{-1}=:u_y.
+\]
+
+For a lower bound, choose a core $i$ of $y$ with a real leaf and
+prescribe its promotion as the next proper event.  Such a core exists
+in every finite retained tree.  Its rate is $b_i=\ell_i/D_i>0$;
+the discounted probability of this specified promotion is
+$b_i/(s+\lambda(y))$.  The resulting child is a newborn core with
+one leaf and a real parent.  Apply the established permanent boundary
+removal construction: its preparation and independent exterior
+survival event have discounted mass at least
+$\gamma_s=1/[12(s+3)]$.  On this event, the newborn's interior has
+the inert-newborn law, independently of those exterior drivers.
+At every later time, total population and total core count dominate
+those of this fresh component.  Since $w$ is nondecreasing, the
+weighted total reward therefore dominates its fresh inert reward.
+Consequently
+\[
+ h_s(y)\ge\frac{b_i\gamma_s}{s+\lambda(y)}
+ \ge\frac{b_i}{48[1+\lambda(y)]}=:\ell_y>0.
+\]
+This is a weighted use of the actual permanent comparison, not a
+monotonicity claim for arbitrary boundary perturbations.
+
+The state space is countable, and these explicit bounds hold throughout
+$\mu<s\le1$.  Diagonal compactness along a sequence $s\downarrow\mu$
+gives a pointwise subsequential limit $h$ satisfying
+\eqref{cgc:local-bounds} and $h(y_0)=1$.  First-proper-birth conditioning
+is a finite sum and gives
+\begin{equation}\label{cgc:normalized-defect}
+ (s-G)h_s(y)=\frac{F(y)}{W_s(y_0)}>0.
+\end{equation}
+By monotone convergence and Theorem~\ref{cgc:weights},
+$W_s(y_0)\to\infty$ as $s\downarrow\mu$.  Passing to the limit in
+the finite sum proves \eqref{cgc:h-eigen}.
+
+The rates in \eqref{cgc:Doob} are positive and have sum
+$\lambda(y)+\mu\le N(y)+\mu$.  Each jump raises population by one,
+so linear pure-birth domination proves nonexplosion.  For any finite
+proper-birth history through time $t$, the ratio of its transformed
+path density to its original path density is
+\[
+ e^{-\mu t}\prod_{\text{births }y\to z}\frac{h(z)}{h(y)}
+ =e^{-\mu t}\frac{h(Y_t)}{h(Y_0)}.
+\]
+The transformed process is conservative, so summing over its finite
+histories gives \eqref{cgc:semigroup-h}.  The Markov property then
+gives the martingale assertion.
+\end{proof}
+
+No effective subsequence, uniqueness of $h$, or limit of generation
+ratios is asserted.  The semigroup conclusion is nevertheless exact,
+because the explicit transformed rate bound closes the possible
+loss-of-mass gap at fixed times.
+
+\begin{proposition}[The exact remaining core-ring boundary term]
+\label{cgc:core-boundary}
+Let $T$ be the first core-clock ring, including a null choice of the
+stub.  Retain the leaf/core event marks in the Doob process, multiplying
+each proper marked rate by $h(z)/h(y)$ and leaving the null rate unchanged.
+Then the actual eliminated kernel satisfies
+\begin{equation}\label{cgc:Q-boundary}
+ h(y)-(Q_\mu h)(y)=h(y)\Pr_y^h(T=\infty)\ge0.
+\end{equation}
+In particular, $Q_\mu h=h$ is equivalent to almost-sure occurrence of
+the first core ring under this transformed law.
+\end{proposition}
+\begin{proof}
+Apply optional stopping to the true martingale in
+\eqref{cgc:semigroup-h} at the bounded time $T\wedge t$.  The part
+with $T\le t$ increases to $(Q_\mu h)(y)$.  The other part is
+\[
+ \mathbb E_y[e^{-\mu t}h(Y_t);T>t]
+ =h(y)\Pr_y^h(T>t)
+\]
+by the finite-time change of measure.  Let $t\to\infty$.
+\end{proof}
+
+The local bounds \eqref{cgc:local-bounds} do not establish recurrence
+of this marked event: they can grow too rapidly along leaf-only paths.
+Equivalently, passing from $h_s$ to $h$ in an entire row of $Q_s$
+requires a uniform tail bound for
+$\sum_{z:N(z)>L}Q_s(y,z)h_s(z)$ as $s\downarrow\mu$.
+Nor is $h$ asserted to be an eigenfunction of the infinite-row
+tagged-generation kernel.  Those stopping-time boundaries are separate
+from conservativity at fixed time, and remain explicit next targets.
+
+\subsection{Actual nonvanishing defects and their arithmetic limitation}
+
+The construction supplies finite positive defects, rather than a
+population determinant which behaves the same at all discounts.
+At the computable checkpoints of Theorem~\ref{cgc:weights}, define
+\begin{equation}\label{cgc:reciprocal-witness}
+ u_j(s)=\frac1{W_{s,M_j}(y_0)}.
+\end{equation}
+Each $u_j(s)$ is strictly positive on $s>0$ and rational at rational
+$s$.  At the actual exponent,
+\[
+ 0<u_j(\mu)<\frac1j.
+\]
+For each fixed $s>\mu$, however,
+$u_j(s)\to1/W_s(y_0)>0$; for $0<s\le\mu$ it tends to zero.
+Thus this is a genuine threshold-sensitive resolvent normalization.
+For the finite normalized vector
+$h_{s,N}=W_{s,N}/W_{s,N}(y_0)$, extended by zero outside the cutoff,
+the exact local defect is
+\begin{equation}\label{cgc:finite-defect}
+ (s-G)h_{s,N}(y)=\frac{w(N(y))C(y)}{W_{s,N}(y_0)}
+ \qquad(N(y)\le N).
+\end{equation}
+It is nonzero and rational at a positive rational specialization.
+
+Because $F$ is an integer vector, the finite common-denominator theorem
+for $(sI-G_N)^{-1}$ applies unchanged to $W_{s,N}$.  But it does
+\emph{not} automatically clear the denominator of its reciprocal.
+If $W_{a,N}(y_0)=A/B$ in lowest positive terms, the reciprocal defect
+has denominator $A$, and multiplying by that denominator gives the
+positive integer $B$.  The estimate $u_j(\mu)<1/j$ provides no bound
+that makes this integer smaller than one.  Such a numerator/height
+comparison remains missing.
+
+There is an explicit elementary height bound, but it has the wrong
+scale for an immediate arithmetic contradiction.  From $C(Y_n)\le n$
+and $\lambda(Y_n)\ge n-1/2$,
+\[
+ 0<W_{a,N}(y_0)\le2Nw(N)\qquad(a>0).
+\]
+Thus a common integer clearer $D_N(a)$ yields a positive integer
+$D_N(a)W_{a,N}(y_0)\le2Nw(N)D_N(a)$, while
+\[
+ \frac1{W_{a,N}(y_0)}\ge\frac1{2Nw(N)}=N^{-1-o(1)}.
+\]
+The weights add only subpower growth to this height bound.  This
+positive reciprocal construction therefore does not supply an
+exponentially small signed numerator; cancellation and denominator
+control for a different critical observable remain necessary.
+
+These results complete a positive global normalization step: a computable
+integer reward has the exact original critical threshold, diverges there
+by construction, and produces a conservative positive critical Doob
+process.  An arithmetic proof must still select and control a critical
+class beyond these general harmonicity and positivity facts.  Positive
+eigenfunctions may exist at other discounts; their bare existence is
+not a rationality test.  No irrationality or transcendence conclusion
+is drawn here.

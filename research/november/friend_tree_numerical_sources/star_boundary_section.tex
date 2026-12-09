@@ -1,0 +1,277 @@
+\section{Certified high-order continuations through the star sector}
+\label{sb:section}
+
+Here $A=\widehat R$ is the original nineteen-mark physical trigger,
+$f_s=(s-A)^{-1}h$, and $v_i=f_s(J_{1/i})$.  The exact critical equation
+remains $v_2=T(s)=1$ at $s=\mu$.  The full response is used for
+$s>0.5641$, where the posted subcritical bound makes it finite.
+All numerical examples in this
+section use the rational test point $s=99/175$; their displayed digits
+are digits of continuation coefficients, not digits of $\mu$.
+
+The previously posted recursive-excursion construction already sums
+one-core visits and encloses two tail moments.\footnote{Source:
+\href{https://github.com/uzay-eth/friend-tree-exponent/blob/56f2d807ba63d19e9cb0e56d7678ae50843d3f6a/round2/proofs/astra/source/round2/finite/gauge/recursive-excursions.md}
+{Uzay, \emph{Summing every one-core visit in the scalar regenerative
+kernel}, revision \texttt{56f2d80}}. That implementation uses the
+binary active/dormant construction. The first-promotion calculation
+itself applies to the physical nineteen-mark process as well.}
+The improvement here is an exact rational, arbitrarily high-order
+residual certificate for those moments.  At modest cutoffs it makes
+the star-moment error much smaller than $10^{-20}$.  The continuation
+after a promotion is kept explicit throughout.
+
+\subsection{The exact physical star identity}
+
+Let $S_D^a$ be a planted star of degree $D\ge3$, with root mark $a$,
+one exterior parent slot and $D-1$ leaf children.  Put
+$\lambda=s+a>0$ and $b_D=1-1/D$.  Root leaf gains have rate $D-1$;
+the first promotion has rate $b_D$; root death has rate $a$.
+The total intrinsic rate is $D-1/D$.  At a promotion at degree $k$,
+let $V_k^a$ be the resulting root with $k-2$ leaf children and one
+virgin core child of mark $1/\min(k,20)$.
+
+Let $\omega^\lambda_{D,k}$ be the discounted mass of that first
+promotion occurring at degree $k$.  Direct first-step conditioning
+gives
+\begin{align}
+ \omega^\lambda_{D,D}
+ &=\frac{1-1/D}{\lambda+D-1/D},\label{sb:first-mass}\\
+ \omega^\lambda_{D,k+1}
+ &=\omega^\lambda_{D,k}
+   \frac{k^2}{k^2+(\lambda+2)k+\lambda}.
+ \label{sb:mass-ratio}
+\end{align}
+The exact response, including its dependence on the full physical
+process, is
+\begin{equation}
+ \boxed{\quad
+ f_s(S_D^a)=\sum_{k\ge D}\omega^\lambda_{D,k}
+       \left[v_{\min(k,20)}+f_s(V_k^a)\right].
+ \quad}
+ \label{sb:full-identity}
+\end{equation}
+Direct offspring and intrinsic promotion have the same predictable
+intensity, which explains the two terms under the same weight.
+There are no old core children to copy before this first promotion.
+Positive first-event expansion justifies the sum.
+
+For $D\ge20$ define
+\[
+ c_D(\lambda)=\sum_{k\ge D}\omega^\lambda_{D,k},\qquad
+ m_D(\lambda)=\sum_{k\ge D}\frac{\omega^\lambda_{D,k}}k.
+\]
+The direct-offspring contribution before the first promotion is
+exactly $c_D(\lambda)v_{20}$.  Its remaining continuation is the
+positive sum $\sum\omega^\lambda_{D,k}f_s(V_k^a)$; it is not discarded
+or silently identified with zero.  The coefficient $c_D$ is also the
+exact total weight with which an uncertainty in the postpromotion
+continuation is propagated.
+
+Define the scalar difference operator
+\[
+ (\mathcal M_\lambda q)_D
+  =(\lambda+D-1/D)q_D-(D-1)q_{D+1}.
+\]
+Then the two bounded solutions satisfy
+\begin{equation}
+ \mathcal M_\lambda c=1-1/D,\qquad
+ \mathcal M_\lambda m=1/D-1/D^2.
+ \label{sb:moment-equations}
+\end{equation}
+Equivalently, $\mathcal M_\lambda=\lambda-L_{\rm birth}+b_D$, where
+$L_{\rm birth}$ is the nonexplosive pure-birth chain of rate $D-1$.
+This gives positivity and comparison for its inverse on bounded
+scores.  In particular
+$0<c_D\le1/(\lambda+1)$ and $0<m_D\le c_D/D$.
+
+\subsection{An exact residual certificate of any chosen order}
+
+Let the right side of \eqref{sb:moment-equations} be denoted by
+$r(D)$, a polynomial in $1/D$.  Choose an order $M$ and form
+\[
+ q_M(D)=\sum_{j=0}^M a_jD^{-j}
+\]
+by matching coefficients of $D^0,D^{-1},\ldots,D^{-M}$ in
+$\mathcal M_\lambda q_M-r$.  The coefficient multiplying $a_j$ at
+its first occurrence is $\lambda+j+1>0$, so this recursion is
+unambiguous and rational when $\lambda$ is rational.  For $c$, for
+example,
+\[
+ a_0=\frac1{\lambda+1},\qquad
+ a_1=-\frac{\lambda}{(\lambda+1)(\lambda+2)},\qquad
+ a_2=\frac{3a_1}{\lambda+3}.
+\]
+For either of the two right sides, after clearing positive
+denominators the residual has the exact form
+\begin{equation}
+ \mathcal M_\lambda q_M-r
+ =\frac{P_M(D)}{D^{M+1}(D+1)^M},\qquad \deg P_M\le M.
+ \label{sb:residual-polynomial}
+\end{equation}
+The inverse-degree moment requires $M\ge1$; the implementation checks
+the cleared residual degree exactly rather than assuming a formal
+remainder estimate.
+
+\begin{proposition}[Global rational star barriers]
+\label{sb:barriers}
+Write $P_M(D)=\sum_{i=0}^M p_iD^i$, fix an integer $P\ge2$, and put
+\[
+ C=\sum_{i=0}^M|p_i|P^{i-M},\qquad m=M+1,\qquad
+ \kappa=\lambda+1-\frac1P+\frac{m(P-1)}{P+m}.
+\]
+If $u$ is the corresponding bounded solution in
+\eqref{sb:moment-equations}, then, for every integer $D\ge P$,
+\begin{equation}
+ q_M(D)-\frac C\kappa D^{-M-1}
+ \le u_D\le
+ q_M(D)+\frac C\kappa D^{-M-1}.
+ \label{sb:barrier-bound}
+\end{equation}
+Backward substitution in \eqref{sb:moment-equations} propagates
+these rational endpoints to every smaller degree $D\ge2$.
+\end{proposition}
+
+\begin{proof}
+For $D\ge P$, \eqref{sb:residual-polynomial} gives
+$|\mathcal M_\lambda q_M-r|\le C D^{-m}$.  Also
+\[
+ \frac{\mathcal M_\lambda(D^{-m})}{D^{-m}}
+ =\lambda+1-\frac1D
+ +(D-1)\left[1-\left(1+\frac1D\right)^{-m}\right].
+\]
+Bernoulli's inequality implies
+$1-(1+1/D)^{-m}\ge m/(D+m)$, and
+$(D-1)/(D+m)$ increases in $D$.  The last display is therefore at
+least $\kappa$.  Adding and subtracting $(C/\kappa)D^{-m}$ gives
+a bounded supersolution and subsolution.  Positive resolvent
+comparison proves \eqref{sb:barrier-bound}.  Alternatively, iterate
+the one-step comparison to a finite degree and send that degree to
+infinity; the product of the gain coefficients decays as a positive
+constant times $D^{-\lambda-1}$, so bounded endpoint terms vanish.
+All backward coefficients are nonnegative, which preserves the
+endpoint inequalities.
+\end{proof}
+
+The proposition does not assume that the infinite asymptotic series
+converges.  Each finite-order certificate is a global inequality for
+all degrees beyond $P$.  The residual bound is evaluated exactly.
+Higher order and a modestly larger $P$ can then be chosen until the
+required numerical width has actually been certified.
+
+\subsection{A nonzero first-promotion boundary}
+
+The continuation in \eqref{sb:full-identity} admits an inexpensive
+lower bound that retains all later direct births of the original
+root.  At a root of degree $D$, core degree $c$ (including its exterior
+parent slot), and leaf fraction $b=(D-c)/D$, the gain rate is at least
+$D-c$.  A gain changes $b$ by $c/[D(D+1)]$ and a promotion changes it
+by $-1/D$.  Thus, for $c\ge2$,
+\[
+ L^0b\ge
+ \frac{(D-c)((c-1)D-1)}{D^2(D+1)}\ge0.
+\]
+The bounded process $b$ is consequently a submartingale for the
+intrinsic chain without root killing.  Independent root killing is
+then included by the factor $e^{-at}$.  After the first promotion at degree
+$k\ge20$, every future direct newborn of that root has mark $1/20$,
+and its root killing rate remains $a$.  Ignoring all old-child copies
+and retaining these direct births gives
+\begin{equation}
+ f_s(V_k^a)\ge\frac{1-2/k}{s+a}\,v_{20}.
+ \label{sb:postpromotion-lower}
+\end{equation}
+Substitution in \eqref{sb:full-identity} proves
+\begin{equation}
+ f_s(S_D^a)\ge
+ \left[\left(1+\frac1\lambda\right)c_D(\lambda)
+                -\frac2\lambda m_D(\lambda)\right]v_{20}
+ \qquad(D\ge20).
+ \label{sb:nonzero-boundary}
+\end{equation}
+The virgin's no-event path gives the entirely explicit lower bound
+\[
+ v_{20}\ge\frac1{2(s+1/20+3/2)}.
+\]
+Combining the lower endpoint for $c_D$ with the upper endpoint for
+$m_D$ in \eqref{sb:nonzero-boundary} therefore supplies a rational,
+nonzero continuation at a finite-system exit.
+
+For a first promotion at $3\le k<20$, the same argument works with
+$v_{\min(k,20)}$ in place of $v_{20}$.  Newborn response increases
+when its mark decreases: only the initial root's killing rate changes,
+while its intrinsic process and the forcing from its descendants are
+unchanged.  Root degree never decreases, so every later newborn has
+response at least $v_{\min(k,20)}$.  The finitely many terms below
+twenty can therefore be handled exactly, and the two certified
+moments handle the entire remaining tail.  This observation also
+allows the lower continuations to be retained as positive linear
+coefficients of the newborn unknowns instead of replacing $v_i$ by
+their crude immediate bounds.
+
+One can also retain copies from the first new child while it remains
+virgin.  Put $\beta=1/20$.  At $V_k^a$ with $k\ge20$, the parent's
+degree never drops below $k$.  The child's unshifted-copy rate is
+therefore at least $\beta-1/k$, and its exit rate from virgin geometry
+is at most $3/2+1/k$.  These copies give, in addition to the root's
+direct births,
+\[
+ f_s(V_k^a)\ge v_{20}\left[
+ \frac{1-2/k}{\lambda}
+ +\frac{\beta-1/k}{\lambda+3/2+1/k}\right].
+\]
+The two rewards count distinct offspring and may be added.  For
+$k\ge D\ge20$, replacing the second denominator by
+$\lambda+3/2+1/D$ gives the convenient strengthened boundary
+\begin{equation}
+ f_s(S_D^a)\ge v_{20}\left[
+ \left(1+\frac1\lambda\right)c_D-\frac2\lambda m_D
+ +\frac{\beta c_D-m_D}{\lambda+3/2+1/D}\right].
+ \label{sb:copy-augmented}
+\end{equation}
+This additional term uses the same two certified moments and is
+nonnegative because $m_D\le c_D/D\le\beta c_D$.
+
+At degree two the virgin trigger requires separate bookkeeping:
+\[
+ f_s(J_a)=\frac{1/2+f_s(S_3^a)+f_s(V_2^a)/2}
+                    {s+a+3/2}.
+\]
+The term $1/2$ is the running trigger reward; it is not an untriggered
+direct birth with payoff $v_2$.  The lower construction may retain
+the explicit first term and the certified star continuation while
+discarding $f_s(V_2^a)\ge0$.
+
+\subsection{Computed certified coefficients and their scope}
+
+The rational program \texttt{star\_boundary\_probe.py} uses order
+$M=24$ and tail cutoff $P=32$ to enclose the degree-twenty coefficient.
+At $s=99/175$ it obtains
+\[
+\begin{array}{c|c|c}
+ a&c_{20}(s+a)\text{ to twenty decimal places}
+       &\text{certified interval width}\\\hline
+ 1/2&0.47535913088204582321&<6.415\cdot10^{-33}\\
+ 1/20&0.61132250575875979694&<2.128\cdot10^{-33}
+\end{array}
+\]
+The bracket multiplying $v_{20}$ in
+\eqref{sb:nonzero-boundary} is respectively
+$0.890856798632444090528886479481\ldots$ and
+$1.541816674620099332659082832091\ldots$, with interval widths below
+$10^{-31}$.  Using only the explicit virgin bound gives
+\begin{align*}
+ f_{99/175}(S_{20}^{1/2})&>0.21053334201306916386570578515,\\
+ f_{99/175}(S_{20}^{1/20})&>0.36437261047740362351835178341.
+\end{align*}
+The corresponding direct-birth-only lower contributions before the
+first promotion are about $0.1123401052051$ and $0.1444718953515$.
+Thus the first-promotion continuation makes a substantive change to
+the terminal value.  The displayed full-response bounds are one-sided;
+their high-precision coefficients do not give a high-precision
+enclosure of the whole response or of $\mu$.
+
+The exact endpoint fractions, outward decimal renderings, and residual
+checks are recorded by the program.  The remaining numerical problem
+is the multicore continuation in \eqref{sb:full-identity}; making the
+one-core tail arbitrarily accurate does not remove that uncertainty.

@@ -1,0 +1,170 @@
+\section{A bounded recursive score with a certified depth error}
+\label{tm:section}
+
+The root-only obstruction motivates a score that reads more of the tree.
+Here is a concrete family that evaluates on every finite planted fringe,
+has an exact local residual recursion, and has a geometric error bound
+for its \emph{generator residual} when its depth is truncated.  The
+executed example is a global starting score; its defect remains far above
+the target required by the nine-node certificate.
+
+Write \(A=L^0+C\Delta\), \(B_s=s-A\), and
+\[
+ p(S)=1/D_o,\qquad b(S)=L_o/D_o,\qquad
+ w(S)=C1=1-b(S)-p(S)\le1.
+\]
+For a bounded root-state function \(f=f(D_o,c_o)\) and \(|\alpha|<1\),
+define the message recursively by
+\begin{equation}
+ g=f+\alpha Cg,\qquad
+ g(S)=f(D_o,c_o)+\frac{\alpha}{D_o}\sum_{Y\text{ child}}g(Y).
+ \label{tm:message}
+\end{equation}
+On a finite tree this is a finite bottom-up calculation.  Uniformly over
+all such trees,
+\[
+ g=\sum_{m\ge0}\alpha^mC^mf,\qquad
+ \|g\|_\infty\le\frac{\|f\|_\infty}{1-|\alpha|}.
+\]
+The infinite sum describes a uniform family over finite trees; it does
+not require an infinite tree to be stored.
+
+\subsection{An exact finite-message residual}
+
+Put \(d=\Delta g\), and write
+\(\Delta_c f(D,c)=f(D,c+1)-f(D,c)\).  The root gain rate is
+\(\nu=L_o+\sum_Yp(Y)\).  A leaf gain changes \(p\) to \(p/(1+p)\) and
+leaves the old child subtrees unchanged, so
+\begin{equation}
+ d=\Delta f-\alpha\frac{p}{1+p}Cg.
+ \label{tm:gradient}
+\end{equation}
+Direct application of the intrinsic generator gives
+\begin{equation}
+ (I-\alpha C)B_sg
+ =sf-\nu d-b\Delta_cf-\alpha p b\,g(J)
+   +\alpha C^2d-(1+\alpha p)Cd.
+ \label{tm:residual}
+\end{equation}
+In particular, \(B_sg(S)\) can be evaluated from the child messages
+\(g(Y),d(Y),Cd(Y),B_sg(Y)\), together with their degrees.  No occupation
+integral or large-tree state enumeration is used to evaluate a proposed
+score or its residual.
+
+For verification, for any bounded score \(H\) in the generator domain,
+\begin{align}
+ L^0(CH)&=C(L^0H)+pC\Delta H+bpH(J)
+             -\frac{b+Cp}{1+p}CH,\label{tm:comm-l0}\\
+ C\Delta(CH)&=-C\left[\frac{p}{1+p}CH\right].\label{tm:comm-c}
+\end{align}
+The root-promotion term in \eqref{tm:comm-l0} creates the new child
+\(J\); the first term includes intrinsic changes of each old child;
+the second includes the root's input into those children; and the
+last term is the change of the reciprocal root degree at a root gain.
+These identities give \eqref{tm:residual} by substituting
+\eqref{tm:message}.
+
+\subsection{Uniform control of the generator under depth truncation}
+
+The commutator has a bounded extension:
+\begin{equation}
+ [A,C]H
+ =(pC-C^2)\Delta H+bpH(J)
+ -\frac{b+Cp}{1+p}CH
+ -C\left[\frac{p}{1+p}CH\right],
+ \qquad \|[A,C]\|_{\infty\to\infty}\le3.
+ \label{tm:commutator}
+\end{equation}
+Here are bounds for all four terms, retaining the physical constraint
+\(w=1-b-p\).  The total absolute row mass of \(pC-C^2\) is at most
+\(pw+Cw\le w(1+p)\le1\), so its product with \(\Delta\) has norm at
+most \(2\).  Next \(bp\le1/4\).  Since \(Cp\le w/2\),
+\[
+ \frac{b+Cp}{1+p}w
+ \le\frac{w(1-p-w/2)}{1+p}\le\frac12.
+\]
+Finally \([p/(1+p)]w\le p(1-p)\le1/4\), so the last term has norm at
+most \(1/4\).  Their sum is \(3\).
+
+If \(f\) and \(B_sf\) are bounded, the commutator identity implies
+\[
+ \|B_sC^mf\|_\infty
+ \le \|B_sf\|_\infty+3m\|f\|_\infty.
+\]
+It follows that \eqref{tm:message} converges in both the uniform score
+norm and the uniform generator norm.  For
+\(g_R=\sum_{m=0}^R\alpha^mC^mf\), with \(\gamma=|\alpha|\), one obtains
+the explicit full-domain residual bound
+\begin{equation}
+ \boxed{\displaystyle
+ \|B_s(g-g_R)\|_\infty\le
+ \gamma^{R+1}
+ \left[
+ \frac{\|B_sf\|_\infty}{1-\gamma}
+ +3\|f\|_\infty
+   \left(\frac{R+1}{1-\gamma}
+         +\frac{\gamma}{(1-\gamma)^2}\right)
+ \right].}
+ \label{tm:graph-tail}
+\end{equation}
+Thus a certified all-shape residual for a finite-depth approximation
+extends to this all-depth score with a known additive error.  A small
+depth tail does not by itself bound the finite-depth residual.
+
+\subsection{An executed global proposal and a fit check}
+
+Use the independently certified quadratic root score \(F\) from
+\texttt{root\_local\_certificate.py}, at \(s=99/175\):
+\[
+ \|b-B_sF\|_\infty\le\frac8{25},\qquad
+ \|F\|_\infty\le\frac{50719}{40000},\qquad
+ \|B_sF\|_\infty\le\frac{33}{25}.
+\]
+Define the actual all-depth score \(g=F-Cg/100\).  Applying the
+commutator bound to the terms of positive depth gives
+\begin{align}
+ \|b-B_sg\|_\infty
+ &\le\frac8{25}
+  +\frac{\gamma}{1-\gamma}\frac{33}{25}
+  +\frac{3\gamma}{(1-\gamma)^2}\frac{50719}{40000}\nonumber\\
+ &=\frac{486319}{1306800}
+ <0.372145,\qquad \gamma=1/100.
+ \label{tm:executed-defect}
+\end{align}
+Also \(\|g\|_\infty\le50719/39600\).  The depth-seven approximation has
+\[
+ \|B_s(g-g_7)\|_\infty
+ \le\frac{41962567}{13068000000000000000000}
+ <3.212\,10^{-15}.
+\]
+This is a nonzero continuation on every shape, with an explicit global
+certificate.  Its certified defect is weaker than the background
+score's \(0.32\); no improvement in exponent precision is inferred from
+it.  The useful additional result is the checked representation and
+generator-tail estimate for subsequent optimization.
+
+A fit experiment tested whether stronger negative child feedback helped.
+The fixture set contains \(1053\) finite trees, including repeated
+bare high-degree subtrees stored in compressed form.  Its largest
+unrolled tree has more than \(10^{35}\) cores, although its messages
+require only a small table.  Quadratic coefficients fitted with
+\(\alpha=0\) and \(\alpha=-1/2\), rounded to rational millionths and
+then evaluated exactly, had maximum fixture defects respectively
+\[
+ 0.312018702235406\ldots,\qquad
+ 0.348110764662498\ldots.
+\]
+Thus this stronger-feedback fit did not improve even this expanded
+fixture test.  These maxima concern the finite fixtures only; the
+global statement is \eqref{tm:executed-defect}.
+
+The standard-library checker \texttt{tree\_message\_check.py} replays the
+quadratic background certificate, proves its stated norm bound by
+exact Bernstein coefficients, and verifies
+\eqref{tm:gradient}--\eqref{tm:residual} directly against the original
+signed generator.  It passed \(1194\) exact generator and gradient
+identities across all \(199\) shapes through size eight and three choices
+of \(\alpha\).  Its rational receipt is
+\texttt{tree\_message\_check.json}.  The family provides a computationally
+defined depth hierarchy; constructing the required global
+\(10^{-13}\) primal and dual defects remains open in this calculation.

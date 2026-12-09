@@ -1,0 +1,177 @@
+FRIEND-TREE DIRECT-MODEL LITERATURE AUDIT
+Research date: 2026-11-23. Agent: /root/friend_tree_literature.
+Temporary research notes, not a manuscript or claim of peer-reviewed proof.
+
+EXECUTIVE FINDINGS
+
+1. No published closed scalar equation for the ACTUAL isotropic-redirection/random-friend-tree exponent was located. The 2017 equation mu=sum c_{k,l}l/k is conditional on an unknown limiting joint core profile. It does not close the problem.
+2. The crucial 2026 near-model paper is Hartle--Krapivsky--Redner--Zhang, arXiv:2604.01540, published PRE 114, 034314 on 25 September 2026. It gives explicit integral/continued-fraction root equations for modified PAN/DAN/VAN models, explicitly distinguishing their local closure from the original model's unresolved correlations.
+3. These modified models offer a genuine, tractable E-function arithmetic test case. Rational arguments of the common transform F(s)=integral_0^1 x^s exp(x-1) dx are transcendental by the classical E-function route developed independently by /root. Thus their roots for algebraic finite nonnegative VAN parameter omega are irrational, once identified with their growth exponents. This does NOT establish irrationality of the actual friend-tree exponent.
+4. An exact CMJ embedding and life-history hitting transform, derived below, identify the modified-model equations without invoking the paper's scaling ansatz. /root/branching_spectral_literature is independently checking the CMJ hypotheses and writing the probabilistic proof.
+5. The live Uzay main branch has advanced since our pinned snapshot. Current HEAD, obtained through GitHub API via urllib: 88f2f9c8c3ebc1b4e0c980db6afd97d29f3df176, 2026-11-23T05:56:49Z, merge PR#7, referee round and revised arXiv preprint. It still claims [0.5650,0.5665], with exact formula/operator characterization open. This source interval must not be confused with our earlier separately produced upper certificate 0.5664485422.
+6. Current Uzay existence and a.s. proofs are substantially expanded. An explicit counterexample rules out unrestricted ordering of planted/free unweighted core means. This matters for any proposed uniform boundary comparison. The actual proof retains a weighted free expectation and is compatible with the counterexample.
+
+A. ORIGINAL MODEL AND WHAT 2017 ACTUALLY PROVES/DERIVES
+
+P. L. Krapivsky and S. Redner, Emergent Network Modularity.
+arXiv:1706.01514v2, originally 5 June 2017, revision 20 June 2017.
+J. Stat. Mech. (2017) 073405, DOI10.1088/1742-5468/aa7a3f.
+Primary HTML: https://arxiv.org/html/1706.01514v2
+Primary abstract: https://arxiv.org/abs/1706.01514
+Primary author PDF: https://sites.santafe.edu/~redner/pubs/pdf/enm.pdf
+Web refs useful for root to reopen: turn601682370view1 (section5.1, equations32--35), turn601682370view2 (numerical precision), turn441340904view0 (metadata).
+
+The graph starts from an edge. Each new vertex chooses an existing vertex uniformly, then one of its neighbors uniformly, and attaches to the neighbor. This is the r=1 undirected/isotropic model. Directed redirection to the unique parent, ordinary shifted preferential attachment, and leaf-directed modifications are different models.
+
+Notation warning: the original paper's N_k counts EXACT degree k. Uzay's N_k(n) counts degree AT LEAST k. Also the 2017 paper calls every nonleaf part of the 'nucleus'; the 2026 Hartle paper calls every nonleaf 'core' and reserves 'nucleus' for protected nonleaves with no leaf neighbors.
+
+Section5.1, equations32--35: the numerical slope is about0.566, fitted slopes after sequentially removing points range0.5652--0.5673, and the quoted precision is only about0.001. No17/30 occurs in the article. Its equation35 reads
+  mu = sum_{k>=2} sum_{l<k} c_{k,l} l/k.
+Here c_{k,l} are assumed limiting joint frequencies within the core. This is an identity contingent on scaling and profile convergence, not a closed scalar equation. Without a determination of all c_{k,l}, it does not compute mu. It suggests the correct stationary/core-biased environment observable (promotion intensity).
+
+There are exact finite-sector calculations: perfect-star probability2/(N-1), path probability2/(N-1)!, and near-star/two-hub recurrences. Fixed finite-hub sectors do not constitute a uniform description of the typical growing core, and their exact gamma/rational formulas do not determine mu.
+
+B. RIGOROUS ACTUAL-MODEL ANTECEDENTS
+
+Chris Cannings and Jonathan Jordan, Random walk attachment graphs.
+Electronic Communications in Probability18(77),1--5 (18 September2013).
+DOI10.1214/ECP.v18-2518; arXiv:1303.1052.
+Primary publisher/mirror: https://emis.muni.cz/journals/EJP-ECP/article/view/2518.html
+Primary institutional PDF: https://eprints.whiterose.ac.uk/116490/7/euclid.ecp.1465315616.pdf
+Web ref turn601682370view0, paper page2 Theorem2.1.
+
+For a length-one walk and one attachment per arrival, the fraction of leaves tends to1 almost surely. This refutes a previous identification with preferential attachment by Saramaki--Kaski/Evans--Saramaki. No power-growth exponent or arithmetic characterization is supplied. Longer fixed walk lengths and directed ancestor choices cannot be silently substituted for length-one undirected attachment.
+
+Louigi Addario-Berry, Simon Briend, Luc Devroye, Serte Donderwinkel, Celine Kerriou, Gabor Lugosi, Random Friend Trees.
+arXiv:2403.20185v1 (29 March2024); final Random Structures & Algorithms69(1),e70082, first published30July2026, August2026 issue.
+DOI10.1002/rsa.70082.
+Primary arXiv full text: https://arxiv.org/html/2403.20185v1
+Final publisher full text: https://onlinelibrary.wiley.com/doi/full/10.1002/rsa.70082
+Useful refs: turn908888238view2 (final Thms4.5/4.6), turn638098520view0 (Props6.20/6.22), turn908888238view1 (arxiv openquestions), turn139467843view1 (publication).
+
+The arxiv Thms4.7/4.8 become final-paper Thms4.5/4.6. They establish polynomial bounds on cumulative degree counts and that all fixed cumulative degree counts are comparable to the core. Macrohub/leaf-depth/diameter results demonstrate the strong dependence and non-PA nature of the model. Their stated open question is closing the exponent gap and proving n^{-mu}C_n converges to a nondegenerate random variable. There is no closed scalar or Mellin equation determining mu.
+
+SOURCE INCONSISTENCY: Theorem summaries in both arxiv and final paper say there are .1<delta<=lambda<.9. But the actual explicit Prop6.20 proves any delta<(sqrt13-3)/6, and Prop6.22 gives any lambda>sqrt2-1/2≈.914214. The final paper still contains this discrepancy. Quote the explicit propositions, not a sharpened<.9 statement. Uzay's README accurately quotes the explicit numerical bounds [.1009,.9142].
+
+C. THE CLOSEST SOLVABLE MODELS, PUBLISHED2026
+
+Harrison Hartle, P. L. Krapivsky, S. Redner, Yuanzhao Zhang,
+Anomalous scaling in redirection networks.
+arXiv:2604.01540v1 (submitted2April2026; HTML header3April UTC).
+Physical Review E114,034314, published25September2026; received1April, accepted4September.
+DOI10.1103/9lmp-pydp.
+Primary full text: https://arxiv.org/html/2604.01540v1
+Publisher: https://journals.aps.org/pre/abstract/10.1103/9lmp-pydp
+Refs: turn139613297view3 (eqs12--22), turn350134428view0 (eqs23--25 and discussion), turn542261841search1 (publication metadata), turn463485914view0 (earlier full middle extraction).
+
+Their modifications forbid core-to-core redirection. Selecting a leaf attaches a new leaf to its parent. Selecting a core vertex with l>0 leaf neighbors attaches to one of those leaves, promoting it to a new core vertex. A protected core vertex (l=0) receives direct attachment with weight omega. PAN=omega0 (rejected protected-node events); DAN=omega1; finite VANomega interpolates and beyond. Infiniteomega is a separate singular limit and is excluded from the irrationality claim because its exponent is1.
+
+They use the common transform
+  F(s)=integral_0^1 x^s exp(x-1)dx.
+Equations17,22,25 give
+  DAN: 1-mu^2=F(mu), mu≈.771192.
+  PAN: 1-mu=F(mu), mu≈.549735.
+  VANomega: ((1-mu)(mu+omega))/(omega+(1-omega)mu)=F(mu).
+
+Equation12 is the three-term recurrence
+  mu q_l=(l-1)q_{l-1}+q_{l+1}-(l+1)q_l, l>=2.
+Generic solutions grow factorially. The exponent selects the solution minimal at infinity, killing the factorial branch and retaining q_l~l^{-1-mu}. Equation16 expresses
+  1/F(s)=2+s - 1/(3+s - 2/(4+s - 3/(5+s-...))).
+This is the strongest literature template for our goal: eliminate a local recurrence, then select the permissible boundary behavior. It is NOT already a closure for the real friend tree.
+
+Their references28/29 identify the classical recurrence machinery: W.Gautschi, Computational aspects of three-term recurrence relations, SIAM Review9,24 (1967); A.Cuyt etal, Handbook of Continued Fractions for Special Functions (2008), identity12.6.30 at a=1+s,z=-1.
+
+RIGOR CAVEAT: The paper derives root equations by a scaling ansatz and self-averaging limiting ratios (HTML lines148--155,176--190,227). Its terminology 'analytical predictions' is accurate. It does not present a probabilistic theorem proving those limiting assumptions. An independent CMJ derivation below supplies a cleaner route to rigorous growth identification.
+
+ACTUAL IR OBSTRUCTION: HTML lines154--155 explicitly say the IR leaf-degree ratios do not satisfy a closed recurrence, and even the degree/leaf-degree joint law seems insufficient. SectionIV contrasts the local modified models with the original dependence on neighbor environments. Do not claim any PAN/DAN/VANroot is our actual exponent .5657....
+
+D. EXACT CMJ/RESOLVENT DERIVATION FOR THE MODIFIED MODELS (OUR DERIVATION)
+
+For every finite omega>=0, use one independent life history per core vertex. Its state L is the number of leaf neighbors. For L=l>=1:
+  l -> l+1 at rate l (a leaf selects its parent);
+  l -> l-1 at rate1, with simultaneous birth of a new independent core vertex at state1 (the core selects/promotes a leaf).
+At l=0: 0 ->1 at rateomega. This transition makes a leaf, not a core child. Existing core particles are immortal, but may be sterile at0 whenomega0.
+
+The resulting graph jump chain is exactly VANomega, because total vertex-addition rate is N+(omega-1)C_0. All noninitial core individuals start at state1. The exceptional initial three-vertex star starts with one core at state2, which is harmless once it produces its first child.
+
+Before first hitting0, the life chain has up rate l/downrate1. Let T0 be the hitting time and s>0. Then
+  h_l(s)=E_l[exp(-s T0);T0<infinity]
+        =1/(l-1)! integral_0^1 x^s(1-x)^{l-1}exp(x-1)dx.
+Proof: h0=1; integration by parts verifies
+  (s+l+1)h_l=l h_{l+1}+h_{l-1}.
+The displayed bounded solution is the hitting transform by stopped Dynkin/uniqueness for a nonexplosive chain (linear birth rates); the boundary at infinity vanishes. In particular h1=F(s).
+
+Write R_omega(s)=E_1 integral_0^infinity exp(-st)1{L_t>0}dt, the discounted mean offspring count. Regeneration at0 gives
+  R0_state(s)=omega/(s+omega) R_omega(s),
+  R_omega(s)=(1-F(s))/s +F(s) omega/(s+omega)R_omega(s),
+hence
+  R_omega(s)=((s+omega)(1-F(s)))/(s(s+omega-omega F(s))).
+The exact Euler--Lotka equation R_omega(mu)=1 is algebraically identical to Hartle etal equation25. Strict decrease of discounted reproduction gives unique root. R_omega(s)->infinity as s down0 and R_omega(1)<1, so it lies in(0,1) for every finiteomega.
+
+All CMJ integrability hypotheses look particularly easy: reproduction intensity is at most1, so the discounted offspring sum is dominated by a discounted rate-one Poisson process and has finite second moment. Mean reproduction age is finite at every positive s; the mean measure is nonlattice because first reproduction is Exp1. Every individual has a first child almost surely, so the genealogical process does not become extinct. /root/branching_spectral_literature checked and is preparing explicit Nerman/Jagers references for a.s. e^{-mu t}C(t)->W>0.
+
+Time conversion: total leaf count A(t) has birth intensity A(t)+omega C_0(t). The own-leaf Yule subprocess provides a positive lower limit for exp(-t)A(t). Since mu<1 and C(t) grows like exp(mu t), the immigration drift integral int exp(-t)omega C0(t)dt is finite. The compensated leaf martingale has finite second moment, giving exp(-t)N(t)->V>0. Thus the discrete core satisfies n^{-mu}C_n->W V^{-mu}>0. This is a proof outline relying on the precise CMJ theorem; the independent agent is completing the checks. It does not transfer to actual IR because there core-to-core choices couple life histories.
+
+E. ARITHMETIC CONSEQUENCE AND ITS LIMIT
+
+For rational s>-1,
+  F(s)=1/(s+1) * 1F1(1;s+2;-1).
+Equivalently, if s=p/q, F(s)=q exp(-1) integral_0^1 t^{p+q-1}exp(t^q)dt.
+The latter is an EIT-style weighted exponential period. Parent /root derived the direct classical E-function proof that F(s) is transcendental for rational s>-1: let lambda=s+1>0 and f_lambda(z)=sum_{n>=0} z^n/(lambda+1)_n. It satisfies z f'=(z-lambda)f+lambda. Its coefficients have E-function denominator growth for rationallambda; f is entire and nonpolynomial; the system(1,f) has only singularity0. Siegel--Shidlovskii at -1 makes f(-1), hence F(s), transcendental.
+
+Consequently every real root in(0,1) of the DAN/PAN equations is irrational. More generally for every finite algebraic omega>=0, the right rational expression in s,omega is algebraic when s is rational; its denominator omega+(1-omega)s=s+omega(1-s)>0. Therefore the unique VANomega root is irrational. This is a direct application of classical arithmetic machinery, not a claim of novelty. It does not establish transcendence of those roots: irrational algebraic s is an irrational parameter in the hypergeometric function, outside this rational-parameter E-function argument.
+
+Our actual eliminated friend kernel has evolving core environments and trigamma/Mellin expressions. Neither a local transcendental kernel entry nor infinitely many rational exclusions yields the arithmetic type of the global critical exponent. The useful theorem target is a full noncancellation/arithmetic specialization statement for the exact original characteristic relation, not transplanting the modified scalar F.
+
+F. LIVE UZAY REPOSITORY AUDIT
+
+Repository: https://github.com/uzay-eth/friend-tree-exponent
+Current immutable README: https://github.com/uzay-eth/friend-tree-exponent/blob/88f2f9c8c3ebc1b4e0c980db6afd97d29f3df176/README.md
+Raw equivalent: https://raw.githubusercontent.com/uzay-eth/friend-tree-exponent/88f2f9c8c3ebc1b4e0c980db6afd97d29f3df176/README.md
+GitHub API current HEAD: https://api.github.com/repos/uzay-eth/friend-tree-exponent/commits?per_page=1
+
+Web-search open returned DisabledError for GitHub/raw URLs. Ordinary urllib HTTP succeeded. Therefore current content was genuinely retrieved, but no successful search-service citation ref exists for GitHub. Root may cite the direct immutable URL. This is not a cached-local-only check.
+
+HEAD88f2f9c8c3ebc1b4e0c980db6afd97d29f3df176 is67commits after our pinnedba2ec2e1935e0858e6bae2b40a9ee07c9b5665aa. CompareJSON saved in tmp/uzay_current_compare.json. Latest commit datetime2026-11-23T05:56:49Z and message 'Merge pull request #7 ... Referee round and revised arXiv preprint on the non-leaf growth exponent'.
+
+Current README claims:
+  E C_n=n^{mu+o(1)} and log C_n/log n ->mu a.s.;
+  113/200<=mu<=1133/2000<17/30;
+  explicit rational-constant finite-n product bounds;
+  independent upper5657/9983<17/30;
+  numerical pooled slope.5657230 +/- .0000032 (MonteCarlo error only);
+  cumulative mean degree tail, fixed exact-degree logarithmic exponents via planted-star argument;
+  exact formula/operator characterization/closed form and sharper regular variation still open;
+  pointwise exact-degree asymptotic and uniform almost-sure growing-k tail still open;
+  explicitly preprint-level, not peer reviewed.
+
+Copies saved in tmp:
+  uzay_current_README.md
+  uzay_current_proofs_existence.md
+  uzay_current_proofs_almost-sure-exponent.md
+  uzay_current_paper_README.md
+  uzay_current_compare.json
+  uzay_diff_README.md.txt
+  uzay_diff_proofs_existence.md.txt
+  uzay_diff_proofs_almost-sure-exponent.md.txt
+
+New proof details include predictable source reassignment, independent marks, explicit reserved clocks, branch-reference weighted acceptance products, and summing marginal expectations of disjoint actual-path branch counts rather than simultaneously incompatible site-specific rankings. The code changes to main exact checking are small: banded checker instrumentation hooks; motif-builder comment; Python caching and CLI max-tree-size. The paper/manuscript/referee reports and reference motif arrays are added. We did NOT freshly run all seven suites.
+
+IMPORTANT BOUNDARY COUNTEREXAMPLE: current reviews/review-existence-counterexample-gpt.md supplies a reachable free21vertex seed. Its root v has neighbors a,b, each with9leafneighbors. Add exteriorparent u atv, and3exteriorleavesatu. Counting only the v-side core in the planted process,
+  free count/slope/curvature =3,9/5,1583/1650;
+  planted count/slope/curvature =3,9/5,13229/13200;
+  planted-free second derivative=113/2640>0;
+  planted-free mean=(113/5280)t^2+O(t^3)>0 near0.
+Hence unrestricted planted<=free unweighted core mean is false. The repository says a discarded aside made that claim, and its actual theorem uses only the weighted lower comparison, which survives.
+
+I read and freshly ran the55line Fraction script reconstructed from the current API patch. It passed all three assertions and printed the exact values above. Saved as tmp/uzay_existence_counterexample_current.py. This is a rerun of published code, NOT an independent reimplementation, NOT a rerun of the seven certificate suites, and NOT a full independent audit of all current67commits.
+
+G. BACKWARD/FORWARD SIDE LITERATURE
+
+Krapivsky--Redner, The magic of networks grown by redirection, IndianJPhys98,3777--3787(2024), arXiv:2305.10628, DOI10.1007/s12648-023-02874-x. Primary authorPDF https://sites.santafe.edu/~redner/pubs/pdf/magic.pdf . Section4.3 explicitly says undirected complete redirection has little analytic understanding. Directed formulas such as degree exponent1+1/r and gamma products concern a different mechanism. Webrefs turn839223904view0,turn906576460view3. No17/30 located.
+
+Gabel--Krapivsky--Redner, Highly dispersed networks generated by enhanced redirection, JStatMech2014P04009, published8April2014, DOI10.1088/1742-5468/2014/04/P04009. Primary authorPDF https://sites.santafe.edu/~redner/pubs/pdf/dispersed-long.pdf . This is directed degree-dependent redirection to the parent, with r(a,b) approaching1 as parentdegree grows. Equations4--10 show correlation-dependent master equations and scaling product relations, but explicit alpha_k still requires unknown correlations. It supplies anomalous-scaling phenomenology and does not solve actualIR. Ref turn906576460view2.
+
+Hartle--Krapivsky, Statistics of leaves in growing random trees, arXiv2511.04085 (6November2025), JStatMech2026,023210, DOI10.1088/1742-5468/ae3a6a, publication11March2026. Primary https://arxiv.org/html/2511.04085v1 . Leaf degree in RRT and leaf-PA(a) with rates l+a; those core counts are extensive, unlike IR. Recurrence/generating-function machinery and protected-vertex ideas precede the2026PAN/DANpaper. Not an equation for actualmu. Refs turn542261841view1,turn839223904view1.
+
+No located direct-model paper proves irrationality or transcendence. Negative finding is limited to searched primary sources/citation chains, not a claim that every possible unpublished source has been exhausted.

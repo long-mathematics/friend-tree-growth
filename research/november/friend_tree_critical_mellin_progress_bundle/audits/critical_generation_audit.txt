@@ -1,0 +1,94 @@
+Cold audit: critical_generation_continuation.tex
+Reviewer: denominator_transfer agent
+Date: 2026-11-23
+
+Conclusion: PASS for the requested new assertions, conditional on the
+previously established mean exponent, computability, and permanent
+boundary-removal construction. I also read growth_boundary.tex to verify
+the independence needed in the positive lower bound for h.
+
+Embedded mean exponent.
+The embedded tree sequence is generated from marks independent of the
+holding exponentials. N^-(t) and N^+(t) depend only on these exponentials,
+so they are independent of the embedded core-count sequence. This
+justifies factoring c_n against the comparison-population events.
+The lower comparison N^--1 has rates m+1/2 and dominates a rate-m Yule
+process started at one. Its small-population probability bound is valid.
+For the upper comparison, the Yule r-th moment bound gives
+E[N^+;N^+>n] <= n^{1-r} E[(N^+)^r] = O(n^{1-r epsilon}), exactly as
+used. The two time changes imply the asserted embedded exponent.
+
+Occupation comparison.
+The terminal holding factor is bounded in the correct direction, and
+the intervening factors lambda/(s+lambda) increase with lambda.
+The estimates sum_{j=2}^{n-1}1/(j-1/2)<=log(2n) and
+sum_{j=2}^{n-1}1/j>=log(n/2) give the displayed constants. The universal
+lower constant 1/4 for 0<s<=1 is conservative and valid.
+
+Computable integer weights.
+At each fixed stage j, the proposed power tilt makes the critical
+occupation series diverge, so the lower-bound stopping search ends.
+Summable errors do not obstruct this search. The nondecreasing running
+maximum preserves earlier weights. Computing all stages before J gives
+a finite effective B_epsilon, without assuming any effective rate in
+c_n=n^{mu+o(1)}. The claimed subpower envelope is therefore effective.
+The weighted resolvent is finite above mu by the ordinary occupation
+comparison, and reachability extends finiteness to every relevant state.
+
+Weighted population tail.
+The occupation ratio contains every factor j=n0,...,n, including the
+terminal holding factor. This is correctly reflected in R_{n0,n}.
+The ratio of consecutive n^epsilon R terms is bounded by
+(1+epsilon/n)(n+1+t)/(n+1+s). It is at most one precisely when
+(s-t-epsilon)n >= epsilon(1+t), the condition used in the note.
+The first omitted population is N+1, so the terminal index N+1 in the
+stated bound is correct. The rational ceiling of the integer root is
+an upper bound and the resulting expression tends to zero.
+
+Positive lower bound for the normalized h_s.
+Every finite retained tree has a real leaf, so the chosen promotion has
+positive proper rate. Its new child is a newborn tag with a real parent.
+The preparation/no-return event in growth_boundary.tex is independent
+of the new component's future interior drivers and has the stated
+discounted mass. On that event, total population and total core count
+dominate those of the fresh inert component. Nondecreasing w therefore
+makes w(N_total) C_total dominate the component reward pointwise.
+Thus the weighted use of the permanent comparison is legitimate and
+does not presume arbitrary-boundary monotonicity. The explicit lower
+constant b_i/[48(1+lambda(y))] follows for mu<s<=1.
+
+Critical h and conservative Doob transform.
+Local path upper bounds and the preceding lower bounds support ordinary
+diagonal subsequence extraction on the countable state space. Finite
+outdegree permits passage to the limit in (s-G)h_s=F/W_s(y0), while
+critical divergence makes the right side vanish. No effective
+subsequence or uniqueness is asserted.
+The h-transform has total rate lambda(y)+mu <= N(y)+mu, and each jump
+increases N by one, so it is nonexplosive by linear pure-birth comparison.
+The path-density ratio, including the final no-jump interval, is
+exp(-mu t)h(Y_t)/h(Y_0). Summing its probabilities gives total mass one
+for the transformed process; this proves semigroup equality rather than
+merely the supermartingale inequality. The martingale claim follows.
+
+Rational defects.
+Finite weighted rewards stay integral, so the earlier finite resolvent
+clearer remains valid for W. It does not clear 1/W. The note correctly
+distinguishes the numerator of W as the reciprocal's primitive
+denominator and makes no irrationality inference from small positive
+reciprocal defects.
+
+No substantive issue found. Bare existence of a positive eigenfunction
+does not characterize mu; the note explicitly retains this limitation.
+
+Follow-up audit of the added core-ring boundary and crude height bound.
+I read the final added statements. Retaining event labels in the Doob
+process, with null rate unchanged, gives the same finite-time density
+ratio. Optional stopping at T_core wedge t is bounded; its T_core<=t
+part increases to Q_mu h and its complementary part is h times the
+transformed survival probability. Thus h-Q_mu h=h P^h(T_core=infinity)
+is exact. The note correctly leaves almost-sure occurrence of this
+marked event unresolved, rather than conflating it with nonexplosion.
+For the finite height bound, every occupation coefficient is at most
+n/(a+n-1/2)<=2, since arrival discounts are at most one. Summing at
+most N terms and using nondecreasing w gives W_{a,N}<=2Nw(N).
+The reciprocal lower bound N^(-1-o(1)) is consequently valid.

@@ -1,0 +1,893 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype,booktabs}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black,citecolor=blue!50!black]{hyperref}
+\hypersetup{pdftitle={EIT for characteristic equations: parameter loci and controlled limits},pdfauthor={Research note prepared for Christopher D. Long}}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Qbar}{\overline{\mathbb Q}}
+\newcommand{\E}{\mathbb E}
+\title{EIT for characteristic equations:\\parameter loci and controlled limits}
+\author{Research note prepared for Christopher D. Long}
+\date{November 22, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We derive a parameter-family extension of the current EIT II transfer theorem. For finite linear families of compact polynomial exponential periods with algebraically varying data, the loci of algebraic parameters giving zero or an algebraic value are constructible, with an explicit algebraic normal form on each stratum. A proved multiplicity bound gives the finite moment cutoff $\binom N2$ for an augmented system of dimension $N$. In one rational parameter, finite exact algorithms decide identity and rationality and construct polynomial witnesses for all algebraic zeros or algebraic-valued exceptions. We also state and prove quantitative criteria for arithmetic specialization through a limit, including a fixed-family corollary of Adamczewski--Faverjon. Applied to the random friend-tree problem, these results identify exact remaining hypotheses rather than establish the arithmetic nature of its exponent. We prove several diagnostics and obstructions, and an additional large-discount normalization of the original renewal kernel.
+\end{abstract}
+
+\paragraph{Inputs and status.}
+The finite-family theorems below are corollaries of the stated transfer-and-separation theorem in EIT II~\cite{EITII}, at revision
+\begin{center}\small\texttt{92db79eedeb064694ff20e9201d73fc2bc0857f4}.\end{center}
+They are not a new independent arithmetic input, and no claim of priority is made. The earlier finite-packet uniformity note~\cite{Uniformity} resolves a fixed $E$-system before specialization; here an external algebraic parameter may vary the phases, amplitudes and endpoints, while the exponential scale is the $E$-variable after specialization. The analytic multiplicity lemma below supplies an explicit moment cutoff; the arithmetic separation step uses EIT II. The cutoff determines zero loci, not the scheme multiplicities of the full moment ideal.
+
+For the original friend tree we use the existence of the mean exponent and the certified interval from~\cite{Uzay}, together with the exact pointed renewal characterization in~\cite{Companion}:
+\[
+ \E C_n=n^{\mu+o(1)},\qquad
+ \frac{113}{200}\le\mu\le\frac{1133}{2000},\qquad
+ r(\mu)=1.
+\]
+No irrationality or transcendence theorem for this $\mu$ is claimed. The quantitative limit criteria and analytic diagnostics are proved under their displayed hypotheses; the original model is not asserted to satisfy the missing hypotheses.
+
+\section{Algebraic parameter loci for finite linear period families}
+\label{sec:eit-parameter-loci}
+
+The following results are corollaries of the transfer-and-separation theorem
+in the current EIT Paper II~\cite{EITII}. They add a parameter-uniform
+formulation, not an independent transcendence input. Only finite \emph{linear}
+combinations of the indicated periods are considered.
+
+Let $S$ be an integral algebraic variety of finite type over $\Qbar$, and
+consider
+\begin{equation}\label{eq:parametric-period-family}
+ D(s)=\sum_{j=1}^{J}\int_{A_j(s)}^{B_j(s)}
+       r_j(s,x)e^{q_j(s,x)}\,dx
+       +\sum_{\nu=1}^{L}c_\nu(s)e^{\beta_\nu(s)},
+\end{equation}
+where $r_j,q_j\in\Qbar(S)[x]$ and all endpoints, $c_\nu$, and $\beta_\nu$
+belong to $\Qbar(S)$. Work on the common regular locus $U$ of these data.
+The integrals are independent of the paths between their endpoints, since
+their integrands are entire in $x$. Moving endpoints therefore introduce no
+choice of periods or monodromy into this definition.
+
+\subsection{An explicit finite Taylor-coefficient test}
+
+\begin{lemma}[A multiplicity bound for a regular-singular system]
+\label{lem:eit-explicit-multiplicity}
+Let $C,D\in M_N(\mathbb C)$, assume that $D$ has no positive integer
+eigenvalue, and let $Y\in\mathbb C[[z]]^N$ satisfy
+\[
+ \theta Y=(D+zC)Y,\qquad \theta=z\frac{d}{dz}.
+\]
+For every constant row $v\in\mathbb C^{1\times N}$, either $F=vY$ is zero
+or $\operatorname{ord}_0F\le\binom N2$. Consequently $F\equiv0$ if and
+only if its coefficients of degrees $0,\ldots,\binom N2$ vanish.
+\end{lemma}
+
+\begin{proof}
+Put $A=D+zC$ and define polynomial rows
+$u_0=v$, $u_{k+1}=\theta u_k+u_kA$. Then
+$\theta^kF=u_kY$ and $\deg u_k\le k$. The case $v=0$ is immediate;
+otherwise let $r\le N$ be the first index for which
+$u_0,\ldots,u_r$ are dependent over $\mathbb C(z)$. The row space of the
+matrix $U=(u_0,\ldots,u_{r-1})^{\mathsf T}$ is invariant under
+$w\mapsto\theta w+wA$. Every nonzero $r$-minor of $U$ is a polynomial
+of degree at most $\binom r2$.
+
+Work over the discrete valuation ring $\mathcal O=\mathbb C[[z]]$.
+Choose a basis $W$ for the saturated row lattice
+\[
+ \bigl(\operatorname{row}_{\mathbb C((z))}U\bigr)\cap\mathcal O^N.
+\]
+Thus $W$ is an $r\times N$ matrix with full row rank at $0$, and
+$U=TW$ for some $T\in M_r(\mathcal O)$ with nonzero determinant.
+The minimum order of a nonzero $r$-minor of $U$ is
+\[
+ \nu=\operatorname{ord}_0\det T\le\binom r2.
+\]
+Indeed every such minor is $\det T$ times the corresponding minor of
+$W$, and one of the latter minors is a unit. Cramer's rule shows that
+$T^{-1}$ has poles of order at most $\nu$.
+
+Invariance and the existence of a right inverse to $W$ over $\mathcal O$
+give $\theta W+WA=QW$ for a matrix $Q\in M_r(\mathcal O)$. At $z=0$,
+\[
+ Q(0)W(0)=W(0)D.
+\]
+Hence $Q(0)$ is induced by $D$ on a quotient and its spectrum is contained
+in that of $D$. If $F$ vanished to order greater than $\nu$, the identity
+\[
+ Z:=WY=T^{-1}(F,\theta F,\ldots,\theta^{r-1}F)^{\mathsf T}
+\]
+would give $Z(0)=0$. But $\theta Z=QZ$ has no nonzero formal solution
+vanishing at $0$: its first nonzero coefficient $z^mZ_m$, $m\ge1$, would
+satisfy $mZ_m=Q(0)Z_m$, contradicting the spectral hypothesis. Thus
+$Z\equiv0$, forcing $F\equiv0$. This proves the stronger bound
+$\operatorname{ord}_0F\le\nu\le\binom r2\le\binom N2$.
+\end{proof}
+
+\begin{theorem}[Algebraic parameter locus]\label{thm:eit-parameter-uniformity}
+There is a finite stratification of $U$ by affine locally closed varieties
+$S_a$ over $\Qbar$ such that, on each stratum, the set
+\[
+ \{s\in S_a(\Qbar):D(s)=0\}
+\]
+is the set of algebraic points of a Zariski closed subset of $S_a$.
+Consequently the algebraic zero locus is constructible in $U(\Qbar)$.
+More precisely, after canonical twisted reduction and grouping equal
+endpoint exponentials, it is cut out by the endpoint coefficients and all
+the reduced moments. Explicitly, retain the reduced phases of degrees
+$d_j\ge2$ and let $\Lambda$ consist of the distinct forcing exponents
+$0,q_j(A_j),q_j(B_j)$ on a stratum. The moments of orders $0$ through
+\begin{equation}\label{eq:eit-moment-cutoff}
+ K=\binom N2,\qquad
+ N=\sum_j(d_j-1)+|\Lambda|\le 1+\sum_j(d_j+1),
+\end{equation}
+together with the endpoint coefficients, define exactly the same zero
+locus. The larger displayed bound for $N$ can always be used.
+\end{theorem}
+
+\begin{proof}
+Stratify first by the degrees of the phases, refining by affine open sets
+on which their leading coefficients are units. For each phase $q_j$ of
+degree $d_j\ge2$, perform polynomial twisted reduction \emph{at scale $1$}:
+\[
+ r_j=\partial_x R_j+(\partial_x q_j)R_j+\rho_j,
+ \qquad \deg_x\rho_j\le d_j-2.
+\]
+Its coefficients are regular after the indicated localizations. The first
+two terms integrate to
+$R_j(s,B_j(s))e^{q_j(s,B_j(s))}
+-R_j(s,A_j(s))e^{q_j(s,A_j(s))}$.
+For a degree-one phase the same operation has zero remainder; for a
+constant phase, integrate the polynomial amplitude directly. Those phases
+thus contribute only exponential terms.
+
+Adjoin the exponent $0$ and every phase-endpoint value with coefficient
+$0$ if necessary. Refine the stratification by the equality patterns of
+these finitely many exponent functions, including collisions with $0$,
+and group equal exponents. On a resulting
+affine stratum, with coordinate ring $R$, this gives
+\begin{equation}\label{eq:parametric-reduced-form}
+ \begin{aligned}
+ D(s)&=F_s(1)+b_0(s)+\sum_{\nu=1}^{h}b_\nu(s)e^{\gamma_\nu(s)},\\
+ F_s(z)&=\sum_{j:\,d_j\ge2}
+   \int_{A_j(s)}^{B_j(s)}\rho_j(s,x)e^{zq_j(s,x)}\,dx.
+ \end{aligned}
+\end{equation}
+Here $b_0,b_\nu,\gamma_\nu\in R$, and the functions $\gamma_\nu$ have
+distinct, nonzero values at every point of the stratum. The scale deformation in
+\eqref{eq:parametric-reduced-form} uses the \emph{reduced} amplitudes;
+twisted reduction at scale $1$ is not being asserted at arbitrary $z$.
+
+For an algebraic parameter $s$, EIT II applies to the specialized data and
+gives
+\begin{equation}\label{eq:parametric-algebraic-equivalence}
+ D(s)=0
+ \quad\Longleftrightarrow\quad
+ b_0(s)=\cdots=b_h(s)=0\ \text{and}\ F_s(z)\equiv0.
+\end{equation}
+Because $F_s$ is entire, its functional vanishing is equivalent to
+\[
+ M_n(s):=\sum_{j:\,d_j\ge2}
+  \int_{A_j(s)}^{B_j(s)}\rho_j(s,x)q_j(s,x)^n\,dx=0
+ \qquad(n\ge0).
+\]
+Every $M_n$ belongs to $R$: the integrand is a polynomial in $x$, and its
+polynomial primitive can be evaluated at the regular endpoints.
+
+For completeness, the required finite moment system has an elementary
+construction. For a phase $q$ of degree $d$, put
+$I_a(z)=\int_A^B x^a e^{zq(x)}\,dx$, $0\le a\le d-2$, and divide
+\[
+ q(x)x^a=R_a(x)q'(x)+S_a(x),\qquad \deg S_a\le d-2.
+\]
+Integration by parts gives
+\[
+ \theta I_a=[R_a(x)e^{zq(x)}]_A^B
+  -\int_A^B R'_a(x)e^{zq(x)}\,dx
+  +z\int_A^B S_a(x)e^{zq(x)}\,dx.
+\]
+Here $\deg R'_a\le a$, with coefficient $(a+1)/d$ at $x^a$.
+Consequently $\mathbf I=(I_0,\ldots,I_{d-2})^{\mathsf T}$ satisfies
+\[
+ \begin{aligned}
+ \theta\mathbf I&=(D_q+zC_q)\mathbf I
+        +\sum_{\lambda\in\{q(A),q(B)\}}b_\lambda e^{\lambda z},\\
+ \operatorname{spec}(D_q)&=\{-1/d,\ldots,-(d-1)/d\}.
+ \end{aligned}
+\]
+Take the direct sum over the phases and append one coordinate
+$e^{\lambda z}$ for each $\lambda\in\Lambda$. The resulting system has
+dimension $N$ in~\eqref{eq:eit-moment-cutoff}, constant matrices, and
+residue spectrum contained in $(-1,0]$. Since $F_s$ is a constant row
+combination of its coordinates, Lemma~\ref{lem:eit-explicit-multiplicity}
+proves that $F_s\equiv0$ if and only if $M_0(s),\ldots,M_K(s)$ vanish.
+Thus the required locus is $V(I_K)(\Qbar)$, where
+\[
+ I_K=(b_0,\ldots,b_h,M_0,\ldots,M_K)\subseteq R.
+\]
+This also proves the asserted effective cutoff.
+\end{proof}
+
+The cutoff is a statement about zero loci, equivalently radical ideals;
+it does not assert that $I_K$ generates the full ideal of all moments with
+its scheme multiplicities. Noetherianity separately guarantees finite
+generation of that full ideal. Moreover $V(I_K)(\mathbb C)$ is contained
+in the analytic zero set of $D$: the cutoff and vanishing endpoint
+coefficients imply $D=0$ over $\mathbb C$ as well. The arithmetic input is
+the reverse implication at algebraic points.
+
+\subsection{An effective finite witness in one parameter}
+
+\begin{corollary}\label{cor:eit-finite-algebraic-zeros}
+Suppose the data in \eqref{eq:parametric-period-family} lie in
+$\Qbar(s)$ and $\Qbar(s)[x]$. An exact finite algorithm decides whether
+$D\equiv0$ on its regular domain. If $D\not\equiv0$, it has only finitely
+many algebraic zeros there, and the algorithm constructs a nonzero
+$P\in\mathbb Z[s]$ containing all those zeros among its roots.
+\end{corollary}
+
+\begin{proof}
+Reduce over the function field $\Qbar(s)$ as above. Choose a nonzero
+$E\in\Qbar[s]$ whose zero set contains all poles of the original and
+reduced data, all degree drops, and all collisions between exponent
+functions that are distinct in $\Qbar(s)$. There are finitely many such
+exceptional parameters. Outside $E=0$, the generic reduced form
+\eqref{eq:parametric-reduced-form} specializes without change.
+
+Compute the finite list of rational functions
+\[
+ b_0,\ldots,b_h,M_0,\ldots,M_K,
+\]
+using the generic phase degrees in~\eqref{eq:eit-moment-cutoff}.
+They are all identically zero if and only if $D\equiv0$. Sufficiency
+follows from the cutoff. For necessity, specialize at the infinitely many
+regular algebraic parameters outside $E=0$ and use
+\eqref{eq:parametric-algebraic-equivalence}: each listed rational function
+then has infinitely many zeros and hence vanishes identically.
+
+If $D\not\equiv0$, select any nonzero entry of this finite list and let
+$B\in\Qbar[s]$ be its numerator. Equation
+\eqref{eq:parametric-algebraic-equivalence} implies that every algebraic
+zero of $D$ lies among the zeros of the nonzero polynomial $EB$.
+
+All coefficients occurring in this calculation lie in a number field
+$K_0$. Taking the coefficient-field norm of the nonzero polynomial $EB$ from
+$K_0$ to $\mathbb Q$, and clearing denominators, gives the required nonzero
+integer polynomial $P$. Exceptional parameters are only candidate zeros;
+when the original data are regular there, they can be classified by
+specializing first and applying EIT II anew.
+\end{proof}
+
+\begin{proposition}[Algebraic values and their normal form]
+\label{prop:eit-algebraic-values}
+On every stratum above, the algebraic-value locus
+$\{s\in S_a(\Qbar):D(s)\in\Qbar\}$ is Zariski closed and is cut out by
+\[
+ I_{\mathrm{alg},K}=(b_1,\ldots,b_h,M_0,\ldots,M_K)\subseteq R.
+\]
+On this locus the value is exactly the regular function $b_0(s)$.
+Thus the algebraic-value locus is constructible globally. In one rational
+parameter, an exact finite algorithm decides whether $D\in\Qbar(s)$;
+if so, $D=b_0$. Otherwise there are only finitely many algebraic $\alpha$
+with $D(\alpha)\in\Qbar$, and the algorithm constructs a nonzero integer
+polynomial containing all such $\alpha$ among its roots.
+\end{proposition}
+
+\begin{proof}
+For algebraic $s$ and $a$, apply EIT II to $D(s)-a$ in the reduced form.
+It gives
+\[
+ D(s)=a\quad\Longleftrightarrow\quad
+ F_s\equiv0,\quad b_\nu(s)=0\ (1\le\nu\le h),\quad b_0(s)=a.
+\]
+Since $b_0(s)$ is algebraic, this and the explicit moment cutoff prove the
+locus and normal-form claims. In one parameter, retain the exceptional
+polynomial $E$, including collisions with exponent $0$, and compute
+$b_1,\ldots,b_h,M_0,\ldots,M_K$ as rational functions. If they all vanish
+identically, the cutoff gives $D=b_0\in\Qbar(s)$. Conversely, if
+$D\in\Qbar(s)$, its values at every regular algebraic parameter are
+algebraic; the displayed equivalence forces every function in the finite
+list to vanish at infinitely many parameters and thus identically.
+If the list has a nonzero entry, its numerator, multiplication by $E$,
+and coefficient-field norm supply the witness exactly as in the
+corollary. All identity tests and selections are finite exact operations.
+\end{proof}
+
+\paragraph{Example.}
+Consider
+\[
+ D(s)=(s-1)\left[\int_0^1 e^{s^2x^2}\,dx-1\right].
+\]
+For $s\ne0$ the amplitude $s-1$ is already reduced for the quadratic phase,
+and the only explicit endpoint coefficient is $-(s-1)$, multiplying
+$e^0$. The phase drops degree at $s=0$. The proof therefore supplies
+$P(s)=s(s-1)$. Both candidates are actual zeros: the integral equals $1$
+at $s=0$, and the prefactor vanishes at $s=1$. Moreover
+$D(s)=-s^2/3+O(s^3)$ at the origin, so the family is not identically zero.
+Thus its algebraic zeros are exactly $0$ and $1$; any other complex zero is
+transcendental. In fact $M_0=s-1$ gives the same witness for algebraic
+values: $D(\alpha)$ is transcendental for every algebraic
+$\alpha\notin\{0,1\}$. This example is not an $E$-function in $s$: for real $s>1$,
+\[
+ D(s)\ge(s-1)\left[\tfrac12e^{s^2/4}-1\right],
+\]
+which grows faster than exponential type. The upper bound
+$|D(s)|\le(|s|+1)(e^{|s|^2}+1)$ shows that its entire order is exactly $2$.
+
+\paragraph{Finite algebraic covers and the friend-tree limitation.}
+The curve version also permits endpoints and coefficients on a fixed finite
+algebraic cover of the parameter line. Apply the theorem on the cover, on
+each irreducible component where $D$ is not identically zero; nonzero
+rational coefficient or moment functions have only finitely many zeros.
+Their projections give finitely many algebraic parameter candidates.
+Pole and ramification loci must be included when eliminating the covering
+coordinate.
+
+No assertion above requires $D$ to be an $E$-function in its external
+parameter $s$. The $E$-function input is used only after specializing an
+\emph{algebraic} $s$, with $z$ as the scale variable. Nevertheless these
+results remain finite-family statements. The factor $x^s$ in a natural
+Mellin representation is not an algebraic function of $(s,x)$ on any fixed
+finite algebraic cover: continuation around $x=0$ multiplies it by
+$e^{2\pi i s}$, whose order is unbounded even as rational $s$ varies.
+Neither an unbounded family of covering degrees nor an infinite limiting
+kernel is covered by the corollary. Applying it to the original friend-tree
+exponent still requires a proved finite reduction with a nonvanishing
+coefficient or moment witness.
+
+
+\section{Quantitative specialization through a limit}
+
+Finite EIT rigidity does not by itself control an infinite limiting
+operation. The following criterion isolates the additional arithmetic
+estimate required. Here $I$ is a real interval, and a finite expression
+may be a rational function or a finite combination of exponential periods.
+
+\begin{proposition}[Quantitative transfer]\label{ext:transfer}
+Suppose $\Phi_N,\Phi:I\to\mathbb C$ and
+\[
+ |\Phi(\alpha)-\Phi_N(\alpha)|\le\epsilon_N(\alpha)
+ \qquad(\alpha\in I\cap\overline{\mathbb Q}).
+\]
+For each such $\alpha$, suppose there is an infinite set $S_\alpha$ and
+positive numbers $\delta_N(\alpha)$ such that
+\[
+ \Phi_N(\alpha)\ne0,\qquad
+ |\Phi_N(\alpha)|\ge\delta_N(\alpha)
+ \qquad(N\in S_\alpha).
+\]
+If $\epsilon_N(\alpha)<\delta_N(\alpha)$ for at least one
+$N\in S_\alpha$ for every algebraic $\alpha\in I$, then $\Phi$ has no
+algebraic zero in $I$. In particular, it suffices that the strict inequality
+hold for all sufficiently large $N\in S_\alpha$.
+\end{proposition}
+\begin{proof}
+If $\Phi(\alpha)=0$, then for the stipulated index $N$,
+$0<|\Phi_N(\alpha)|\le\epsilon_N(\alpha)<\delta_N(\alpha)$, a contradiction.
+\end{proof}
+
+For a quantitative EIT extension, the substantive task is a lower bound
+$\delta_N(\alpha)=\exp[-B_N(D,h)]$ with explicit dependence on the degree
+and height of $\alpha$, and on the rank, phase degrees, coefficients and
+boundaries of the finite expression. EIT II can provide nonvanishing when
+its finite reduced-period hypotheses and a nonzero functional class have
+been verified~\cite{EITII}. It does not supply the uniform estimate merely
+because each individual truncation is covered. When the terms of a
+convergent renewal sum are strictly positive at $\alpha$, the omitted tail
+can itself certify that a finite partial sum differs from the putative
+limiting target.
+
+\subsection{An explicit resultant bound}
+
+For an integer polynomial, $H(P)$ denotes the maximum absolute value of
+its coefficients. For an algebraic number, $h(\alpha)$ denotes the
+absolute logarithmic Weil height.
+
+\begin{proposition}\label{ext:resultant}
+Let $R=P/Q$ with $P,Q\in\mathbb Z[s]$, both of degree at most $d\ge1$
+and height at most $H\ge1$. If $\alpha$ has degree $D$ and
+$P(\alpha)Q(\alpha)\ne0$, then
+\begin{equation}\label{ext:liouville}
+ |R(\alpha)|\ge
+ [(d+1)H]^{-D}\exp[-Dd\,h(\alpha)].
+\end{equation}
+\end{proposition}
+\begin{proof}
+Write the primitive minimal polynomial as
+$M_\alpha(s)=a\prod_{j=1}^{D}(s-\alpha_j)$, where $\alpha_1=\alpha$.
+The nonzero integer resultant of $M_\alpha$ and $P$ has modulus at least
+one. Hence
+\[
+ |P(\alpha)|\ge
+ |a|^{-d}[(d+1)H]^{-(D-1)}
+ \prod_{j=2}^{D}\max(1,|\alpha_j|)^{-d}.
+\]
+Also $|Q(\alpha)|\le(d+1)H\max(1,|\alpha|)^d$.
+Divide these inequalities and use
+$|a|\prod_j\max(1,|\alpha_j|)=\exp[D h(\alpha)]$.
+\end{proof}
+
+\begin{corollary}[Decay beyond the arithmetic height]\label{ext:superheight}
+Suppose $R_N=P_N/Q_N$ converges to $R$ on $I$, with degrees at most
+$d_N\ge1$, heights at most $H_N\ge2$, and no denominator zero there.
+Suppose that, for every algebraic $\alpha\in I$, the values
+$R_N(\alpha)$ are nonzero on an infinite set $S_\alpha$ and
+\[
+ |R(\alpha)-R_N(\alpha)|\le\epsilon_N(\alpha),\qquad
+ \frac{-\log\epsilon_N(\alpha)}{d_N+\log H_N}
+ \longrightarrow\infty
+ \quad\text{along }N\in S_\alpha.
+\]
+Then $R$ has no algebraic zero in $I$.
+\end{corollary}
+\begin{proof}
+For fixed $\alpha$, the negative logarithm of the lower bound
+\eqref{ext:liouville} is
+$D\log((d_N+1)H_N)+Dd_Nh(\alpha)=
+O_\alpha(d_N+\log H_N)$.
+Apply Proposition~\ref{ext:transfer}.
+\end{proof}
+
+\subsection{A fixed finite family of E-values}
+
+Fix $E$-functions $f_1,\ldots,f_r$ and a nonzero algebraic point $\zeta$,
+and put $\boldsymbol\xi=(f_1(\zeta),\ldots,f_r(\zeta))$. Theorem 1.3
+of Adamczewski--Faverjon~\cite{AF} gives the alternative
+\[
+ P(\boldsymbol\xi)=0
+ \quad\text{or}\quad
+ |P(\boldsymbol\xi)|\ge
+ C_1 H(P)^{-C_2\deg(P)^\tau},
+ \qquad P\in\mathbb Z[X_1,\ldots,X_r],
+\]
+where
+$\tau=\operatorname{trdeg}_{\overline{\mathbb Q}(z)}
+ \overline{\mathbb Q}(z)(f_i^{(\ell)}:1\le i\le r,\ \ell\ge0)$.
+Here $C_2$ depends on the fixed functions and point, while $C_1$ may also
+depend on $\deg(P)$. For a fixed degree bound $d\ge1$, take the minimum
+of the finitely many constants for degrees $1,\ldots,d$; nonzero integer
+constant polynomials are handled directly.
+
+\begin{corollary}[Exponential tail criterion for a fixed family]
+\label{ext:fixedpacket}
+Fix this family and $d$. There is no sequence of nonzero values
+$P_N(\boldsymbol\xi)$, along an infinite set of indices, satisfying
+\[
+ \deg(P_N)\le d,\qquad H(P_N)\le e^{aN},\qquad
+ |P_N(\boldsymbol\xi)|\le e^{-bN},
+ \qquad b>C_2 a d^\tau.
+\]
+Thus, if a hypothetical algebraic zero makes cleared finite residuals
+satisfy these inequalities, that zero is impossible.
+\end{corollary}
+\begin{proof}
+The lower bound is
+$C_1e^{-C_2ad^\tau N}$, which eventually exceeds $e^{-bN}$.
+\end{proof}
+
+The comparison must be made \emph{after clearing denominators}. If the
+unscaled residual is $P_N(\boldsymbol\xi)/D_N$ with
+$0<|D_N|\le e^{\eta N}$, a raw tail bound $e^{-b_0N}$ gives the cleared
+bound $e^{-(b_0-\eta)N}$; the sufficient condition is therefore
+$b_0>\eta+C_2ad^\tau$. Fixed algebraic coefficients can be represented
+using finitely many additional constant $E$-functions, with their effects
+on degree, height and constants included. None of these constants is
+asserted to be uniform when the functions, evaluation point, or family
+size vary with $N$. For a parameter-dependent problem the argument is
+applied at each fixed algebraic candidate, and its inequalities must be
+proved there.
+
+\section{The scale of the actual friend-tree truncations}
+
+In the original continuous-time process, at population $n$ the attachment
+rate to $w$ is $\sum_{v\sim w}D_v^{-1}$. Put
+$L_n=\operatorname{lcm}(1,\ldots,n-1)$. Every such rate has denominator
+dividing $L_n$, and discounted jump rates divide by $n+s$.
+Consequently discounted birth-history sums ending at population at most $N$ have
+the common polynomial denominator
+\begin{equation}\label{ext:friendden}
+ Q_N(s)=
+ \left(\prod_{n=3}^{N-1}L_n\right)
+ \prod_{n=3}^{N-1}(s+n).
+\end{equation}
+In particular, at $s=p/q>0$ in lowest terms a common numerical denominator is
+\[
+ \widetilde Q_N(p/q)=
+ \prod_{n=3}^{N-1}L_n(qn+p).
+\]
+The elementary exponential bound for $\operatorname{lcm}(1,\ldots,n)$
+gives
+$\log\widetilde Q_N(p/q)=O_{p,q}(N^2)$.
+The polynomial in~\eqref{ext:friendden} has degree $O(N)$ and logarithmic
+height $O(N^2)$. For fixed generation $m$, the corresponding numerator
+has the same height scale: it has nonnegative coefficients after this
+clearing of denominators, and its value at $s=1$ is at most $Q_N(1)$
+because $A_m(1)\le1$~\cite{Companion}.
+
+The certified population-cutoff tail for a tagged child kernel is bounded
+by a constant times
+\[
+ \prod_{n=k}^{N-1}\frac{n}{n+s}\asymp N^{-s}.
+\]
+Even the exactly soluble star first-promotion tail, after $R$ leaf-only
+births, is
+\[
+ \frac1{s+1}
+ \prod_{j=0}^{R-1}\frac{n+j-1}{n+j+s}
+ \asymp R^{-s-1}.
+\]
+Thus current estimates compare polynomially small tails with generic
+arithmetic separation on the scale $e^{-O_\alpha(N^2)}$.
+They do not satisfy Corollary~\ref{ext:superheight}. This comparison does
+not assert that every reduced denominator is that large, or that stronger
+structure-specific separation is impossible.
+
+Reindexing $N=e^M$ makes the first bound exponential in $M$ but makes
+the available logarithmic denominator bound of order $e^{2M}$.
+Exact summation can genuinely change complexity: the full star
+first-promotion kernel is $1/(s+1)$. A comparable uniform reduction
+for later core environments has not been established.
+
+There is also an outer limiting operation. The exact characterization
+uses
+\[
+ A_m(s)=(\mathcal K_s^m\mathbf1)(T_3,r),\qquad
+ r(s)=\limsup_{m\to\infty}A_m(s)^{1/m},\qquad r(\mu)=1.
+\]
+The inner population tails do not bound this outer generation limit or
+provide an effective error for its critical root~\cite{Companion}.
+No finite-valued characteristic function with the specialization bounds
+above has yet been derived for $\mu$.
+
+\section{Two obstructions to an automatic extension}
+
+\subsection{A fixed phase on a common compact interval}
+
+Let
+\[
+ b_0=0,\qquad b_n=\sum_{k=1}^n\frac1{k2^k}.
+\]
+These are rational numbers, all in $[0,1]$, and $b_n\uparrow\log2$.
+Nevertheless,
+\[
+ \sum_{n=1}^{\infty}\int_{b_{n-1}}^{b_n}e^x\,dx
+ =\lim_{N\to\infty}(e^{b_N}-1)=1.
+\]
+Each term and every nonempty finite partial sum is transcendental.
+The phase is the same linear polynomial for every term, the integration
+intervals stay in a fixed compact set, and all summands are positive.
+Moreover,
+\[
+ 0<1-(e^{b_N}-1)\le\frac{2^{1-N}}{N+1}.
+\]
+A common denominator of $b_N$ is
+$2^N\operatorname{lcm}(1,\ldots,N)$, of logarithmic size $O(N)$.
+Thus even these properties together with exponential convergence do not
+extend finite EIT rigidity. The limiting boundary has acquired the
+transcendental endpoint $\log2$.
+
+\subsection{Why weighting the full kernel cannot make it compact}
+
+\begin{proposition}\label{ext:compact}
+Let $X$ be a weighted $\ell^p$ space, $1\le p<\infty$, or a weighted
+$c_0$ space on the finite marked-tree states, ordered by population,
+with finitely many states at each population.
+If a compact operator $K:X\to X$ has entries only from a smaller
+population to a strictly larger population, then its spectral radius is
+zero. Consequently, the original kernel $\mathcal K_s$ cannot be compact
+on such a space containing $\mathbf1$ while representing its positive
+pointed growth.
+\end{proposition}
+\begin{proof}
+Let $P_N$ be the coordinate projection onto states of population at most
+$N$. These projections converge strongly to the identity, so compactness
+gives $\|(I-P_N)K\|\to0$. In the decomposition
+$X=P_NX\oplus(I-P_N)X$,
+\[
+ K=\begin{pmatrix}U_N&V_N\\0&W_N\end{pmatrix}.
+\]
+The finite matrix $U_N$ is nilpotent, and
+$\|W_N\|\le\|(I-P_N)K\|\to0$.
+For $\lambda\ne0$ with $|\lambda|>\|W_N\|$, both diagonal blocks of
+$\lambda I-K$ are invertible, hence so is the whole operator.
+Therefore $\rho(K)\le\|W_N\|\to0$.
+
+Coordinate evaluation is continuous on $X$. If $\mathbf1\in X$, then
+\[
+ \limsup_m |(K^m\mathbf1)(T_3,r)|^{1/m}
+ \le\rho(K)=0.
+\]
+This contradicts the strictly positive pointed growth of
+$\mathcal K_s$~\cite{Companion}.
+\end{proof}
+
+A Fredholm approach must therefore change the operator through a justified
+quotient, regeneration, or another representation. A choice of weights
+on the unreduced growing-tree kernel does not supply the needed compact
+operator.
+
+
+% Fragment only: requires amsmath, amssymb, amsthm and the theorem environments
+% proposition/proof. Bibliography keys used: GValues, EOperators, Gevrey.
+% All labels are prefixed diag: to avoid collisions when this file is included.
+
+\section{Arithmetic diagnostics for possible extensions}
+\label{diag:section}
+
+Arithmetic statements about special values and statements about growth rates
+have different consequences. The following two tests indicate what a proposed
+finite differential description of the original model would actually imply.
+Neither description is asserted to exist for the friend tree.
+
+\begin{proposition}[An E-function trajectory has an algebraic positive growth rate]
+\label{diag:E-growth}
+Let $F$ be an E-function, nonnegative on $[0,\infty)$ and eventually positive.
+If
+\[
+\lim_{t\to\infty}\frac{\log F(t)}{t}=\mu>0,
+\]
+then $\mu\in\overline{\mathbb Q}$.
+\end{proposition}
+\begin{proof}
+Write $F(t)=\sum_{n\ge0}a_nt^n/n!$. Its arithmetic Borel transform
+$G(z)=\sum_{n\ge0}a_nz^n$ is a G-function. For sufficiently large real $s$,
+absolute convergence permits termwise integration and gives
+\begin{equation}\label{diag:Laplace-Borel}
+L(s):=\int_0^\infty e^{-st}F(t)\,dt=\frac1sG(1/s).
+\end{equation}
+These E/G transform properties are recalled in~\cite{Gevrey,EOperators}.
+In particular, the right-hand side is D-finite over
+$\overline{\mathbb Q}(s)$, so every finite singularity of its analytic
+continuations is algebraic.
+
+The growth assumption makes $\mu$ the abscissa of convergence of the
+Laplace integral. Positivity forces a singularity at this real boundary
+point. To see this explicitly, suppose $L$ extended holomorphically to a
+disc $|s-\mu|<\delta$. Put $\sigma=\mu+\delta/4$. Its Taylor series at
+$\sigma$, evaluated at $\sigma-z$, has nonnegative coefficients
+\[
+L(\sigma-z)=\sum_{n\ge0}\frac{z^n}{n!}
+\int_0^\infty t^ne^{-\sigma t}F(t)\,dt.
+\]
+It would converge at $z=\delta/2$, because that point lies strictly inside
+the Taylor disc supplied by the assumed extension. Tonelli's theorem
+would then make $\int_0^\infty e^{-(\mu-\delta/4)t}F(t)\,dt$ finite,
+a contradiction. Thus $\mu$ is an algebraic singularity in
+\eqref{diag:Laplace-Borel}.
+\end{proof}
+
+This proof avoids any cancellation or Stokes-direction issue in using
+E-operator asymptotics. Applied to $F(t)=\mathbb E C(t)$, a proved
+E-function realization would force an \emph{algebraic} exponent; it would
+not establish its transcendence.
+
+\begin{proposition}[A G-function size series has a rational power exponent]
+\label{diag:G-growth}
+Suppose $a_n\ge0$, $a_n=n^{\mu+o(1)}$ with $\mu>-1$, and
+$A(z)=\sum_{n\ge0}a_nz^n$ is a G-function. Then $\mu\in\mathbb Q$.
+\end{proposition}
+\begin{proof}
+For $0<\varepsilon<\mu+1$, the eventual inequalities
+$n^{\mu-\varepsilon}\le a_n\le n^{\mu+\varepsilon}$, together with
+the usual integral comparison for $\sum n^\kappa r^n$, give
+\begin{equation}\label{diag:radial-growth}
+\lim_{r\uparrow1}
+\frac{\log A(r)}{\log(1/(1-r))}=\mu+1.
+\end{equation}
+Here $A(r)\to\infty$, and its radius of convergence is one.
+By the Andr\'e--Chudnovsky--Katz theorem, the minimal differential
+operator of a G-function has regular singularities and rational local
+exponents; see~\cite[Theorem~6]{GValues}. Its convergent Frobenius
+expansion at $1$, restricted to $z=1-u$ with $u\downarrow0$, therefore
+has a leading nonzero term
+\[
+A(1-u)\sim c\,u^\rho(\log u)^k,
+\qquad \rho\in\mathbb Q,\quad k\in\mathbb Z_{\ge0},\quad c\ne0.
+\]
+After combining terms, any vanishing analytic coefficient only shifts
+the rational exponent by an integer. Taking logarithms in this expansion
+and comparing with~\eqref{diag:radial-growth} gives $\mu+1=-\rho$.
+\end{proof}
+
+\subsection{A locally finite integer-rate renewal counterexample}
+\label{diag:counterexample}
+
+The absence of finite differential closure is a substantial issue,
+even for positive branching models with exceptionally simple arithmetic.
+The following construction is a comparison model, not a reduction of
+the friend tree.
+
+Fix any prescribed $\eta\in(0,1)$ and put $\beta=1+\eta$.
+The greedy $\beta$-expansion of one supplies $d_n\in\{0,1\}$ such that
+\begin{equation}\label{diag:beta-expansion}
+1=\sum_{n\ge1}d_n\beta^{-n}.
+\end{equation}
+For completeness, set $r_0=1$, $d_n=\lfloor\beta r_{n-1}\rfloor$,
+and $r_n=\beta r_{n-1}-d_n$. Then $0\le r_n<1$ and
+$1=\sum_{n=1}^N d_n\beta^{-n}+\beta^{-N}r_N$.
+In particular, $d_1=1$, and there are at least two nonzero digits.
+
+Every individual is immortal and starts in phase zero. At each event
+of its rate-one clock it advances from phase $i$ to $i+1$, producing
+one new phase-zero child precisely when $d_{i+1}=1$. All rates are
+integers; each phase has one event and produces at most one child.
+The population is dominated by a rate-one Yule process, so the model
+is nonexplosive. If $\tau_n$ is the $n$th arrival of an individual's
+clock, its discounted mean reproduction is
+\begin{equation}\label{diag:renewal-root}
+m(s)=\sum_{n\ge1}d_n\mathbb E(e^{-s\tau_n})
+=\sum_{n\ge1}\frac{d_n}{(1+s)^n},\qquad s>0.
+\end{equation}
+This function is continuous and strictly decreasing, with
+$m(\eta)=1$ by~\eqref{diag:beta-expansion}. Thus its unique positive
+Euler--Lotka root is exactly the prescribed number $\eta$. The finite
+rational functions $m_N$ satisfy the explicit bound
+\begin{equation}\label{diag:renewal-tail}
+0\le m(s)-m_N(s)
+\le\sum_{n>N}(1+s)^{-n}
+=\frac{(1+s)^{-N}}s.
+\end{equation}
+The convergence is uniformly geometric on every real interval
+$s\ge\varepsilon>0$.
+
+The root is also the actual exponential growth rate of the mean population
+$H(t)$. Indeed, the expected discounted number of individuals in generation
+$j$ is $m(s)^j$. Hence, for $s>\eta$,
+\[
+H(t)\le e^{st}\sum_{j\ge0}m(s)^j
+=\frac{e^{st}}{1-m(s)}.
+\]
+For a lower bound, retain only the first $N$ reproduction opportunities,
+with $d_N=1$, and kill an individual just after its $N$th event. Once
+the prefix contains two nonzero digits, this finite-type branching
+process has an irreducible Metzler mean matrix. Its positive Perron
+eigenvalue $\eta_N$ satisfies $m_N(\eta_N)=1$: an associated positive
+right eigenvector has coordinates $(1+\eta_N)^{-i}$,
+$0\le i<N$. Perron--Frobenius theory gives mean growth
+$\exp\{\eta_Nt+o(t)\}$. This killed process is dominated by the original
+one. Monotone convergence in~\eqref{diag:renewal-root} implies
+$\eta_N\uparrow\eta$ along the nonzero-digit indices; for a terminating
+expansion the final truncation already has root $\eta$.
+The upper and lower bounds prove
+\begin{equation}\label{diag:mean-exponent}
+\lim_{t\to\infty}\frac{\log H(t)}t=\eta.
+\end{equation}
+
+There is nevertheless very strong arithmetic control of the entire
+trajectory. On $\ell^1(\mathbb Z_{\ge0})$, its mean matrix is
+\[
+B=S-I+e_0d^{\mathsf T},\qquad d=(d_1,d_2,\ldots),
+\]
+where $S$ is the unilateral shift. This bounded operator has integer
+entries, finite column support, and $\|B\|\le3$. Consequently
+\begin{equation}\label{diag:integer-entire}
+H(t)=\mathbf1^{\mathsf T}e^{Bt}e_0
+=\sum_{n\ge0}b_n\frac{t^n}{n!},
+\qquad b_n\in\mathbb Z,\quad |b_n|\le3^n.
+\end{equation}
+The integrality follows because $B^ne_0$ has finite support and integer
+coordinates. Thus $H$ satisfies the strong coefficient arithmetic and
+entire-growth requirements in the E-function definition, while no
+finite differential equation is supplied. The prescribed $\eta$ may be
+rational, algebraic irrational, or transcendental. Computable examples
+can be chosen in each class.
+
+Equations~\eqref{diag:renewal-tail}--\eqref{diag:integer-entire} show that
+locality, integer rates, controlled entire Taylor coefficients, and
+geometric truncation errors cannot by themselves yield irrationality or
+transcendence of a growth exponent. An extension applicable to the
+friend tree must impose further arithmetic restrictions on its specific
+renewal data. As a finite-dimensional comparison, the rational birth
+matrix $\bigl(\begin{smallmatrix}0&2/5\\4/5&0\end{smallmatrix}\bigr)$
+has exponent $2\sqrt2/5=0.5656854249\ldots$, inside the known friend-tree
+bracket. This does not identify the friend-tree exponent.
+
+
+\section{A further normalization for the original renewal kernel}
+
+The exact kernel $\mathcal K_s$ records discounted core children and carries the entire current tree as its environment~\cite{Companion}. Every output tag is a newly promoted core with one leaf and one core neighbor. The following bound is uniform over its ambient environment.
+
+\begin{proposition}\label{prop:large-discount}
+For every $s>0$, the pointed growth factor of the original friend-tree kernel satisfies
+\[
+ \frac1{2(s+2)}\le r(s)\le\frac{s+4}{2s(s+2)}.
+\]
+In particular,
+\[
+ \boxed{r(s)=\frac1{2s}+O(s^{-2})\quad(s\longrightarrow\infty).}
+\]
+\end{proposition}
+\begin{proof}
+Start from a newly promoted tagged core. Until its first local change $\tau$, its budding intensity is $1/2$ and its leaf-gain intensity is $1+1/D_{\rm parent}\le3/2$. Other environmental events do not change its current budding intensity. Thus the total local hazard is at most $2$, implying
+$\E e^{-s\tau}\le2/(s+2)$.
+The tag's total expected discounted offspring $k_s=(\mathcal K_s\mathbf1)(T,u)$ obeys
+\[
+ k_s\ge \frac12\E\int_0^\tau e^{-st}\,dt
+ =\frac{1-\E e^{-s\tau}}{2s}
+ \ge\frac1{2(s+2)}.
+\]
+Before $\tau$ its offspring intensity is $1/2$, and thereafter it is at most $1$. Hence
+\[
+ k_s\le \frac1{2s}+\frac{\E e^{-s\tau}}{2s}
+ \le\frac{s+4}{2s(s+2)}.
+\]
+Every subsequent kernel output has the same newborn-tag property. Positivity therefore iterates these lower and upper row bounds. The first transfer from the initial three-vertex center contributes only a fixed positive finite factor, which disappears on taking the limiting upper $m$th root. Multiplying the two bounds by $s$ and letting $s\to\infty$ proves the normalization.
+\end{proof}
+
+This is an additional constraint for any proposed exact characteristic representation. It neither supplies a finite differential system nor an arithmetic classification of its root.
+
+\section{A precise route from the extension to the friend-tree exponent}
+
+\begin{corollary}[Finite period identity plus interval exclusion]
+Suppose a nonzero one-parameter family $D$ of the form
+\eqref{eq:parametric-period-family} is derived exactly from the original friend-tree model, is regular on
+$I=[113/200,1133/2000]$, and satisfies $D(\mu)=0$.
+Construct its nonzero integer witness polynomial $P$ by
+Corollary~\ref{cor:eit-finite-algebraic-zeros}.
+If $P$ has no real root in $I$, then $\mu$ is transcendental.
+\end{corollary}
+\begin{proof}
+If $\mu$ were algebraic, the witness property would give $P(\mu)=0$, contradicting the interval exclusion.
+\end{proof}
+
+Thus one need not obtain a pure-amplitude identity with no algebraic exceptions anywhere. A finite period equation with computable exceptional candidates suffices, followed by exact real-algebraic root exclusion. Candidates where the original data are regular can also be tested by specialization and the finite EIT relation criterion. The currently missing part is the identity $D(\mu)=0$ of this finite form. If such a $D$ is also proved to have exactly one real zero in $I$, the finite exceptional-candidate tests completely decide the algebraic-versus-transcendental alternative: an algebraic zero in $I$ must be $\mu$; if there is none, $\mu$ is transcendental. When the root is algebraic, its rationality is an additional exact algebraic-number test.
+
+An alternative is a finite-valued characteristic function obtained as a controlled limit. Then Proposition~\ref{ext:transfer} describes the required quantitative theorem. To apply it, one must prove both the arithmetic separation estimate, with all complexity dependence, and a truncation estimate that wins against that separation. The current population truncations meet neither this comparison nor an effective bound for the outer generation limit.
+
+The clock construction connects to the coupon and Luce methods through exact elimination of events without a core discovery. Its difficulty is the evolving environment: at core vertex $i$, with $L_i$ leaves and $c_i$ core neighbors, the leaf-gain and promotion rates are
+\[
+ g_i=L_i+\sum_{j\sim i}\frac1{L_j+c_j},
+ \qquad b_i=\frac{L_i}{L_i+c_i}.
+\]
+Neighboring leaf populations interact and promotions enlarge the core topology. A regeneration or quotient construction must preserve these effects. The compactness obstruction in Proposition~\ref{ext:compact} shows that reweighting the unreduced state space alone cannot supply a compact Fredholm problem.
+
+The next two concrete mathematical targets are therefore: an exact reduced characteristic representation with a finite arithmetic witness, or a model-specific uniform specialization bound whose complexity is dominated by a proved analytic tail. General algebraic-irrational Mellin specialization, arbitrary countable period sums, and unrestricted spectral transcendence are not consequences of the results established here.
+
+\clearpage
+\begin{thebibliography}{9}\small
+\bibitem{EITII}
+C.~D.~Long and A.-A.~Le Blanc,
+\emph{A Linear Kontsevich--Zagier Theorem for Compact Exponential Periods on the Affine Line}, EIT Paper II, working manuscript (2026).
+\href{https://github.com/long-mathematics/exponential-integral-theorem/blob/92db79eedeb064694ff20e9201d73fc2bc0857f4/papers/02-compact-polynomial-line-kz/linear-kz-affine-line.tex}{Pinned source; transfer and separation of linear relations}.
+
+\bibitem{Uniformity}
+C.~D.~Long, \emph{Uniform Arithmetic Fibers of $E$-Realizable Packets: A Resolved EIT Specialization Theorem}, research note, August 7, 2026. Source: \texttt{eit\_uniformity\_e\_realizable\_packets.tex}. Its fixed finite-packet specialization framework is background; no infinite-limit result is imported from it.
+
+\bibitem{AF}
+B.~Adamczewski and C.~Faverjon,
+\emph{Algebraic independence measures for values of Siegel $E$-functions and Mahler $M$-functions}, Theorem 1.3 and the dependence of its constants.
+\href{https://arxiv.org/abs/2502.09999}{arXiv:2502.09999};
+\href{https://faverjon.perso.math.cnrs.fr/AdamczewskiFaverjon_Mesures_EM_values.pdf}{Authors' manuscript}.
+
+\bibitem{GValues}
+S.~Fischler and T.~Rivoal, \emph{On the values of $G$-functions}, especially Theorem 6.
+\href{https://www.imo.universite-paris-saclay.fr/~stephane.fischler/gvalues.pdf}{Authors' manuscript}.
+
+\bibitem{EOperators}
+S.~Fischler and T.~Rivoal, \emph{Arithmetic theory of $E$-operators}, J.\ \'Ec.\ polytech.\ Math.\ \textbf{3} (2016), 31--65.
+\href{https://doi.org/10.5802/jep.28}{doi:10.5802/jep.28}.
+
+\bibitem{Gevrey}
+S.~Fischler and T.~Rivoal, \emph{Relations between values of arithmetic Gevrey series, and applications to values of the Gamma function}, J.\ Number Theory \textbf{261} (2024), 36--54.
+\href{https://rivoal.perso.math.cnrs.fr/articles/ssmixte.pdf}{Authors' manuscript}.
+
+\bibitem{Uzay}
+Can Uzay, \emph{The random friend tree exponent is not 17/30}, research repository (2026).
+\href{https://github.com/uzay-eth/friend-tree-exponent/tree/ba2ec2e1935e0858e6bae2b40a9ee07c9b5665aa}{Pinned repository}, revision
+\texttt{ba2ec2e1935e0858e6bae2b40a9ee07c9b5665aa}.
+
+\bibitem{Companion}
+\emph{Exact renewal characterizations of the random friend-tree exponent}, companion research note prepared for Christopher D.~Long, November 22, 2026; with \texttt{killed\_kernel.py} and \texttt{genealogy\_kernel.py}.
+\end{thebibliography}
+\end{document}

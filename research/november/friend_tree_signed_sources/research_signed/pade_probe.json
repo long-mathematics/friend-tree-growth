@@ -1,0 +1,413 @@
+{
+  "source": "round2/proofs/neon2/obstruction/REPORT.md",
+  "input_kind": "fresh generator enumeration, matched to published prefix",
+  "max_derivative_order": 12,
+  "pade": [
+    {
+      "order": 1,
+      "pade_numerator_z": [
+        "1/2"
+      ],
+      "pade_denominator_z": [
+        "1",
+        "2"
+      ],
+      "primitive_critical_polynomial_s_ascending": [
+        3,
+        2
+      ],
+      "height_decimal_digits": 1,
+      "degree": 1,
+      "value_at_99_over_175": "723/175",
+      "value_at_99_over_175_float": 4.131428571428572,
+      "pade_trigger_at_99_over_175": "175/898",
+      "pade_trigger_at_99_over_175_float": 0.19487750556792874,
+      "coefficient_denominator_max_digits": 1,
+      "input_common_denominator": "2",
+      "input_common_denominator_digits": 1,
+      "hankel_determinant": "1/2",
+      "integer_determinant_content": "1",
+      "integer_determinant_content_digits": 1,
+      "unreduced_integer_determinant_height_digits": 1,
+      "remaining_prime_exponents_in_primitive_leading_coefficient": {}
+    },
+    {
+      "order": 2,
+      "pade_numerator_z": [
+        "1/2",
+        "-1/96"
+      ],
+      "pade_denominator_z": [
+        "1",
+        "95/48",
+        "-17/24"
+      ],
+      "primitive_critical_polynomial_s_ascending": [
+        -67,
+        142,
+        96
+      ],
+      "height_decimal_digits": 3,
+      "degree": 2,
+      "value_at_99_over_175": "1349171/30625",
+      "value_at_99_over_175_float": 44.05456326530612,
+      "pade_trigger_at_99_over_175": "800975/2150146",
+      "pade_trigger_at_99_over_175_float": 0.3725212148384342,
+      "coefficient_denominator_max_digits": 2,
+      "input_common_denominator": "144",
+      "input_common_denominator_digits": 3,
+      "hankel_determinant": "1/6",
+      "integer_determinant_content": "746496",
+      "integer_determinant_content_digits": 6,
+      "unreduced_integer_determinant_height_digits": 9,
+      "remaining_prime_exponents_in_primitive_leading_coefficient": {}
+    },
+    {
+      "order": 3,
+      "pade_numerator_z": [
+        "1/2",
+        "61277/3660",
+        "-6085/17568"
+      ],
+      "pade_denominator_z": [
+        "1",
+        "64937/1830",
+        "2881591/43920",
+        "-260473/10980"
+      ],
+      "primitive_critical_polynomial_s_ascending": [
+        -2053359,
+        4292534,
+        3073056,
+        87840
+      ],
+      "height_decimal_digits": 7,
+      "degree": 3,
+      "value_at_99_over_175": "1473153103917/1071875",
+      "value_at_99_over_175_float": 1374370.2427213995,
+      "pade_trigger_at_99_over_175": "874218481325/2347371585242",
+      "pade_trigger_at_99_over_175_float": 0.3724244115508765,
+      "coefficient_denominator_max_digits": 5,
+      "input_common_denominator": "172800",
+      "input_common_denominator_digits": 6,
+      "hankel_determinant": "-61/207360",
+      "integer_determinant_content": "89161004482560000000000",
+      "integer_determinant_content_digits": 23,
+      "unreduced_integer_determinant_height_digits": 30,
+      "remaining_prime_exponents_in_primitive_leading_coefficient": {
+        "5": 1
+      }
+    },
+    {
+      "order": 4,
+      "pade_numerator_z": [
+        "1/2",
+        "20358901724851/20817172267080",
+        "462745489933831/1249030336024800",
+        "-686217849879757/7494182016148800"
+      ],
+      "pade_denominator_z": [
+        "1",
+        "41176073991931/10408586133540",
+        "2489470251574351/624515168012400",
+        "-2858052612229/149883640322976",
+        "-157765181791903/178432905146400"
+      ],
+      "primitive_critical_polynomial_s_ascending": [
+        -5939919785380169,
+        -2919375570214436,
+        22544438397945852,
+        25899682266115920,
+        7494182016148800
+      ],
+      "height_decimal_digits": 17,
+      "degree": 4,
+      "value_at_99_over_175": "27226300007283218723041/5359375",
+      "value_at_99_over_175_float": 5080125948880834.0,
+      "pade_trigger_at_99_over_175": "20946887298334735765475/48173187305617954488516",
+      "pade_trigger_at_99_over_175_float": 0.4348246082503225,
+      "coefficient_denominator_max_digits": 16,
+      "input_common_denominator": "22861440000",
+      "input_common_denominator_digits": 11,
+      "hankel_determinant": "-24782347937/45148078080000",
+      "integer_determinant_content": "5465219438673577058569063912256097484800000000000000000000000000",
+      "integer_determinant_content_digits": 64,
+      "unreduced_integer_determinant_height_digits": 81,
+      "remaining_prime_exponents_in_primitive_leading_coefficient": {
+        "5": 2,
+        "7": 1
+      }
+    },
+    {
+      "order": 5,
+      "pade_numerator_z": [
+        "1/2",
+        "744410806328880275343520477/292150689716419118017943160",
+        "41026408758134312860588082309/12270328968089602956753612720",
+        "-4061769395925034100100295951049/1840549345213440443513041908000",
+        "-51759298226992519994408010001/235590316187320376769669364224"
+      ],
+      "pade_denominator_z": [
+        "1",
+        "1036561496045299393361463637/146075344858209559008971580",
+        "99466806833730388337192598137/6135164484044801478376806360",
+        "5106846252258869265220057725001/920274672606720221756520954000",
+        "-67694414714621158014107578221031/4908131587235841182701445088000",
+        "20641390014089616300091324889917/11043296071280642661078251448000"
+      ],
+      "primitive_critical_polynomial_s_ascending": [
+        184540856947839125398633602869711,
+        -1023534533858779207449122202328206,
+        194867097158284396864891348975296,
+        1207212190571864196791692820928000,
+        582739208523074502460700201865600,
+        88346368570245141288626011584000
+      ],
+      "height_decimal_digits": 34,
+      "degree": 5,
+      "value_at_99_over_175": "-1306553211640283177149260720067296131693/26796875",
+      "value_at_99_over_175_float": -4.875767087170736e+31,
+      "pade_trigger_at_99_over_175": "-270917310514340150079544171158763719075/1035635901125943027069716548908532412618",
+      "pade_trigger_at_99_over_175_float": -0.26159513224657327,
+      "coefficient_denominator_max_digits": 32,
+      "input_common_denominator": "16131032064000000",
+      "input_common_denominator_digits": 17,
+      "hankel_determinant": "-347798440138594188116599/1734012131277275136000000000",
+      "integer_determinant_content": "2708372155078644409977081300732153304832180116020507165978345704441817046450176000000000000000000000000000000000000000000000000",
+      "integer_determinant_content_digits": 127,
+      "unreduced_integer_determinant_height_digits": 160,
+      "remaining_prime_exponents_in_primitive_leading_coefficient": {
+        "7": 2
+      }
+    },
+    {
+      "order": 6,
+      "pade_numerator_z": [
+        "1/2",
+        "359806062535784196246496296743269573306810154947/81352068992387669841951187430107585553863344960",
+        "422155914004706661052928010400959137994847273986121/34167868976802821333619498720645185932622604883200",
+        "66510376176935403980681901027465221458887786058272133/7175252485128592480060094731335489045850747025472000",
+        "-1914965844208696786718458763383398579111932162199337163/215257574553857774401802841940064671375522410764160000",
+        "-2495188751634322598200175084822267968757480417911415849/3444121192861724390428845471041034742008358572226560000"
+      ],
+      "pade_denominator_z": [
+        "1",
+        "441158131528171866088447484173377158860673499907/40676034496193834920975593715053792776931672480",
+        "713003716875831112122111733425090517595026935847201/17083934488401410666809749360322592966311302441600",
+        "222609435439550253435839488045062867610131462722771353/3587626242564296240030047365667744522925373512736000",
+        "26338891980479478965686025581025250754273942404772397/9784435206993535200081947360912030517069200489280000",
+        "-1144033431599585700167292783042697880876357631359343667/22960807952411495936192303140273564946722390481510400",
+        "935474057291905102166180130936128072427761758630475963/117413222483922422400983368330944366204830405871360000"
+      ],
+      "primitive_critical_polynomial_s_ascending": [
+        89807283296590616785224376776846074279915476013216132291,
+        -422896683697796119312795731726810914596988190326136466326,
+        -67961071763400651944417494465987254104285128744472220288,
+        513455225670881435592812295224531015387536796988178506240,
+        385526399575957777414578174718725563074920946640878588800,
+        106895042148967518150679807933223020272140301894036672000,
+        10332363578585173171286536413123104226025075716679680000
+      ],
+      "height_decimal_digits": 57,
+      "degree": 6,
+      "value_at_99_over_175": "-4314750612554423754163485245445432553421659350256122241628020429/133984375",
+      "value_at_99_over_175_float": -3.2203386496033015e+55,
+      "pade_trigger_at_99_over_175": "99381801881751808320093832357883980638152808082376541542046525/4414132414436175562483579077803316534059812158338498783170066954",
+      "pade_trigger_at_99_over_175_float": 0.022514458686542598,
+      "coefficient_denominator_max_digits": 55,
+      "input_common_denominator": "82633728188841984000000",
+      "input_common_denominator_digits": 23,
+      "hankel_determinant": "-122282450986633702864885743491623956159607/1538427290894928637135127838720000000000000000",
+      "integer_determinant_content": "779786382892584666874158836546447652183023064643393805147856246821235539203955950695525092312369534784971497112711624248999940046703487474206131631918135067038187520000000000000000000000000000000000000000000000000000",
+      "integer_determinant_content_digits": 216,
+      "unreduced_integer_determinant_height_digits": 273,
+      "remaining_prime_exponents_in_primitive_leading_coefficient": {
+        "7": 3,
+        "11": 1
+      }
+    }
+  ],
+  "hankel_blocks": [
+    {
+      "sequence": "d",
+      "prime": 5,
+      "offset": 4,
+      "size": 2,
+      "baseline_valuation": -4,
+      "actual_valuation": -4,
+      "gain": 0,
+      "determinant": "-583474249031/627056640000"
+    },
+    {
+      "sequence": "d",
+      "prime": 5,
+      "offset": 5,
+      "size": 2,
+      "baseline_valuation": -6,
+      "actual_valuation": -6,
+      "gain": 0,
+      "determinant": "-19052535327370361/5267275776000000"
+    },
+    {
+      "sequence": "d",
+      "prime": 7,
+      "offset": 6,
+      "size": 2,
+      "baseline_valuation": -4,
+      "actual_valuation": -4,
+      "gain": 0,
+      "determinant": "24755211662404415318411/2090581755494400000000"
+    },
+    {
+      "sequence": "d",
+      "prime": 7,
+      "offset": 6,
+      "size": 3,
+      "baseline_valuation": -9,
+      "actual_valuation": -8,
+      "gain": 1,
+      "determinant": "-14378307198354992734254478223535633679290377/89029357111975036871245824000000000000000"
+    },
+    {
+      "sequence": "d",
+      "prime": 7,
+      "offset": 7,
+      "size": 2,
+      "baseline_valuation": -6,
+      "actual_valuation": -6,
+      "gain": 0,
+      "determinant": "56651419538716936257170893121/184389310834606080000000000"
+    },
+    {
+      "sequence": "d",
+      "prime": 7,
+      "offset": 7,
+      "size": 3,
+      "baseline_valuation": -12,
+      "actual_valuation": -11,
+      "gain": 1,
+      "determinant": "694651623153974188948157623043896616038302804667834111/217668231320496215546656400080896000000000000000000"
+    },
+    {
+      "sequence": "d",
+      "prime": 7,
+      "offset": 8,
+      "size": 2,
+      "baseline_valuation": -8,
+      "actual_valuation": -8,
+      "gain": 0,
+      "determinant": "100391372274089379179690073544097471/28912243938866233344000000000000"
+    },
+    {
+      "sequence": "d",
+      "prime": 7,
+      "offset": 9,
+      "size": 2,
+      "baseline_valuation": -10,
+      "actual_valuation": -10,
+      "gain": 0,
+      "determinant": "41865073264731493369447412411999372558111141/1332967318982070690933374976000000000000"
+    },
+    {
+      "sequence": "d",
+      "prime": 11,
+      "offset": 10,
+      "size": 2,
+      "baseline_valuation": -4,
+      "actual_valuation": -4,
+      "gain": 0,
+      "determinant": "2823294565287929615086803929532866090619407158841798569/11096041180879554765667748246716416000000000000000"
+    },
+    {
+      "sequence": "v",
+      "prime": 5,
+      "offset": 4,
+      "size": 2,
+      "baseline_valuation": -4,
+      "actual_valuation": -4,
+      "gain": 0,
+      "determinant": "1335344087922619/627056640000"
+    },
+    {
+      "sequence": "v",
+      "prime": 5,
+      "offset": 5,
+      "size": 2,
+      "baseline_valuation": -6,
+      "actual_valuation": -6,
+      "gain": 0,
+      "determinant": "27149862915917275729/250822656000000"
+    },
+    {
+      "sequence": "v",
+      "prime": 7,
+      "offset": 6,
+      "size": 2,
+      "baseline_valuation": -4,
+      "actual_valuation": -4,
+      "gain": 0,
+      "determinant": "7606091375072411455475827963/1045290877747200000000"
+    },
+    {
+      "sequence": "v",
+      "prime": 7,
+      "offset": 6,
+      "size": 3,
+      "baseline_valuation": -9,
+      "actual_valuation": -8,
+      "gain": 1,
+      "determinant": "104056767462371299455310216154556864718973695209597703/89029357111975036871245824000000000000000"
+    },
+    {
+      "sequence": "v",
+      "prime": 7,
+      "offset": 7,
+      "size": 2,
+      "baseline_valuation": -6,
+      "actual_valuation": -6,
+      "gain": 0,
+      "determinant": "458211337598601166564289600532929999/737557243338424320000000000"
+    },
+    {
+      "sequence": "v",
+      "prime": 7,
+      "offset": 7,
+      "size": 3,
+      "baseline_valuation": -12,
+      "actual_valuation": -11,
+      "gain": 1,
+      "determinant": "3629664806271605674015524763386049590840111491513621564351465179/3401066114382753367916506251264000000000000000000"
+    },
+    {
+      "sequence": "v",
+      "prime": 7,
+      "offset": 8,
+      "size": 2,
+      "baseline_valuation": -8,
+      "actual_valuation": -8,
+      "gain": 0,
+      "determinant": "62475761671432884556998870973157061651287983/954104049982585700352000000000000"
+    },
+    {
+      "sequence": "v",
+      "prime": 7,
+      "offset": 9,
+      "size": 2,
+      "baseline_valuation": -10,
+      "actual_valuation": -10,
+      "gain": 0,
+      "determinant": "11115637319800034450828931643120681367315003653550621/1332967318982070690933374976000000000000"
+    },
+    {
+      "sequence": "v",
+      "prime": 11,
+      "offset": 10,
+      "size": 2,
+      "baseline_valuation": -4,
+      "actual_valuation": -4,
+      "gain": 0,
+      "determinant": "13995620216071237162026662335108721299682874416230115563926400849/11096041180879554765667748246716416000000000000000"
+    }
+  ],
+  "scope": "Exact exploratory calculations. No Pad\u00e9 convergence or irrationality claim."
+}

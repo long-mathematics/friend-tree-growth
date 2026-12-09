@@ -1,0 +1,1032 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype,booktabs}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black,citecolor=blue!50!black]{hyperref}
+\hypersetup{pdftitle={Exact waiting-event elimination and controlled core-environment reduction},pdfauthor={Research note prepared for Christopher D. Long}}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Qbar}{\overline{\mathbb Q}}
+\title{Exact waiting-event elimination and\\controlled core-environment reduction\\for the random friend tree}
+\author{Research note prepared for Christopher D. Long}
+\date{November 22, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We integrate all leaf-clock events of the original random friend tree exactly. Between core-clock rings the leaf populations are independent Yule processes; the discounted burst kernel is a beta integral and its conditional allocation is P\'olya. The remaining core-ring waiting events have a geometric resolvent with explicit rational truncation errors. A graphical coupling then gives uniform spatial and parent-degree estimates for discounted genealogical rewards. Pruning distant and high-degree initial components produces finitely many profiles, and their finite transfer matrices approximate every fixed power with a proved error. Suitable increasing cutoffs give relative errors tending to zero geometrically and preserve pointed growth factors. The exact matrices have computable entries, and all sufficient exponent-certificate comparisons can be made in rational arithmetic. We also exhibit a histogram-closure failure and show that the exact waiting integrals generate trigamma and higher joint Mellin moments. No improved numerical exponent bracket, convergence of fixed-matrix Perron eigenvalues, or arithmetic classification of the exponent is claimed.
+\end{abstract}
+
+\section{Model, inputs, and the resulting reduction}
+
+The model of Krapivsky and Redner~\cite{KR} grows a tree by choosing a vertex uniformly, choosing one of its neighbours uniformly, and attaching a new leaf to that neighbour. Give every vertex a rate-one clock; the embedded discrete process is unchanged. We start the clock calculation from the deterministic three-vertex path with its centre tagged.
+
+Write $C_n$ for the number of non-leaves. The existence theorem and certified bracket in~\cite{Uzay}, at commit
+\begin{center}\small\texttt{ba2ec2e1935e0858e6bae2b40a9ee07c9b5665aa},\end{center}
+are inputs:
+\[
+ \E C_n=n^{\mu+o(1)},\qquad
+ \frac{113}{200}\le\mu\le\frac{1133}{2000}.
+\]
+The companion construction~\cite{Companion} supplies the positive tagged-child kernel
+\[
+ (\mathcal K_s f)(T,u)=
+ \E_{T,u}\sum_{v\text{ a future core child of }u}
+ e^{-s\tau_v}f(T_{\tau_v},v),\qquad s>0,
+\]
+with $\|\mathcal K_s\|_\infty\le1/s$, and the pointed characterization
+\[
+ r(s)=\limsup_{m\to\infty}
+ \bigl((\mathcal K_s^m\mathbf1)(T_3,r)\bigr)^{1/m},
+ \qquad r(\mu)=1.
+\]
+Its crossing is unique, with $r(s)>1$ below $\mu$ and $r(s)<1$ above $\mu$.
+
+The results below address two previously unresolved representation steps: eliminating all leaf waiting events, and replacing the arbitrarily large initial environment seen by a newborn tag by finitely many profiles with controlled error. The finite matrices are genuine quotients with inert boundary edges, rather than finite-population compressions of the original triangular kernel. Their powers have certified errors. The fixed-matrix Perron limit remains a separate question.
+
+The proofs are supplied in full. No claim of literature priority is made. The accompanying exact-arithmetic program checks finite identities and selected matrix rows, not the infinite coupling arguments or the original exponent theorem.
+
+\section{Eliminating all leaf-clock waiting events}
+\label{cc:section}
+
+Represent a nonempty core by a finite tree $H$ on $k\ge1$ vertices, with
+core degrees $c_i$, and a vector $L=(L_1,\ldots,L_k)$ of leaf counts.
+The full degree of core vertex $i$ is $L_i+c_i$. A legal state has
+$L_i\in\mathbb Z_{\ge0}$ and $L_i+c_i\ge2$. Thus a singleton core has
+$L_1\ge2$, while every degree-one vertex of a larger core has at least one
+leaf. In particular $\ell:=|L|\ge2$. The original two-vertex initial edge
+is a separate entrance step: its first arrival, after an exponential time
+of rate $2$, produces the singleton core with two leaves.
+
+Each core vertex has a rate-one clock. Between successive rings of these
+clocks, $H$ remains fixed and the coordinates $L_i$ evolve as independent
+rate-one Yule processes: each existing leaf creates a new leaf attached to
+the same core vertex at rate one. A zero coordinate stays zero during this
+interval. The next core-clock time is an independent exponential variable
+of rate $k$, and its source is uniform among the $k$ core vertices.
+
+\subsection{The exact joint Yule burst}
+
+Write $\mathcal Y_t$ for this independent-Yule semigroup. For $s\ge0$, set
+\begin{equation}\label{cc:R-def}
+ \alpha=k+s,\qquad
+ (R_{H,s}f)(L)=\int_0^\infty e^{-\alpha t}(\mathcal Y_t f)(L)\,dt.
+\end{equation}
+Thus $R_{H,s}\mathbf1=1/\alpha$. The factor $kR_{H,s}$ is the discounted
+law of the leaf counts just before the next core-clock ring; the factor
+$\alpha R_{H,s}$ is a probability kernel.
+
+\begin{proposition}[Beta and P\'olya burst law]\label{cc:burst-law}
+Let $I=\{i:L_i>0\}$. The entry $R_{H,s}(L,M)$ is zero unless
+$M_i=0$ for $i\notin I$ and $M_i\ge L_i$ for $i\in I$. On that support,
+\begin{equation}\label{cc:beta-entry}
+ R_{H,s}(L,M)=
+ \left[\prod_{i\in I}\binom{M_i-1}{L_i-1}\right]
+ \mathrm B\bigl(\alpha+\ell,|M|-\ell+1\bigr).
+\end{equation}
+Under the probability kernel $\alpha R_{H,s}$, conditional on
+$b=|M|-\ell$, the increments $a_i=M_i-L_i$ have the P\'olya allocation law
+\begin{equation}\label{cc:polya-law}
+ \Pr((a_i)\mid b)=
+ \frac{b!}{(\ell)_b}\prod_{i\in I}\frac{(L_i)_{a_i}}{a_i!},
+ \qquad \sum_i a_i=b,
+\end{equation}
+where $(u)_b=u(u+1)\cdots(u+b-1)$ and $(u)_0=1$.
+\end{proposition}
+
+\begin{proof}
+At time $t$, put $x=e^{-t}$. A Yule process started with $L_i>0$ has law
+\[
+ \Pr(Y_i(t)=M_i)=\binom{M_i-1}{L_i-1}
+                    x^{L_i}(1-x)^{M_i-L_i}.
+\]
+Multiply these independent laws and use $dt=-dx/x$ in
+\eqref{cc:R-def}; this gives~\eqref{cc:beta-entry}. Conditional on $b$, the
+beta factor is constant. The identity
+\[
+ \sum_{\substack{a_i\ge0\\\sum a_i=b}}
+       \prod_{i\in I}\frac{(L_i)_{a_i}}{a_i!}
+   =\frac{(\ell)_b}{b!}
+\]
+then gives~\eqref{cc:polya-law}. The total-increment probability is
+$\alpha\binom{\ell+b-1}{b}\mathrm B(\alpha+\ell,b+1)$.
+\end{proof}
+
+\subsection{Core events and the first-promotion resolvent}
+
+At a ring with source $j$, a core neighbor $i\sim_H j$ receives one new
+leaf with probability $1/(M_j+c_j)$. Alternatively, with probability
+$M_j/(M_j+c_j)$, a leaf adjacent to $j$ is promoted to a new core child.
+For this promotion, let $H^{(j)}$ be $H$ with a new vertex attached to $j$,
+and let $M^{(j)}$ replace $M_j$ by $M_j-1$ and append the new leaf count
+$1$. Its total leaf count is still $|M|$.
+
+Define positive core-event rate operators
+\begin{align}
+ (A_Hf)(M)
+  &=\sum_{j=1}^k\sum_{i\sim_H j}
+       \frac{f(M+e_i)}{M_j+c_j},\label{cc:A-def}\\
+ (B_Hg)(M)
+  &=\sum_{j:\,M_j>0}\frac{M_j}{M_j+c_j}
+       g(H^{(j)},M^{(j)}).\label{cc:B-def}
+\end{align}
+Here $A_H$ describes a core-clock event without promotion, while $B_H$
+describes promotion. With
+\[
+ b_H(M)=\sum_{j=1}^k\frac{M_j}{M_j+c_j},
+\]
+their row masses are $A_H\mathbf1=k-b_H$ and $B_H\mathbf1=b_H$.
+Set
+\begin{equation}\label{cc:WV-def}
+ W_{H,s}=R_{H,s}A_H,\qquad V_{H,s}=R_{H,s}B_H.
+\end{equation}
+No additional factor $1/k$ occurs: $R_{H,s}$ already integrates survival
+until the next core event, and $A_H,B_H$ contain its source rates.
+In particular $(W_{H,s}+V_{H,s})\mathbf1=k/(k+s)$.
+
+\begin{theorem}[First-promotion kernel]\label{cc:resolvent}
+Let $\tau$ be the first promotion time from $(H,L)$, and put
+$b_0=b_H(L)$. Its exact discounted transition kernel is
+\begin{equation}\label{cc:J-def}
+ \mathcal J_{H,s}g(L)
+ =\mathbb E_{H,L}[e^{-s\tau}g(H_\tau,L_\tau)]
+ =\sum_{q=0}^{\infty}W_{H,s}^{q}V_{H,s}g(L).
+\end{equation}
+On the upward cone $\{M:M\ge L\}$, set
+\begin{equation}\label{cc:q0}
+ q_0=\frac{k-b_0}{k+s}<1.
+\end{equation}
+The missing mass after retaining $q=0,\ldots,Q-1$ is at most $q_0^Q$.
+If $k\ge2$ and $h(H)$ is the number of degree-one vertices of $H$, then
+\begin{equation}\label{cc:topology-bound}
+ b_0\ge h(H)/2\ge1,
+ \qquad q_0\le\frac{k-h(H)/2}{k+s}.
+\end{equation}
+For a singleton core, $b_0=1$ and $W_{H,s}=0$.
+\end{theorem}
+
+\begin{proof}
+Until promotion, leaf counts only increase. Thus $b_H(M)\ge b_0$ at all
+intermediate states, and the upward cone is preserved by $W_{H,s}$.
+Equations~\eqref{cc:R-def}--\eqref{cc:WV-def} give
+$W_{H,s}\mathbf1\le q_0$ on this cone. A degree-one core vertex has
+$L_i\ge1$ and contributes at least $1/2$ to $b_0$, proving
+\eqref{cc:topology-bound}. The singleton case has promotion probability
+one at every core ring.
+
+The promotion intensity before $\tau$ is at least $b_0$. Consequently
+\begin{equation}\label{cc:time-bound}
+ \Pr(\tau>t)\le e^{-b_0t},\qquad \mathbb E\tau\le b_0^{-1}.
+\end{equation}
+In particular $\tau$ is finite almost surely. The strong Markov property,
+partitioning by the number $q$ of preceding nonpromotion core rings,
+gives~\eqref{cc:J-def}. Its undiscounted row mass is one, and its
+discounted row mass is at most one. The omitted kernel is
+$W_{H,s}^Q\mathcal J_{H,s}$, whose mass is at most $q_0^Q$.
+\end{proof}
+
+\subsection{Finite rational computation with an explicit error}
+
+\begin{lemma}[Exact burst tail]\label{cc:burst-tail}
+For every integer $N\ge\ell$,
+\begin{equation}\label{cc:exact-tail}
+ \alpha\sum_{|M|\ge N}R_{H,s}(L,M)
+       =\prod_{j=\ell}^{N-1}\frac{j}{j+\alpha}.
+\end{equation}
+For $A>1$, retaining only $|M|<N_A(L)$, where
+\[
+ N_A(L)=\left\lceil A(|L|+\alpha)\right\rceil,
+\]
+defines a positive truncation $R_{H,s}^{[A]}$ with the uniform bound
+\begin{equation}\label{cc:R-truncation}
+ \left\|R_{H,s}-R_{H,s}^{[A]}\right\|_\infty
+       \le\frac{A^{-\alpha}}{\alpha}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The total leaf count during a burst is a Yule process started with
+$\ell$. Under $\alpha R_{H,s}$ it is observed at an independent
+exponential time of rate $\alpha$. Its hitting time of $N$ is a sum of
+independent exponential variables of rates $\ell,\ldots,N-1$.
+Taking its Laplace transform proves~\eqref{cc:exact-tail}, including the
+empty product when $N=\ell$. Moreover
+\[
+ \prod_{j=\ell}^{N-1}\frac{j}{j+\alpha}
+ \le \exp\left[-\alpha\sum_{j=\ell}^{N-1}\frac1{j+\alpha}\right]
+ \le\left(\frac{\ell+\alpha}{N+\alpha}\right)^\alpha.
+\]
+The chosen $N_A(L)$ makes this at most $A^{-\alpha}$.
+\end{proof}
+
+Let $W^{[A]}=R^{[A]}A_H$ and $V^{[A]}=R^{[A]}B_H$, and define the finite
+kernel
+\begin{equation}\label{cc:finite-kernel}
+ \mathcal J_{H,s}^{[A,Q]}
+      =\sum_{q=0}^{Q-1}(W^{[A]})^q V^{[A]},\qquad Q\ge1.
+\end{equation}
+The relative cutoff is reapplied at each new input count vector.
+
+\begin{proposition}[Certified finite approximation]\label{cc:finite-error}
+On the upward cone from $L$, the difference
+$\mathcal J_{H,s}-\mathcal J_{H,s}^{[A,Q]}$ is positive, and
+\begin{equation}\label{cc:certified-error}
+ \boxed{\quad
+ \left\|\mathcal J_{H,s}-\mathcal J_{H,s}^{[A,Q]}\right\|_\infty
+ \le q_0^Q+\frac{k}{s+b_0}A^{-k-s}.
+ \quad}
+\end{equation}
+In particular this bounds the total variation norm of the positive
+missing measure. For rational $s=a/d\ge0$, taking $A=p^d$ with an integer
+$p\ge2$ makes both the entire finite calculation and its displayed error
+bound rational, since $A^{-k-s}=p^{-(kd+a)}$.
+\end{proposition}
+
+\begin{proof}
+First keep all nonpromotion counts $q$, and write
+$\mathcal J^{[A]}=\sum_{q\ge0}(W^{[A]})^qV^{[A]}$.
+This is the exact kernel of the process killed whenever a burst exceeds
+its cutoff, so $\mathcal J^{[A]}\mathbf1\le1$. The resolvent identity is
+\[
+ \mathcal J-\mathcal J^{[A]}
+ =(I-W)^{-1}\bigl[(V-V^{[A]})+(W-W^{[A]})\mathcal J^{[A]}\bigr].
+\]
+Applied to $\mathbf1$, its bracket is at most
+\[
+ (R-R^{[A]})(B_H\mathbf1+A_H\mathbf1)
+ =k(R-R^{[A]})\mathbf1
+ \le \frac{k}{k+s}A^{-k-s}.
+\]
+On the upward cone, $\|(I-W)^{-1}\|_\infty\le1/(1-q_0)
+=(k+s)/(s+b_0)$. This proves the second term in
+\eqref{cc:certified-error}; omitting $q\ge Q$ adds at most $q_0^Q$.
+
+Each burst retains finitely many count vectors. A nonpromotion adds only
+one further leaf, so after any fixed number $Q$ of bursts the reachable
+set is finite. Finally, for rational $u>0$ and integer $b\ge0$,
+\[
+ \mathrm B(u,b+1)=\frac{b!}{u(u+1)\cdots(u+b)}\in\mathbb Q.
+\]
+Thus every retained burst entry, every core-event rate, and every finite
+sum and product is rational, as is the stated error.
+\end{proof}
+
+\paragraph{Zero leaf sites.}
+A site with $L_i=0$ has $c_i\ge2$. Yule growth cannot activate it; only a
+nonpromotion core ring from a neighbor can do so. Its activation rate is
+\[
+ a_i(M)=\sum_{j\sim_H i}\frac1{M_j+c_j}.
+\]
+Before the first promotion, $a_i(M)\le a_i(L)$, so
+\[
+ \Pr(i\text{ activates before }\tau)
+       \le\min\{1,a_i(L)/b_0\}.
+\]
+There is consequently no positive activation bound uniform over all leaf
+counts: making all neighboring counts large sends this upper bound to
+zero. If a neighbor $j$ also initially has zero leaves, its discounted
+probability of being the next core source and choosing $i$ is exactly
+$1/[(k+s)c_j]$.
+
+\paragraph{An exact heavy-tail example.}
+For a singleton core with $\ell\ge2$ leaves, the first core ring always
+promotes. At $s=0$, the number $M$ of leaves immediately before promotion
+has the exact law
+\begin{equation}\label{cc:star-law}
+ \Pr(M=m)=\binom{m-1}{\ell-1}\mathrm B(\ell+1,m-\ell+1)
+       =\frac{\ell}{m(m+1)},\qquad m\ge\ell.
+\end{equation}
+Hence $\Pr(M\ge N)=\ell/N$ and $\mathbb E M=\infty$. The new core is an
+edge with leaf counts $(M-1,1)$. Thus eliminating leaf-clock events can
+produce a heavy-tailed burst even when no nonpromotion core rings occur;
+the two truncations in~\eqref{cc:certified-error} address different tails.
+
+
+\section{Why degree histograms do not give an exact closure}
+
+The entire decorated core $(H,L)$ is Markov, but its degree histogram is not. This can be seen without asymptotics. Let $H=P_5$ have core degrees $(1,2,2,2,1)$, and consider
+\[
+ L=(1,0,1,0,1),\qquad L'=(1,1,0,0,1).
+\]
+The full trees have the same degree histogram and even the same multiset of pairs $(L_i,c_i)$. Both have promotion rate
+\[
+ B=\sum_i\frac{L_i}{L_i+c_i}=\frac43.
+\]
+Nevertheless, the aggregate rate of activation of a zero-leaf core is $5/3$ in the first state and $11/6$ in the second. Thus the histogram fails the exact lumpability condition.
+
+There is also an observable consequence for core growth itself. Put $D_i=L_i+c_i$ and $g_i=L_i+\sum_{j\sim i}D_j^{-1}$. A leaf gain changes the $i$th contribution to $B$ by $c_i/[D_i(D_i+1)]$. A promotion at $i$ decreases its own contribution by $1/D_i$ and adds a new contribution $1/2$. Hence
+\[
+ \mathcal L B=
+ \sum_i\frac{g_i c_i}{D_i(D_i+1)}
+ +\sum_i\frac{L_i}{D_i}\left(\frac12-\frac1{D_i}\right).
+\]
+The two states give respectively $13/9$ and $53/36$. Since $\mathcal L C=B$, their expected core counts differ at order $t^2$, by $t^2/72+o(t^2)$, despite agreeing on both the histogram and the initial discovery rate. The accompanying program independently computes these values by enumerating every source-neighbour choice in the full trees.
+
+This example does not rule out controlled approximation. The next sections give such an approximation while retaining the necessary spatial information.
+
+\section{Uniform comparison of initial environments}
+
+Let $x=(T,u)$ be a finite initial tree with a tagged core vertex $u$.
+Only core children born after time zero, and their subsequent descendants,
+are assigned positive genealogical generations. Write
+\[
+ A_m(s;x)=
+ \mathbb E_x\sum_{\substack{v\text{ born after }0\\
+                          \mathrm{gen}_u(v)=m}}
+ e^{-s\tau_v},\qquad m\ge1,\quad s>0.
+\]
+This is the scalar reward represented by $\mathcal K_s^m\mathbf1$
+in the companion characterization~\cite{Companion}.
+It is not an arbitrary function of the entire ambient tree.
+
+A birth state means that the tag has just been promoted: $L_u=c_u=1$,
+so its full degree is two. The original core neighbours of any initial
+core vertex remain neighbours forever, and its full degree never
+decreases.
+
+\subsection{A common potential genealogy and the comparison identity}
+
+Use a rate-one clock for each actual core vertex. A newly promoted leaf
+can be given a fresh independent rate-one core clock, by the Markov
+property. Introduce a potential genealogy rooted at $u$ in which
+\emph{every} ring of a potential parent's clock creates a potential child,
+whether or not that ring creates an actual core child. Label children by
+their parent's ring index and run unused potential branches independently.
+The actual future core genealogy is a subset of this common potential
+genealogy. Its generation counts satisfy
+\[
+ \mathbb E\overline Z_j(t)=\frac{t^j}{j!}.
+\]
+
+Suppose two environments are coupled so that their descendant histories
+agree until an increasing event $\Gamma(t)$ occurs. Suppose also that
+$\Gamma$ depends only on clock streams of initial core vertices other
+than $u$. These streams can be chosen independently of the potential
+future genealogy. Each potential generation-$m$ birth has an inclusion
+indicator in each model. Their difference has modulus at most one, and
+is zero before $\Gamma$. The compensator of potential generation-$m$
+births is $\overline Z_{m-1}(t)\,dt$. Hence
+\begin{equation}\label{env:comparison}
+ \boxed{
+ |A_m(s;x)-A_m(s;x')|
+ \le
+ \int_0^\infty e^{-st}
+ \frac{t^{m-1}}{(m-1)!}\,
+ \mathbb P(\Gamma(t))\,dt .
+ }
+\end{equation}
+There is no factor two: both actual genealogies are subsets of the
+\emph{same} potential genealogy, and the difference of their two
+inclusion indicators is bounded by one. Independence is invoked for the
+potential event $\Gamma$, not for actual accepted arrows whose rates
+depend on the evolving tree.
+
+\subsection{Finite-radius comparison}
+
+Decorate the initial core by the full initial labels $(L_i,c_i)$,
+including the numbers of core neighbours outside any displayed ball.
+
+\begin{theorem}[Uniform spatial locality]\label{env:locality}
+Suppose two initial environments have isomorphic decorated radius-$R$
+balls around their tags, where $R\ge1$. Let $c_u$ be the common initial
+core degree of the tag. Then a coupling satisfies
+\[
+ \mathbb P(\Gamma_R(t))
+ \le\min\left\{1,\frac{c_u t^R}{R!}\right\},
+\]
+and therefore
+\begin{equation}\label{env:locality-integral}
+ |A_m(s;x)-A_m(s;x')|
+ \le
+ \int_0^\infty e^{-st}\frac{t^{m-1}}{(m-1)!}
+ \min\left\{1,\frac{c_u t^R}{R!}\right\}\,dt .
+\end{equation}
+For every $T>0$, a convenient explicit bound is
+\begin{equation}\label{env:locality-tail}
+ \frac{c_u T^{R+m}}{(R+m)R!(m-1)!}
+ +s^{-m}e^{-sT}\sum_{j=0}^{m-1}\frac{(sT)^j}{j!}.
+\end{equation}
+For fixed $m,s$ and a birth state, this tends to zero exponentially in
+$R$ on taking $T=aR$ with any fixed $0<a<1/e$.
+\end{theorem}
+\begin{proof}
+For an initial core vertex $i$ with $c_i\ge1$, split its rate-one clock
+by first selecting uniformly one of its $c_i$ initial core neighbours.
+With probability $c_i/D_i(t)$ attach to that selected neighbour;
+otherwise select uniformly among all other current neighbours.
+This gives probability $1/D_i(t)$ to every current neighbour and hence
+is an exact construction. The potential arrows along each directed
+initial core edge $i\to j$ have rate $1/c_i$.
+
+Allow arbitrary discrepancies at the radius-$R$ boundary from time zero.
+To affect the tag, any external discrepancy must traverse the unique
+initial-core path to the tag by inward arrows in chronological order.
+New branches cannot bypass an initial-tree cut edge. Let $\Gamma_R(t)$
+be the event that some such path has its required potential arrows
+by time $t$.
+
+For a path $u=v_0,v_1,\ldots,v_R$ directed outward from $u$, the expected
+number of inward ordered arrow tuples is
+\[
+ \frac{t^R}{R!}\prod_{j=1}^{R}\frac1{c_{v_j}}.
+\]
+If $p(\gamma)=\prod_{j=0}^{R-1}c_{v_j}^{-1}$ is the probability that
+simple random walk follows that outward path, then
+\[
+ \prod_{j=1}^{R}\frac1{c_{v_j}}
+ =\frac{c_u}{c_{v_R}}p(\gamma)\le c_u p(\gamma).
+\]
+The probabilities of these length-$R$ outward paths sum to at most one.
+A union bound proves the claimed estimate. All source clocks used by
+$\Gamma_R$ belong to initial vertices other than $u$, so
+\eqref{env:comparison} applies. Cutting the integral at $T$, bounding
+$e^{-st}\le1$ on its first part, and evaluating its gamma tail gives
+\eqref{env:locality-tail}.
+If $c_u=0$, the core is a singleton and there is no exterior to compare.
+\end{proof}
+
+The boundary labels are necessary for exact agreement of the interior
+initial states. The theorem is an approximation result; it does not say
+that the radius-$R$ state itself is Markov.
+
+\subsection{An exact limiting boundary for a high-degree parent}
+
+The absorbing-parent process starts with the tag, its one leaf, and an
+inert external core-neighbour stub. The stub contributes one to the tag's
+degree. A ring selecting the stub has no effect on the retained process;
+it does not kill that process. All remaining dynamics are unchanged.
+Denote its scalar generation rewards by $A_m^\infty(s)$.
+
+\begin{theorem}[Uniform parent-degree estimate]\label{env:parent}
+If $x=(T,u)$ is a birth state whose parent has initial full degree $d$,
+then
+\begin{equation}\label{env:parent-bound}
+ \boxed{
+ |A_m(s;x)-A_m^\infty(s)|
+ \le s^{-m}-(s+1/d)^{-m}
+ \le\frac{m}{d\,s^{m+1}}.
+ }
+\end{equation}
+\end{theorem}
+\begin{proof}
+Reserve a potential arrow from the parent to $u$ at constant rate $1/d$.
+At such a ring, accept the arrow with probability $d/D_p(t)$.
+All rejected and other rings are routed uniformly among the remaining
+current neighbours. The accepted rate to $u$ is $1/D_p(t)$ and every
+other current neighbour has the same rate, so this construction is exact.
+The inequality $D_p(t)\ge d$ makes it valid at every time.
+
+Until the first potential parent arrow, the tag's descendant histories in
+the original and absorbing-parent processes agree. The potential arrow
+stream is independent of the potential descendant genealogy, and its
+probability of ringing by time $t$ is $1-e^{-t/d}$. Substitution in
+\eqref{env:comparison} gives the difference of the two gamma integrals
+in~\eqref{env:parent-bound}. The final inequality follows by integrating
+the derivative of $x^{-m}$ from $s$ to $s+1/d$.
+\end{proof}
+
+The limiting process still contains interactions among the tag and its
+new descendants. The theorem does not replace that process by independent
+families or by a scalar birth-rate model.
+
+\section{A finite approximation of the initial environment}
+
+Fix a birth state, a depth $R\ge1$, and an integer $M\ge3$.
+Traverse its initial core outward from the tag. Remove a component at
+the first vertex on a path whose initial full degree is at least $M$,
+or at depth $R$, whichever is encountered first. Replace each removed
+component by an inert core-neighbour stub attached to its retained parent.
+Retain all initial leaf counts and all core-neighbour counts of retained
+vertices, including their stub neighbours. Write $\pi_{R,M}x$ for this
+finite environment with boundary stubs.
+
+Every retained vertex has depth less than $R$ and full degree less than
+$M$. Thus, up to rooted isomorphism, the range of $\pi_{R,M}$ is a
+finite set of decorated initial environments. Its future evolution is
+still an infinite-state process.
+
+\begin{theorem}[Uniform finite initial-environment reduction]
+\label{env:finite-initial}
+For every birth state $x$, every $m\ge1$, $s>0$, and $T>0$,
+\begin{equation}\label{env:finite-bound}
+\begin{split}
+ |A_m(s;x)-A_m(s;\pi_{R,M}x)|
+ \le s^{-m}\left\{
+ \frac{T^R}{R!}+\frac{e^T-1}{M}
+ +e^{-sT}\sum_{j=0}^{m-1}\frac{(sT)^j}{j!}
+ \right\}.
+\end{split}
+\end{equation}
+In particular, for fixed $m,s$, first choosing $T$, then $R,M$,
+gives arbitrarily small uniform error over all finite initial environments.
+\end{theorem}
+\begin{proof}
+The depth boundary contributes the potential-event bound $t^R/R!$
+from Theorem~\ref{env:locality}, since a birth state has $c_u=1$.
+
+For a first high-degree cut vertex $v$ at distance $r$, reserve its
+parentward potential arrow at rate $1/D_v(0)$ and accept with probability
+$D_v(0)/D_v(t)$, as in Theorem~\ref{env:parent}.
+At intermediate vertices use the old-core potential arrows of rates
+$1/c_i$. Cut vertices never occur as intermediate vertices on another
+retained cut path, so these constructions are compatible.
+
+If $\gamma=(u=v_0,\ldots,v_r=v)$ is the path to the cut vertex, the
+product of inward potential rates is
+\[
+ \frac1{D_v(0)}\prod_{j=1}^{r-1}\frac1{c_{v_j}}
+ =\frac{c_u}{D_v(0)}p(\gamma)
+ \le\frac{p(\gamma)}{M}.
+\]
+First-cut paths are prefix-free, so their simple-random-walk cylinder
+probabilities sum to at most one, even when their lengths differ.
+The probability of some high-degree influence reaching $u$ by $t$ is
+therefore at most
+\[
+ \frac1M\sup_{r\ge1}\frac{t^r}{r!}
+ \le\frac{e^t-1}{M}.
+\]
+Combining the two kinds of boundary gives a potential event with
+probability at most
+$\min\{1,t^R/R!+(e^t-1)/M\}$.
+Use \eqref{env:comparison}; on $[0,T]$ take its increasing probability
+bound at $T$, and use $\int_0^\infty e^{-st}t^{m-1}/(m-1)!\,dt=s^{-m}$.
+On $(T,\infty)$ use the probability bound one and the exact gamma tail.
+This proves~\eqref{env:finite-bound}.
+\end{proof}
+
+The finite range concerns initial environments. The following construction
+turns it into a finite approximation of successive tagged births, with
+an explicit error for each finite power.
+
+\section{Finite matrices with certified errors for their powers}
+
+Extend the state class to finite birth states with finitely many inert
+boundary stubs. The previous couplings remain valid: an outward simple
+random walk is killed on selecting an existing stub, and its remaining
+path probabilities still sum to at most one. Let $\mathcal S_{R,M}$ be
+the finite set of pruned birth profiles, including these stubs.
+The pruning map $\pi=\pi_{R,M}$ is idempotent.
+
+For $a,b\in\mathcal S_{R,M}$ define the finite positive matrix
+\begin{equation}\label{env:matrix}
+ B_s(a,b)=
+ \mathbb E_a\sum_{\substack{v\text{ a future}\\
+                           \text{core child of the tag}}}
+ e^{-s\tau_v}\,
+ \mathbf1_{\{\pi(T_{\tau_v},v)=b\}} .
+\end{equation}
+The expectation uses the full future stub dynamics starting at the
+representative $a$; it does not continually prune that evolution within
+one row. Projection is applied at the tagged birth when its row output
+is recorded. Thus $\|B_s\|_\infty\le1/s$.
+
+Put
+\[
+ \eta_{R,M}(t)=
+ \min\left\{1,\frac{t^R}{R!}+\frac{e^t-1}{M}\right\},\qquad
+ \delta_j=
+ \int_0^\infty e^{-st}\frac{t^{j-1}}{(j-1)!}\eta_{R,M}(t)\,dt .
+\]
+The right side of~\eqref{env:finite-bound} is an explicit upper bound
+for $\delta_m$.
+
+\begin{theorem}[Finite-power approximation]\label{env:matrix-powers}
+For every birth state $x$ and every $m\ge1$,
+\begin{equation}\label{env:power-error}
+ \left|A_m(s;x)-(B_s^m\mathbf1)(\pi x)\right|
+ \le m\delta_m .
+\end{equation}
+\end{theorem}
+\begin{proof}
+On functions of the extended state class, write $Pf=f\circ\pi$ and
+$K=\mathcal K_s$. The matrix $B_s$ represents $PKP$ on the range of $P$.
+Set $a_j=K^j\mathbf1$ and $b_j=(PKP)^j\mathbf1$. Since $Pb_j=b_j$,
+\[
+ a_j-b_j=(I-P)a_j+PK(a_{j-1}-b_{j-1}).
+ \]
+The environment comparison gives $\|(I-P)a_j\|_\infty\le\delta_j$,
+and $\|K\|\le1/s$. Iteration bounds the error by
+$\sum_{j=1}^m s^{-(m-j)}\delta_j$.
+If $G_j$ has the gamma distribution of shape $j$ and rate $s$, then
+$s^j\delta_j=\mathbb E\eta_{R,M}(G_j)$.
+The function $\eta_{R,M}$ is increasing, and the gamma variables can be
+coupled increasingly in $j$. Each summand is therefore at most
+$\delta_m$, proving~\eqref{env:power-error}.
+\end{proof}
+
+\paragraph{Uniform lower normalization.}
+Until its first local leaf gain or budding, a newborn tag buds at rate
+$1/2$ and has total local change rate at most $2$; an inert parent
+only decreases that total rate. Its discounted probability of budding
+before that first change is at least
+\[
+ \ell_s:=\int_0^\infty \tfrac12 e^{-(s+2)t}\,dt
+ =\frac1{2(s+2)}.
+\]
+All tagged children are again birth states. Positivity consequently gives
+$A_m(s;x)\ge\ell_s^m$, uniformly over the extended state class.
+
+\paragraph{A diagonal consequence.}
+For fixed $s>0$, choose $\beta>1/s$ so large that
+$\beta e^{1-s\beta}<\ell_s/2$, then an integer $\kappa$ and
+$\lambda>\beta$ so large that
+\[
+ s^{-1}(e\beta/\kappa)^\kappa<\ell_s/2,
+ \qquad s^{-1}e^{\beta-\lambda}<\ell_s/2.
+\]
+With $T=\beta m$, $R=\kappa m$, and
+$M=\max\{3,\lceil e^{\lambda m}\rceil\}$,
+the factorial bound and the Chernoff bound for a gamma tail show that
+\eqref{env:finite-bound} is at most $3(\ell_s/2)^m$.
+The finite matrix powers in~\eqref{env:power-error} then have relative
+error at most $3m\,2^{-m}$, uniformly over birth states, and preserve
+their limiting upper $m$th-root growth factors along this diagonal.
+No convergence of the Perron eigenvalues of fixed finite matrices is
+asserted.
+
+\paragraph{Finite rational certificates.}
+If $s>0$ is rational, choose a positive integer $H$ with $sH$ integral
+and take $T=H\log2$. Since $\log2<1$, an entirely rational error bound is
+\begin{equation}\label{env:rational-delta}
+ \delta_m\le s^{-m}\left\{
+ \frac{H^R}{R!}+\frac{2^H-1}{M}
+ +2^{-sH}\sum_{j=0}^{m-1}\frac{(sH)^j}{j!}
+ \right\}.
+\end{equation}
+For a finite rational entry approximation $0\le\widehat B_s\le B_s$
+with maximum missing row mass at most $\varepsilon$, telescoping gives
+\[
+ \|B_s^m-\widehat B_s^m\|_\infty
+ \le m s^{-(m-1)}\varepsilon.
+\]
+Thus entry truncation and spatial projection errors can both be included
+in exact comparisons. In particular, a uniform lower bound
+$\min_a(B_s^m\mathbf1)(a)-m\delta_m>1$ proves
+$K^m\mathbf1\ge q\mathbf1$ for some $q>1$ on all birth states.
+A uniform upper bound
+$\max_a(B_s^m\mathbf1)(a)+m\delta_m<1$ similarly gives
+$K^m\mathbf1\le q\mathbf1$ with $q<1$.
+Iterating these inequalities and applying the original seed's first
+tagged-child kernel shows respectively $r(s)>1$ and $r(s)<1$.
+By the companion characterization these certify respectively $s<\mu$
+and $s>\mu$~\cite{Companion}. This is a sufficient certificate test;
+its completeness has not been proved.
+
+
+\subsection{Computable matrix entries and the original pointed root}
+
+The matrix entries in~\eqref{env:matrix} are not assumed rational. They admit positive finite rational approximations with a uniform certified row error at rational $s$.
+
+In a state with $n$ real vertices and $h_i$ inert neighbours at core vertex $i$, the total silent-ring rate is
+\[
+ \sigma=\sum_i\frac{h_i}{D_i}.
+\]
+Eliminating these self-loops gives actual-birth rate $n-\sigma$. A real birth of rate $a_y$ has discounted transition weight
+\[
+ \frac{a_y}{n-\sigma+s}.
+\]
+These weights are rational at rational $s$. Every real birth increases the real population by one, so enumeration up to population $N$ is finite. At the hitting time $\tau_N$, the remaining discounted tagged offspring are at most $e^{-s\tau_N}/s$ in conditional expectation. Since the real birth rate is at most $n$, comparison with a Yule process gives the row-error bound
+\begin{equation}\label{env:entry-error}
+ \varepsilon_{n,N}(s)
+ =\frac1s\prod_{j=n}^{N-1}\frac{j}{j+s}.
+\end{equation}
+This tends to zero, uniformly over a fixed finite collection of starting profiles. It proves effective entry computation. The same relative-population cutoff as in the companion note can make this error rational with a prescribed tolerance.
+
+For clarity, if $\widehat B_s$ is a positive finite rational approximation with missing row mass at most $\varepsilon$, the sufficient certificate tests can be written as
+\begin{align*}
+ \min_a(\widehat B_s^m\mathbf1)(a)-m\delta_m>1
+ &\quad\Longrightarrow\quad s<\mu,\\
+ \max_a(\widehat B_s^m\mathbf1)(a)+m\delta_m
+       +m s^{-(m-1)}\varepsilon<1
+ &\quad\Longrightarrow\quad s>\mu.
+\end{align*}
+One may use the rational majorant~\eqref{env:rational-delta} for $\delta_m$. These tests require all relevant finite profiles, not just the selected rows demonstrated by the program. No completeness or practical complexity claim is made.
+
+The finite-power approximation also preserves the original seed's pointed growth. Define the finite entrance row
+\[
+ w_s(a)=\bigl(\mathcal K_s\mathbf1_{\{\pi(\,\cdot\,)=a\}}\bigr)(T_3,r).
+\]
+Its entries are computable by the same finite-history method. For the diagonal cutoffs above, let $B_m(s)$ and $w_m(s)$ denote the corresponding matrix and entrance row, and put
+\[
+ F_m(s)=w_m(s)B_m(s)^m\mathbf1.
+\]
+The uniform relative error at newborn states integrates through this positive entrance row, giving
+\[
+ \left|F_m(s)- (\mathcal K_s^{m+1}\mathbf1)(T_3,r)\right|
+ \le3m2^{-m}(\mathcal K_s^{m+1}\mathbf1)(T_3,r).
+\]
+Consequently
+\begin{equation}\label{env:finite-pointed-root}
+ \boxed{\quad
+ r(s)=\limsup_{m\to\infty}F_m(s)^{1/(m+1)}.
+ \quad}
+\end{equation}
+At rational $s$, sufficiently accurate positive rational approximations to $w_m$ and $B_m$ preserve this equality. Indeed their entries can be approximated to arbitrary rational tolerance, and the lower bound $(\mathcal K_s^{m+1}\mathbf1)(T_3,r)\ge [2(s+2)]^{-m}/(s+3)$ supplies a known positive scale. The resulting matrices grow with $m$; equation~\eqref{env:finite-pointed-root} does not replace this diagonal limit by Perron roots of fixed matrices, or give a rate for convergence to $r(s)$.
+
+\section{Generating functions and the resulting Mellin structure}
+
+For a fixed core $H$ with $k$ vertices, a Yule process started at $\ell\ge1$ has
+\begin{equation}\label{mm:Yule-PGF}
+ \mathbb E[z^{Y_\ell(t)}]=\phi_q(z)^\ell,
+ \qquad q=e^{-t},\qquad
+ \phi_q(z)=\frac{qz}{1-(1-q)z}.
+\end{equation}
+The zero-start process stays zero. This yields the following exact generating-function realization of the preceding kernel.
+
+\subsection{A forward generating-function calculus}
+
+Let $Q(z_1,\ldots,z_k)$ be the probability generating function of the
+leaf counts, with the core $K=H$ fixed. Put $a=k+s$, for $s\ge0$, and define
+\begin{align}
+(\mathcal R_{k,s}Q)(z)
+&=\int_0^1q^{a-1}
+ Q\bigl(\phi_q(z_1),\ldots,\phi_q(z_k)\bigr)\,dq,
+\label{mm:R}\\
+D_i&=z_i\partial_{z_i},\qquad
+\mathcal H_i=(D_i+c_i)^{-1},
+\label{mm:H}\\
+(\mathcal H_i Q)(z)
+&=\int_0^1u^{c_i-1}
+ Q(z_1,\ldots,uz_i,\ldots,z_k)\,du.
+\nonumber
+\end{align}
+The inverse in~\eqref{mm:H} multiplies a monomial by
+$(\ell_i+c_i)^{-1}$. When $k=1$ and $c_1=0$, it is applied only to
+series with positive powers of $z_1$, so the integral still converges.
+There is no factor $k$ in~\eqref{mm:R}: the joint density of the next
+ring time and a \emph{specified} ringing index is $e^{-kt}\,dt$.
+
+If core $i$ rings and chooses its core neighbour $j$, one leaf is added
+at $j$. The corresponding discounted forward operator is
+\begin{equation}\label{mm:nonpromotion}
+\mathcal N_{i\to j,s}Q=z_j\mathcal H_i\mathcal R_{k,s}Q,
+\qquad
+\mathcal N_{K,s}=\sum_{i=1}^k\sum_{j\sim_K i}\mathcal N_{i\to j,s}.
+\end{equation}
+If $i$ chooses a leaf, that leaf is promoted to a new core vertex,
+labelled $k+1$, with one new leaf. The forward operator on the enlarged
+core $K+i$ is
+\begin{equation}\label{mm:promotion}
+\mathcal U_{i,s}Q
+=z_{k+1}\partial_{z_i}\mathcal H_i\mathcal R_{k,s}Q.
+\end{equation}
+It multiplies the pre-ring coefficient by $\ell_i/(\ell_i+c_i)$,
+reduces $\ell_i$ by one, and sets the new leaf count to one.
+These are exact state transitions, including the change $c_i\mapsto c_i+1$.
+
+Summing all outcomes and evaluating their variables at one gives
+total discounted mass $k/(k+s)$, because
+$(D_i+c_i)\mathcal H_i=I$. If $\mathcal U_{K,s}$ denotes the direct
+sum of the promotion outputs, the first-promotion operator is
+\begin{equation}\label{mm:core-resolvent}
+\mathcal U_{K,s}\sum_{r\ge0}\mathcal N_{K,s}^{\,r}.
+\end{equation}
+The order here is for \emph{forward} generating functions.
+There is an elementary dilation form of the same calculus. With
+$w_i=z_i^{-1}-1$, the Yule substitution becomes $w_i\mapsto w_i/q$,
+and its generator becomes $\sum_iw_i\partial_{w_i}$. Hence
+\eqref{mm:R} is an Euler--Mellin resolvent. This identifies the
+analytic transform produced by elimination; it does not reduce the
+evolving core to finitely many scalar parameters.
+
+\subsection{One-ring harmonic moments reduce to a trigamma packet}
+
+Define, for integers $\ell\ge1$, $c\ge0$,
+\begin{align}
+g_{\ell,c}(q)
+&=\mathbb E\frac1{Y_\ell(-\log q)+c}
+=\int_0^1x^{c-1}\phi_q(x)^\ell\,dx,
+\label{mm:g}\\
+M_{\ell,c}(a)&=\int_0^1q^{a-1}g_{\ell,c}(q)\,dq.
+\label{mm:M}
+\end{align}
+For $\ell=0,c>0$, the separate formula is $M_{0,c}(a)=1/(ac)$.
+The discounted contribution of ringing index $i$ to a promotion at
+the first core ring is
+\begin{equation}\label{mm:first-promotion-mass}
+\frac1a-c_iM_{\ell_i,c_i}(a).
+\end{equation}
+This formula remains valid for $\ell_i=0$ and for the single-core case.
+
+Let $\psi_1(z)=\sum_{n\ge0}(n+z)^{-2}$ denote the trigamma function.
+
+\begin{proposition}\label{mm:trigamma-packet}
+For $\ell\ge1,c\ge0$ and $a>c$, there exist rational polynomials
+$P_{\ell,c},Q_{\ell,c}\in\mathbb Q[a]$ such that
+\begin{equation}\label{mm:PQ}
+M_{\ell,c}(a)=P_{\ell,c}(a)+Q_{\ell,c}(a)\psi_1(a+1),
+\qquad
+Q_{\ell,c}(a)=(-1)^c\binom ac
+\frac{(a+1)_{\ell-1}}{(\ell-1)!}.
+\end{equation}
+They are computed exactly from
+\begin{align}
+M_{1,0}(a)&=\psi_1(a+1),\label{mm:base}\\
+cM_{1,c}(a)&=\frac1a+\frac1c-aM_{1,c-1}(a-1)
+\quad(c\ge1),\label{mm:c-recurrence}\\
+\ell M_{\ell+1,c}(a)&=(a+\ell)M_{\ell,c}(a)
+-\frac1{\ell+c}.\label{mm:ell-recurrence}
+\end{align}
+The range $a=k+s>c_i$ needed for the core process is always covered.
+\end{proposition}
+\begin{proof}
+For $\ell=1$, elementary integration gives
+\[
+g_{1,c}(q)=\frac{q}{(1-q)^{c+1}}
+\left[-\log q-\sum_{j=1}^c\frac{(1-q)^j}{j}\right].
+\]
+The empty-sum case and the geometric-series expansion of $(1-q)^{-1}$
+give~\eqref{mm:base}. For $c\ge1$, write the bracket as $u_c(q)$;
+then $u_c'(q)=-(1-q)^c/q$. Integrating the derivative of
+$q^au_c(q)/(1-q)^c$ gives~\eqref{mm:c-recurrence}.
+The resolvent equation for the Yule generator
+$\ell(f(\ell+1)-f(\ell))$ gives~\eqref{mm:ell-recurrence}.
+Now use $\psi_1(a)=\psi_1(a+1)+a^{-2}$ and induction.
+The coefficient of $\psi_1(a+1)$ is the stated $Q$.
+In the first induction, the only apparent nonpolynomial part is
+$1/(ca)+(-1)^c\binom ac/a^2$; its residue at zero vanishes, so it
+is a polynomial. The second induction preserves polynomiality.
+\end{proof}
+
+For example,
+\[
+M_{1,1}(a)=1-a\psi_1(a+1),\qquad
+M_{1,2}(a)=\frac34-\frac a2+
+\frac{a(a-1)}2\psi_1(a+1).
+\]
+Since $\psi_1(s+k+1)=\psi_1(s+1)-\sum_{j=1}^k(s+j)^{-2}$,
+all these one-ring scalar moments share one trigamma packet over
+$\mathbb Q(s)$.
+
+Consider the actual four-vertex path, with two core vertices,
+$\ell_1=\ell_2=c_1=c_2=1$. At $s=0$, $a=2$, and
+$M_{1,1}(2)=7/2-\pi^2/3$. Thus its exact first-core-ring
+promotion probability is
+\begin{equation}\label{mm:pi2-example}
+2\left(\frac12-M_{1,1}(2)\right)
+=\frac{2\pi^2}{3}-6
+=0.57973626739290574588\ldots.
+\end{equation}
+The complementary probability is $7-2\pi^2/3$.
+
+\subsection{Joint information does not stay in that scalar packet}
+
+The scalar reduction above does not retain the joint information
+needed for subsequent transitions. This can be proved at the level
+of functions, without any conjecture about independence of constants.
+Joint terms are generated by the dynamics itself: in a two-core state,
+the contribution to the generator of the tagged inverse-degree
+observable $(\ell_1+1)^{-1}$ from a ring at core $2$ attaching a leaf
+to core $1$ is
+\[
+\frac1{\ell_2+1}
+\left(\frac1{\ell_1+2}-\frac1{\ell_1+1}\right).
+\]
+For independent one-start Yule counts, its averaged integrand is
+$g_{1,1}(q)(g_{1,2}(q)-g_{1,1}(q))$; its nonzero highest-logarithm
+coefficient is $q^3/(1-q)^5$. Thus the appearance of higher joint
+logarithmic moments is an actual operator-closure issue.
+Put
+\[
+h(a)=\int_0^1q^{a-1}g_{1,1}(q)^2\,dq.
+\]
+The coefficient of $(\log q)^2$ in the integrand before its Mellin
+weight is $q^2/(1-q)^4$. Its expansion at zero gives a genuine triple
+pole at each $a=-n$, $n\ge2$, with leading term
+\begin{equation}\label{mm:triple-poles}
+\frac{2\binom{n+1}{3}}{(a+n)^3}.
+\end{equation}
+To justify the continuation, split the integral at any point of
+$(0,1)$, expand at zero, and subtract finitely many logarithmic Taylor
+terms. The remaining part is holomorphic on successively larger
+half-planes. Lower powers of $\log q$ have poles of order at most two
+and cannot cancel~\eqref{mm:triple-poles}. Hence
+\begin{equation}\label{mm:nonclosure}
+h(a)\notin\overline{\mathbb Q}(a)
++\overline{\mathbb Q}(a)\psi_1(a+1),
+\end{equation}
+because rational coefficients can increase the double pole order of
+trigamma at only finitely many points.
+
+As a check at a physical parameter, direct partial fractions give
+\[
+h(2)=\frac{19}{3}-\frac{7\pi^2}{18}-2\zeta(3).
+\]
+For example, this follows by expanding $(1-q)^{-4}$, integrating
+each nonnegative term of the squared bracket, and summing
+\[
+\sum_{m=4}^\infty\binom{m-1}{3}
+\left[\frac2{m^3}-\frac2{m^2}+\frac2{(m+1)^2}
++\frac1m-\frac2{m+1}+\frac1{m+2}\right].
+\]
+In the same two-core state as~\eqref{mm:pi2-example}, the mixed
+inverse-degree moment just before the next core ring is therefore
+$2h(2)=38/3-7\pi^2/9-4\zeta(3)$.
+No arithmetic independence claim about these special values is needed.
+
+More generally, for $r$ factors $g_{1,c_i}$, put
+$D=\sum_{i=1}^r(c_i+1)$. The highest-logarithm coefficient is
+$q^r/(1-q)^D$, multiplying $(-\log q)^r$. Its Mellin transform has
+poles of order $r+1$ at every $a=-n$, $n\ge r$, with leading coefficient
+\[
+r!\binom{n-r+D-1}{D-1}.
+\]
+Thus no fixed finite \emph{linear} packet of polygammas of bounded
+order, with rational-function coefficients, contains all these joint
+moments. The same argument covers packets of bounded-degree products.
+It does not exclude an algebra allowing unbounded products, or a
+different representation of the original exponent.
+
+\subsection{An eigenbasis and the arithmetic scope}
+
+There is also a useful exact spectral basis for the eliminated Yule
+part. For $\ell\ge1$ set
+\[
+C_\ell(\theta)=\frac{(1+\theta)_{\ell-1}}{(\ell-1)!},
+\qquad C_0(\theta)=0.
+\]
+For $\theta\ge0$, the binomial theorem, or the Yule generator, gives
+\[
+\mathbb E C_{Y_\ell(t)}(\theta)
+=e^{\theta t}C_\ell(\theta).
+\]
+Products over independent leaf sites have eigenvalue $\sum_i\theta_i$,
+so the eliminated resolvent acts on them by
+$(k+s-\sum_i\theta_i)^{-1}$ when the integral converges.
+Core events still divide by $\ell+c$, shift leaf counts, and add
+coordinates. The useful identity
+$C_\ell(c+1)/(\ell+c)=C_\ell(c)/(c+1)$ holds at integer alignments;
+it provides no corresponding finite closure for an unknown fractional
+growth parameter.
+
+At rational $s$, each finite composition of the PGF integrals can be
+turned into a convergent rational integral by a finite power
+substitution in each $q$ variable. This gives ordinary period
+representations. At algebraic irrational $s$, the factor $q^s$ is not
+algebraic and the same pullback does not apply. The resulting
+Mellin integrals are not directly among the compact polynomial-phase
+exponential integrals in the current EIT. This is a statement about
+the derived representation, not a proof that no other EIT
+representation exists.
+
+The distinction also appears in the parameter itself:
+$\psi_1(s+1)$ has infinitely many poles and is not D-finite over
+$\overline{\mathbb Q}(s)$, whereas it satisfies the simple shift relation
+$\psi_1(s+2)=\psi_1(s+1)-(s+1)^{-2}$.
+Rivoal's arithmetic difference-operator framework~\cite{SigmaOperators}
+provides related G-operator and factorial-series structure, mainly for
+integer-index sequences. It supplies no specialization or nonvanishing
+theorem at arbitrary algebraic $s$ that would classify the friend-tree
+exponent. The exact elimination is nevertheless a useful analytic
+compression: independent leaf growth is solved, finite coefficients
+are explicit, and the remaining obstruction is the coupled core
+operator together with the increasing joint-moment hierarchy.
+
+\paragraph{A representation-class obstruction.}
+The particular scalar function $M_{1,1}(a)=1-a\psi_1(a+1)$ cannot be a finite compact polynomial-exponential period family with rational algebraic parameter data of the type in~\cite{EITExtension}. Such a family is holomorphic away from finitely many parameter poles; the same remains true after a fixed finite algebraic cover, allowing its finite branch locus. But $M_{1,1}$ has genuine poles at infinitely many negative integers. Equality on the positive real axis would extend analytically and contradict these singularities. This is an obstruction for this uniform observable as a function of the parameter. It does not assert nonmembership of an isolated value in a period ring, or exclude a different characteristic function with the same critical root.
+
+
+\section{Verification and the remaining mathematical question}
+
+The standalone standard-library program \texttt{core\_clock\_kernel.py} implements the beta/P\'olya burst kernel, exact finite first-promotion approximations, canonical spatial/degree pruning, inert boundary dynamics, and selected tagged transfer-matrix rows. Run
+\begin{quote}\ttfamily
+python3 core\_clock\_kernel.py --check
+\end{quote}
+The checks include 210 exact comparisons between the closed burst formula and an independent ordered leaf-event recursion, exact burst tails, conservation of core-ring mass including inert stubs, the singleton-star law, positive truncation bounds, and the full-tree histogram counterexample. They also check idempotence of the profile projection and tagged-row coefficients against independently known short histories. All these checks passed in exact rational arithmetic.
+
+The implementation computes selected rows and examples; it does not enumerate the potentially enormous complete profile set, run the exponent-certificate tests over that set, or improve the interval for $\mu$. Floating-point displays of rational bounds are for readability only.
+
+We have obtained an exact elimination of leaf waiting events, a geometric first-promotion resolvent, and a finite environment approximation with quantitative control of matrix powers. These results replace uncontrolled degree or neighbourhood closures by a proved comparison. What remains for a direct spectral solution is a theorem justifying a tractable limiting spectral representation, or a structural invariant family for the coupled core operator. For an arithmetic conclusion, one must additionally obtain a characteristic equation in an applicable specialization class or prove quantitative arithmetic separation for the Mellin/difference expressions with their increasing complexity. Neither conclusion follows merely from the existence of these exact approximations.
+
+\clearpage
+\begin{thebibliography}{9}\small
+\bibitem{KR}
+P.~L.~Krapivsky and S.~Redner, \emph{Emergent Network Modularity}, J.\ Stat.\ Mech.\ (2017), 073405.
+\href{https://arxiv.org/abs/1706.01514}{arXiv:1706.01514};
+\href{https://doi.org/10.1088/1742-5468/aa7a3f}{doi:10.1088/1742-5468/aa7a3f}.
+
+\bibitem{Uzay}
+Can Uzay, \emph{The random friend tree exponent is not 17/30}, research repository (2026).
+\href{https://github.com/uzay-eth/friend-tree-exponent/tree/ba2ec2e1935e0858e6bae2b40a9ee07c9b5665aa}{Pinned repository}, revision
+\texttt{ba2ec2e1935e0858e6bae2b40a9ee07c9b5665aa}.
+
+\bibitem{Companion}
+\emph{Exact renewal characterizations of the random friend-tree exponent}, companion research note prepared for Christopher D.~Long, November 22, 2026; with \texttt{killed\_kernel.py} and \texttt{genealogy\_kernel.py}.
+
+\bibitem{EITExtension}
+\emph{EIT for characteristic equations: parameter loci and controlled limits}, companion research note prepared for Christopher D.~Long, November 22, 2026. Its finite-family arithmetic conclusions use the transfer theorem of C.~D.~Long and A.-A.~Le Blanc, EIT Paper II.
+\href{https://github.com/long-mathematics/exponential-integral-theorem/blob/92db79eedeb064694ff20e9201d73fc2bc0857f4/papers/02-compact-polynomial-line-kz/linear-kz-affine-line.tex}{Pinned EIT II source}.
+
+\bibitem{SigmaOperators}
+T.~Rivoal, \emph{A class of arithmetic difference operators}, version dated September 17, 2026.
+\href{https://rivoal.perso.math.cnrs.fr/articles/sigmaop.pdf}{Author's manuscript}.
+\end{thebibliography}
+\end{document}

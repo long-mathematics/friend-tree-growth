@@ -1,0 +1,74 @@
+COLD AUDIT: IRRATIONALITY OF FINITE ALGEBRAIC-PARAMETER VAN EXPONENTS
+Auditor: /root/friend_tree_literature, 2026-11-23.
+
+VERDICT: The arithmetic argument is correct. It proves irrationality, not transcendence, of the unique VAN root in(0,1) for every finite real algebraic omega>=0. Identification of that root with the modified model's exponent uses the separately checked CMJ theorem. No assertion about the arithmetic type of the ORIGINAL isotropic-redirection exponent follows.
+
+1. Exact transform identity
+
+Let s>-1, lambda=s+1>0, and
+  F(s)=int_0^1 x^s exp(x-1)dx,
+  f_lambda(z)=sum_{n>=0} z^n/(lambda+1)_n.
+Substitute u=1-x and expand exp(-u). Uniform absolute convergence on[0,1] and the integrable weight(1-u)^(lambda-1) justify termwise integration. The beta integral gives
+  int_0^1 u^n(1-u)^(lambda-1)du/n!
+    =Gamma(lambda)/Gamma(n+lambda+1)
+    =1/[lambda(lambda+1)_n].
+Consequently F(s)=f_lambda(-1)/lambda. No assumption about algebraicity is used in this identity.
+
+2. E-function denominator claim: checked and correct
+
+Suppose lambda=r/q with coprime positive integers r,q. Write
+  f_lambda(z)=sum_{n>=0} a_n z^n/n!,
+  a_n=q^n n! / product_{j=1}^n(r+qj).
+For every prime p dividing q, no denominator factor r+qj is divisible byp. Forp notdividingq, and anyh>=1, the congruence r+qj=0 modp^h picks exactly one residue class ofj modp^h. Therefore
+  #{1<=j<=k:p^h dividesr+qj} <= floor(k/p^h)+1.
+No denominator factor is divisible byp^h forp^h>r+qk. Legendre's formula forv_p(k!) yields
+  max(0,-v_p(a_k)) <= floor(log_p(r+qk)).
+Thus for everyk<=n, the reduced denominator ofa_k divides
+  D_n=lcm(1,2,...,r+qn).
+The common denominator statement, not merely a pointwise denominator statement, is therefore valid. The elementary estimate log lcm(1,...,M)=O(M) givesD_n<=C_lambda^(n+1).
+
+Since lambda>0, eacha_k=product_{j=1}^k j/(lambda+j) lies in(0,1]. All coefficients are rational, so all conjugate-size conditions are automatic. The logarithmic height of(a_0,...,a_n) isO_lambda(n). One need not rely on an asymptotic gamma estimate or merely state 'polynomial size': the bounda_k<=1 is stronger and immediate.
+
+3. Differential equation and transcendence overC(z)
+
+The recurrence(lambda+n)a_n/n! = a_{n-1}/(n-1)! for n>=1 gives
+  z f'=(z-lambda)f+lambda.
+Differentiating gives a homogeneous scalar equation
+  z f''+(lambda+1-z)f'-f=0.
+It has polynomial rational coefficients. The ratio of successive ordinary power-series terms isz/(lambda+n+1), so the series is entire. Every coefficient is nonzero; the entire function is not a polynomial.
+
+An entire function algebraic overC(z) is a polynomial: for largez, a polynomial relation and the usual root bound imply polynomial growth; Cauchy estimates then kill all sufficiently high Taylor coefficients. Thusf_lambda is transcendental overC(z), and in particular overQbar(z).
+
+4. Exact Siegel--Shidlovskii hypotheses
+
+Use the two E-functions(1,f_lambda) and the homogeneous first-order system
+       (1)'     [  0       0     ] (1)
+       (f)'  =  [lambda/z 1-lambda/z](f).
+All matrix entries are inQ(z), and a common denominator isT(z)=z. The evaluation pointxi=-1 is algebraic and satisfiesxi*T(xi)=1!=0. The functional transcendence degree is1, so the numerical transcendence degree of(1,f_lambda(-1)) is1. Hencef_lambda(-1), and thereforeF(s), is transcendental whenever rational s>-1.
+
+Primary reference verified in full: F.Beukers, A refined version of the Siegel--Shidlovskii theorem, Annals of Mathematics163(2006),369--379, Theorem1.1 onpage370.
+  https://annals.math.princeton.edu/wp-content/uploads/annals-v163-n1-p08.pdf
+Search ref turn481814291view0, lines30--53.
+Theorem1.1 states transcendence-degree equality for a homogeneous E-function system at any algebraicxi withxi*T(xi)!=0. No linear/algebraic independence of the entire vector needs to be assumed; including the constant function1 is legitimate. No refined lifting theorem and no uncontrolled exceptional set is needed here.
+
+5. Root consequence
+
+For finite omega>=0, the exact CMJ equation is
+  m_omega(s)=(s+omega)(1-F(s))/[s(s+omega-omega F(s))]=1.
+For s in(0,1), it is equivalent to
+  F(s)=(1-s)(s+omega)/[omega+(1-omega)s].
+The denominator equals s+omega(1-s)>0. If omega is algebraic and s were rational, the right-hand side would be algebraic. Section4 says the left-hand side is transcendental. Thus the root is irrational.
+
+All finite real algebraic omega>=0 are covered, includingomega0(PAN) andomega1(DAN). The singularomega=infinity case is excluded: its limiting exponent is1. The argument does not exclude algebraic irrational roots, because rationality oflambda is essential to the E-function denominator proof. Calling the root transcendental would overstate the result.
+
+6. Current Uzay boundary changes versus our permanent comparison
+
+I reread the currentproofs/existence.md Section4/Lemma4.1 and the new counterexample, plus ourgrowth_boundary.tex permanent-removal argument andcritical_generation_continuation.tex weighted application.
+
+The new counterexample disproves the unrestricted inequality E[planted core]<=E[free core] for a free seed whose root loses the exterior edge. It does not contradict either the repository's retained acceptance-weight lower bound or our permanent-removal lower bound.
+
+Our reference is an inert-stub component: the stub continues to count in rootdegree. Preparation has discounted probability1/[2(s+3)], and the independent killed exterior process has permanent-survival probability>=1/6. On its success event, incoming parent-to-tag events are absent and the interior uses unchanged independent drivers. The real retained history agrees with the inert-stub history on this event; any larger global population/core reward dominates the component reward eventwise. Positivity then supplies the factor1/[12(s+3)]. This is not an unconditional monotonicity assertion under adding/removing a boundary edge.
+
+I checked the survival test function in that construction: h(1)=1/6, h(x)=1-4/(3x) forx>=2 givesGh(1)=0,Gh(2)=7/36,Gh(x)=(x-3)/(3x(x+1)) forx>=3. The three-clock preparation factor is also correct. The current repository's changes therefore do not undermine this specific comparison mechanism.
+
+This audit does not independently reprove every upstream uniformity/critical-process theorem and is not a fresh rerun of all seven repository certificate suites. It checks the precise arithmetic specialization and the identified boundary-comparison issue.

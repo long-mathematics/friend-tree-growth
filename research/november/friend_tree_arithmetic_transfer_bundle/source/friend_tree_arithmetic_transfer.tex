@@ -1,0 +1,1555 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype,booktabs}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black,citecolor=blue!50!black]{hyperref}
+\hypersetup{pdftitle={The friend-tree exponent: arithmetic transfer, exact cancellation, and local nonvanishing},pdfauthor={Research note prepared for Christopher D. Long}}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\title{The friend-tree exponent:\\arithmetic transfer, exact cancellation,\\and local nonvanishing}
+\author{Research note prepared for Christopher D. Long}
+\date{November 23, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We study the arithmetic transfer step for the actual random friend-tree
+kernel, with irrationality of its growth exponent $\mu$ as the first
+target.  We prove an exact finite resolvent factorization that cancels
+waiting-event poles, leaves only simple proper-birth poles, and supplies
+a certified population-cutoff modulus.  For the beta weights of a
+leaf burst we identify the reduced numerator and denominator, the exact
+least common denominator of an initial segment, and the exponential
+rate of the primitive denominators at rational discount.  We also prove
+that the actual newborn neighbor-choice amplitude is nonzero modulo
+rational telescopes at every positive discount, whereas the total row
+mass is exactly summable.  These are concrete elimination, denominator,
+and local formal-nonvanishing results.  They do not establish
+irrationality of $\mu$: the surviving local class has not been connected
+to a signed critical witness with an adequate arithmetic error bound.
+We prove why direct finite-population determinants cannot supply such
+a witness, including an obstruction to every finite Schatten order.
+The last section states the precise remaining integer-separation
+target.  The known enclosure for $\mu$ is unchanged.
+\end{abstract}
+\newpage
+\tableofcontents
+\newpage
+
+\section{Scope, notation, and the current analytic input}
+
+The original random friend tree grows by selecting a uniformly random
+existing vertex and attaching the new vertex to a uniformly random
+neighbor of that selected vertex\cite{KR}.  Its continuous-time
+embedding gives each real vertex a rate-one source clock.  A core is
+a vertex of full degree at least two.  We write $C_n$ for the number
+of cores at population $n$, and $\mu$ for the original growth exponent.
+
+The preceding work in this research program established the following
+analytic statements, using the original exponent theorem and certified
+bracket as inputs\cite{Uzay,Closure}:
+\[
+ \mathbb E C_n=n^{\mu+o(1)},\qquad
+ \frac{113}{200}\le\mu\le
+ \frac{2832242711}{5000000000}=0.5664485422.
+\]
+The uniform newborn growth exponent equals the original exponent,
+$\lambda=\mu$.  The exact generation pressure $r_\infty(s)$ has
+unique critical point $r_\infty(\mu)=1$, and terminating lower and
+upper certificate searches give rational enclosures of $\mu$ at
+every requested precision.  We use these statements only as declared
+inputs; no new exponent digits are claimed here.
+
+An inert retained component has one permanently inert parent stub at
+its root.  The stub contributes to the root degree, sends no arrivals,
+and gives a null event when selected by the root.  A newborn inert
+component has a root core, one real leaf, and this stub.  For a retained
+state $y$, let $N(y)$ be its number of real vertices and $C(y)$ its
+number of cores.  The exact inert core-count resolvent is
+\[
+ V_s(y)=\mathbb E_y\int_0^\infty e^{-st}C(Y_t)\,dt.
+\]
+For every rational $s>\mu$, the preceding work supplies an effectively
+certified rational $a_s$ with $V_s(y)\le a_s C(y)$ uniformly in $y$.
+The new population-cutoff theorem below uses this bound at a discount
+strictly smaller than its target discount.  It is not a critical-point
+resolvent bound.
+
+Three distinctions are essential throughout the arithmetic argument.
+\begin{enumerate}
+\item $Q_s$ is the backward kernel of successive core-clock rings,
+with leaf-clock waiting integrated out.  It is different from the
+tagged-generation kernel $\mathcal K_s$ and its scalar pressure.
+\item A nonzero rational cohomology class modulo a specified difference
+operator need not have an irrational evaluated sum.  The EIT comparison
+here concerns the reduction step, not an automatic extension of its
+arithmetic conclusions\cite{EIT1,EIT2}.
+\item A large chosen common denominator alone is not a lower bound
+on primitive denominator growth.  The beta and newborn-entry theorems
+below compute genuinely reduced fractions; the finite-resolvent
+clearer is explicitly labeled only as a sufficient common denominator.
+\end{enumerate}
+
+The main local arithmetic result of this continuation is
+\[
+ \frac1{z+2}\notin\delta_A\mathbb C(z)\quad(A>1),
+ \qquad
+ \delta_A R(z)=R(z)-\frac{z+1}{z+A+1}R(z+1),
+\]
+for the actual newborn neighbor-choice amplitude, together with exact
+primitive denominator formulas for its beta weights.  The unresolved
+global target is a signed critical residual whose nonzero value becomes
+smaller than its reciprocal denominator under the assumption
+$\mu\in\mathbb Q$.  This note does not assert that such a residual
+has been constructed.
+
+% Actual friend-tree kernel: finite resolvents and the arithmetic-transfer gap.
+% Standalone fragment; requires amsmath, amssymb, amsthm and the usual
+% theorem/proposition/corollary/remark environments. Labels use akt:.
+\section{The actual kernel: finite cancellation and the infinite boundary}
+\label{akt:section}
+
+The effective construction of the inert resolvent does not, by itself,
+give a finite characteristic equation to which EIT can be applied.  We
+prove an exact cancellation theorem for finite population restrictions
+and identify a structural obstacle to using their determinants.  All
+operators in this section are the actual friend-tree operators, unless
+a different model is explicitly mentioned.
+
+\subsection{Rates and population restrictions}
+
+An inert retained state is a rooted core tree $H$ with leaf counts
+$(\ell_i)_{i\in H}$ and one inert stub at its root.  Put
+\[
+ k=C(y)=|H|,\qquad n=N(y)=k+\sum_i\ell_i,\qquad
+ D_i=\deg_H(i)+\ell_i+\mathbf1_{\{i=\mathrm{root}\}},
+ \qquad d=D_{\mathrm{root}}.
+\]
+Thus $n\ge2$ and $2\le d\le n$.  Use rooted isomorphism classes with
+leaf multiplicities; there are finitely many states at every bounded
+real population.  Rates of events with the same resulting state are
+added.
+
+Separate the clock events into leaf-clock and core-clock events.  Let
+$L^+$ be the nonnegative rate matrix of leaf-clock events, so
+\[
+ L^+(y,y^{+i})=\ell_i,
+\]
+where $y^{+i}$ adds a leaf at core $i$.  Let $B$ be the nonnegative
+core-clock matrix.  Its proper transitions are leaf addition at $i$
+at rate $\sum_{j\sim_H i}D_j^{-1}$ and promotion of a leaf at $i$ at
+rate $\ell_i/D_i$.  Its sole diagonal event is the root choosing its
+stub:
+\begin{equation}\label{akt:Bdiagonal}
+ B(y,y)=\frac1d.
+\end{equation}
+Every proper event increases $n$ by exactly one, and every core-clock
+event increases $k$ by either zero or one.  The full generator is
+\begin{equation}\label{akt:generator}
+ G=L^++B-\operatorname{diag}(n).
+\end{equation}
+The total rate of proper events at $y$ is therefore $n-1/d$.
+
+Fix a population cutoff $N$.  Restrict to states with $n\le N$ and
+kill a path when its real population first exceeds $N$.  Subscripts
+$N$ denote the corresponding finite matrices.  In particular, the
+diagonal of $G_N$ remains $-n+1/d$; rates of transitions out of the
+finite state set are not returned to the diagonal.  Write
+\[
+ A_N(s)=sI+\operatorname{diag}(n)-L_N^+.
+\]
+Ordering states by population makes $A_N(s)$ upper triangular, with
+diagonal entries $s+n$.
+
+\subsection{Exact finite resolvent factorization}
+
+Let $Q_s$ denote the backward kernel that waits through all leaf-clock
+events until the next core clock ring, discounts by $e^{-sT}$, and
+then performs that ring.  Its row sum and uncut immediate core reward
+are both $k/(s+k)$.  The kernel retains stub choices, including null
+events.  Let $Q_{s,N}$ be its principal compression to $n\le N$.
+
+\begin{theorem}[Finite waiting-event cancellation]
+\label{akt:factorization}
+For $s>0$,
+\begin{align}
+ Q_{s,N}&=A_N(s)^{-1}B_N,\label{akt:Qfactor}\\
+ I-Q_{s,N}&=A_N(s)^{-1}(sI-G_N),\label{akt:Ifactor}\\
+ (I-Q_{s,N})^{-1}&=(sI-G_N)^{-1}A_N(s).
+ \label{akt:inversefactor}
+\end{align}
+The immediate reward for this \emph{killed} core-ring kernel is
+\begin{equation}\label{akt:correctreward}
+ h_{s,N}=A_N(s)^{-1}C.
+\end{equation}
+Consequently the finite killed core resolvent is exactly
+\begin{equation}\label{akt:killedV}
+ V_{s,N}=(I-Q_{s,N})^{-1}h_{s,N}
+        =(sI-G_N)^{-1}C.
+\end{equation}
+The identities extend as identities of rational matrix functions of
+$s$ wherever their displayed inverses exist.
+\end{theorem}
+
+Equivalently, finite computation can use the backward recursion
+\[
+ V_{s,N}(y)=
+ \frac{C(y)+\displaystyle\sum_{z:N(z)=N(y)+1\le N}
+                    R(y,z)V_{s,N}(z)}
+      {s+N(y)-1/D_{\rm root}(y)},
+\]
+where $R(y,z)$ is the total proper-birth rate.  It starts at population
+$N$ with an empty sum and then decreases the population index.
+Thus no finite determinant is needed to compute the rational resolvent.
+
+\begin{proof}
+Before the first core ring, the killed leaf evolution has generator
+$L_N^+-\operatorname{diag}(\sum_i\ell_i)$.  Killing also at the first
+core ring adds killing rate $k$, so its total killed generator is
+$L_N^+-\operatorname{diag}(n)$.  Integrating its discounted transition
+semigroup and multiplying by the core-ring rate matrix gives
+\[
+ Q_{s,N}=\int_0^\infty
+ e^{-st}e^{t(L_N^+-\operatorname{diag}(n))}B_N\,dt
+ =A_N(s)^{-1}B_N.
+\]
+This is the principal compression of the uncut kernel: a path that
+leaves $n\le N$ cannot return, since population never decreases.
+Replacing $B_N$ by the reward vector $C$ in the same integral gives
+\eqref{akt:correctreward}.  Equations
+\eqref{akt:Ifactor}--\eqref{akt:killedV} now follow by matrix
+multiplication and \eqref{akt:generator}.
+\end{proof}
+
+\begin{remark}[The immediate reward changes at a cutoff]
+Using the uncut vector $k/(s+k)$ in place of
+$h_{s,N}$ would count reward after a leaf-only burst has already
+crossed the population cutoff.  Such a replacement does not give
+the killed continuous-time resolvent.  This distinction matters when
+claiming cancellation of poles in a finite reward calculation.
+\end{remark}
+
+\begin{corollary}[Finite poles and denominators]
+\label{akt:poles}
+Every entry of $(sI-G_N)^{-1}$ and of
+$(I-Q_{s,N})^{-1}$ has only simple poles, all contained in
+\begin{equation}\label{akt:poleset}
+ \left\{-n+\frac1d:2\le n\le N,\ 2\le d\le n\right\}.
+\end{equation}
+Some of these poles can be absent.  A common polynomial denominator,
+up to a nonzero rational constant, is
+\begin{equation}\label{akt:polynomialdenominator}
+ P_N(s)=\prod_{n=2}^N\prod_{d=2}^n\bigl[d(s+n)-1\bigr].
+\end{equation}
+In particular, the negative-integer poles in individual waiting-event
+beta factors cancel from the complete finite kernel inverse.
+\end{corollary}
+
+\begin{proof}
+Write $G_N=-\Lambda+R$, where
+$\Lambda(y,y)=n-1/d$ and $R$ consists of proper birth rates.
+The matrix $R$ strictly increases population by one.  Hence
+\begin{equation}\label{akt:birthpathinverse}
+ (sI-G_N)^{-1}
+ =\sum_{j=0}^{N-2}
+ \bigl[(sI+\Lambda)^{-1}R\bigr]^j(sI+\Lambda)^{-1}.
+\end{equation}
+Every nonzero term is a proper-birth path, with at most one visited
+state at each population.  Its holding factors are
+$1/(s+n-1/d)$.  These factors have distinct roots along a path:
+different populations lie in disjoint intervals
+$(-n,-n+1/2]$, and at fixed $n$ different $d$ give different roots.
+Thus each term, and then its finite sum, has at most simple poles
+among \eqref{akt:poleset}.  Formula \eqref{akt:polynomialdenominator}
+contains each possible factor once.  Finally
+\eqref{akt:inversefactor} multiplies by a polynomial matrix and
+therefore introduces no new poles or higher pole orders.
+\end{proof}
+
+For a fixed initial state of population $n_0$, the products can start
+at $n=n_0$.  At a reduced positive rational $s=p/q$, a completely
+explicit integer denominator clearer for $V_{s,N}(y)$ is
+\begin{equation}\label{akt:integerclearer}
+ D_{N,n_0}(p,q)=
+ \left[\prod_{n=n_0}^{N-1}\operatorname{lcm}(1,\ldots,n)\right]
+ \prod_{n=n_0}^{N}\prod_{d=2}^n
+       \bigl[d(p+qn)-q\bigr].
+\end{equation}
+Indeed, a proper rate at population $n$ has denominator dividing
+$\operatorname{lcm}(1,\ldots,n)$, while a holding factor is
+$qd/[d(p+qn)-q]$.  Each path visits a population at most once and
+the terminal reward $C$ is an integer.  Thus the same integer clears
+every term in \eqref{akt:birthpathinverse}.  This is a valid common
+denominator; it need not be the reduced denominator.
+
+Its size is explicitly controlled.  If
+$M=(N-n_0+1)(N+n_0-2)/2$ is the number of holding factors, then
+\[
+ \log D_{N,n_0}(p,q)
+ \le\sum_{n=n_0}^{N-1}\log(n!)
+       +M\log\bigl[N(p+qN)\bigr]
+ =O_{p,q,n_0}(N^2\log(N+2)).
+\]
+Here we used only $\operatorname{lcm}(1,\ldots,n)\le n!$.
+The polynomial denominator in \eqref{akt:polynomialdenominator}
+has degree $N(N-1)/2$; neither bound is a primitive lower bound for
+the whole finite resolvent.
+
+For the original free tree, there is no inert stub and no null event.
+Then $B(y,y)=0$, $G(y,y)=-n$, and the proof gives only simple
+negative-integer poles $-n$ with common polynomial denominator
+$\prod_{n=n_0}^N(s+n)$.  The distinction between this free-tree
+statement and \eqref{akt:poleset} must be retained.
+
+For example, start with the inert newborn $y_0$, consisting of the
+root and its sole real leaf, and kill at population four.  Its two
+proper successors have $(C,d)=(1,3)$ and $(2,2)$ and respective rates
+$1$ and $1/2$.  Formula \eqref{akt:birthpathinverse} gives
+\begin{equation}\label{akt:threevertexexample}
+ V_{s,3}(y_0)=
+ \frac{1+\dfrac1{s+8/3}+\dfrac1{s+5/2}}{s+3/2}.
+\end{equation}
+This displays the finite cancellation without an infinite limit.
+
+\subsection{A certified population-cutoff modulus}
+
+The rational functions in \eqref{akt:killedV} also give an effective
+positive approximation to the infinite resolvent.  The following
+estimate uses a uniform resolvent bound at a slightly smaller
+discount, available after the established equality of the uniform
+and original growth thresholds.
+
+\begin{theorem}[Uniform tail after a population cutoff]
+\label{akt:populationtail}
+Let $0<t<s$ and suppose a known finite constant $a_t$ satisfies
+$V_t(z)\le a_t C(z)$ for every retained state $z$.  If $y$ has
+population $n_0\le N$, then
+\begin{equation}\label{akt:populationerror}
+ 0\le V_s(y)-V_{s,N}(y)
+ \le a_t C(y)\prod_{n=n_0}^N\frac{n+t}{n+s}.
+\end{equation}
+In particular, choosing rational $\mu<t<s$ and a rational certified
+$a_t$ gives a fully rational effective modulus for the finite
+rational resolvents $V_{s,N}(y)\uparrow V_s(y)$.  The product is
+$O(N^{-(s-t)})$ for fixed $s,t,n_0$; no asymptotic estimate is needed
+to use it as a stopping rule.
+\end{theorem}
+
+\begin{proof}
+Let $\tau_N$ be the first time real population reaches $N+1$ in the
+process with null events removed.  Its holding rate at a state of
+population $n$ is $\lambda_n=n-1/d_n\le n$.  Given the finite
+embedded proper-birth path, its holding times are independent
+exponentials with these rates.  For any nonnegative terminal
+function $F$, conditioning on that path gives
+\begin{align*}
+ \mathbb E_y[e^{-s\tau_N}F(Y_{\tau_N})]
+ &\le R_N(s,t)\,
+       \mathbb E_y[e^{-t\tau_N}F(Y_{\tau_N})],\\
+ R_N(s,t)&=\prod_{n=n_0}^N\frac{n+t}{n+s},
+\end{align*}
+because
+\[
+ \frac{\lambda_n/(\lambda_n+s)}
+      {\lambda_n/(\lambda_n+t)}
+ =\frac{\lambda_n+t}{\lambda_n+s}
+ \le\frac{n+t}{n+s}.
+\]
+The rates are bounded above by Yule birth rates, so the process is
+nonexplosive.  The strong Markov decomposition and $V_s\le V_t$
+therefore give
+\begin{align*}
+ V_s(y)-V_{s,N}(y)
+ &=\mathbb E_y[e^{-s\tau_N}V_s(Y_{\tau_N})]\\
+ &\le R_N(s,t)\,
+       \mathbb E_y[e^{-t\tau_N}V_t(Y_{\tau_N})]\\
+ &\le R_N(s,t)V_t(y)\le R_N(s,t)a_t C(y).
+\end{align*}
+Finally the positive product tends to zero, as follows directly
+from divergence of $\sum_n(s-t)/(n+s)$, or from its gamma-function
+expression.  Finite rational arithmetic evaluates both the
+approximation and its displayed error bound.
+\end{proof}
+
+This theorem is a supercritical computation result.  It requires a
+certified $t<s$ above the growth threshold, and does not supply a
+critical arithmetic small form at $s=\mu$.
+
+\subsection{Finite determinants do not locate the exponent}
+
+\begin{theorem}[Triangularity of the actual core-ring kernel]
+\label{akt:triangular}
+The sole transition of $Q_s$ that leaves real population unchanged
+is its diagonal transition, and
+\begin{equation}\label{akt:Qdiagonal}
+ Q_s(y,y)=\frac1{d(s+n)}.
+\end{equation}
+Every other nonzero entry strictly increases real population.
+Consequently
+\begin{align}
+ \det(I-Q_{s,N})
+ &=\prod_{y:N(y)\le N}
+       \frac{s+N(y)-1/D_{\rm root}(y)}{s+N(y)},
+       \label{akt:finiteDet}\\
+ \rho(Q_{s,N})&\le\frac1{2(s+2)}<1
+       \qquad(s>0).
+       \label{akt:finiteRadius}
+\end{align}
+If the inert newborn state is included, equality holds in
+\eqref{akt:finiteRadius}.
+\end{theorem}
+
+\begin{proof}
+To preserve real population, no leaf clock may ring before the core
+ring and that ring must be the root choosing the stub.  Its discounted
+weight is
+$\int_0^\infty e^{-(s+n)t}d^{-1}\,dt=1/[d(s+n)]$.
+All other events add at least one real vertex.  The finite matrix is
+therefore triangular by population.  Its determinant and eigenvalues
+are its diagonal products and diagonal entries.  Since $n,d\ge2$,
+the bound follows; the inert newborn has $n=d=2$.
+\end{proof}
+
+The determinant identity also follows by taking determinants in
+\eqref{akt:Ifactor}.  It is an exact nonvanishing theorem at every
+positive rational or algebraic $s$.  Its nonvanishing is unrelated to
+whether $s$ equals $\mu$: it holds throughout the entire positive
+axis.
+
+The null core-ring events can themselves be eliminated exactly.  Set
+\[
+ D_s(y,y)=\frac1{D_{\rm root}(y)(s+N(y))},\qquad
+ \widetilde Q_s=(I-D_s)^{-1}(Q_s-D_s),\qquad
+ \widetilde h_s=(I-D_s)^{-1}h_s.
+\]
+Then
+\begin{equation}\label{akt:nullloop}
+ V=h_s+Q_sV
+ \quad\Longleftrightarrow\quad
+ V=\widetilde h_s+\widetilde Q_sV.
+\end{equation}
+This is geometric resummation of actual no-change core rings, not an
+approximation.  The operator $\widetilde Q_s$ strictly increases
+population, and every finite population compression is nilpotent.
+Its determinant $\det(I-\widetilde Q_{s,N})$ is consequently one.
+Eliminating all null events in the original continuous-time process
+instead gives the holding factors $1/(s+n-1/d)$ used in
+\eqref{akt:birthpathinverse}.  These are two compatible orders of
+exact elimination.
+
+\subsection{A spectral obstruction on the natural function space}
+
+Let
+\[
+ \mathcal B_C=\left\{f:\|f\|_C=
+                \sup_y\frac{|f(y)|}{C(y)}<\infty\right\}.
+\]
+The effective canonical resolvent belongs to this space for every
+$s>\mu$.  Nevertheless, the spectral radius of $Q_s$ on this space
+does not distinguish $s>\mu$ from $s<\mu$.
+
+\begin{theorem}[Radius one and explicit approximate eigenvectors]
+\label{akt:radiusone}
+For every $s>0$, $Q_s$ is bounded on $\mathcal B_C$ and on
+$\ell^\infty$, and
+\begin{equation}\label{akt:fullradius}
+ \rho_{\mathcal B_C}(Q_s)=\rho_{\ell^\infty}(Q_s)=1.
+\end{equation}
+On $\mathcal B_C$, for every positive integer $K$ the function
+\[
+ f_K(y)=(C(y)-K)_+
+\]
+satisfies
+\begin{equation}\label{akt:quasimode}
+ \|f_K\|_C=1,\qquad
+ \|(I-Q_s)f_K\|_C\le\frac{s+1}{K}.
+\end{equation}
+The operator $Q_s$ is not compact on $\mathcal B_C$, and $I-Q_s$ is
+not Fredholm there.  The same radius-one and non-Fredholm conclusions
+hold for $\widetilde Q_s$ on $\mathcal B_C$.
+\end{theorem}
+
+\begin{proof}
+Each core-ring step increases $C$ by at most one.  The total
+discounted mass of a step is $k/(s+k)\le1$.  For every integer $R\ge1$,
+\[
+ Q_s^R C(y)\le k+R,\qquad
+ \|Q_s^R\|_C\le R+1.
+\]
+Along every path starting from core count $k$, later core counts are
+at least $k$.  Induction using positivity and the row sum gives
+\[
+ Q_s^R\mathbf1(y)\ge\left(\frac{k}{s+k}\right)^R,
+ \qquad
+ \frac{Q_s^RC(y)}k\ge\left(\frac{k}{s+k}\right)^R.
+\]
+States of arbitrarily large core count are reachable, for example
+by repeatedly promoting the terminal leaf of a growing core path.
+Taking $k\to\infty$ gives $\|Q_s^R\|_C\ge1$.  The spectral-radius
+formula now gives radius one.  On $\ell^\infty$, the same bounds
+give $\|Q_s^R\|_\infty=1$ for every $R$.
+
+If $k<K$, both $f_K(y)$ and $Q_sf_K(y)$ are zero.  If $k\ge K$, the
+function $f_K$ changes by at most one at a step, while the mass lost
+to discount is $s/(s+k)$.  Hence
+\[
+ |f_K(y)-Q_sf_K(y)|
+ \le\frac{s(k-K)}{s+k}+1\le s+1.
+\]
+Dividing by $k\ge K$ proves \eqref{akt:quasimode}.
+
+For $L\ge2K$, evaluating at a reachable state with $C=L$ gives
+$\|f_K-f_L\|_C\ge1-K/L\ge1/2$.  Thus $(f_{2^j})$ has no convergent
+subsequence, whereas $Q_sf_{2^j}-f_{2^j}\to0$.  Compactness of
+$Q_s$ would contradict this separation.
+If $I-Q_s$ were Fredholm, its kernel would be finite dimensional
+and its range closed.  The inverse bound on the quotient by the
+kernel would then put $f_{2^j}$ at distance tending to zero from
+that finite-dimensional kernel.  Their boundedness would produce
+a convergent subsequence, again a contradiction.
+
+Finally, $\sup_yD_s(y,y)\le1/[2(s+2)]<1/4$, and
+\[
+ I-\widetilde Q_s=(I-D_s)^{-1}(I-Q_s).
+\]
+Thus the same separated approximate eigenvectors work for
+$\widetilde Q_s$, with the residual bound multiplied by at most
+$4/3$.  Its row mass is at most one and each step increases the
+core count by at most one.  The polynomial norm bound again gives
+spectral radius at most one, while the approximate eigenvectors
+give spectral radius at least one.  Multiplication by the invertible
+$I-D_s$ preserves Fredholmness, so it also preserves its failure.
+\end{proof}
+
+This result is compatible with uniqueness of the canonical solution
+$V_s\in\mathcal B_C$ for $s>\mu$.  Existence of the inverse applied
+to the particular reward $h_s$ does not imply a bounded inverse on
+the whole Banach space.  In particular, the valid characterization
+\[
+ \mu=\inf\left\{s>0:
+     \sum_{j\ge0}Q_s^jh_s(y_0)<\infty\right\}
+\]
+cannot be replaced by the equation $\rho_{\mathcal B_C}(Q_s)=1$.
+
+\subsection{The tagged-generation kernel has the same finite-cutoff issue}
+
+The exact full-environment tagged state is $(T,u)$: the entire
+currently evolving free tree or one-stub retained component, and a
+distinguished core vertex.  In the retained case the original inert
+stub stays at its original vertex when the tag changes.  Its generation
+kernel is
+\[
+ (\mathcal K_sf)(T,u)=
+ \mathbb E_T\sum_{v\text{ core child of }u}
+      e^{-s\tau_v}f(T_{\tau_v},v).
+\]
+It retains the full environment when a child is born.  With the inert
+newborn environment $x_\infty$ as initial state, the previously proved
+characteristic equation concerns
+$r_\infty(s)=\lim_m(\mathcal K_s^m\mathbf1)(x_\infty)^{1/m}$.
+The pointed pressure from a free three-vertex seed need not be identified
+with this function away from its critical point.  The population
+argument below applies to both full-environment operators.
+
+\begin{proposition}[Nilpotent generation compressions]
+\label{akt:generationnilpotent}
+Every nonzero entry of $\mathcal K_s$ strictly increases the real
+population.  Consequently every finite population principal
+compression $\mathcal K_{s,N}$ is nilpotent and
+\[
+ \det(I-\mathcal K_{s,N})=1,\qquad
+ \rho(\mathcal K_{s,N})=0.
+\]
+At rational $s>0$ its entries are rational.  There is no nonzero
+finitely supported eigenfunction of $\mathcal K_s$ with a nonzero
+eigenvalue.
+\end{proposition}
+
+\begin{proof}
+A child birth itself adds one real vertex, in addition to any
+intervening births.  Thus every transition increases population by
+at least one.  A bounded population restriction is finite and
+strictly upper triangular.  Between fixed initial and terminal
+finite trees there are only finitely many proper-birth histories.
+If inert stubs are present, first sum their null loops exactly.
+Every remaining history has rational discounted weight at rational $s$.
+Finally, if
+a finitely supported $f$ satisfied $\mathcal K_sf=zf$ with $z\ne0$,
+take a state of maximal population in its support.  At that state
+$\mathcal K_sf=0$, contradicting $zf\ne0$.
+\end{proof}
+
+Thus finite profile matrices with a nonzero Perron root, when useful
+as comparison tools, must identify or recycle environments of
+unbounded real population.  They are not principal compressions of
+the exact retained-environment kernel.  This does not invalidate the
+exact scalar equation $r_\infty(\mu)=1$; it explains why that equation
+does not become a finite determinant simply by cutting off large
+trees.
+
+\subsection{What is still required for EIT and arithmetic transfer}
+
+The finite-polynomial-phase EIT statements in the supplied papers
+control finite algebraic linear combinations of compact periods,
+after the specified cohomological reduction, together with the
+permitted endpoint exponentials.  Equations
+\eqref{akt:factorization}--\eqref{akt:polynomialdenominator} are
+constructive arithmetic information for the actual kernel: they
+remove repeated null-event denominators and identify exactly the
+possible finite poles.  They do not provide an EIT-covered finite
+relation that vanishes at $s=\mu$.
+
+A usable extension must account for the boundary at arbitrarily
+large population.  More precisely, one needs one of the following
+additional constructions, together with its stated analytic and
+arithmetic control.
+\begin{enumerate}
+\item A justified reduction of the critical boundary condition to a
+finite nonzero relation in the EIT period classes, with all coefficients
+and endpoint data algebraic under a rational specialization
+$s=a$.  One must prove the required nonzero cohomology class and
+exclude the exceptional functional relations in that reduction.
+\item A sequence of actual-model signed witnesses $W_j(s)$, vanishing
+quantitatively when $s=\mu$, for which at every rational candidate
+$a=p/q$ one can prove both $W_j(a)\ne0$ for infinitely many $j$ and
+an explicit denominator bound $D_j(a)W_j(a)\in\mathbb Z$.  The
+analytic estimate must be strong enough to force
+$D_j(a)|W_j(a)|<1$ under the assumption $a=\mu$.
+\end{enumerate}
+The finite determinants above cannot serve as these witnesses:
+their behavior is fixed by population triangularity throughout
+$s>0$.  A signed difference or a Wronskian of generation coefficients
+would require an additional quantitative asymptotic theorem for
+those coefficients, and a separate nonvanishing proof.  The equation
+$\limsup_m A_m(\mu)^{1/m}=1$ alone supplies neither.
+
+The present theorems therefore strengthen the exact elimination and
+denominator side of the problem and rule out a direct Fredholm
+determinant argument for the unmodified core-ring operator on its
+natural growth space.  They establish neither irrationality nor
+transcendence of $\mu$.  The arithmetic transfer problem is now more
+precisely a problem about a critical condition at infinite population,
+rather than the finite-state poles that waiting-event elimination
+temporarily introduces.
+
+% Primitive arithmetic of actual leaf-burst coefficients.
+% This fragment does not claim irrationality of the growth exponent.
+% Labels have prefix dtc:; uses standard theorem environments.
+\section{Primitive denominators of the actual eliminated kernel}
+\label{dtc:section}
+
+The earlier history bounds used a convenient common clearing factor.
+The estimates here instead identify the \emph{reduced} numerator of
+each basic beta coefficient and the \emph{least} common denominator
+of its initial segment.  The distinction matters: a large chosen
+clearing factor alone cannot establish an arithmetic obstruction.
+
+Write a nonnegative rational discount as $s=p/q$ in lowest terms,
+with $q\ge1$.  For a positive integer $m$, define its $q$-supported
+part and its complementary part by
+\[
+ m_{[q]}=\prod_{\ell\mid q}\ell^{v_\ell(m)},\qquad
+ m_{\langle q\rangle}=m/m_{[q]}.
+\]
+Here and below $\ell$ in a prime-indexed product denotes a prime.
+For $q=1$ the first product is empty, so $m_{[1]}=1$.
+
+Fix an integer starting real population $n\ge1$ with $A=n+s>0$.
+The basic weight of $J$ leaf births followed by one specified core
+ring is
+\begin{equation}\label{dtc:beta}
+ b_J=B(A,J+1)
+ =\frac{J!q^{J+1}}{\prod_{v=0}^J(p+q(n+v))}.
+\end{equation}
+The additional leaf-allocation coefficient is an integer.  In the
+actual inert newborn state, $n=2$ and there is one initial leaf, so
+that allocation coefficient is exactly one: $b_J$ is the exact
+weight of that burst before its null and promotion outcomes are
+separated.
+
+\begin{theorem}[Exact primitive numerator and denominator]
+\label{dtc:primitive}
+The reduced fraction $b_J=N_J/D_J$ has
+\begin{equation}\label{dtc:primitive-formula}
+ \boxed{
+ N_J=q^{J+1}(J!)_{[q]},\qquad
+ D_J=\frac{\prod_{v=0}^J(p+q(n+v))}{(J!)_{\langle q\rangle}}.
+ }
+\end{equation}
+The displayed quotient for $D_J$ is an integer, and $N_J,D_J$ are
+coprime.  In particular, $D_J$ is coprime to $q$.
+\end{theorem}
+\begin{proof}
+If $\ell\mid q$, then every progression factor $p+q(n+v)$ is an
+$\ell$-adic unit, since $(p,q)=1$.  The full $\ell$-part of the
+numerator in \eqref{dtc:beta} therefore survives reduction.
+
+If $\ell\nmid q$, the $J+1$ consecutive progression indices contain
+at least $\lfloor(J+1)/\ell^e\rfloor$ multiples of $\ell^e$ for
+each $e\ge1$.  This is at least $\lfloor J/\ell^e\rfloor$.
+Legendre's formula consequently gives
+\[
+ v_\ell\!\left(\prod_{v=0}^J(p+q(n+v))\right)
+ \ge v_\ell(J!).
+\]
+Thus the whole prime-to-$q$ part of $J!$ cancels.  The remaining
+numerator has only primes dividing $q$, and the remaining denominator
+has none of them.  This proves both the formula and coprimality.
+\end{proof}
+
+\begin{theorem}[The least common denominator is an exact progression lcm]
+\label{dtc:least-common}
+For every $J\ge0$,
+\begin{equation}\label{dtc:least-common-formula}
+ \boxed{
+ \operatorname{lcm}(D_0,\ldots,D_J)
+ =\operatorname{lcm}\{p+qn,p+q(n+1),\ldots,p+q(n+J)\}.
+ }
+\end{equation}
+This is the least common denominator of the beta weights, not merely
+a sufficient clearing factor.
+\end{theorem}
+\begin{proof}
+For a prime $\ell\nmid q$ and $e\ge1$, let $r_e$ be the unique
+residue in $\{0,\ldots,\ell^e-1\}$ with
+$p+q(n+r_e)\equiv0\pmod{\ell^e}$.
+Counting progression factors and subtracting the factorial valuation
+in \eqref{dtc:primitive-formula} gives
+\[
+ v_\ell(D_j)
+ =\sum_{e\ge1}
+   \mathbf1_{\{j\bmod\ell^e\ge r_e\}}.
+\]
+A nonzero summand requires that the progression through index $j$
+contain a multiple of $\ell^e$.  Therefore
+\[
+ v_\ell(D_j)\le
+ E_\ell:=\max_{0\le v\le J}v_\ell(p+q(n+v)).
+\]
+Choose an index $j\le J$ attaining $E_\ell$.  For each $e\le E_\ell$,
+one has $j\bmod\ell^e=r_e$, so all those summands are one.
+There are no further summands.  Thus $v_\ell(D_j)=E_\ell$.
+Primes dividing $q$ occur on neither side, completing the proof.
+\end{proof}
+
+Integer leaf-allocation factors can only cancel more denominators.
+Consequently the progression lcm is also a valid common denominator
+for the pre-choice burst weights of every initial leaf allocation.
+Neighbor choice introduces the additional degree factors examined
+below.  The inert newborn row shows that the basic beta bound is
+attained within the actual model before this choice.
+
+\subsection{The exact exponential rate of the reduced denominators}
+
+Put
+\begin{equation}\label{dtc:kappa}
+ \kappa_q=\log q+
+       \sum_{\ell\mid q}\frac{\log\ell}{\ell-1}.
+\end{equation}
+Then $\kappa_1=0$, while $\kappa_q>0$ for $q>1$.
+
+\begin{corollary}[Primitive denominator growth]
+\label{dtc:primitive-rate}
+For fixed $A=n+p/q>0$,
+\begin{equation}\label{dtc:primitive-asymptotic}
+ \boxed{\log D_J=\kappa_qJ+O_{A,q}(\log(J+2)).}
+\end{equation}
+More precisely, writing $s_\ell(J)$ for the sum of the base-$\ell$
+digits of $J$, as $J\to\infty$ one has
+\begin{align}\label{dtc:digits}
+ \log D_J={}&\kappa_qJ+A\log J+\log q-\log\Gamma(A)
+ -\sum_{\ell\mid q}
+       \frac{s_\ell(J)\log\ell}{\ell-1}+o(1).
+\end{align}
+\end{corollary}
+\begin{proof}
+Legendre's exact digit-sum formula gives
+\[
+ \log N_J
+ =\kappa_qJ+\log q-
+    \sum_{\ell\mid q}\frac{s_\ell(J)\log\ell}{\ell-1}.
+\]
+Also $J^A B(A,J+1)\to\Gamma(A)$.  This follows directly by setting
+$t=Jx$ in the beta integral and applying dominated convergence to
+$t^{A-1}(1-t/J)^J\mathbf1_{\{t<J\}}$, bounded by
+$t^{A-1}e^{-t}$.  Since $D_J=N_J/b_J$, the two formulas prove
+\eqref{dtc:digits}.  Digit sums are $O_q(\log(J+2))$.
+\end{proof}
+
+For example, $\kappa_2=2\log2$ and
+$\kappa_{23}=(23/22)\log23$.  This is an obstruction in the
+\emph{actual reduced denominator}, independent of any deliberately
+oversized lcm used for longer histories.
+
+\subsection{The genuine newborn transition entries}
+
+For the inert newborn, the post-burst root has $J+1$ leaves and its
+one stub, so its full degree is $J+2$.  Its exact null and promotion
+weights are
+\[
+ \nu_J=\frac{b_J}{J+2},\qquad
+ \pi_J=\frac{J+1}{J+2}b_J,
+ \qquad A=s+2.
+\]
+The promotion creates the first new core.  These are individual
+entries of the actual kernel, rather than entries of an auxiliary
+comparison model.
+
+\begin{proposition}\label{dtc:entries}
+With $D_J$ from \eqref{dtc:primitive-formula},
+\begin{equation}\label{dtc:entry-denominators}
+ \boxed{
+ \operatorname{den}(\nu_J)=D_J(J+2)_{\langle q\rangle},\qquad
+ \operatorname{den}(\pi_J)
+ =\frac{D_J}{\gcd(D_J,J+1)}(J+2)_{\langle q\rangle}.
+ }
+\end{equation}
+For fixed rational $s$, both logarithmic denominators equal
+$\kappa_qJ+O_s(\log(J+2))$.
+\end{proposition}
+\begin{proof}
+Every prime dividing $q$ occurs in $N_J$ to exponent at least $J+1$,
+which is at least $v_\ell(J+2)$.  Thus the entire $q$-supported part
+of $J+2$ cancels with $N_J$, and no other part can cancel because
+$N_J$ has only those primes.  This proves the null formula.
+Multiplication by $J+1$ can cancel only its common factors with
+$D_J$, because consecutive integers $J+1,J+2$ are coprime.
+The growth statement follows since these extra factors and divisors
+have logarithm $O(\log(J+2))$.
+\end{proof}
+
+\subsection{The exact row tail and its primitive arithmetic}
+
+For a fixed state with $k\ge1$ cores and $L\ge1$ leaves, put
+$A=s+k+L$.  After summing the integer leaf allocations and all
+$k$ possible ringing cores, the weight of exactly $j$ leaf births is
+\[
+ c_j=k\frac{(L)_j}{(A)_{j+1}}.
+\]
+The full row mass and the exact tail from $j=N$ onward are
+\begin{equation}\label{dtc:row-tail}
+ h=\frac{k}{s+k},\qquad
+ T_N=\frac{k}{s+k}\frac{(L)_N}{(A)_N},\qquad
+ S_N:=\sum_{j=0}^{N-1}c_j=h-T_N.
+\end{equation}
+Indeed $T_j-T_{j+1}=c_j$ and $T_j\to0$.  Thus the total row mass
+should be resummed exactly before constructing arithmetic witnesses.
+
+\begin{theorem}[Primitive arithmetic of the exact omitted mass]
+\label{dtc:tail-arithmetic}
+For fixed $k,L,s=p/q>0$, as $N\to\infty$,
+\begin{align}
+ T_N&\sim
+ \frac{k\Gamma(A)}{(s+k)\Gamma(L)}N^{-(s+k)},
+ \label{dtc:tail-value}\\
+ \log\operatorname{num}(T_N)
+ &=\kappa_qN+O_{k,L,s}(\log(N+2)),\label{dtc:tail-numerator}\\
+ \log\operatorname{den}(T_N)
+ &=\kappa_qN+O_{k,L,s}(\log(N+2)),\label{dtc:tail-denominator}\\
+ \log\operatorname{den}(S_N)
+ &=\kappa_qN+O_{k,L,s}(\log(N+2)).\label{dtc:partial-denominator}
+\end{align}
+The numerator and denominator are those of reduced positive fractions.
+\end{theorem}
+\begin{proof}
+The value asymptotic is the gamma-ratio form of
+\eqref{dtc:row-tail}; it also follows by the same beta-integral
+dominated convergence used above.
+
+Writing the tail with integer progression factors gives
+\[
+ T_N=
+ \frac{kq^{N+1}(L)_N}
+ {(p+kq)\prod_{j=0}^{N-1}(p+q(k+L+j))}.
+\]
+Its denominator before reduction is coprime to $q$.  Therefore the
+$q$-supported part of its reduced numerator is exactly
+\[
+ q^{N+1}k_{[q]}\bigl((L)_N\bigr)_{[q]},
+\]
+whose logarithm is $\kappa_qN+O(\log(N+2))$.
+To bound any additional numerator factors, write
+\[
+ (L)_N=N!\binom{N+L-1}{L-1}.
+\]
+For a prime not dividing $q$, the $N$ progression indices contain
+at least $\lfloor N/\ell^e\rfloor$ multiples of each $\ell^e$.
+Thus the entire prime-to-$q$ part of $N!$ cancels.  Any remaining
+prime-to-$q$ numerator divides
+$k\binom{N+L-1}{L-1}$ and hence has polynomial size in $N$.
+This proves \eqref{dtc:tail-numerator}; combining with the tail value
+proves \eqref{dtc:tail-denominator}.
+
+Finally, if $h=a/b$ is fixed in lowest terms and $T_N=u_N/d_N$ is
+reduced, then
+\[
+ d_N/b\le\operatorname{den}(h-T_N)\le bd_N.
+\]
+The upper bound follows by using denominator $bd_N$.  For the lower
+bound, multiply $h-T_N$ by $b$; since
+$bT_N=a-b(h-T_N)$, the denominator of $bT_N$, at least $d_N/b$,
+divides the denominator of $h-T_N$.  This proves
+\eqref{dtc:partial-denominator}.
+\end{proof}
+
+For a nonintegral rational discount, the positive remainder $T_N$
+vanishes only polynomially, while its reduced numerator and denominator
+grow exponentially.  In particular,
+\[
+ \operatorname{den}(T_N)T_N
+ =\operatorname{num}(T_N)
+ =\exp\{\kappa_qN+O(\log(N+2))\}\longrightarrow\infty.
+\]
+The actual error multiplied by its \emph{smallest} clearing integer
+therefore does not tend to zero.  This is a direct obstruction for
+this raw positive truncation family, stronger than a failure of one
+convenient denominator bound.  It says nothing comparable about a
+different signed construction after exact cancellations.
+
+\subsection{Consequences inside the friend-tree interval}
+
+The current certified interval lies strictly between $9/16$ and $4/7$.
+If $a/b$ is a reduced rational strictly between these two neighbors,
+then $16a-9b\ge1$ and $4b-7a\ge1$.  The identity
+\[
+ b=7(16a-9b)+16(4b-7a)
+\]
+shows $b\ge23$.  Hence every rational candidate for $\mu$ in the
+certified interval has denominator at least $23$, and its basic
+burst weights have primitive denominator exponent
+$\kappa_b\ge\log23$.
+
+These results identify a concrete arithmetic requirement for a new
+transfer theorem.  The raw row mass has an exact rational telescoping
+sum and should be removed first.  The state-dependent promotion and
+neighbor-choice terms remain.  An irrationality witness must use
+additional structure to cancel or control their genuine primitive
+denominators, or obtain an error that beats them.  Effective evaluation
+of the resolvent and the equality $\lambda=\mu$ supply analytic
+control but do not themselves provide that arithmetic cancellation.
+No irrationality or transcendence assertion for $\mu$ is made here.
+
+\paragraph{Exact finite verification.}
+The standard-library program \texttt{check\_denominator\_transfer.py}
+checks the primitive fractions against direct rational products,
+the least-common-denominator identity, the actual newborn null and
+promotion denominators, the exact row-tail telescoping identity, and
+the stated prime-support formula for its numerator.  It also includes
+negative controls for the primitive numerator and the progression lcm.
+The asymptotic and all-parameter statements follow from the proofs
+above, not from finite sampling.
+
+% New actual-kernel arithmetic obstruction; prior sources are unchanged.
+% Requires amsmath, amssymb, amsthm and standard theorem environments.
+\section{Why finite-order Fredholm witnesses of the waiting kernel cannot transfer}
+\label{awc:section}
+
+This section concerns the actual eliminated one-core-ring kernel $Q_s$,
+not the tagged-generation operator whose pressure has critical root $\mu$.
+It gives an obstruction to a natural proposed arithmetic witness: a finite
+determinant of $I-Q_s$, or any fixed-order regularization of it.  The
+obstruction uses reachable states of the original inert friend tree and
+exact reduced denominators; it is not a conclusion based only on a crude
+common denominator.
+
+Let $\mathcal S$ be the countable set of finite inert retained states
+reachable from the newborn state.  Write $N(y)$ for the number of real
+vertices, $C(y)$ for the number of cores, and $D_o(y)$ for the full degree
+of the root, including its single inert parent stub.  Let
+$\mathcal S_{\le L}=\{y:N(y)\le L\}$.  This set is finite when states
+are taken up to root-preserving isomorphism.
+
+\subsection{The diagonal and an exponentially large family of reachable states}
+
+Every non-null transition of the original process increases its real
+population.  In one application of $Q_s$, the only way to return to the
+same state is to have no intervening leaf birth and then have the root
+choose its inert stub.  If $y$ has $k$ cores and $\ell$ leaves, then
+$N=k+\ell$, and the discounted weight of this event is
+\begin{equation}\label{awc:diagonal}
+ d_s(y):=Q_s(y,y)=\frac1{D_o(y)(s+N(y))}.
+\end{equation}
+All other positive entries strictly increase $N$.  Thus every finite
+population restriction of $Q_s$ is upper triangular in population order.
+
+For each integer $k\ge2$, construct a rooted core path
+$v_0,v_1,\ldots,v_{k-1}$.  Give the root $v_0$ its inert stub and no
+leaves.  Give $v_{k-1}$ one leaf.  At each of the $k-2$ internal vertices,
+choose independently whether to attach zero or one leaf, and restrict
+to choices with exactly
+\[
+ r_k=\left\lfloor\frac{k-2}{2}\right\rfloor
+\]
+attached leaves.  Denote the resulting family by $\mathcal F_k$.
+Every member has
+\begin{equation}\label{awc:caterpillar-data}
+ N_k=k+1+r_k,\qquad D_o=2,\qquad
+ M_k:=|\mathcal F_k|=\binom{k-2}{r_k}
+ \ge\frac{2^{k-2}}{k-1}.
+\end{equation}
+Different binary choices give different rooted states: the inert root
+orients the path and distinguishes the positions of its decorations.
+
+All these states are genuinely reachable.  Starting at the inert newborn,
+repeatedly promote the endpoint's sole leaf to build the undecorated core
+path.  Then add one leaf at each selected internal core by prescribing
+a ring of an adjacent core and its choice of that target.  Every prescribed
+finite transition sequence has positive probability.  Hence no unreachable
+states have been inserted merely to increase the matrix dimension.
+
+\subsection{An obstruction to every finite Schatten order}
+
+Consider any Hilbert space $\ell^2(\mathcal S,w)$ with strictly positive
+finite coordinate weights $w_y$.  Its canonical orthonormal vectors are
+$e_y=\mathbf1_{\{y\}}/\sqrt{w_y}$.  Whenever the matrix $Q_s$ defines
+a bounded operator there, its diagonal in this orthonormal basis remains
+$\langle e_y,Q_se_y\rangle=d_s(y)$; changing diagonal weights does
+not change these entries.
+
+\begin{theorem}[No finite-order Schatten realization]
+\label{awc:no-schatten}
+Fix $s>0$.  In any diagonal weighted Hilbert-space realization as above,
+$Q_s$ is not in the Schatten class $S_p$ for any finite $p\ge1$.
+In particular, no such realization is trace class or Hilbert--Schmidt,
+and none supports a finite-order regularized Fredholm determinant of
+$I-Q_s$ through a Schatten-class hypothesis.
+\end{theorem}
+\begin{proof}
+For an operator $A\in S_p$ and any orthonormal basis,
+\begin{equation}\label{awc:diagonal-sp}
+ \sum_y|\langle e_y,Ae_y\rangle|^p
+ \le\sum_j\sigma_j(A)^p<\infty.
+\end{equation}
+For completeness, write a singular-value decomposition
+$A=\sum_j\sigma_j u_j\otimes v_j$.  At a fixed coordinate, put
+$b_{yj}=|\langle e_y,u_j\rangle\langle v_j,e_y\rangle|$.
+Cauchy--Schwarz gives $\sum_jb_{yj}\le1$ and
+$\sum_yb_{yj}\le1$.  Convexity, with an additional zero term if
+necessary, gives
+$|\langle e_y,Ae_y\rangle|^p\le\sum_j\sigma_j^p b_{yj}$.
+Summing proves \eqref{awc:diagonal-sp}; this proof covers $p=1$ as well.
+
+For $A=Q_s$, the contribution from the single family $\mathcal F_k$ is
+\[
+ \sum_{y\in\mathcal F_k}d_s(y)^p
+ =\frac{M_k}{[2(s+N_k)]^p}
+ \ge\frac{2^{k-2}}{(k-1)[2(s+N_k)]^p}
+ \longrightarrow\infty.
+\]
+This contradicts \eqref{awc:diagonal-sp} for every finite $p\ge1$.
+The diagonal is independent of the weights, so the conclusion is uniform
+over all such realizations.
+\end{proof}
+
+The conclusion also excludes $S_p$ for $0<p<1$, since
+$S_p\subset S_1$ in that range.  No quasi-norm diagonal inequality
+for $p<1$ is being assumed.
+
+The theorem does not rule out a different operator obtained by a genuine
+renewal reduction, nor an infinite-order regularization.  It excludes
+the direct finite-order Fredholm route for this particular $Q_s$ on
+any diagonally weighted coordinate Hilbert space.
+
+\subsection{All finite-order population determinants vanish at every discount}
+
+Let $Q_{s,L}$ be the restriction of $Q_s$ to
+$\mathcal S_{\le L}$, killing transitions out of that set.  For a
+positive integer $m$, define its usual finite-dimensional regularization
+\[
+ \det_m(I-Q_{s,L})=
+ \det(I-Q_{s,L})
+ \exp\left(\sum_{j=1}^{m-1}\frac{\operatorname{tr}Q_{s,L}^j}{j}\right).
+\]
+The empty sum at $m=1$ gives the ordinary determinant.
+
+\begin{proposition}[The determinant limit has no critical discrimination]
+\label{awc:det-zero}
+For every fixed integer $m\ge1$ and every real $s>0$,
+\[
+ 0<\det_m(I-Q_{s,L})\longrightarrow0\qquad(L\to\infty).
+\]
+Thus vanishing of this limit cannot characterize $\mu$.
+\end{proposition}
+\begin{proof}
+Upper triangularity gives the exact scalar product
+\[
+ \det_m(I-Q_{s,L})
+ =\prod_{y\in\mathcal S_{\le L}}
+ \left[(1-d_s(y))
+       \exp\left(\sum_{j=1}^{m-1}\frac{d_s(y)^j}{j}\right)\right].
+\]
+Every $d_s(y)$ lies strictly between zero and one.  Taking logarithms,
+\[
+ -\log\det_m(I-Q_{s,L})
+ =\sum_{y\in\mathcal S_{\le L}}
+       \sum_{j=m}^{\infty}\frac{d_s(y)^j}{j}
+ \ge\frac1m\sum_{y\in\mathcal S_{\le L}}d_s(y)^m.
+\]
+At $L\ge N_k$, the last sum contains $\mathcal F_k$ and is at least
+$M_k/[2(s+N_k)]^m$, which tends to infinity.  Monotonicity in $L$
+finishes the proof.
+\end{proof}
+
+There is a stronger information-loss observation.  All these finite
+determinants depend only on the null self-loop probabilities
+\eqref{awc:diagonal}.  They contain no off-diagonal promotion information.
+Removing the self-loop factors from the ordinary determinant leaves
+exactly one, at every finite cutoff.  This is an algebraic identity,
+not a small error estimate near criticality.
+
+\subsection{Exact self-loop removal does not supply a compact critical determinant}
+
+Let $D_s$ be the diagonal operator with entries $d_s(y)$.  Since
+$d_s(y)\le1/[2(s+2)]<1$, exact self-loop elimination gives
+\[
+ \widetilde Q_s=(I-D_s)^{-1}(Q_s-D_s),\qquad
+ \widetilde h_s=(I-D_s)^{-1}h_s,
+\]
+and transforms the resolvent equation into
+$V_s=\widetilde h_s+\widetilde Q_sV_s$.
+Every transition of $\widetilde Q_s$ strictly increases real population;
+its finite population restrictions are nilpotent.
+
+\begin{proposition}\label{awc:compact-quasinilpotent}
+If $\widetilde Q_s$ has a compact bounded realization on a diagonal
+weighted $\ell^2(\mathcal S,w)$, then its spectrum is $\{0\}$.
+Consequently, whenever a finite-order regularized Fredholm determinant
+is defined through a Schatten-class realization,
+\[
+ \det_m(I-\widetilde Q_s)=1.
+\]
+\end{proposition}
+\begin{proof}
+Let $P_L$ project onto states with population at most $L$.  These
+finite-rank projections tend strongly to the identity.  Strict population
+increase implies
+$(I-P_L)\widetilde Q_sP_L=0$, while
+$P_L\widetilde Q_sP_L$ is nilpotent.  Compactness gives
+\[
+ \|(I-P_L)\widetilde Q_s(I-P_L)\|\longrightarrow0.
+\]
+For any $z\ne0$, choose $L$ so that this norm is smaller than $|z|$.
+In the decomposition $P_L\ell^2\oplus(I-P_L)\ell^2$, the operator
+$zI-\widetilde Q_s$ is upper block triangular.  Its finite first
+diagonal block is invertible by nilpotence; its second is invertible
+by a Neumann series.  The usual block inverse is bounded, so $z$ is
+in the resolvent set.  The only possible spectral value is zero.
+
+Alternatively, for the determinant assertion, finite compressions of
+an $S_m$ operator converge in $S_m$ norm.  Every compressed
+$\widetilde Q_s$ is nilpotent, with determinant regularization equal
+to one.  Continuity of the regularized determinant gives the stated
+value.  The equivalent spectral product has no nonzero eigenvalues.
+\end{proof}
+
+Thus exact null-loop removal changes the obstruction, but does not
+produce a determinant whose zero is the exponent.  On a space where
+the reduced operator can be compactified, its finite-state acyclic
+structure forces that determinant to be identically one.  A useful
+critical determinant would have to come from a different, nontrivial
+renewal or genealogical reduction and an independently justified
+function-space choice.
+
+The same compactness argument applies to the \emph{raw full-environment}
+tagged-generation kernel $\mathcal K_s$: a tagged child birth strictly
+increases the total real population of the full environment, and there
+are only finitely many isomorphism classes at each bounded population.
+Consequently any compact realization of that raw kernel on a diagonal
+weighted coordinate $\ell^2$ is also quasinilpotent.  Replacing $Q_s$
+by this unquotiented $\mathcal K_s$ therefore does not by itself solve
+the determinant problem.  Finite profile kernels are different: pruning
+and identifying environments can create cycles, so they are not
+principal population compressions and are not covered by this argument.
+
+\subsection{A genuine tiny rational witness with the wrong primitive scale}
+
+The family $\mathcal F_k$ also gives an exact arithmetic illustration.
+It is a block of reachable states of the \emph{actual} kernel.  There
+are no transitions between distinct members of $\mathcal F_k$, since
+they have the same real population.  Its ordinary principal determinant
+is therefore
+\begin{equation}\label{awc:block-witness}
+ \Delta_k(s)
+ =\left(1-\frac1{2(s+N_k)}\right)^{M_k}>0.
+\end{equation}
+For every fixed $s>0$, this tends to zero very rapidly.  Its nonvanishing
+is unconditional, and the expression is rational at every rational $s$.
+
+\begin{proposition}[Exact reduced denominator of the block witness]
+\label{awc:primitive-scale}
+Fix $a=p/q>0$ in lowest terms, and put
+\[
+ g=\gcd(q,2),\qquad
+ B_k=\frac{2(p+qN_k)}g,\qquad A_k=B_k-\frac qg.
+\]
+Then $A_k,B_k$ are coprime positive integers, and
+\[
+ \Delta_k(a)=\frac{A_k^{M_k}}{B_k^{M_k}}
+\]
+is in lowest terms.  In particular, for its exact reduced denominator
+$\mathcal D_k=B_k^{M_k}$,
+\begin{equation}\label{awc:scaled-witness}
+ \mathcal D_k\Delta_k(a)=A_k^{M_k}\longrightarrow\infty.
+\end{equation}
+More quantitatively,
+\begin{equation}\label{awc:log-scale}
+ \frac{-\log\Delta_k(a)}{\log\mathcal D_k}
+ =\frac{-\log(1-[2(a+N_k)]^{-1})}{\log B_k}
+ \sim\frac1{2N_k\log N_k}\longrightarrow0.
+\end{equation}
+\end{proposition}
+\begin{proof}
+The unreduced scalar factor is
+\[
+ \frac{2(p+qN_k)-q}{2(p+qN_k)}.
+\]
+Its numerator--denominator gcd is
+$\gcd(q,2(p+qN_k))=\gcd(q,2p)=\gcd(q,2)=g$.
+This proves the exact reduced expression, which remains reduced when
+raised to the integer power $M_k$.  Since $N_k\to\infty$ and
+$M_k\to\infty$, \eqref{awc:scaled-witness} follows.
+The logarithmic ratio cancels $M_k$ exactly.  Now
+$-\log(1-u)\sim u$ at zero and $B_k\sim(2q/g)N_k$, giving
+\eqref{awc:log-scale}.
+\end{proof}
+
+This witness has both genuine nonvanishing and strong analytic decay,
+yet its \emph{actual reduced denominator} defeats the integer-separation
+argument.  Increasing the number of states makes the value smaller
+and the denominator larger by exactly the same power $M_k$; the
+ratio \eqref{awc:log-scale} shows why that amplification cannot help.
+Moreover its decay holds at every positive parameter, not only under
+the hypothetical relation $r_\infty(a)=1$.
+
+\paragraph{The remaining arithmetic transfer target.}
+The generation pressure or a new renewal operator must retain the
+off-diagonal branching information that population-graded determinants
+discard.  A prospective signed witness must both use criticality and
+admit a primitive denominator estimate strong enough to beat its
+critical residual.  The present results exclude the direct finite-order
+Fredholm construction from $Q_s$ and an exact family of small rational
+determinants; they do not exclude a properly derived generation-level
+witness and do not prove that $\mu$ is rational or irrational.
+
+One must also avoid inferring an adjacent-generation ratio limit merely
+from $A_m(\mu)^{1/m}\to1$ and a uniform upper bound on $A_m(\mu)$.
+For example, a two-type continuous-time branching model whose child
+types alternate, with rates $u=1/2$ and $v=2$, has critical parameter
+$\sqrt{uv}=1$ and, from the first type,
+\[
+ A_{2j}(1)=1,\qquad A_{2j+1}(1)=\frac12.
+\]
+The root limit is one and the coefficients are uniformly bounded,
+but adjacent ratios alternate between $1/2$ and $2$.  This example
+does not model the friend tree; it identifies an additional theorem
+that a generation-difference witness would require.  A model-specific
+ratio limit or spectral asymptotic, a nonvanishing argument for the
+resulting signed residual, and a primitive denominator bound are
+separate obligations.  The new computability theorem alone proves
+none of those stronger asymptotics.
+
+% Actual newborn-kernel discrete exactness and the arithmetic transfer target.
+% A self-contained fragment using standard theorem environments.
+\section{A local discrete-exactness theorem for the actual newborn row}
+\label{det:section}
+
+The preceding denominator calculation concerns the weights before summing
+an infinite leaf burst.  An arithmetic construction must first remove
+identities that sum those weights exactly.  This is a precise point of
+contact with the exact-amplitude reduction in EIT, although the operator
+here is a difference operator and the resulting periods are Mellin periods.
+The following argument is elementary; it is also a special instance of
+the general hypergeometric summation-reduction setting\cite{AP}.
+
+Start with the actual inert newborn: one root core, one real leaf, and
+one inert parent stub.  At discount $s>0$, put
+\[
+ a=1+s,\qquad A=a+1=s+2,\qquad b_J=B(A,J+1),\quad J\ge0.
+\]
+Here $b_J$ is the discounted weight that $J$ leaf births occur before
+the first root-core ring.  At that ring the null and promotion weights
+are, respectively,
+\begin{equation}\label{det:newborn-weights}
+ \nu_J=\frac{b_J}{J+2},\qquad
+ \pi_J=\frac{J+1}{J+2}b_J.
+\end{equation}
+These are entries of the original eliminated kernel, not of an independent
+branching approximation.
+
+Since $b_{J+1}/b_J=(J+1)/(J+A+1)$, define the rational difference operator
+\begin{equation}\label{det:delta}
+ (\delta_A R)(z)=R(z)-\frac{z+1}{z+A+1}R(z+1),
+ \qquad R\in\mathbb C(z).
+\end{equation}
+Whenever $r=\delta_A R$, finite summation gives the exact identity
+\begin{equation}\label{det:finite-telescope}
+ \sum_{J=0}^{M-1}b_Jr(J)=b_0R(0)-b_MR(M),
+\end{equation}
+provided the displayed values are defined.  A rational solution $R$ is
+a rational telescoping certificate for the amplitude $r$.
+
+\begin{theorem}[Uniform local nonvanishing modulo rational telescopes]
+\label{det:nonexact}
+For every real $A>1$,
+\[
+ 1\in\delta_A\mathbb C(z),\qquad
+ \frac1{z+2}\notin\delta_A\mathbb C(z).
+\]
+In particular, the second conclusion holds at every rational candidate
+$s>0$ for the friend-tree exponent.  More precisely,
+\begin{equation}\label{det:two-dimensional-quotient}
+ \operatorname{span}_{\mathbb C}\left\{1,\frac1{z+2}\right\}
+ \cap\delta_A\mathbb C(z)
+ =\operatorname{span}_{\mathbb C}\{1\}.
+\end{equation}
+Thus the null and promotion amplitudes of the actual newborn row have
+opposite, nonzero classes modulo rational telescopes, while their sum
+has zero class.
+\end{theorem}
+\begin{proof}
+For the constant amplitude, the certificate is
+\[
+ R_0(z)=\frac{z+A}{A-1},\qquad \delta_A R_0=1.
+\]
+Suppose instead that a rational $R$ satisfies
+$\delta_A R=1/(z+2)$.  If $R$ has a finite pole, consider the finite
+set of its poles in one orbit modulo integer translation and select
+the leftmost member $\zeta$ of that orbit.  Here leftmost means smallest
+real part; all points in an orbit have the same imaginary part.
+At $z=\zeta-1$ the unshifted $R(z)$ is regular, whereas $R(z+1)$
+has a pole.  To avoid an impermissible pole in the identity, either
+$\zeta-1=-2$, the sole pole of the right-hand side, or the multiplier
+has a zero at $\zeta-1=-1$.  Its possible pole at $-A-1$ cannot cancel
+a pole of $R(z+1)$; it only increases its order.  Hence
+$\zeta=-1$ or $\zeta=0$.
+
+Every pole orbit must therefore be the real integer orbit, with leftmost
+pole at least $-1$.  Choose its rightmost pole $\eta\ge-1$.
+At $z=\eta$ the term $R(z+1)$ is regular, and its multiplier has no
+pole because $-A-1<-2$.  The right-hand side is also regular there.
+The pole of $R(z)$ cannot cancel, a contradiction.  Therefore $R$
+has no finite poles and is a polynomial.  For polynomial $R$, the only
+possible finite pole of $\delta_A R$ is $-A-1$, which differs from
+$-2$ because $A>1$.  This is again impossible.
+
+Finally, subtract the explicit certificate for the constant term from
+any putative certificate for $u+v/(z+2)$, with $v\ne0$, and divide by
+$v$.  The result would contradict the statement just proved.  This gives
+\eqref{det:two-dimensional-quotient} and the assertion about the two
+amplitudes in \eqref{det:newborn-weights}.
+\end{proof}
+
+The boundary term for $R_0$ tends to zero since $b_M=O(M^{-A})$
+and $A>1$.  Consequently
+\begin{equation}\label{det:row-resummation}
+ \sum_{J\ge0}b_J=\frac1{A-1}=\frac1{s+1},\qquad
+ \sum_{J\ge M}b_J=\frac{M+A}{A-1}b_M.
+\end{equation}
+The exponentially large primitive denominators of the individual
+weights therefore cancel completely in the full row mass.
+
+For the surviving amplitude, the exact scalar evaluation is
+\begin{align}
+ \sum_{J\ge0}\nu_J
+ &=1-a\psi_1(a+1),\label{det:trigamma}\\
+ \sum_{J\ge0}\pi_J
+ &=\frac1a-1+a\psi_1(a+1),\nonumber
+\end{align}
+where $\psi_1(u)=\sum_{j\ge0}(j+u)^{-2}$.
+One direct derivation is to let $x=e^{-t}$ and use
+\[
+ \mathbb E\frac1{Y_1(t)+1}
+ =\frac{x}{(1-x)^2}[-\log x-(1-x)].
+\]
+The desired null mass is the integral of this expression against
+$x^{a-1}dx$.  If $h(x)=x/(1-x)$, then the expression divided by $x$
+is the derivative of $(-\log x)h(x)$.  Integration by parts gives
+$1-a\int_0^1x^a(-\log x)/(1-x)\,dx$, which is
+\eqref{det:trigamma}.  The endpoint at one contributes exactly one;
+the endpoint at zero vanishes.
+
+\paragraph{What this nonvanishing does and does not prove.}
+The theorem proves that the indicated rational amplitude has no rational
+telescoping certificate.  It does not prove irrationality of its evaluated
+sum.  Nor does a nonzero local class automatically survive after composing
+infinitely many rows and taking the critical growth limit.  The two actual
+amplitudes above already show why: each is nonzero in the quotient, but
+their sum is exact.  Thus one must identify the class retained by the
+\emph{critical observable}, and then prove an arithmetic statement for
+its evaluation.  Formal nonvanishing, numerical nonvanishing, and
+irrationality are three different assertions.
+
+\section{An exact scalar Mellin series for the original free tree}
+\label{det:yule-section}
+
+There is also a useful exact reorganization that leaves all nontrivial
+tree dependence in one rational sequence.  This section concerns the
+original free tree, with no inert stub.  Start it from an edge, let
+$C_n$ count its cores at population $n$, and put $a_n=\mathbb E C_n$.
+Every $a_n$ is rational: there are finitely many discrete histories to
+population $n$, and every attachment probability is rational.
+
+The total continuous-time birth rate at population $n$ is exactly $n$.
+The holding time is independent of the selected source and subsequent
+attachment choice, so the Yule population process is independent of
+the embedded sequence of discrete trees.  Thus, writing $z=1-e^{-t}$,
+\begin{equation}\label{det:yule-mixture}
+ F(t):=\mathbb E C(t)
+ =(1-z)^2\sum_{n\ge2}(n-1)a_nz^{n-2}.
+\end{equation}
+Indeed the Yule process started from two has
+$\Pr(N(t)=n)=(n-1)e^{-2t}(1-e^{-t})^{n-2}$.
+Tonelli's theorem, including the value $+\infty$, now gives for $s>0$
+\begin{equation}\label{det:scalar-mellin}
+ \boxed{\int_0^\infty e^{-st}F(t)\,dt
+  =\sum_{n\ge2}(n-1)a_n B(s+2,n-1).}
+\end{equation}
+Consequently the previously established mean growth exponent satisfies
+\begin{equation}\label{det:scalar-abscissa}
+ \mu=\inf\left\{s>0:
+       \sum_{n\ge2}(n-1)a_n B(s+2,n-1)<\infty\right\}.
+\end{equation}
+This follows from $F(t)=\exp(\mu t+o(t))$ and does not decide
+convergence at $s=\mu$.
+
+Formula \eqref{det:scalar-mellin} is an exact resummation, not a new
+finite characteristic equation.  It separates the universal Yule
+holding-time factors from the topology-dependent $a_n$.  For rational
+$s$, each summand is rational, but rationality of the terms does not
+determine the arithmetic nature of the abscissa of convergence.
+No holonomic recurrence, finite closed equation, or arithmetic control
+of the full sequence $(a_n)$ is assumed here.
+
+\section{The precise remaining arithmetic transfer statement}
+\label{det:target-section}
+
+The analytic work supplies a computable real number $\mu$ and an exact
+generation pressure $r_\infty(s)$ with unique critical point
+$r_\infty(\mu)=1$.  To prove irrationality, a signed critical witness
+must still be constructed.  The following elementary criterion specifies
+the required quantitative output without assuming that it already exists.
+
+\begin{proposition}[Candidate-specific integer separation criterion]
+\label{det:criterion}
+Fix a rational interval $I$ known to contain $\mu$.
+Suppose that, for every rational $a=p/q\in I$ in lowest terms, one can
+construct rational numbers $u_m(a)$ and positive integers $D_m(a)$
+from finitely many exact kernel operations, such that the hypothetical
+criticality relation $r_\infty(a)=1$ implies the following properties:
+\begin{enumerate}
+ \item $D_m(a)u_m(a)\in\mathbb Z$ for every $m$;
+ \item $u_m(a)\ne0$ for infinitely many $m$;
+ \item $|u_m(a)|\le\varepsilon_m(a)$, with
+       $D_m(a)\varepsilon_m(a)\to0$.
+\end{enumerate}
+Then $\mu$ is irrational.
+\end{proposition}
+\begin{proof}
+If $\mu=a\in\mathbb Q$, choose a sufficiently large index among
+those in (2).  Then the integer $D_m(a)u_m(a)$ has absolute value
+strictly between zero and one, by (1) and (3), a contradiction.
+\end{proof}
+
+Here the essential missing assertion is that \emph{criticality forces
+the smallness of a genuinely nonzero signed witness after denominator
+clearing}.  The integer-separation argument is standard; the proposition
+is a specification for the missing model-specific theorem, not an
+irrationality proof or a newly established family of such witnesses.
+
+Another useful sufficient target uses integer polynomials.  If a
+construction provides $P_m\in\mathbb Z[X]$, degrees $d_m\ge1$, and
+\[
+ 0<|P_m(\mu)|\le\eta_m,\qquad
+ \eta_m^{1/d_m}\longrightarrow0,
+\]
+then $\mu$ is irrational, since a rational value $p/q$ would imply
+$q^{d_m}|P_m(p/q)|\ge1$.  The smallness here is that of the
+\emph{cleared numerator}.  An arbitrarily narrow certified interval
+for $\mu$, or a small uncleared rational function, does not provide it.
+
+\paragraph{A concrete EIT extension worth attempting.}
+For this model the appropriate order is: remove rational telescopes
+in the leaf-burst index; construct a reduction that preserves the
+off-diagonal genealogical information; isolate a signed class detected
+by $r_\infty(s)-1$; prove that its specialized value cannot vanish
+at a rational critical parameter; and control its primitive denominators
+against the truncation error.  Theorem~\ref{det:nonexact} completes only
+the first local nonvanishing step.  The finite-generator factorization
+and the primitive-denominator theorem remove two sources of avoidable
+arithmetic inflation.  The remaining construction must operate on the
+critical genealogy, not merely on a conservative row sum or a
+population-graded determinant.
+
+Existing EIT results for finite compact polynomial-phase exponential
+integrals cannot simply be applied to this infinite Mellin structure.
+One needs either a proved finite reduction into their hypotheses or a
+separate arithmetic specialization theorem with an explicit remainder
+estimate.  The one-row formula \eqref{det:trigamma} and the unbounded
+joint-moment hierarchy in the preceding note make this scope issue
+concrete.  No claim of irrationality or transcendence of $\mu$ is made
+in this continuation.
+
+\section{Verification and reproducibility}
+
+The new checker \texttt{check\_arithmetic\_transfer.py} uses exact
+integers and rational fractions.  It checks the primitive denominator
+and progression-lcm identities, actual newborn transition entries,
+positive row tails, and the explicit determinant fractions.  It also
+enumerates reachable retained states through real population six and
+compares two independently assembled finite kernels: the closed beta
+burst formula and the continuous-time leaf/core rate matrices.  Across
+twenty parameter/cutoff cases, it checks $A_NQ_{s,N}=B_N$, the killed
+reward identity, both resolvent evaluations, and the stated integer
+clearer.  Negative controls detect the erroneous use of the uncut
+reward at a population cutoff.
+
+The primitive arithmetic suite contains 50,722 exact checks across
+148 rational discounts; the finite cancellation suite compares 6,444
+matrix entries.  These finite checks support the implementation and
+examples.  The all-parameter denominator formulas, pole-orbit
+nonvanishing theorem, population-tail estimate, and infinite operator
+conclusions rest on the written proofs.  Independent mathematical
+reviews checked the local reduction, primitive valuations, finite
+factorization, tail comparison, and determinant obstructions.
+This is not a proof-assistant formalization or external peer review.
+
+From the extracted companion bundle, run
+\begin{quote}\small\ttfamily
+python3 code/check\_arithmetic\_transfer.py
+\end{quote}
+The source, exact output, and audit records are included.  The complete
+preceding analytic closure is supplied as a dependency.  The external
+friend-tree repository is referenced by its previously pinned revision
+and is not duplicated in the bundle.
+
+\begin{thebibliography}{9}
+\bibitem{KR} P. L. Krapivsky and S. Redner,
+\emph{Emergent Network Modularity}, J. Stat. Mech. (2017), 073405.
+\href{https://arxiv.org/abs/1706.01514}{arXiv:1706.01514}.
+\bibitem{Uzay} Can Uzay,
+\emph{The random friend tree exponent is not 17/30},
+\href{https://github.com/uzay-eth/friend-tree-exponent}{friend-tree-exponent repository},
+previously pinned revision
+\texttt{ba2ec2e1935e0858e6bae2b40a9ee07c9b5665aa}.
+\bibitem{Closure} \emph{The friend-tree exponent: uniform growth and
+effective computation}, preceding research note prepared for
+Christopher D. Long, November 23, 2026.  Complete dependency included
+in the companion bundle.
+\bibitem{EIT1} C. D. Long and A.-A. Le Blanc,
+\emph{Algebraic Exponential Integrals: Transcendence and Linear Relations},
+supplied manuscript, August 2026.
+\bibitem{EIT2} C. D. Long and A.-A. Le Blanc,
+\emph{A Linear Kontsevich--Zagier Theorem for Compact Exponential
+Periods on the Affine Line}, supplied companion manuscript, August 2026.
+\bibitem{AP} S. Chen, H. Huang, M. Kauers, and Z. Li,
+\emph{A Modified Abramov--Petkov\v sek Reduction and Creative
+Telescoping for Hypergeometric Terms} (2015).
+\href{https://arxiv.org/abs/1501.04668}{arXiv:1501.04668}.
+\end{thebibliography}
+\end{document}

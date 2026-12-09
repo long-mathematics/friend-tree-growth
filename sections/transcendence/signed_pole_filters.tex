@@ -1,0 +1,253 @@
+% Constant-coefficient signed filters; polynomial coefficients are excluded.
+\section{Signed pole filters and the cost of discarding shallow generations}
+\label{spf:section}
+
+The primitive obstruction does not settle signed combinations. We now
+analyze one precise class: at a fixed proper-birth budget $N$, take
+\[
+ T_N(s)=\sum_{m=1}^N c_m L^*_{m,N}(s),\qquad c_m\in\mathbb R,
+\]
+where the coefficients are \emph{constant in $s$}. They may depend on
+$N$. The cancellation statements concern poles of rational functions,
+not numerical denominators at a rational specialization.
+
+\subsection{The terminal population determines all constant weights}
+
+\begin{theorem}[Terminal residue coordinates and exact degree filtering]
+\label{spf:filtration}
+Order the poles at population $N+1$ as
+\[
+ x_i=-\left(N+1-\frac1{N-i+2}\right),\qquad 1\le i\le N,
+\]
+and put $R_{i,m}=\operatorname{Res}_{s=x_i}L^*_{m,N}(s)$, assigning
+zero to an absent pole. Then $R$ is a nonsingular lower triangular
+rational matrix. Consequently:
+\begin{enumerate}
+\item Prescribing the $N$ terminal residues of $T_N$ uniquely determines
+the constant vector $c$. In particular, no nonzero such combination can
+cancel every terminal pole. Cancelling any specified $k$ terminal poles
+leaves a vector space of dimension $N-k$.
+\item For $2\le r\le N+1$, the following are equivalent: $T_N$ has no
+pole indexed by a root degree $d>r$; it has no such pole at population
+$N+1$; and
+\[
+ \boxed{c_1=\cdots=c_{N-r+1}=0.}
+\]
+Thus every such filter is a combination only of generations
+$N-r+2,\ldots,N$.
+\end{enumerate}
+For $r=2$, the only possible combinations are multiples of
+\[
+ L^*_{N,N}(s)=\frac1{\prod_{n=2}^{N+1}(2s+2n-1)}.
+\]
+\end{theorem}
+\begin{proof}
+By Theorem~\ref{pop:poles}, at terminal degree $d=N-i+2$ no generation
+$m>i$ has a pole, whereas generation $i$ has a nonzero residue of sign
+$(-1)^{N-1}$. For $i=1$ this uses the terminal star pole; for $i=N$
+it uses the diagonal chain. The missing terminal degree-two pole for
+generation one when $N\ge2$ is below the diagonal and causes no problem.
+This proves triangularity and invertibility, including $N=1$.
+Every subset of the rows of an invertible matrix is independent,
+proving the coordinate and dimension statements.
+
+The terminal degrees $d>r$ are exactly the first $N-r+1$ rows.
+Successive forward substitution makes their vanishing equivalent to
+$c_1=\cdots=c_{N-r+1}=0$. Conversely, each remaining generation
+$m\ge N-r+2$ has maximal reachable root degree $N-m+2\le r$,
+so it has no forbidden pole at any population. The case $r=N+1$
+has no constraints. The diagonal formula was proved above.
+\end{proof}
+
+This theorem does not forbid partial cancellations. For example, the
+exact two-birth coefficients give
+\begin{equation}\label{spf:constant-example}
+ 7L^*_{1,2}(s)-30L^*_{2,2}(s)
+ =\frac{3(7s+20)}{(3s+8)(2s+5)}.
+\end{equation}
+The initial pole $-3/2$ has disappeared. Both terminal poles remain.
+Normalizing the coefficients to sum to one multiplies this combination
+by $-1/23$, making it negative for positive $s$; its threshold residual
+therefore exceeds $12(s+3)$. Pole cancellation alone has not preserved
+approximation to the critical threshold.
+
+\subsection{A factorial bound for the retained deep generations}
+
+Let $e_j(x_1,\ldots,x_q)$ be the elementary symmetric polynomial,
+with $e_0=1$. The following bound retains the full actual process and
+uses only its proper-birth rate and its core-promotion intensities.
+
+\begin{proposition}[A depth-sensitive proper-birth envelope]
+\label{spf:envelope}
+For $s\ge0$ and $1\le m\le N$, define
+\[
+ E_{m,N}(s)=\sum_{k=m}^N
+ \frac{e_{k-m}(2,3,\ldots,k)}{(s+3/2)_k}.
+\]
+The list in the numerator is empty when $k=1$. Then
+\begin{equation}\label{spf:deep-bound}
+ 0<L^*_{m,N}(s)\le E_{m,N}(s)
+ \le\frac{N(2e)^N}{m^m}<\frac{N6^N}{m^m}.
+\end{equation}
+In particular, if $m\ge M\ge1$, the final bound is at most
+$N6^N/M^M$. The envelope is rational at rational $s\ge0$.
+\end{proposition}
+\begin{proof}
+For a retained core tree $y$, put
+$Z_y(z)=\sum_v z^{\operatorname{depth}(v)}$, including the initial root.
+All following polynomial inequalities are coefficientwise. A core $v$
+produces a child at intensity $\ell_v/d_v\le1$. At population $n$ the
+proper-birth rate is $\lambda(y)=n-1/d$, where $d\ge2$ is the root
+degree. Consequently
+\[
+ \sum_{y'}b(y,y')Z_{y'}(z)
+ =\lambda(y)Z_y(z)+
+ z\sum_v\frac{\ell_v}{d_v}z^{\operatorname{depth}(v)}
+ \le(n+z)Z_y(z).
+\]
+After discounting the next holding time, the denominator is
+$s+\lambda(y)\ge s+n-1/2$. Let $W_j(z)$ be the expected discounted
+polynomial $e^{-s\tau_j}Z_{Y_{\tau_j}}(z)$ after $j$ proper births.
+Starting with $W_0=1$, induction gives
+\[
+ W_{k-1}(z)\le
+ \prod_{n=2}^{k}\frac{n+z}{s+n-1/2}.
+\]
+The expected discounted depth-$m$ reward at birth $k$ is at most
+the coefficient of $z^{m-1}$ in $W_{k-1}$, divided by
+$s+k+1/2$. This is
+$e_{k-m}(2,\ldots,k)/(s+3/2)_k$. Summing proves the envelope.
+There is no independence assumption between the tree and its holding
+rates; the inequality is applied conditionally at every state.
+
+For the simpler bound, use
+\[
+ e_{k-m}(2,\ldots,k)\le\binom{k-1}{m-1}k^{k-m},
+ \qquad (s+3/2)_k\ge k!\ge(k/e)^k.
+\]
+The last factorial inequality follows by integrating $\log x$ from
+$1$ to $k$. Each summand is at most $(2e)^k k^{-m}$, hence at most
+$(2e)^N m^{-m}$. There are at most $N$ summands, and $e<3$.
+Strict positivity follows from the retained chain of $m$ promotions.
+\end{proof}
+
+\subsection{A quantitative cost for approaching the critical threshold}
+
+To compare with the original threshold, normalize
+$\sum_{m=1}^N c_m=1$, and write
+\[
+ \mathcal R_N(s)=12(s+3)-T_N(s),\qquad
+ \|c\|_1=\sum_{m=1}^N|c_m|.
+\]
+The normalization makes $\mathcal R_N$ the same signed combination of
+the original residuals. It does not by itself give a critical identity.
+
+\begin{corollary}[Weight cost of a root-degree filter]
+\label{spf:cost}
+Suppose $T_N$ has no poles with root degree above $r$, where
+$2\le r\le N+1$, and put $M=N-r+2$. For $s\ge0$ and
+$0\le\eta<12(s+3)$,
+\[
+ |\mathcal R_N(s)|\le\eta
+ \quad\Longrightarrow\quad
+ \boxed{\displaystyle
+ \|c\|_1\ge
+ \frac{[12(s+3)-\eta]M^M}{N6^N}.}
+\]
+In particular, at the original exponent,
+\begin{equation}\label{spf:critical-cost}
+ |\mathcal R_N(\mu)|\le18
+ \quad\Longrightarrow\quad
+ \log\|c\|_1\ge M\log M-N\log6-\log N+\log18.
+\end{equation}
+If $r=r_N=o(N)$, this lower bound is
+$(1-o(1))N\log N$. If $r$ is fixed, it is $N\log N-O_r(N)$.
+Conversely, for $r_N=o(N)$ and
+$\log\|c^{(N)}\|_1=o(N\log N)$,
+\[
+ \mathcal R_N(s)\longrightarrow12(s+3)
+\]
+uniformly on every compact subset of $[0,\infty)$.
+\end{corollary}
+\begin{proof}
+Theorem~\ref{spf:filtration} leaves only $m\ge M$, so
+Proposition~\ref{spf:envelope} yields
+\[
+ |T_N(s)|\le\|c\|_1\frac{N6^N}{M^M}.
+\]
+But $|T_N(s)|=|12(s+3)-\mathcal R_N(s)|\ge12(s+3)-\eta$.
+This proves the first assertion. Since $\mu>0$, choosing $\eta=18$
+gives~\eqref{spf:critical-cost}. The asymptotics follow from
+$M=N-r+2$. The last conclusion uses the same upper bound on $T_N$,
+which is independent of $s\ge0$.
+\end{proof}
+
+This is a coefficient-size cost, not a lower bound for the height of
+a fully reduced integer numerator. In particular it does not rule out
+factorially large weights accompanied by a still faster error decrease,
+or signed combinations retaining large root-degree poles. It explains
+why deleting those poles with small constant weights destroys proximity
+to the threshold even before arithmetic clearing.
+
+\begin{proposition}[Sharp weight scale and prescribed rational zeros]
+\label{spf:forced-zero}
+Fix a rational $q>0$. For every $N\ge2$, there are rational constant
+weights supported on generations $N-1,N$, summing to one, such that
+$\mathcal R_N(q)=0$. They retain only poles of root degree at most
+three and satisfy
+\[
+ \log\|c^{(N)}\|_1=N\log N+O_q(N).
+\]
+The residual is not identically zero. Thus the factorial weight cost
+is sharp, and there is no universal nonvanishing theorem for these
+normalized signed filters at positive rational candidates.
+\end{proposition}
+\begin{proof}
+Write $u=L^*_{N-1,N}(q)$, $v=L^*_{N,N}(q)$ and $H=12(q+3)$.
+Let $D_{N-1}(q)=\prod_{n=2}^{N}(2q+2n-1)$. The chain of
+$N-1$ promotions is retained in $u$, whereas the diagonal formula gives
+\[
+ u\ge D_{N-1}(q)^{-1},\qquad
+ v=\frac{D_{N-1}(q)^{-1}}{2q+2N+1}.
+\]
+In particular $u>v$ and $H>v$. Set
+\[
+ c_{N-1}=\frac{H-v}{u-v},\qquad c_N=1-c_{N-1},
+\]
+with all other weights zero. These are rational constants once $q$ is
+fixed, and their combination at $q$ is exactly $H$. The pole support
+is covered by Theorem~\ref{spf:filtration} with $r=3$.
+The preceding corollary with $s=q$, $\eta=0$, and $M=N-1$ gives
+the lower logarithmic order. For the upper order,
+\[
+ 0<c_{N-1}\le
+ \frac{H D_{N-1}(q)}{1-(2q+2N+1)^{-1}},
+ \qquad \|c\|_1\le1+2c_{N-1}.
+\]
+The elementary factorial estimate
+$\log D_{N-1}(q)=N\log N+O_q(N)$ completes the bound.
+Finally each finite lower sum tends to zero as $s\to+\infty$;
+with these fixed weights $\mathcal R_N(s)\sim12s$, so the residual
+is not the zero rational function.
+\end{proof}
+
+These prescribed zeros are not an irrationality argument: at a chosen
+rational candidate the value vanishes by construction. A small-integer
+contradiction would instead require a proved \emph{nonzero} value there.
+
+\paragraph{Polynomial weights bypass the filtration.}
+The restriction to constants is essential. Already at $N=2$,
+\begin{equation}\label{spf:polynomial-example}
+ (6s+16)L^*_{1,2}(s)-(6s+15)L^*_{2,2}(s)
+ =3+\frac{12}{2s+3}.
+\end{equation}
+The two polynomial weights sum to one, and both terminal poles have
+cancelled. Here their values at different poles are different unknowns,
+so the constant-vector triangular argument does not apply. This example
+does not approach the critical threshold: the right side is less than
+nine for $s>0$, while $12(s+3)>36$.
+
+The next arithmetic task remains a signed construction with controlled
+polynomial weights or retained high-degree poles, together with an
+actual small critical residual and a nonvanishing proof. No irrationality
+of $\mu$ or improved numerical bracket follows from the filters above.

@@ -1,0 +1,24 @@
+{
+  "status": "PASS",
+  "depths_checked": [
+    0,
+    1,
+    2
+  ],
+  "relative_cutoffs": [
+    2,
+    3
+  ],
+  "states": 3,
+  "discounts": [
+    "2832242711/5000000000",
+    "1133/2000",
+    "3/5"
+  ],
+  "closed_form_recurrence_checks": 54,
+  "original_kernel_mass_checks": 18,
+  "omitted_mass_bound_checks": 18,
+  "interval_consistency_checks": 54,
+  "cutoff_monotonicity_checks": 9,
+  "scope": "Small finite recurrence/mass checks against the original kernel; the infinite resolvent enclosure uses the accompanying theorem."
+}

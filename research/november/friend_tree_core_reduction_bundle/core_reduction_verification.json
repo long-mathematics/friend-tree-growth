@@ -1,0 +1,84 @@
+{
+  "title": "Exact waiting-event elimination and controlled core-environment reduction",
+  "date": "2026-11-22",
+  "finite_checks": {
+    "status": "PASS",
+    "exact_burst_entry_comparisons": 210,
+    "checks": [
+      "ordered leaf histories",
+      "P\u00f3lya allocation and exact tail",
+      "core-ring mass conservation including inert stubs",
+      "star law",
+      "positive promotion truncations",
+      "rational error bound",
+      "non-lumpability from original full-tree generator",
+      "finite-profile projection idempotence",
+      "tagged transfer rows including inert holding times"
+    ],
+    "scope": "Finite identities and bounds; no numerical exponent certificate."
+  },
+  "first_promotion_example": {
+    "initial_core_edges": [
+      [
+        0,
+        1
+      ]
+    ],
+    "initial_leaf_counts": [
+      1,
+      1
+    ],
+    "discount": "1/2",
+    "core_ring_cutoff": 5,
+    "max_added_leaves_per_burst": 10,
+    "quantity": "E[exp(-s*tau)], where tau is the first core promotion time",
+    "retained_output_states": 3080,
+    "unfinished_states": 1581,
+    "lower_bound_exact": "25043181476637154524805906042157269976791410844697214671370786931143454533300040510091966688789324199543263008826923573721045396074137/37110552716043204737974454230816920341685587803366062742730910636402708646015418009556636068741399925803996543404554923026281738281250",
+    "missing_mass_bound_exact": "10792035583334944619646268927222452005325760286792827440062137048849980136127061485185280573012886381607764185275443101390143876488698/315439698086367240272782860961943822904327496328611533313212740409423023491131053081231406584301899369333970618938716845723394775390625",
+    "upper_bound_exact": "8649590526476646734468222176650253773918856810295017713777657024436896469356505923713314759431773/12199031879218722879926522740257185928723926576410201157489997847760444969328493756382195800781250",
+    "lower_bound_decimal_approx": 0.6748264211600055,
+    "upper_bound_decimal_approx": 0.709039095242581,
+    "is_exponent_interval": false
+  },
+  "histogram_counterexample": {
+    "core": "path on 5 vertices",
+    "leaf_vectors": [
+      [
+        1,
+        0,
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        1,
+        0,
+        0,
+        1
+      ]
+    ],
+    "promotion_rate_in_both": "4/3",
+    "generator_of_promotion_rate": [
+      "13/9",
+      "53/36"
+    ]
+  },
+  "verification_scope": [
+    "Finite exact rational identities and approximation bounds.",
+    "Mathematical proofs of the infinite couplings and power estimates are in the note.",
+    "Independent proof review found no substantive gap in the requested coupling, pruning, power-error, computability, and entrance-row arguments.",
+    "No formal proof-assistant verification is claimed.",
+    "No improved numerical exponent bracket is computed.",
+    "No convergence theorem for fixed-matrix Perron roots is asserted.",
+    "No effective rate for the outer genealogical limsup is asserted.",
+    "No irrationality or transcendence result for the original exponent is asserted."
+  ],
+  "sha256": {
+    "friend_tree_core_reduction.tex": "864880d627e859c8d139b211a3831f213ef6c266b9bc065e9c8a855416ee0d7a",
+    "core_clock_kernel.py": "ecb25b9104a5ccccd3f4ea5068e54fe695d85068f0212f5ba664b22224269058",
+    "core_reduction_README.txt": "92b5c18a1b5ac9d935a57c770aed20a1fcb636215126e257b9609754dd45b81b",
+    "friend_tree_core_reduction.pdf": "3d56cf98b361d0add1de3e7f83c7510415b5a6367998ee72c831ed1ffaa2cc91"
+  }
+}

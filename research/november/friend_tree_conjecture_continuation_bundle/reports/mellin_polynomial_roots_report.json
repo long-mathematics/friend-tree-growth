@@ -1,0 +1,429 @@
+{
+  "checks_passed": 20,
+  "dependencies": {
+    "python": "3.12.14",
+    "sympy": "1.14.0"
+  },
+  "examples": [
+    {
+      "arithmetic_input": "Established rational-parameter theorem: J(r) is transcendental for rational r>-1.",
+      "endpoint_certificates": [
+        {
+          "integral_bounds": [
+            "1",
+            "1"
+          ],
+          "method": "Exact G-root: C(r)=0 and B(r)=1",
+          "parameter": "1",
+          "sign": 0
+        }
+      ],
+      "example": "rational_root",
+      "exceptional_roots": {
+        "all_rational_roots": [
+          "1"
+        ],
+        "distinct_real_roots_in_domain": 1,
+        "rational_roots_in_domain": [
+          "1"
+        ]
+      },
+      "input_coefficients_ascending": [
+        "2",
+        "1"
+      ],
+      "normal_form": {
+        "B": "1",
+        "C": "1 - s",
+        "G_monic": "s - 1",
+        "R": "1",
+        "twisted_identity_checked_exactly": true
+      },
+      "polynomial": "x + 2",
+      "root": {
+        "algebraicity_proven": true,
+        "classification": "rational",
+        "decimal_midpoint_informational_only": "1",
+        "domain": "(-1, infinity)",
+        "exact_value": "1",
+        "interval": [
+          "1",
+          "1"
+        ],
+        "rationality_proven": true,
+        "requested_epsilon": "1/100000000",
+        "unique": true,
+        "width": "0"
+      },
+      "scope": "Finite rational-polynomial Mellin class only; no equation for the original friend-tree exponent is asserted.",
+      "strict_positivity_certificate": {
+        "method": "Exact endpoint signs and Sturm root count on [0,1]",
+        "p_at_one": "3",
+        "p_at_zero": "2",
+        "real_roots_in_unit_interval": 0
+      },
+      "work": {
+        "bisections": 0,
+        "largest_series_cutoff": 0,
+        "rational_parameters_certified": 1
+      }
+    },
+    {
+      "arithmetic_input": "Established rational-parameter theorem: J(r) is transcendental for rational r>-1.",
+      "endpoint_certificates": [
+        {
+          "cutoff": 12,
+          "exp_minus_one_bounds": [
+            "63633137/172972800",
+            "16019531/43545600"
+          ],
+          "integral_bounds": [
+            "4460364631565218276178827190876000561181511152848383418368666113155928066159992887771942607275680376548998904633415321568989715735605627208250810881667430501675609621507639808/4460364629051171634062746907323560525774730424785152462498789593836138599213931203698048820571016964306580300511834919275202076608663934068504324169716624006529045724435315625",
+            "331762658751109531017301712404440721129854566033312868170014375262530007591747646049243906069712386197509190459416611205531299489191139920358840182558163495040722340203472768/331762658359178055426154728643901196132004742339391505475116581359712788371284139118036689133381427097183658715756316309725774293206408319144949731631815008750094310081965625"
+          ],
+          "method": "Rational series and alternating exp(-1) bounds",
+          "parameter": "55594803/134217728",
+          "sign": 1,
+          "unnormalized_partial_sum": "17944319571746020924628936034762141989989694443779915409519705510792554277765029551656667617417229900146895470298035476730643771786939257219272524403548770641764149755904/6601346252341986360399225822064691642838243866925892570390778989656474783311401492874605129050234157407896252653768334295633369014191636613023012794193397723060710732875",
+          "unnormalized_tail_upper": "115081216/233656060537045575"
+        },
+        {
+          "cutoff": 12,
+          "exp_minus_one_bounds": [
+            "63633137/172972800",
+            "16019531/43545600"
+          ],
+          "integral_bounds": [
+            "670090954483916109721909850729253241092351907971633350063206255403032114561055318026212557545969067014591505681512399791561835862704771796063354009713459438744192/670090955746070684249102263830523690188850097280673606045466643188015192628073204027498389453092791159289208302843317922430041821202666502968810615748588629784375",
+            "8423209441319184230680161130576645766247777919268396834523864606977789868392941492776300526740147649066181714134635562908649451935755550946326745761821499808415968/8423209451981599262337888787489475477497859487304996320621113754454306677580986308477892978166563102093213932467972616198480112479745915297649264021104159552909375"
+          ],
+          "method": "Rational series and alternating exp(-1) bounds",
+          "parameter": "13898701/33554432",
+          "sign": -1,
+          "unnormalized_partial_sum": "2695816872078497781569513409132867828276988582862701513775453210536771451761527353503103496716939810082527055902762963684154530694477966405965788335826436096/991735606239790852479523829993005054484552628528025464972755604673867158956707298667996284386861717777465805754013864539061000956380902805296645007952919125",
+          "unnormalized_tail_upper": "28770304/58414015442007225"
+        }
+      ],
+      "example": "algebraic_irrational_root",
+      "exceptional_roots": {
+        "all_rational_roots": [],
+        "distinct_real_roots_in_domain": 1,
+        "rational_roots_in_domain": []
+      },
+      "input_coefficients_ascending": [
+        "82/109",
+        "0",
+        "32/109",
+        "323/109",
+        "0",
+        "0",
+        "2/109"
+      ],
+      "normal_form": {
+        "B": "-2*s**5/109 - 38*s**4/109 - 276*s**3/109 - 627*s**2/109 - 272*s/109 + 350/109",
+        "C": "2*s**6/109 + 42*s**5/109 + 350*s**4/109 + 1147*s**3/109 + 1342*s**2/109 + 71*s/109 - 352/109",
+        "G_monic": "s**2 + 2*s - 1",
+        "R": "-2*s**5/109 + 2*s**4*x/109 - 40*s**4/109 - 2*s**3*x**2/109 + 36*s**3*x/109 - 310*s**3/109 + 2*s**2*x**3/109 - 30*s**2*x**2/109 + 238*s**2*x/109 - 837*s**2/109 - 2*s*x**4/109 + 22*s*x**3/109 - 148*s*x**2/109 + 361*s*x/109 - 505*s/109 + 2*x**5/109 - 12*x**4/109 + 60*x**3/109 + 83*x**2/109 - 217*x/109 + 434/109",
+        "twisted_identity_checked_exactly": true
+      },
+      "polynomial": "2*x**6/109 + 323*x**3/109 + 32*x**2/109 + 82/109",
+      "root": {
+        "algebraic_certificate": {
+          "minimal_polynomial_divides_C_and_B_minus_one": true,
+          "root_index_among_ordered_real_roots": 1,
+          "roots_of_minimal_polynomial_in_interval": 1
+        },
+        "algebraicity_proven": true,
+        "classification": "algebraic_irrational",
+        "decimal_midpoint_informational_only": "0.4142135642468929290771484375",
+        "domain": "(-1, infinity)",
+        "equivalent_exact_value": "sqrt(2)-1",
+        "exact_value": "CRootOf(s**2 + 2*s - 1, 1)",
+        "interval": [
+          "55594803/134217728",
+          "13898701/33554432"
+        ],
+        "irrationality_proven": true,
+        "minimal_polynomial_monic": "s**2 + 2*s - 1",
+        "requested_epsilon": "1/100000000",
+        "unique": true,
+        "width": "1/134217728"
+      },
+      "scope": "Finite rational-polynomial Mellin class only; no equation for the original friend-tree exponent is asserted.",
+      "strict_positivity_certificate": {
+        "method": "Exact endpoint signs and Sturm root count on [0,1]",
+        "p_at_one": "439/109",
+        "p_at_zero": "82/109",
+        "real_roots_in_unit_interval": 0
+      },
+      "work": {
+        "bisections": 27,
+        "largest_series_cutoff": 12,
+        "rational_parameters_certified": 29
+      }
+    },
+    {
+      "arithmetic_input": "Established rational-parameter theorem: J(r) is transcendental for rational r>-1.",
+      "endpoint_certificates": [
+        {
+          "cutoff": 12,
+          "exp_minus_one_bounds": [
+            "63633137/172972800",
+            "16019531/43545600"
+          ],
+          "integral_bounds": [
+            "106310777238355458914731738758803926376692441442285770431122483217573129163489433771024748540356114323406411985330688/106310776923512346911626992256577772132988240552960855877789252154222455821344347926468582752051644419094095432546875",
+            "23722239561637473078571703879720351914582558075176496888346026393897192116204554949350109834574972591381179156827264/23722239478800275757139907363038015269344483429173083542977767009619886836167747057972328382689209911698682451890625"
+          ],
+          "method": "Rational series and alternating exp(-1) bounds",
+          "parameter": "23832607/67108864",
+          "sign": 1,
+          "unnormalized_partial_sum": "427694755533095869250816993703356242714126525134619046525513203972620759932883633340005469576820725761045561344/157340107186905460334668283208018310775133371151753218452346545534794769410359045290218792691829125569384830625",
+          "unnormalized_tail_upper": "262144/1027040682128175"
+        },
+        {
+          "cutoff": 12,
+          "exp_minus_one_bounds": [
+            "63633137/172972800",
+            "16019531/43545600"
+          ],
+          "integral_bounds": [
+            "6096285308228510682187741799544646130603301445690917268009442610739080513113177082265121033758024329582242113802049412096/6096285316231750569159452044736496720735250288515383748476092907737516044269522982136870615569448024497651376292887168125",
+            "1360328127351059033369652256108355194775111147180284838397555376993699982424627196265631902312864781380442753194015928064/1360328128415349300556241365354424888097948411486903811643425690156305233018819177832194269589876831912699067437255814375"
+          ],
+          "method": "Rational series and alternating exp(-1) bounds",
+          "parameter": "47665215/134217728",
+          "sign": -1,
+          "unnormalized_partial_sum": "24525728456645139695691285826179360125439755863314970949969310932277385780257436201202385867634566379668724820738048/9022511290534281376637365663575678722366892793895561843306460809912333657852551866114434625477408553665077701991175",
+          "unnormalized_tail_upper": "524288/2054081375549775"
+        }
+      ],
+      "example": "irrational_root_with_open_algebraicity",
+      "exceptional_roots": {
+        "all_rational_roots": [],
+        "distinct_real_roots_in_domain": 0,
+        "rational_roots_in_domain": []
+      },
+      "input_coefficients_ascending": [
+        "2"
+      ],
+      "normal_form": {
+        "B": "0",
+        "C": "2",
+        "G_monic": "1",
+        "R": "0",
+        "twisted_identity_checked_exactly": true
+      },
+      "polynomial": "2",
+      "root": {
+        "algebraicity_status": "open",
+        "classification": "irrational_algebraic_status_open",
+        "conditional_transcendence": {
+          "assumption": "(MS): J(a) is not in Q(a) for every real algebraic a>-1.",
+          "assumption_established_here": false,
+          "conclusion": "Under (MS), this critical root is transcendental."
+        },
+        "decimal_midpoint_informational_only": "0.3551335223019123077392578125",
+        "domain": "(-1, infinity)",
+        "interval": [
+          "23832607/67108864",
+          "47665215/134217728"
+        ],
+        "irrationality_proven": true,
+        "requested_epsilon": "1/100000000",
+        "transcendence_proven": false,
+        "unique": true,
+        "width": "1/134217728"
+      },
+      "scope": "Finite rational-polynomial Mellin class only; no equation for the original friend-tree exponent is asserted.",
+      "strict_positivity_certificate": {
+        "method": "Exact endpoint signs and Sturm root count on [0,1]",
+        "p_at_one": "2",
+        "p_at_zero": "2",
+        "real_roots_in_unit_interval": 0
+      },
+      "work": {
+        "bisections": 27,
+        "largest_series_cutoff": 12,
+        "rational_parameters_certified": 29
+      }
+    },
+    {
+      "arithmetic_input": "Established rational-parameter theorem: J(r) is transcendental for rational r>-1.",
+      "endpoint_certificates": [
+        {
+          "cutoff": 12,
+          "exp_minus_one_bounds": [
+            "63633137/172972800",
+            "16019531/43545600"
+          ],
+          "integral_bounds": [
+            "30406770676306867615821607674431402584614691140883580753543599939031462115924205175250541145990929024554816251123376816515888861249792/30406770624162822063564217305813815726617941358443874666216438404415421363927325485236078681148675915208327201923358579674668647703125",
+            "1033578908152090351005725912022896724441076981206959389403521408410348166349002421624820918551040541193143336756316212727151552140391424/1033578905596542868987104345279439868459335477746112863654117447581492793965562724965090839798053752390511155219097304447949687173578125"
+          ],
+          "method": "Rational series and alternating exp(-1) bounds",
+          "parameter": "37933123/67108864",
+          "sign": 1,
+          "unnormalized_partial_sum": "55904031809126321339622177122072084096360705051430230125517351817295583209518723112187778983012746463225867095809312379457685225472/20565943945302711633623927640887873292728603545800644869887020166230580624286510151704425881207599649609953796246679055627814514375",
+          "unnormalized_tail_upper": "5177344/5931419010177375"
+        },
+        {
+          "cutoff": 12,
+          "exp_minus_one_bounds": [
+            "63633137/172972800",
+            "16019531/43545600"
+          ],
+          "integral_bounds": [
+            "945422774383551267241791434146435626583325795355503544659903279505877669926615091157473419483312919596777216974302355185927525849687468544/945422775982800806953529501847707519075007881677277069423511955171713061734659235478968371894183792753578032418506597471058968447028453125",
+            "351603511400767506324310956828685861927711292223995813673873602186778008232135991054067219545040713839334272181217561672418837899131774976/351603511729140795974453120521874697176655823764276596066595355229149485769088145426062617646597278296785218668039643687583913885258515625"
+          ],
+          "method": "Rational series and alternating exp(-1) bounds",
+          "parameter": "75866247/134217728",
+          "sign": -1,
+          "unnormalized_partial_sum": "3803493614375622003578082393478220638491096291716828410218645036366896126796537837452728369932918872391517764485214722756752454582272/1399227107681652875944099606834213962444974109856479919226716920371055702422998091506964697368089381364676852656242420499587772889375",
+          "unnormalized_tail_upper": "10354688/11862838076821875"
+        }
+      ],
+      "example": "positive_kernel_with_negative_coefficient",
+      "exceptional_roots": {
+        "all_rational_roots": [],
+        "distinct_real_roots_in_domain": 1,
+        "rational_roots_in_domain": []
+      },
+      "input_coefficients_ascending": [
+        "49/20",
+        "-49/20",
+        "2",
+        "1"
+      ],
+      "normal_form": {
+        "B": "s**2 + 2*s - 9/20",
+        "C": "-s**3 - 4*s**2 - 51*s/20 + 29/10",
+        "G_monic": "s**2 + 2*s - 29/20",
+        "R": "s**2 - s*x + 3*s + x**2 - x - 9/20",
+        "twisted_identity_checked_exactly": true
+      },
+      "polynomial": "x**3 + 2*x**2 - 49*x/20 + 49/20",
+      "root": {
+        "algebraic_certificate": {
+          "minimal_polynomial_divides_C_and_B_minus_one": true,
+          "root_index_among_ordered_real_roots": 1,
+          "roots_of_minimal_polynomial_in_interval": 1
+        },
+        "algebraicity_proven": true,
+        "classification": "algebraic_irrational",
+        "decimal_midpoint_informational_only": "0.5652475841343402862548828125",
+        "domain": "(-1, infinity)",
+        "equivalent_exact_value": "sqrt(49/20)-1",
+        "exact_value": "CRootOf(20*s**2 + 40*s - 29, 1)",
+        "interval": [
+          "37933123/67108864",
+          "75866247/134217728"
+        ],
+        "irrationality_proven": true,
+        "minimal_polynomial_monic": "s**2 + 2*s - 29/20",
+        "requested_epsilon": "1/100000000",
+        "unique": true,
+        "width": "1/134217728"
+      },
+      "scope": "Finite rational-polynomial Mellin class only; no equation for the original friend-tree exponent is asserted.",
+      "strict_positivity_certificate": {
+        "method": "Exact endpoint signs and Sturm root count on [0,1]",
+        "p_at_one": "3",
+        "p_at_zero": "49/20",
+        "real_roots_in_unit_interval": 0
+      },
+      "work": {
+        "bisections": 27,
+        "largest_series_cutoff": 12,
+        "rational_parameters_certified": 29
+      }
+    }
+  ],
+  "mode": "verified_demonstrations",
+  "schema_version": 1,
+  "scope": "Finite rational-polynomial Mellin class only; no equation for the original friend-tree exponent is asserted.",
+  "status": "PASS",
+  "verification": [
+    {
+      "name": "rational_root: requested width",
+      "passed": true
+    },
+    {
+      "name": "p=2+x: exact root 1",
+      "passed": true
+    },
+    {
+      "name": "p=2+x: exact boundary certificate",
+      "passed": true
+    },
+    {
+      "name": "algebraic_irrational_root: requested width",
+      "passed": true
+    },
+    {
+      "name": "algebraic_irrational_root: strict rational endpoint signs",
+      "passed": true
+    },
+    {
+      "name": "degree-six example: exact exceptional polynomial",
+      "passed": true
+    },
+    {
+      "name": "degree-six example: certified sqrt(2)-1 enclosure",
+      "passed": true
+    },
+    {
+      "name": "degree-six example: irreducible minimal polynomial",
+      "passed": true
+    },
+    {
+      "name": "irrational_root_with_open_algebraicity: requested width",
+      "passed": true
+    },
+    {
+      "name": "irrational_root_with_open_algebraicity: strict rational endpoint signs",
+      "passed": true
+    },
+    {
+      "name": "p=2: normal form C=2, B=0, G=1",
+      "passed": true
+    },
+    {
+      "name": "p=2: irrationality proven, transcendence unproved",
+      "passed": true
+    },
+    {
+      "name": "positive_kernel_with_negative_coefficient: requested width",
+      "passed": true
+    },
+    {
+      "name": "positive_kernel_with_negative_coefficient: strict rational endpoint signs",
+      "passed": true
+    },
+    {
+      "name": "negative-coefficient example: exact exceptional polynomial",
+      "passed": true
+    },
+    {
+      "name": "negative-coefficient example: certified sqrt(49/20)-1 enclosure",
+      "passed": true
+    },
+    {
+      "name": "negative-coefficient example: exact root inside cited friend-tree bracket",
+      "passed": true
+    },
+    {
+      "name": "negative-coefficient example: genuinely signed coefficient input",
+      "passed": true
+    },
+    {
+      "name": "reject invalid strict-positivity input [\"1\",\"-4\",\"4\"]",
+      "passed": true
+    },
+    {
+      "name": "reject invalid strict-positivity input [\"-1\"]",
+      "passed": true
+    }
+  ]
+}

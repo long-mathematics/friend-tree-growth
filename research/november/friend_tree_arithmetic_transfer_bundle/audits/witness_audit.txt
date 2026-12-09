@@ -1,0 +1,76 @@
+Cold audit by arithmetic_witness
+Date: 2026-11-23
+
+Reviewed:
+  denominator_transfer_continuation.tex
+  discrete_eit_transfer_target.tex
+
+VERDICT
+The substantive arithmetic formulas and proofs reviewed are correct.
+One qualification was sent to the author/root before any editing:
+the progression LCD controls pre-neighbor-choice burst/allocation weights,
+not necessarily complete transition entries. For example, newborn s=1,
+J=0 has beta weight 1/3 but null transition weight 1/6. The paragraph
+after the LCD theorem should explicitly say pre-choice weights. The later
+entry-denominator proposition already handles the extra degree factors.
+No mathematical fragment was modified by this reviewer during this audit.
+
+PRIMITIVE BETA FRACTIONS
+For primes dividing q, all progression factors are units, so the complete
+q-supported numerator survives. For each other prime ell, a block of J+1
+consecutive progression indices contains at least floor((J+1)/ell^e)
+multiples of ell^e, at least the factorial valuation contribution
+floor(J/ell^e). Thus the entire prime-to-q part of J! cancels and the
+claimed numerator and denominator are coprime. This includes q=1 and s=0.
+
+LCD / INDICATOR FORMULA
+Writing j=h*ell^e+t, the number of v in [0,j] congruent to r_e is
+h+1_{t>=r_e}; subtracting floor(j/ell^e)=h gives exactly the displayed
+indicator. If a factor at index j attains maximal valuation E, every
+indicator for e<=E is one and all later indicators are zero. This proves
+the exact progression LCD, not merely a divisibility bound.
+
+NEWBORN ENTRIES
+The q-supported part of J+2 cancels completely because each q-prime has
+numerator valuation at least J+1 >= v_ell(J+2). The complementary part
+cannot cancel against the beta numerator. Multiplication by J+1 cancels
+only gcd(D_J,J+1), since consecutive integers are coprime. Both exact
+denominator formulas and their asymptotic logarithmic rates are sound.
+
+ROW TAIL
+The identity T_j-T_{j+1}=c_j follows directly from the rising-factorial
+ratio. The unreduced denominator is coprime to q; the stated supported
+numerator survives exactly. The prime-to-q part of N! cancels against
+the N progression factors, leaving only a divisor of
+k*binomial(N+L-1,L-1). This proves the numerator rate, and the polynomial
+tail value proves the denominator rate. The comparison
+den(T_N)/b <= den(h-T_N) <= b*den(T_N), for fixed h=a/b, is valid:
+den(b*T_N)=den(b*(h-T_N)) divides den(h-T_N). No cancellation gap found.
+
+INDEPENDENT EXACT CHECKS
+Fresh Fraction/integer calculations passed:
+  255 primitive numerator and progression-LCD cases;
+  1020 separate valuation-indicator cases;
+  170 newborn transition denominator cases;
+  432 row-tail telescoping/support/denominator cases.
+Candidates: 0, 1, 13/23, 17/30, 5/12. Starting populations 1,2,5;
+burst indices 0..16; row-tail cores 1,2,4 and leaves 1,3,5.
+These finite checks supplement the proofs and do not establish asymptotics.
+
+DISCRETE EIT / FORMAL VERSUS ARITHMETIC
+The rational-telescope obstruction for 1/(z+2) is sound. For A>1, the
+leftmost pole argument restricts any pole orbit to integers with first
+pole -1 or 0; its rightmost pole then cannot cancel. Polynomial R cannot
+produce the required pole at -2, because delta_A R has at most the pole
+-A-1. The constant certificate and tail boundary term are correct.
+The trigamma integration-by-parts formula has the correct exponent and
+endpoint contribution. The free-tree Yule mixture and Tonelli/Mellin
+formula also have the correct beta parameters; the mean-exponent input
+is stated in the earlier exact-characterizations source.
+The text correctly distinguishes nonzero rational-difference classes,
+nonzero evaluated periods, and irrationality. The integer-separation
+criterion and polynomial sufficient criterion are valid. Optional wording
+sent to root: 'Another useful sufficient target' is more precise than
+'An equivalent useful design target' before the polynomial formulation;
+no constructive equivalence with arbitrary candidate-specific witnesses
+was proved. No irrationality or transcendence conclusion follows yet.

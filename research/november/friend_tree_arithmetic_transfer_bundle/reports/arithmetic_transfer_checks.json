@@ -1,0 +1,164 @@
+{
+  "status": "PASS",
+  "denominators": {
+    "status": "PASS",
+    "discounts_checked": 148,
+    "counts": {
+      "primitive_fraction": 8436,
+      "least_common_denominator": 8436,
+      "newborn_null_denominator": 2812,
+      "newborn_promotion_denominator": 2812,
+      "tail_telescoping": 9408,
+      "tail_numerator_support": 9408,
+      "partial_sum_denominator_comparison": 9408,
+      "negative_controls": 2
+    },
+    "total_exact_checks": 50722,
+    "samples": [
+      {
+        "s": "1/2",
+        "J": 4,
+        "reduced_numerator": "256",
+        "reduced_denominator": "15015"
+      },
+      {
+        "s": "1/2",
+        "J": 8,
+        "reduced_numerator": "65536",
+        "reduced_denominator": "14549535"
+      },
+      {
+        "s": "1/2",
+        "J": 16,
+        "reduced_numerator": "4294967296",
+        "reduced_denominator": "4281195077775"
+      },
+      {
+        "s": "13/23",
+        "J": 4,
+        "reduced_numerator": "6436343",
+        "reduced_denominator": "409101280"
+      },
+      {
+        "s": "13/23",
+        "J": 8,
+        "reduced_numerator": "1801152661463",
+        "reduced_denominator": "446237419470480"
+      },
+      {
+        "s": "13/23",
+        "J": 16,
+        "reduced_numerator": "141050039560662968926103",
+        "reduced_denominator": "162578472193677287780651304"
+      },
+      {
+        "s": "113/200",
+        "J": 4,
+        "reduced_numerator": "2560000000000",
+        "reduced_denominator": "162673311731931"
+      },
+      {
+        "s": "113/200",
+        "J": 8,
+        "reduced_numerator": "327680000000000000000000",
+        "reduced_denominator": "81153596543656616626346271"
+      },
+      {
+        "s": "113/200",
+        "J": 16,
+        "reduced_numerator": "5368709120000000000000000000000000000000000000",
+        "reduced_denominator": "6185157036466253831603733171694454638969735307511"
+      }
+    ],
+    "all_assertions_exact": true,
+    "scope": "Primitive beta, actual newborn transition, and exact row-tail arithmetic; no exponent irrationality claim."
+  },
+  "determinants": {
+    "status": "PASS",
+    "all_decisions_exact": true,
+    "caterpillar_core_counts": [
+      2,
+      12
+    ],
+    "rational_candidates": [
+      "1/2",
+      "13/23",
+      "17/30",
+      "113/200",
+      "3/5"
+    ],
+    "combinatorial_checks": 11,
+    "primitive_fraction_checks": 110,
+    "determinant_checks": 220,
+    "two_type_logical_counterexample_checks": 14,
+    "samples": [
+      {
+        "core_count": 2,
+        "real_population": 3,
+        "number_of_states": 1,
+        "candidate": "13/23",
+        "scalar_diagonal": "23/164",
+        "reduced_scalar_factor": "141/164",
+        "determinant": "141/164",
+        "reduced_denominator": "164",
+        "cleared_nonzero_integer": "141"
+      },
+      {
+        "core_count": 6,
+        "real_population": 9,
+        "number_of_states": 6,
+        "candidate": "13/23",
+        "scalar_diagonal": "23/440",
+        "reduced_scalar_factor": "417/440",
+        "determinant": "5257948522194369/7256313856000000",
+        "reduced_denominator": "7256313856000000",
+        "cleared_nonzero_integer": "5257948522194369"
+      },
+      {
+        "core_count": 10,
+        "real_population": 15,
+        "number_of_states": 70,
+        "candidate": "13/23",
+        "scalar_diagonal": "23/716",
+        "reduced_scalar_factor": "693/716",
+        "determinant": "7101112986842944069103352707733870022412540339420529106673004321729509715566534121734542038172513779430208882781575262073530011482018918594111401139172734141949390713077812013446018364414952695246249/69809023256157780116433492134621493533828385452563414705798984382153176195185329317353616959644657595359855914820442320839732362987502325123965322874526441293728755768238164265412283665998364515762176",
+        "reduced_denominator": "69809023256157780116433492134621493533828385452563414705798984382153176195185329317353616959644657595359855914820442320839732362987502325123965322874526441293728755768238164265412283665998364515762176",
+        "cleared_nonzero_integer": "7101112986842944069103352707733870022412540339420529106673004321729509715566534121734542038172513779430208882781575262073530011482018918594111401139172734141949390713077812013446018364414952695246249"
+      }
+    ],
+    "scope": "Finite primitive-denominator identities and counting checks; infinite Schatten and determinant-limit statements rely on the proof."
+  },
+  "finite_cancellation": {
+    "status": "PASS",
+    "all_decisions_exact": true,
+    "population_cutoffs": [
+      2,
+      6
+    ],
+    "parameter_cutoff_cases": 20,
+    "independent_matrix_entries_checked": 6444,
+    "finite_reward_checks": 252,
+    "integer_clearer_checks": 252,
+    "killed_reward_negative_controls": 20,
+    "rational_telescope_identity_checks": 100,
+    "explicit_cutoff_3_examples": [
+      {
+        "s": "1/2",
+        "V_s_population_3": "47/57"
+      },
+      {
+        "s": "13/23",
+        "V_s_population_3": "473156/597417"
+      },
+      {
+        "s": "1",
+        "V_s_population_3": "48/77"
+      },
+      {
+        "s": "2",
+        "V_s_population_3": "181/441"
+      }
+    ]
+  },
+  "scope": "Exact finite cross-checks only. General nonvanishing, denominator asymptotics, and infinite operator statements rely on the written proofs. No claim of irrationality of mu."
+}

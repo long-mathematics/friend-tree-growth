@@ -1,0 +1,341 @@
+\section{A quadratic denominator obstruction for the factorial approximants}
+\label{ds:section}
+
+The arithmetic here concerns the actual nineteen-mark degree-two trigger
+and the coefficients $v_n$ of \eqref{fs:coefficients}.  It gives the
+reduced denominator after evaluating the convergent approximants at an
+arbitrary fixed positive rational discount.  Its consequence is an
+obstruction to this particular irrationality construction.
+
+For a prime $p$, write $\operatorname{ord}_p$ for the valuation normalized
+by $\operatorname{ord}_p(p)=1$, and $\mathbb Z_{(p)}$ for the rationals
+with denominator prime to $p$.  Reductions modulo $p$ below are made
+only after multiplying by the indicated power of $p$.
+
+\begin{lemma}[An extended first-prime calculation]\label{ds:prime-band}
+Let $p>20$ be prime.  For $0\le n\le p-2$, both
+$d_n=(A^nh)(J)$ and $v_n$ belong to $\mathbb Z_{(p)}$.
+For
+\[
+ p-1\le n\le2p-3,\qquad k=n-p+2,
+\]
+one has
+\begin{equation}\label{ds:prime-congruence}
+ p^k d_n\equiv p^k v_n
+       \equiv\frac{(-1)^k k}{2}\pmod p.
+\end{equation}
+Consequently
+\[
+ \operatorname{ord}_p(d_n)=\operatorname{ord}_p(v_n)=-(n-p+2)
+ \qquad(p-1\le n\le2p-3).
+\]
+\end{lemma}
+
+\begin{proof}
+Expand a generator product as a sum over its finitely many paths of
+matrix entries, allowing diagonal entries as steps.  After $j$ factors,
+population is at most $j+2$.  All permanent mark denominators are at
+most twenty.  Before any vertex reaches degree $p$, all entry
+denominators are therefore prime to $p$.
+
+The earliest possible degree-$p$ vertex appears after $p-2$ factors.
+At that time population must be $p$, the vertex must be the root,
+and the state must be the root star.  A nonroot degree-$p$ vertex needs
+at least $p+1$ real vertices, including its parent.  Reaching the root
+star in $p-2$ factors requires every factor to increase population and
+forbids a promotion or a copy.  The unique path consists of successive
+root leaf gains, with product of rates $(p-2)!$.
+
+For products with at most $n\le2p-3$ factors, every state that is the
+\emph{source of a matrix entry} has population at most
+$n+1\le2p-2$.  Such a state contains at most one degree-$p$ vertex and
+no vertex of degree $2p$.  Indeed, adjoin the exterior parent to form
+an ordinary tree.  The closed neighbourhoods of two degree-$p$
+vertices require at least $2p$ vertices, and thus at least $2p-1$
+real vertices in the planted fringe.  A second degree-$p$ vertex can
+first appear in a terminal state when $n=2p-3$, but there is then no
+further matrix factor, and that state has zero terminal reward.
+Every matrix entry under consideration has valuation at least $-1$.
+
+It follows that the smallest possible valuation is $-k$, where
+$k=n-p+2$.  A path attaining this valuation must take the unique
+$p-2$ gain prefix and then use the $p^{-1}$ part of every remaining
+entry.  A later first encounter with degree $p$ loses at least one
+such factor.  An exit removing the distinguished root also loses a
+factor unless it occurs at the final step: no other degree-$p$ vertex
+is available in its source state.
+There is one additional possibility to check.  A plus-copy could create
+degree $p$ from a child of degree $p-1$.  Starting from the first star,
+such a child needs one promotion and at least $p-3$ further gains.
+The plus-copy is therefore at least the $(p-1)$st entry after the star,
+necessarily terminal in the stated range, and then earns zero reward.
+
+While the distinguished root retains degree $p$, write
+\[
+ c=1+\#\{\text{immediate core children}\},\qquad
+ v=\#\{\text{immediate virgin core children}\}.
+\]
+Thus $c$ \emph{includes the inert exterior parent slot}, and the root
+has $p-c$ leaf children.  Let $g_j(c,v)$ be the leading coefficient
+for $j$ remaining singular entries followed by terminal reward.
+With one entry left, only a retained direct newborn or an unshifted
+copy of an old virgin child earns a terminal reward.  Their rates
+are $(p-c)/p$ and $a_Y-1/p$, respectively.  Multiplication by $p$
+and reduction modulo $p$ gives $-c$ and $-1$.  Both terminal
+rewards are $1/2$; a plus-copy cannot be virgin.  Hence
+\begin{equation}\label{ds:g-one}
+ g_1(c,v)=-\frac{c+v}{2}.
+\end{equation}
+
+For an earlier singular entry that retains the distinguished root,
+the complete leading list is: diagonal coefficient $+1$ from
+$A(S,S)=-a(S)-n(S)+1/D_o$; root-promotion coefficient $-c$, changing
+$(c,v)$ to $(c+1,v+1)$; and coefficient $+1$ for a send into each
+old core child, changing $v$ to $v-1$ exactly when that child was
+virgin.  All other intrinsic entries are $p$-integral.  Old-copy
+and direct-newborn exits cannot occur before the last step in a
+path of valuation $-k$.  Thus the leading continuation is
+\begin{equation}\label{ds:singular-operator}
+ (\mathcal Tg)(c,v)
+   =(c-v)g(c,v)-c\,g(c+1,v+1)+v\,g(c,v-1).
+\end{equation}
+The coefficient $c-v$ combines the diagonal with the sends into
+the $c-1-v$ nonvirgin children.  Directly,
+\[
+ \mathcal T c=-c,\qquad \mathcal T v=-c-v.
+\]
+Consequently
+\begin{equation}\label{ds:g-k}
+ g_j(c,v)=\frac{(-1)^j(jc+v)}2.
+\end{equation}
+At the first star, $(c,v)=(1,0)$, giving complete leading coefficient
+$(p-2)!(-1)^k k/2$.  Wilson's congruence gives
+$(p-2)!\equiv1\pmod p$.  Since $1\le k\le p-1$, the coefficient
+is nonzero.  This proves the assertion for $d_n$; for smaller $n$
+no singular source can yet contribute to terminal reward, so the
+coefficient is $p$-integral.
+
+Finally $(A+5I/2)^{\overline n}$ is a monic polynomial in $A$ with
+other coefficients in $\mathbb Z[1/2]$.  For $j<n$, the path bounds
+already proved give
+\[
+ \operatorname{ord}_p(d_j)\ge-\max(0,j-p+2)\ge-k+1.
+\]
+All lower-degree terms disappear after multiplication by $p^k$
+and reduction modulo $p$.  The same congruence holds for $v_n$.
+\end{proof}
+
+\begin{theorem}[Reduced denominators at rational discounts]
+\label{ds:specialized-denominator}
+Fix a positive rational $r$ and put $c=r+5/2$.  Define
+\[
+ L_N(r)=1-\sum_{n=0}^{N-1}\frac{v_n}{(c)_{n+1}}.
+\]
+For every prime $p>20$ not dividing the reduced denominator of $c$
+and satisfying $(N+1)/2<p\le N$, one has
+\begin{equation}\label{ds:specialized-valuation}
+ \operatorname{ord}_p L_N(r)
+   =-(N-p+1)-\operatorname{ord}_p((c)_N).
+\end{equation}
+In particular the exponent of $p$ in the reduced denominator is at
+least $N-p+2$.  For all sufficiently large $N$, $L_N(r)\ne0$; if
+$D_N(r)$ denotes its reduced positive denominator, then
+\begin{equation}\label{ds:denominator-growth}
+ \liminf_{N\to\infty}\frac{\log D_N(r)}{N^2}\ge\frac18.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+The last coefficient has index $n=N-1$, in the range of
+Lemma~\ref{ds:prime-band}, and valuation $-(N-p+1)$.  Every earlier
+coefficient has valuation at least $-(N-p)$, and nonnegative valuation
+below index $p-1$.  As $c$ is $p$-integral, the valuations of
+$(c)_{m+1}$ are nondecreasing in $m$.  The last summand therefore
+has strictly smaller valuation than every earlier summand and than
+the constant one.  It cannot cancel, proving the exact formula.
+
+Among the first $p$ consecutive factors $c+j$, exactly one is divisible
+by $p$, and all are nonzero because $c>0$.  Since $N\ge p$, this gives
+$\operatorname{ord}_p((c)_N)\ge1$.  These are divisibilities of the
+\emph{reduced rational value}; further function-level or content
+cancellations cannot remove them.
+
+Write $\vartheta(x)=\sum_{p\le x}\log p$.  The prime number theorem
+$\vartheta(x)=x+o(x)$ and partial summation give
+\[
+ \sum_{N/2<p\le N}(N-p)\log p
+ =\int_{N/2}^{N}(N-x)\,d\vartheta(x)
+ =\frac{N^2}{8}+o(N^2).
+\]
+Changing the lower endpoint by a bounded amount and omitting the
+finitely many excluded primes changes this by $o(N^2)$.  The
+divisibilities imply \eqref{ds:denominator-growth}.  The prime interval
+also contains an admissible prime for every sufficiently large $N$,
+proving eventual nonvanishing.
+\end{proof}
+
+\begin{corollary}[Failure of small integer values after specialization]
+\label{ds:numerator-obstruction}
+Suppose hypothetically that the original exponent is rational, $\mu=r$.
+Write the positive remainder in lowest terms as
+\[
+ 1-T_N(r)=\frac{A_N(r)}{D_N(r)},\qquad
+ A_N(r),D_N(r)\in\mathbb Z_{>0},\quad\gcd(A_N(r),D_N(r))=1.
+\]
+Then
+\begin{equation}\label{ds:numerator-growth}
+ \liminf_{N\to\infty}\frac{\log A_N(r)}{N^2}\ge\frac18.
+\end{equation}
+Thus the factorial-series partial sums do not give small nonzero
+integers, even after all cancellations at the rational specialization.
+\end{corollary}
+
+\begin{proof}
+The critical equation and \eqref{fs:tail} give
+\[
+ 1-T_N(r)\ge\frac1{2(r+2)}
+            \frac{(1/2)_N}{(r+5/2)_N}\asymp_r N^{-r-2}.
+\]
+Multiplication by the reduced denominator and
+\eqref{ds:denominator-growth} prove the result; the logarithm of the
+polynomial lower factor is negligible on the $N^2$ scale.
+\end{proof}
+
+The hypothesis $\mu=r$ is used only to identify $L_N(r)$ with the
+positive critical tail.  It is not assumed in the valuation theorem.
+These results prove failure of the specified small-value construction,
+not irrationality.  Signed combinations that cancel its leading
+singular contributions remain outside the argument.
+
+\subsection{Fixed-width rational filters}\label{ds:filters}
+
+Let $\alpha_0,\ldots,\alpha_m$ be fixed rational numbers with
+$\alpha_m\ne0$, and put
+\[
+ Q_N(r)=\sum_{j=0}^{m}\alpha_j L_{N+j}(r).
+\]
+Exclude in addition the finitely many primes dividing a nonzero numerator
+or denominator of one of the coefficients.  For every remaining prime
+$p$ with $(N+m+1)/2<p\le N$, formula
+\eqref{ds:specialized-valuation} applies to every nonzero summand.
+Its valuation strictly decreases as $j$ increases: the term $-j$ already
+decreases strictly, and the Pochhammer valuation is nondecreasing.
+Thus the last nonzero summand is uniquely smallest in valuation, and
+\begin{equation}\label{ds:filter-valuation}
+ \operatorname{ord}_p Q_N(r)
+ =-(N+m-p+1)-\operatorname{ord}_p((r+5/2)_{N+m}).
+\end{equation}
+In particular $Q_N(r)$ is eventually nonzero and its reduced denominator
+still has logarithmic lower limit at least $N^2/8$ in the precise
+liminf sense of \eqref{ds:denominator-growth}.  A fixed-width rational
+filter cannot remove the quadratic denominator scale.
+
+For some classes of filters a matching real lower bound is also
+available.  Assume $r=\mu$ and write
+$t_n=v_n/(r+5/2)_{n+1}$, so $L_N(r)=\sum_{n\ge N}t_n$.
+The pointwise generator inequality
+\[
+ Ah\ge-2h
+\]
+holds because at a virgin $Ah=-(a+3/2)h\ge-2h$, and at a nonvirgin
+$h=0$ while $Ah\ge0$.  Applying the nonnegative row $w_n$ from the
+uniformization proof gives
+\[
+ v_{n+1}\ge(n+1/2)v_n,\qquad
+ \frac{t_{n+1}}{t_n}\ge\frac{n+1/2}{n+r+7/2}.
+\]
+Summing the resulting lower hypergeometric envelope yields
+\begin{equation}\label{ds:slow-tail}
+ \frac{t_N}{L_N(r)}\le\frac{r+2}{N+r+5/2},\qquad
+ 0\le1-\frac{L_{N+j}(r)}{L_N(r)}
+     \le\frac{j(r+2)}{N+r+5/2}.
+\end{equation}
+The first inequality follows from
+$\sum_{j\ge0}(N+1/2)_j/(N+r+7/2)_j
+  =(N+r+5/2)/(r+2)$; the second follows by summing successive tails.
+Consequently, if $\sum_j\alpha_j\ne0$, then
+\[
+ Q_N(r)=\bigl(\sum_j\alpha_j+O_r(N^{-1})\bigr)L_N(r).
+\]
+The polynomial lower tail in \eqref{fs:tail} and the denominator bound
+show that its reduced numerator has the same logarithmic liminf
+lower bound $1/8$.
+
+For a zero-sum filter the denominator statement remains valid, but no
+comparable real lower bound is claimed here.  Such signed cancellation
+requires a separate argument.  The filter coefficients in this
+subsection are fixed independently of $N$; rational coefficients chosen
+anew at each cutoff may introduce additional prime factors and are not
+covered by this conclusion.
+
+\subsection{Nonexistence of polynomial-coefficient linear recurrences}
+\label{ds:nonholonomic}
+
+\begin{corollary}[Non-holonomic trigger responses]\label{ds:not-dfinite}
+None of the rational sequences $(d_n)$, $(v_n)$, or $(c_n)$ satisfies
+a nonzero linear recurrence with coefficients in $\mathbb C[n]$
+(equivalently, rational-function coefficients in $\mathbb C(n)$).
+The analytic time response
+$k(t)=(e^{tA}h)(J)$, the ordinary series $\sum_{n\ge0}c_n z^n$, and
+the physical Laplace response $T(s)$ satisfy no nonzero homogeneous
+linear differential equation with rational-function coefficients over
+$\mathbb C$.
+\end{corollary}
+
+\begin{proof}
+Apply Lemma~\ref{ds:prime-band} to primes $(n+2)/2<p\le n+1$.
+The same prime-number-theorem calculation as above gives
+\[
+ \liminf_{n\to\infty}
+ \frac{\log\operatorname{den}(d_n)}{n^2}\ge\frac18,
+ \qquad
+ \liminf_{n\to\infty}
+ \frac{\log\operatorname{den}(v_n)}{n^2}\ge\frac18.
+\]
+Division by $n!$ cannot remove any of these negative prime valuations,
+so the same lower bound holds for $c_n=v_n/n!$ and for $d_n/n!$.
+
+In contrast, a rational sequence satisfying a polynomial-coefficient
+linear recurrence has denominator $\exp(O(n\log n))$.  To see this,
+descend any complex recurrence to rational coefficients by linear
+algebra on its rational coefficient equations: its finitely many unknown
+coefficients have a finite maximal independent subsystem, whose
+nontrivial nullspace has a rational basis.  Clear the coefficient
+denominators.  After discarding finitely many indices,
+write it as
+\[
+ P_m(n)a_{n+m}=-\sum_{j<m}P_j(n)a_{n+j},
+ \qquad P_j\in\mathbb Z[n],\quad P_m(n)\ne0.
+\]
+A common denominator for its fixed starting block times
+$\prod_{k\le n}|P_m(k)|$ clears every later term.  The logarithm of
+this product is $O(n\log n)$.  This contradicts the quadratic lower
+bounds.
+
+A power series satisfies a polynomial-coefficient linear differential
+equation exactly when its coefficients satisfy a polynomial-coefficient
+linear recurrence, by direct coefficient comparison.  The factorial
+series realizes $k(t)$ as an analytic function near zero, and its Taylor
+coefficients are $d_n/n!$.  This proves the assertions for the time
+response and the ordinary transformed series.
+
+Finally, the Laplace representation and the local analyticity of $k$
+give the complete expansion
+\[
+ T(s)\sim\sum_{n\ge0}d_n s^{-n-1}\qquad(s\to+\infty).
+\]
+It may be differentiated any fixed number of times term by term in
+the asymptotic sense: split the integral at a fixed small positive
+$\epsilon$, use the Taylor remainder for $k$ on $[0,\epsilon]$, and
+use $|k(t)|\le H e^{\theta t}$ on the remainder.  Differentiation
+inserts a power of $-t$, and the latter integral is still exponentially
+small as $s\to+\infty$.  A linear differential equation for $T$ would
+therefore give a nonzero formal linear differential equation for
+$\sum_{n\ge0}d_n z^{n+1}$ after $z=1/s$.  Coefficient comparison would
+make $(d_n)$ polynomial-recursive, the contradiction already proved.
+\end{proof}
+
+The elementary argument in this subsection concerns linear differential
+equations.  Section~\ref{dt:section} supplies a stronger obstruction to
+nonlinear algebraic differential equations.  Neither result determines
+the arithmetic nature of the zero $T(\mu)-1=0$.

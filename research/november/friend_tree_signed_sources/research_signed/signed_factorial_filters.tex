@@ -1,0 +1,284 @@
+\section{Normalized signed filters of the physical factorial expansion}
+\label{sf:section}
+
+This section uses the actual degree-two trigger generator $A=\widehat R$,
+the virgin score $h=\tfrac12\mathbf1_{\mathrm{virgin}}$, and the initial
+virgin $J=J_{1/2}$.  Put $b=5/2$ and
+\[
+ \begin{gathered}
+ f_s=(s-A)^{-1}h,\qquad T(s)=f_s(J),\qquad
+ w_N=\operatorname{ev}_J(A+bI)^{\overline N},\\
+ v_N=w_Nh,\qquad P_N(s)=(s+b)_N.
+ \end{gathered}
+\]
+The preceding positive factorial expansion gives $T(\mu)=1$,
+$w_N\ge0$, and
+\[
+ L_N(s)=1-\sum_{n=0}^{N-1}\frac{v_n}{(s+b)_{n+1}}
+       =1-T(s)+\frac{w_Nf_s}{P_N(s)}\qquad(s>\theta),
+ \tag{SF1}
+\]
+where $\theta=5641/10000<\mu$.  The last identity also follows
+algebraically from $(A+b+N)f_s=(s+b+N)f_s-h$ by induction.  All row
+products appearing here have finite support, so the polynomial
+manipulations below require no bounded-operator assertion about $A$.
+
+\subsection{An exact polynomial parametrization}
+
+Let $Q_s(x)$ be a polynomial of degree at most $m$ such that $Q_s(s)=1$.
+Write it in the rising-factorial basis
+\[
+ Q_s(x)=\sum_{j=0}^m\alpha_{N,j}(s)
+       \frac{(x+b+N)_j}{(s+b+N)_j}.
+\]
+Evaluation at $x=s$ shows $\sum_j\alpha_{N,j}(s)=1$.  Hence the
+normalized filter
+\[
+ \mathcal E_{N,Q}(s)=\sum_{j=0}^m\alpha_{N,j}(s)L_{N+j}(s)
+\]
+has the exact critical connection
+\begin{equation}
+ \boxed{\quad
+ \mathcal E_{N,Q}(s)=1-T(s)
+       +\frac{w_NQ_s(A)f_s}{P_N(s)}.
+ \quad}
+ \label{sf:polynomial-filter}
+\end{equation}
+In particular the coefficient of $1-T(s)$ is exactly one.  If
+$Q_s(x)-1=(x-s)D_s(x)$, the equivalent finite formula is
+\begin{equation}
+ \mathcal E_{N,Q}(s)=L_N(s)-\frac{w_ND_s(A)h}{P_N(s)}.
+ \label{sf:finite-filter}
+\end{equation}
+This follows from $(A-s)f_s=-h$.  The finite formula is useful both
+for exact arithmetic and for checking which generator moments a
+proposed signed construction actually uses.
+
+\subsection{A genuinely signed, positive first extrapolation}
+
+There is a global one-step score inequality
+\begin{equation}
+ (A+2I)h\ge0.
+ \label{sf:score-inequality}
+\end{equation}
+Indeed, at a nonvirgin state the diagonal contributes zero and every
+off-diagonal contribution to $Ah$ is nonnegative.  At a virgin of mark
+$a\le1/2$, the diagonal is $-a-3/2$ and there is no off-diagonal
+transition to a virgin.  Its value in \eqref{sf:score-inequality} is
+therefore $(1/2-a)/2\ge0$.  Positivity of the semigroup, justified by
+finite killing and passage to the limit, gives
+\[
+ e^{tA}h\ge e^{-2t}h,\qquad
+ f_s\ge\frac{h}{s+2}\qquad(s>\theta).
+\]
+
+Choose $Q_s(x)=(x+2)/(s+2)$.  Its coefficients have opposite signs:
+\begin{equation}
+ E_N(s):=\mathcal E_{N,Q}(s)
+ =\frac{(s+N+5/2)L_{N+1}(s)-(N+1/2)L_N(s)}{s+2}
+ =L_N(s)-\frac{v_N}{(s+2)P_N(s)}.
+ \label{sf:first-filter}
+\end{equation}
+Both formulas are exact.  With $g_s=f_s-h/(s+2)$, we have
+\begin{equation}
+ E_N(s)=1-T(s)+\frac{w_Ng_s}{P_N(s)},\qquad 0\le g_s\le f_s.
+ \label{sf:first-positive}
+\end{equation}
+
+\begin{proposition}[Certified signed approximants at the original root]
+\label{sf:first-bound}
+The rational functions $E_N$ satisfy
+\begin{equation}
+ 0<\left(1-\frac1{2(\mu+2)}\right)
+       \frac{(1/2)_N}{(\mu+5/2)_N}
+ \le E_N(\mu)
+ \le\frac{H}{\mu-\theta}
+       \frac{(\theta+5/2)_N}{(\mu+5/2)_N},
+ \label{sf:first-bounds}
+\end{equation}
+where the preceding supersolution supplies, for example, $H=50000$.
+Consequently $E_N(\mu)>0$ and $E_N(\mu)\to0$, but its actual error is
+bounded below by a positive constant times $N^{-\mu-2}$.
+\end{proposition}
+
+\begin{proof}
+The upper bound follows from $0\le g_\mu\le f_\mu$ and the factorial
+tail bound.  For the lower bound retain only the self path at $J$ in
+the positive row $w_N$.  Since $A(J,J)=-2$, its weight is $(1/2)_N$.
+The exact critical equation gives
+\[
+ g_\mu(J)=T(\mu)-\frac{h(J)}{\mu+2}
+         =1-\frac1{2(\mu+2)}>0.
+\]
+Substitution into \eqref{sf:first-positive} proves the result.  The
+polynomial asymptotic of the lower bound follows from the usual gamma
+quotient formula.
+\end{proof}
+
+This is an actual signed construction: it keeps the critical equation,
+has a proved sign, and has certified convergence.  Its sign is not
+being inferred from the square of a nonselfadjoint operator or from
+an unproved spectral measure.
+
+\subsection{The denominator obstruction survives fixed polynomial filters}
+
+We use the prime-band result for the physical moments: for every prime
+$p>20$, the $v_n$ are $p$-integral for $n\le p-2$, and
+\begin{equation}
+ \operatorname{ord}_p(v_n)=-(n-p+2)
+ \qquad(p-1\le n\le2p-3).
+ \label{sf:prime-input}
+\end{equation}
+
+\begin{proposition}[Fixed polynomial filters]
+\label{sf:fixed-polynomial}
+Fix $r\in\mathbb Q_{>\theta}$ and a polynomial
+$Q\in\mathbb Q[x]$ of degree $m\ge1$, with $Q(r)=1$ and leading
+coefficient $q_m\ne0$.  Define $\mathcal E_{N,Q}(r)$ by
+\eqref{sf:finite-filter}.  There is a finite exceptional set of primes,
+depending only on $r$ and $Q$, such that for all other primes satisfying
+\[
+ \frac{N+m+1}{2}<p\le N+m
+\]
+one has
+\begin{equation}
+ \operatorname{ord}_p\mathcal E_{N,Q}(r)
+ =-(N+m-p+1)-\operatorname{ord}_p P_N(r).
+ \label{sf:fixed-valuation}
+\end{equation}
+In particular
+\begin{equation}
+ \liminf_{N\to\infty}
+   \frac{\log\operatorname{den}(\mathcal E_{N,Q}(r))}{N^2}
+ \ge\frac18.
+ \label{sf:fixed-denominator}
+\end{equation}
+Here the denominator is that of the reduced rational number, not a
+chosen common denominator.
+\end{proposition}
+
+\begin{proof}
+Divide $Q(x)-1=(x-r)D(x)$.  The polynomial $D$ has degree $m-1$
+and leading coefficient $q_m$.  Expand it in the monic basis
+$(x+b+N)_j$, $0\le j\le m-1$:
+\[
+ D(x)=\sum_{j=0}^{m-1}\gamma_{N,j}(x+b+N)_j,
+ \qquad\gamma_{N,m-1}=q_m.
+\]
+Each $\gamma_{N,j}$ is a rational polynomial in $N$, with a fixed
+denominator.  Thus, after excluding finitely many primes, all these
+coefficients are $p$-integral and $q_m$ is a $p$-adic unit.  Also
+$r+b$ is $p$-integral.  Multiplication of the finite formula by $P_N(r)$
+gives
+\begin{align*}
+ P_N(r)\mathcal E_{N,Q}(r)
+ ={}&P_N(r)-\sum_{n=0}^{N-1}
+     v_n(r+b+n+1)_{N-n-1}\\
+ &-\sum_{j=0}^{m-1}\gamma_{N,j}v_{N+j}.
+\end{align*}
+Put $M=N+m-1$.  The stated prime range is precisely
+$p-1\le M\le2p-3$.  By \eqref{sf:prime-input}, the terminal term
+$-q_mv_M$ has valuation $-(M-p+2)$, strictly less than that of every
+earlier $v_n$ multiplied by a $p$-integral coefficient, and less than
+that of the first term.  It is the unique term of least valuation.
+This proves \eqref{sf:fixed-valuation}.
+
+The denominator therefore contains
+$p^{N+m-p+1}$ for every good prime in the stated interval.  The prime
+number theorem and partial summation give
+\[
+ \sum_{(N+m+1)/2<p\le N+m}(N+m-p+1)\log p
+ =\left(\frac18+o(1)\right)N^2.
+\]
+Deleting the fixed exceptional set changes this by at most $O(N)$.
+This proves \eqref{sf:fixed-denominator}.
+\end{proof}
+
+Apply Proposition~\ref{sf:fixed-polynomial} to
+$Q(x)=(x+2)/(r+2)$.  If the original exponent were $\mu=r\in\mathbb Q$,
+then $E_N(r)$ would have a positive reduced numerator, and
+Proposition~\ref{sf:first-bound} would imply
+\begin{equation}
+ \liminf_{N\to\infty}
+ \frac{\log|\operatorname{num}(E_N(r))|}{N^2}\ge\frac18.
+ \label{sf:first-numerator}
+\end{equation}
+The lower bound on the actual remainder, rather than just a weak upper
+bound, is essential here.  This signed extrapolation therefore cannot
+produce a nonzero integer tending to zero after denominator clearing.
+
+\subsection{A real arithmetic cancellation, with its remaining gap}
+
+The preceding theorem allows $N$-dependent filter coefficients, but it
+keeps the polynomial $Q$ fixed.  A selected-prime polynomial can evade
+its least-valuation argument.  For a prime $p$ put
+\[
+ Q_{p,s}(x)=\frac{(px+1)^2}{(ps+1)^2}.
+\]
+This is normalized at $x=s$.  With $c=N+b$, its three coefficients are
+\begin{align*}
+ \alpha_{N,0}&=\frac{(1-pc)^2}{(ps+1)^2},\\
+ \alpha_{N,1}&=\frac{[2p-p^2(2c+1)](s+c)}{(ps+1)^2},\\
+ \alpha_{N,2}&=\frac{p^2(s+c)(s+c+1)}{(ps+1)^2},
+\end{align*}
+and their sum is one.  Its finite formula is
+\begin{equation}
+ \mathcal E_{N,p}(s)=L_N(s)-
+ \frac{p^2v_{N+1}+[p^2(s-N-b)+2p]v_N}
+      {(ps+1)^2P_N(s)}.
+ \label{sf:prime-square}
+\end{equation}
+For a fixed rational specialization $s=r$ and a good prime
+$p\le N\le2p-4$, put $k=N-p+1$.  In the numerator after multiplication
+by $(pr+1)^2P_N(r)$, the three potentially lowest-valuation terms are
+the negatives of
+\[
+ v_{N-1},\qquad 2pv_N,\qquad p^2v_{N+1}.
+\]
+The refined prime-band congruence
+$p^{n-p+2}v_n\equiv(-1)^{n-p+2}(n-p+2)/2\pmod p$ makes their leading
+sum vanish, since
+\[
+ k-2(k+1)+(k+2)=0.
+\]
+All other contributions have valuation at least $-k+1$.
+Consequently this normalized signed filter gains at least one power
+of the selected prime compared with the uncancelled leading level.
+It is a concrete arithmetic cancellation, not a conclusion that the
+full denominator has become small.
+
+The corresponding real error is exactly
+$w_NQ_{p,r}(A)f_r/P_N(r)$.  The square in $Q_{p,r}$ does not imply a
+nonnegative column for the nonselfadjoint generator $A$.  This failure
+is visible on the score itself.  Let $U$ be the size-three star with
+root mark $1/2$ and two leaf children.  Direct calculation gives
+\[
+ h(U)=0,\qquad (Ah)(U)=\frac13,\qquad
+ (A^2h)(U)=-\frac{29}{36},
+\]
+and consequently
+\[
+ ((pA+1)^2h)(U)=\frac{p(24-29p)}{36}<0\qquad(p\ge1).
+\]
+Thus the positive-score argument that certified the first signed
+filter cannot simply be reused for this square.  A sign,
+nonvanishing, or sufficiently strong real-error estimate for this
+selected-prime filter has not been proved here.  In particular the
+one-power cancellation cannot be promoted to an irrationality claim.
+
+\paragraph{A conjectural extension, not an input.}
+Finite exact checks suggest that $(A+2)^mh$ might remain nonnegative
+for larger $m$, but only the case $m=1$ has been proved here.  Checks
+through $m=5$ on the 878 types reachable within six transitions, and
+through $m=12$ at $J$ using the published moments, found no negative
+value.  Neither this possible cone property nor convergence of a
+fixed-shift ordinary resolvent series is used in the propositions.
+
+\paragraph{Verification scope.}
+The accompanying \texttt{signed\_filter\_checks.py} checks normalization
+and both finite-filter identities symbolically, verifies the selected
+prime's leading cancellation as a polynomial identity in its band
+index, and recomputes the size-three counterexample by rational
+arithmetic.  These checks support the displayed algebra; the
+nonvanishing and denominator conclusions rely on the proofs above
+and the already established physical prime-band theorem.

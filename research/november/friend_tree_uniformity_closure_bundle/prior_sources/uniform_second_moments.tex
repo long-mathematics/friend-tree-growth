@@ -1,0 +1,302 @@
+% Intermediate LaTeX fragment; no preamble or bibliography.
+% New proofs. Labels use usm:.
+
+\section{A uniform variance bound and its growth consequence}
+\label{usm:section}
+
+The retained component below is a connected subtree of the initial core,
+together with all leaves incident to its retained cores. Its $b$ exterior
+edges lead to real initial cores or inert stubs. Its retained population
+subsequently includes all core descendants of its initial $c$ cores.
+No new edge crosses an initial cut. Since the ambient graph is a tree,
+each component outside the retained subtree meets it at just one cut
+edge. Denote the retained core count at time $t$ by $C(t)$.
+
+\subsection{Independent driving blocks in absolute time}
+
+For each potential core label, use independent driving objects:
+a rate-one Poisson core clock with independent uniform choice marks,
+and a Poisson random measure on $[0,\infty)^2$ for leaf births. A point
+$(t,z)$ of the latter creates a leaf precisely when $z\le L(t-)$.
+All clocks and measures use \emph{absolute physical time}; points before
+a label's birth are ignored. At a promotion, the new core's label is
+the pair consisting of its creator's label and the absolute index of
+the creator's clock point. Thus every potential label has an independent
+driving block, and its birth time is determined before its own block
+has been used. The usual strong Markov property gives the required
+fresh rate-one clock at every actual core birth.
+
+Using absolute time is essential in the comparison below. Sharing an
+age-relative clock after its two birth times have become different
+could reveal future clock points in the joint filtration.
+
+Group all driving randomness in each initial exterior component into
+one further block. These $b$ blocks and the interior potential-core
+blocks are mutually independent, conditional on the complete initial
+tree. They may interact dynamically through the cut edges; independence
+is asserted for the raw driving blocks, not for their realized paths.
+
+\begin{lemma}[Influence of one resampled block]\label{usm:influence}
+Resample one interior driving block independently and keep all other
+blocks unchanged. If its core is born at time $\tau\le t$, then
+\begin{equation}\label{usm:one-block}
+\mathbb E[(C(t)-C'(t))^2\mid\mathcal F_\tau]
+\le 3e^{4(t-\tau)}.
+\end{equation}
+If that core is not born by $t$, the two retained histories agree through
+$t$. Resampling an entire exterior block instead gives the bound
+$3e^{4t}$.
+\end{lemma}
+\begin{proof}
+The two processes agree until the resampled core is born. Mark that
+core affected at its birth. Thereafter retain every mark permanently.
+A core is also marked if its presence, leaf count, or core-neighbour
+list can differ in the two processes.
+
+Leaf-birth events at an affected core alter only that core's local
+leaf count; their possibly large rate does not spread the mark.
+An unaffected core has the same clock, choice mark, leaf count and
+neighbour list in both processes, so its next event agrees in both.
+Only a core-clock event at an already affected source can spread a
+mark: each model has at most one target, so a common event adds at
+most two marks. A promotion introduces at most one new core per model
+and is covered by the same bound.
+
+For an affected label with a shared clock, the event rate is one and
+the jump in the number $I$ of affected labels is at most two. At the
+single resampled clock, the two rate-one streams contribute at most
+two single-target events. A label present in only one process has
+only its own rate-one stream. Thus, in the joint physical-time
+filtration, the total compensator of increases in $I$ is at most $2I$,
+and the compensator of their squared jumps is at most $4I$.
+Consequently
+\[
+\frac{d}{dt}\mathbb E I\le2\mathbb E I,
+\qquad
+\frac{d}{dt}\mathbb E I^2\le4\mathbb E I^2+4\mathbb E I.
+\]
+Starting with one affected label, localization and Gronwall's inequality
+give
+\[
+\mathbb E I(t)^2\le3e^{4t}-2e^{2t}\le3e^{4t}.
+\]
+Only affected labels can contribute to a core-count difference, so
+$|C-C'|\le I$.
+
+For one resampled exterior component, mark its sole retained boundary
+core from time zero. All differences from that exterior enter at this
+same already marked core; other retained cores can still be affected
+only through the preceding core-clock mechanism. This gives the same
+bound starting at zero. Inert stubs require no random block and can
+simply be included in the upper count $b$.
+\end{proof}
+
+\begin{theorem}[Uniform finite-horizon variance]\label{usm:variance}
+Conditional on any fixed finite initial tree,
+\begin{equation}\label{usm:variance-explicit}
+\operatorname{Var} C(t)
+\le\frac12\left[c(4e^{4t}-e^t)+3b e^{4t}\right]
+\le \left(2c+\frac32b\right)e^{4t}.
+\end{equation}
+In particular, for a component with one exterior edge,
+$\operatorname{Var} C(t)\le\tfrac72ce^{4t}$.
+If $b\le2c$, the bound $5ce^{4t}$ suffices.
+All bounds remain valid conditionally at a stopping time, using the
+then-current retained and exterior states.
+\end{theorem}
+\begin{proof}
+Apply the Efron--Stein inequality to the independent driving blocks.
+The $c$ initial interior blocks contribute at most $3ce^{4t}$ to its
+sum of squared differences. For a future interior label, the two
+histories agree until its birth, since its block has not previously
+been used. Its contribution is therefore at most
+$3\mathbb E[\mathbf1_{\{\tau\le t\}}e^{4(t-\tau)}]$.
+
+The intensity of retained core births is at most $C(r)$, and
+$\mathbb E C(r)\le ce^r$. Summing the future-label contributions by
+the compensator formula gives at most
+\[
+3c\int_0^t e^{4(t-r)}e^r\,dr
+=c(e^{4t}-e^t).
+\]
+The $b$ exterior blocks contribute at most $3be^{4t}$.
+Multiply their sum by the Efron--Stein factor $1/2$.
+
+The countable-block version follows by conditioning on increasing
+finite sets of independent blocks and passing in $L^2$; the Yule
+domination of the retained core count supplies square integrability,
+and the displayed summable bound controls the sum of influences.
+At a stopping time, the unused future Poisson increments and measures
+are independent conditionally on the present tree, so the same proof
+restarts without changing its constants.
+\end{proof}
+
+\subsection{The uniform first and second moments have matching exponents}
+
+Let $F_x(t)=\mathbb E_x C(t)$ for a newborn tag, including the tag, and
+\[
+G(t)=\sup_xF_x(t),\qquad H(t)=1+\int_0^tG(r)\,dr.
+\]
+The supremum is over the finite newborn environments of the original
+model, with permitted inert boundaries. Every future child of any old
+core starts in this class. The future-child decomposition gives
+\begin{equation}\label{usm:conditional-mean}
+\mathbb E[C(t+u)\mid\mathcal F_t]\le C(t)H(u)
+\end{equation}
+for a retained descendant component. In particular,
+$G(t+u)\le G(t)H(u)$; exchanging the two time parameters also gives
+$G(t+r)\le H(t)G(r)$.
+Consequently
+\[
+H(t+u)
+\le H(t)+H(t)\int_0^uG(r)\,dr=H(t)H(u).
+\]
+The total retained core-birth intensity is at most the current retained
+core count, giving $G(t)\le H(t)$. Since $G$ is nondecreasing,
+$H(t)\le1+tG(t)$ as well.
+
+\begin{theorem}\label{usm:matching-exponents}
+There is a uniform mean growth exponent
+\begin{equation}\label{usm:lambda}
+\lambda=\lim_{t\to\infty}\frac{\log G(t)}t
+=\lim_{t\to\infty}\frac{\log H(t)}t
+=\inf_{T>0}\frac{\log H(T)}T,
+\qquad \mu\le\lambda\le1.
+\end{equation}
+For every $\alpha>\lambda$ there is a finite constant $B_\alpha$,
+independent of the birth environment, such that
+\begin{equation}\label{usm:second-moment}
+\sup_x\mathbb E_x C(t)^2\le B_\alpha e^{2\alpha t}
+\qquad(t\ge0).
+\end{equation}
+Consequently
+\begin{equation}\label{usm:second-exponent}
+\lim_{t\to\infty}\frac1t
+\log\sup_x\mathbb E_x C(t)^2=2\lambda.
+\end{equation}
+\end{theorem}
+\begin{proof}
+Continuous-time subadditivity of $\log H$, and the preceding comparison
+of $G$ and $H$, prove~\eqref{usm:lambda}. Local boundedness follows
+from $G(t)\le e^t$. The lower inequality $\lambda\ge\mu$ uses the
+inert birth state already known to have mean exponent $\mu$.
+
+Choose $T>0$ with $h:=H(T)<e^{\alpha T}$ and put
+$K=\tfrac72e^{4T}$. Since $h\ge1+T>1$, the conditional mean and variance
+bounds at block endpoints give, from one initial core,
+\[
+\mathbb E C(kT)\le h^k,
+\qquad
+\mathbb E C((k+1)T)^2
+\le h^2\mathbb E C(kT)^2+K\mathbb E C(kT).
+\]
+Iteration yields
+\[
+\mathbb E C(kT)^2
+\le h^{2k}\left(1+\frac{K}{h(h-1)}\right).
+\]
+For the remaining time in a block, the retained core count is dominated
+by a Yule process starting at the current number of cores. Its second
+moment over a time interval at most $T$ is at most
+$2e^{2T}$ times the square of that initial count. Thus one may take
+\[
+B_\alpha=2e^{2T}\left(1+\frac{K}{h(h-1)}\right).
+\]
+Finally Jensen's inequality gives
+$\sup_x\mathbb E_xC(t)^2\ge G(t)^2$, which proves the matching lower
+exponent in~\eqref{usm:second-exponent}.
+\end{proof}
+
+\subsection{Effective computation of each time-block upper bound}
+
+For rational $T>0$, both $G(T)$ and $H(T)$ are computable real numbers.
+Here is an explicit reduction, including its uniform error. Use the
+existing depth-$R$, degree-$M$ pruning map $\pi_{R,M}$ at newborn
+states, whose range $\mathcal P_{R,M}$ is finite. Its coupling has an
+exterior-clock event $\Gamma(t)$ with
+\[
+\Pr(\Gamma(t))\le
+\min\left\{1,\frac{t^R}{R!}+\frac{e^t-1}{M}\right\}.
+\]
+The potential tagged core genealogy is independent of this event.
+Both retained core genealogies are subsets of that same potential
+genealogy. Thus, uniformly over $0\le t\le T$,
+\begin{equation}\label{usm:finite-time-pruning}
+|F_x(t)-F_{\pi_{R,M}x}(t)|
+\le \varepsilon_{R,M}(T)
+:=e^T\left(\frac{T^R}{R!}+\frac{e^T-1}{M}\right).
+\end{equation}
+Since the pruned profiles themselves are permitted birth states,
+\begin{equation}\label{usm:finite-max}
+\max_{P\in\mathcal P_{R,M}}F_P(t)
+\le G(t)\le
+\max_{P\in\mathcal P_{R,M}}F_P(t)+\varepsilon_{R,M}(T).
+\end{equation}
+The displayed error can be made arbitrarily small by effective choices
+of $R$ and $M$.
+
+For a fixed finite profile with $n$ initial real vertices, enumerate its
+finite state space up to real population $N$, killing on the next birth.
+All transition rates are rational. Its finite-time mean is computable
+by uniformization, a matrix exponential series with a certified Poisson
+tail. The discarded contribution is at most
+\begin{equation}\label{usm:finite-state-tail}
+\mathbb E[Y_n(t);Y_n(t)>N]
+\le\frac{n(n+1)e^{2t}-ne^t}{N},
+\end{equation}
+where $Y_n$ is a Yule process started at $n$. Inert outward choices are
+null events, so the real birth rate is at most the current real
+population and this domination is valid. Genealogical marks in the
+finite state record specify which retained cores descend from the tag.
+
+Finally $F_x$ is nondecreasing and $e^T$-Lipschitz on $[0,T]$ because
+its core-birth intensity is at most $F_x(t)\le e^t$. The same holds
+for the supremum $G$. Rational grid quadrature, with this uniform
+Lipschitz error, computes $H(T)=1+\int_0^T G(t)\,dt$.
+
+Consequently every number $T^{-1}\log H(T)$ in
+\eqref{usm:lambda} has certified rational upper approximations.
+Enumerating positive rational $T$ and taking running minima gives a
+computable decreasing sequence of rational upper bounds converging to
+$\lambda$. This proves that $\lambda$ is computable \emph{from above};
+it is not a convergence modulus or a proof that $\lambda=\mu$.
+Every such bound is also a sound upper bound on $\mu$.
+The second-moment constants are effective at the same time: if a
+computed number $\bar h>1$ satisfies $H(T)\le\bar h$, the block proof
+works with $h=\bar h$ and gives the explicit bound
+\[
+\sup_x\mathbb E_x C(t)^2
+\le 2e^{2T}\left(1+\frac{(7/2)e^{4T}}{\bar h(\bar h-1)}\right)
+\exp\left(\frac{2\log\bar h}{T}t\right).
+\]
+Thus the weighted restart estimates below can use verified finite-block
+constants rather than an unspecified asymptotic second-moment bound.
+
+\subsection{The parent stabilization tail can now be weighted}
+
+Let $E_T$ denote the event that the initially low-degree external parent
+has a state change after time $T$, before or at its exit above degree
+$M$. The stabilization theorem supplies
+$\mathbb P_x(E_T)\le Q_M(T)$ uniformly in the initial birth environment,
+where $Q_M(T)$ is a polynomial times $e^{-\kappa_MT}$ for large $T$.
+Cauchy--Schwarz and~\eqref{usm:second-moment} give
+\begin{equation}\label{usm:weighted-tail}
+\mathbb E_x[C(t)\mathbf1_{E_T}]
+\le \sqrt{B_\alpha}\,e^{\alpha t}\sqrt{Q_M(T)}.
+\end{equation}
+
+More usefully, let $S_T$ be the first such parent state change after
+$T$, with $S_T=\infty$ if none occurs. For integer $T\ge0$,
+\begin{equation}\label{usm:weighted-restart-tail}
+\mathbb E_x[e^{-sS_T}C(S_T);S_T<\infty]
+\le \sqrt{B_\alpha}\,e^\alpha
+\sum_{n=T}^\infty e^{-(s-\alpha)n}\sqrt{Q_M(n)}.
+\end{equation}
+Indeed, on $n\le S_T<n+1$ use $C(S_T)\le C(n+1)$, and note that this
+event is contained in $E_n$. The right side tends to zero as
+$T\to\infty$ whenever
+$s>\alpha-\kappa_M/2$.
+This is a genuine weighted restart estimate; it does not by itself
+identify $\lambda$ with $\mu$. A separate argument must still control
+the models with a permanently fixed parent and combine their growth
+with the high-degree-parent comparison.

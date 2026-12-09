@@ -1,0 +1,306 @@
+% Primitive arithmetic of actual leaf-burst coefficients.
+% This fragment does not claim irrationality of the growth exponent.
+% Labels have prefix dtc:; uses standard theorem environments.
+\section{Primitive denominators of the actual eliminated kernel}
+\label{dtc:section}
+
+The earlier history bounds used a convenient common clearing factor.
+The estimates here instead identify the \emph{reduced} numerator of
+each basic beta coefficient and the \emph{least} common denominator
+of its initial segment.  The distinction matters: a large chosen
+clearing factor alone cannot establish an arithmetic obstruction.
+
+Write a nonnegative rational discount as $s=p/q$ in lowest terms,
+with $q\ge1$.  For a positive integer $m$, define its $q$-supported
+part and its complementary part by
+\[
+ m_{[q]}=\prod_{\ell\mid q}\ell^{v_\ell(m)},\qquad
+ m_{\langle q\rangle}=m/m_{[q]}.
+\]
+Here and below $\ell$ in a prime-indexed product denotes a prime.
+For $q=1$ the first product is empty, so $m_{[1]}=1$.
+
+Fix an integer starting real population $n\ge1$ with $A=n+s>0$.
+The basic weight of $J$ leaf births followed by one specified core
+ring is
+\begin{equation}\label{dtc:beta}
+ b_J=B(A,J+1)
+ =\frac{J!q^{J+1}}{\prod_{v=0}^J(p+q(n+v))}.
+\end{equation}
+The additional leaf-allocation coefficient is an integer.  In the
+actual inert newborn state, $n=2$ and there is one initial leaf, so
+that allocation coefficient is exactly one: $b_J$ is the exact
+weight of that burst before its null and promotion outcomes are
+separated.
+
+\begin{theorem}[Exact primitive numerator and denominator]
+\label{dtc:primitive}
+The reduced fraction $b_J=N_J/D_J$ has
+\begin{equation}\label{dtc:primitive-formula}
+ \boxed{
+ N_J=q^{J+1}(J!)_{[q]},\qquad
+ D_J=\frac{\prod_{v=0}^J(p+q(n+v))}{(J!)_{\langle q\rangle}}.
+ }
+\end{equation}
+The displayed quotient for $D_J$ is an integer, and $N_J,D_J$ are
+coprime.  In particular, $D_J$ is coprime to $q$.
+\end{theorem}
+\begin{proof}
+If $\ell\mid q$, then every progression factor $p+q(n+v)$ is an
+$\ell$-adic unit, since $(p,q)=1$.  The full $\ell$-part of the
+numerator in \eqref{dtc:beta} therefore survives reduction.
+
+If $\ell\nmid q$, the $J+1$ consecutive progression indices contain
+at least $\lfloor(J+1)/\ell^e\rfloor$ multiples of $\ell^e$ for
+each $e\ge1$.  This is at least $\lfloor J/\ell^e\rfloor$.
+Legendre's formula consequently gives
+\[
+ v_\ell\!\left(\prod_{v=0}^J(p+q(n+v))\right)
+ \ge v_\ell(J!).
+\]
+Thus the whole prime-to-$q$ part of $J!$ cancels.  The remaining
+numerator has only primes dividing $q$, and the remaining denominator
+has none of them.  This proves both the formula and coprimality.
+\end{proof}
+
+\begin{theorem}[The least common denominator is an exact progression lcm]
+\label{dtc:least-common}
+For every $J\ge0$,
+\begin{equation}\label{dtc:least-common-formula}
+ \boxed{
+ \operatorname{lcm}(D_0,\ldots,D_J)
+ =\operatorname{lcm}\{p+qn,p+q(n+1),\ldots,p+q(n+J)\}.
+ }
+\end{equation}
+This is the least common denominator of the beta weights, not merely
+a sufficient clearing factor.
+\end{theorem}
+\begin{proof}
+For a prime $\ell\nmid q$ and $e\ge1$, let $r_e$ be the unique
+residue in $\{0,\ldots,\ell^e-1\}$ with
+$p+q(n+r_e)\equiv0\pmod{\ell^e}$.
+Counting progression factors and subtracting the factorial valuation
+in \eqref{dtc:primitive-formula} gives
+\[
+ v_\ell(D_j)
+ =\sum_{e\ge1}
+   \mathbf1_{\{j\bmod\ell^e\ge r_e\}}.
+\]
+A nonzero summand requires that the progression through index $j$
+contain a multiple of $\ell^e$.  Therefore
+\[
+ v_\ell(D_j)\le
+ E_\ell:=\max_{0\le v\le J}v_\ell(p+q(n+v)).
+\]
+Choose an index $j\le J$ attaining $E_\ell$.  For each $e\le E_\ell$,
+one has $j\bmod\ell^e=r_e$, so all those summands are one.
+There are no further summands.  Thus $v_\ell(D_j)=E_\ell$.
+Primes dividing $q$ occur on neither side, completing the proof.
+\end{proof}
+
+Integer leaf-allocation factors can only cancel more denominators.
+Consequently the progression lcm is also a valid common denominator
+for the pre-choice burst weights of every initial leaf allocation.
+Neighbor choice introduces the additional degree factors examined
+below.  The inert newborn row shows that the basic beta bound is
+attained within the actual model before this choice.
+
+\subsection{The exact exponential rate of the reduced denominators}
+
+Put
+\begin{equation}\label{dtc:kappa}
+ \kappa_q=\log q+
+       \sum_{\ell\mid q}\frac{\log\ell}{\ell-1}.
+\end{equation}
+Then $\kappa_1=0$, while $\kappa_q>0$ for $q>1$.
+
+\begin{corollary}[Primitive denominator growth]
+\label{dtc:primitive-rate}
+For fixed $A=n+p/q>0$,
+\begin{equation}\label{dtc:primitive-asymptotic}
+ \boxed{\log D_J=\kappa_qJ+O_{A,q}(\log(J+2)).}
+\end{equation}
+More precisely, writing $s_\ell(J)$ for the sum of the base-$\ell$
+digits of $J$, as $J\to\infty$ one has
+\begin{align}\label{dtc:digits}
+ \log D_J={}&\kappa_qJ+A\log J+\log q-\log\Gamma(A)
+ -\sum_{\ell\mid q}
+       \frac{s_\ell(J)\log\ell}{\ell-1}+o(1).
+\end{align}
+\end{corollary}
+\begin{proof}
+Legendre's exact digit-sum formula gives
+\[
+ \log N_J
+ =\kappa_qJ+\log q-
+    \sum_{\ell\mid q}\frac{s_\ell(J)\log\ell}{\ell-1}.
+\]
+Also $J^A B(A,J+1)\to\Gamma(A)$.  This follows directly by setting
+$t=Jx$ in the beta integral and applying dominated convergence to
+$t^{A-1}(1-t/J)^J\mathbf1_{\{t<J\}}$, bounded by
+$t^{A-1}e^{-t}$.  Since $D_J=N_J/b_J$, the two formulas prove
+\eqref{dtc:digits}.  Digit sums are $O_q(\log(J+2))$.
+\end{proof}
+
+For example, $\kappa_2=2\log2$ and
+$\kappa_{23}=(23/22)\log23$.  This is an obstruction in the
+\emph{actual reduced denominator}, independent of any deliberately
+oversized lcm used for longer histories.
+
+\subsection{The genuine newborn transition entries}
+
+For the inert newborn, the post-burst root has $J+1$ leaves and its
+one stub, so its full degree is $J+2$.  Its exact null and promotion
+weights are
+\[
+ \nu_J=\frac{b_J}{J+2},\qquad
+ \pi_J=\frac{J+1}{J+2}b_J,
+ \qquad A=s+2.
+\]
+The promotion creates the first new core.  These are individual
+entries of the actual kernel, rather than entries of an auxiliary
+comparison model.
+
+\begin{proposition}\label{dtc:entries}
+With $D_J$ from \eqref{dtc:primitive-formula},
+\begin{equation}\label{dtc:entry-denominators}
+ \boxed{
+ \operatorname{den}(\nu_J)=D_J(J+2)_{\langle q\rangle},\qquad
+ \operatorname{den}(\pi_J)
+ =\frac{D_J}{\gcd(D_J,J+1)}(J+2)_{\langle q\rangle}.
+ }
+\end{equation}
+For fixed rational $s$, both logarithmic denominators equal
+$\kappa_qJ+O_s(\log(J+2))$.
+\end{proposition}
+\begin{proof}
+Every prime dividing $q$ occurs in $N_J$ to exponent at least $J+1$,
+which is at least $v_\ell(J+2)$.  Thus the entire $q$-supported part
+of $J+2$ cancels with $N_J$, and no other part can cancel because
+$N_J$ has only those primes.  This proves the null formula.
+Multiplication by $J+1$ can cancel only its common factors with
+$D_J$, because consecutive integers $J+1,J+2$ are coprime.
+The growth statement follows since these extra factors and divisors
+have logarithm $O(\log(J+2))$.
+\end{proof}
+
+\subsection{The exact row tail and its primitive arithmetic}
+
+For a fixed state with $k\ge1$ cores and $L\ge1$ leaves, put
+$A=s+k+L$.  After summing the integer leaf allocations and all
+$k$ possible ringing cores, the weight of exactly $j$ leaf births is
+\[
+ c_j=k\frac{(L)_j}{(A)_{j+1}}.
+\]
+The full row mass and the exact tail from $j=N$ onward are
+\begin{equation}\label{dtc:row-tail}
+ h=\frac{k}{s+k},\qquad
+ T_N=\frac{k}{s+k}\frac{(L)_N}{(A)_N},\qquad
+ S_N:=\sum_{j=0}^{N-1}c_j=h-T_N.
+\end{equation}
+Indeed $T_j-T_{j+1}=c_j$ and $T_j\to0$.  Thus the total row mass
+should be resummed exactly before constructing arithmetic witnesses.
+
+\begin{theorem}[Primitive arithmetic of the exact omitted mass]
+\label{dtc:tail-arithmetic}
+For fixed $k,L,s=p/q>0$, as $N\to\infty$,
+\begin{align}
+ T_N&\sim
+ \frac{k\Gamma(A)}{(s+k)\Gamma(L)}N^{-(s+k)},
+ \label{dtc:tail-value}\\
+ \log\operatorname{num}(T_N)
+ &=\kappa_qN+O_{k,L,s}(\log(N+2)),\label{dtc:tail-numerator}\\
+ \log\operatorname{den}(T_N)
+ &=\kappa_qN+O_{k,L,s}(\log(N+2)),\label{dtc:tail-denominator}\\
+ \log\operatorname{den}(S_N)
+ &=\kappa_qN+O_{k,L,s}(\log(N+2)).\label{dtc:partial-denominator}
+\end{align}
+The numerator and denominator are those of reduced positive fractions.
+\end{theorem}
+\begin{proof}
+The value asymptotic is the gamma-ratio form of
+\eqref{dtc:row-tail}; it also follows by the same beta-integral
+dominated convergence used above.
+
+Writing the tail with integer progression factors gives
+\[
+ T_N=
+ \frac{kq^{N+1}(L)_N}
+ {(p+kq)\prod_{j=0}^{N-1}(p+q(k+L+j))}.
+\]
+Its denominator before reduction is coprime to $q$.  Therefore the
+$q$-supported part of its reduced numerator is exactly
+\[
+ q^{N+1}k_{[q]}\bigl((L)_N\bigr)_{[q]},
+\]
+whose logarithm is $\kappa_qN+O(\log(N+2))$.
+To bound any additional numerator factors, write
+\[
+ (L)_N=N!\binom{N+L-1}{L-1}.
+\]
+For a prime not dividing $q$, the $N$ progression indices contain
+at least $\lfloor N/\ell^e\rfloor$ multiples of each $\ell^e$.
+Thus the entire prime-to-$q$ part of $N!$ cancels.  Any remaining
+prime-to-$q$ numerator divides
+$k\binom{N+L-1}{L-1}$ and hence has polynomial size in $N$.
+This proves \eqref{dtc:tail-numerator}; combining with the tail value
+proves \eqref{dtc:tail-denominator}.
+
+Finally, if $h=a/b$ is fixed in lowest terms and $T_N=u_N/d_N$ is
+reduced, then
+\[
+ d_N/b\le\operatorname{den}(h-T_N)\le bd_N.
+\]
+The upper bound follows by using denominator $bd_N$.  For the lower
+bound, multiply $h-T_N$ by $b$; since
+$bT_N=a-b(h-T_N)$, the denominator of $bT_N$, at least $d_N/b$,
+divides the denominator of $h-T_N$.  This proves
+\eqref{dtc:partial-denominator}.
+\end{proof}
+
+For a nonintegral rational discount, the positive remainder $T_N$
+vanishes only polynomially, while its reduced numerator and denominator
+grow exponentially.  In particular,
+\[
+ \operatorname{den}(T_N)T_N
+ =\operatorname{num}(T_N)
+ =\exp\{\kappa_qN+O(\log(N+2))\}\longrightarrow\infty.
+\]
+The actual error multiplied by its \emph{smallest} clearing integer
+therefore does not tend to zero.  This is a direct obstruction for
+this raw positive truncation family, stronger than a failure of one
+convenient denominator bound.  It says nothing comparable about a
+different signed construction after exact cancellations.
+
+\subsection{Consequences inside the friend-tree interval}
+
+The current certified interval lies strictly between $9/16$ and $4/7$.
+If $a/b$ is a reduced rational strictly between these two neighbors,
+then $16a-9b\ge1$ and $4b-7a\ge1$.  The identity
+\[
+ b=7(16a-9b)+16(4b-7a)
+\]
+shows $b\ge23$.  Hence every rational candidate for $\mu$ in the
+certified interval has denominator at least $23$, and its basic
+burst weights have primitive denominator exponent
+$\kappa_b\ge\log23$.
+
+These results identify a concrete arithmetic requirement for a new
+transfer theorem.  The raw row mass has an exact rational telescoping
+sum and should be removed first.  The state-dependent promotion and
+neighbor-choice terms remain.  An irrationality witness must use
+additional structure to cancel or control their genuine primitive
+denominators, or obtain an error that beats them.  Effective evaluation
+of the resolvent and the equality $\lambda=\mu$ supply analytic
+control but do not themselves provide that arithmetic cancellation.
+No irrationality or transcendence assertion for $\mu$ is made here.
+
+\paragraph{Exact finite verification.}
+The standard-library program \texttt{check\_denominator\_transfer.py}
+checks the primitive fractions against direct rational products,
+the least-common-denominator identity, the actual newborn null and
+promotion denominators, the exact row-tail telescoping identity, and
+the stated prime-support formula for its numerator.  It also includes
+negative controls for the primitive numerator and the progression lcm.
+The asymptotic and all-parameter statements follow from the proofs
+above, not from finite sampling.

@@ -1,0 +1,97 @@
+[
+  {
+    "file": "proofs/friend_tree_arithmetic_transfer.pdf",
+    "bytes": 420114,
+    "sha256": "b5888793dc22790658f938d0468a9169dc3f903bc7cb07d4843bcbd312e87b76"
+  },
+  {
+    "file": "source/friend_tree_arithmetic_transfer.tex",
+    "bytes": 67351,
+    "sha256": "96bfe06ee61285d6c52cd27cb91d7654ee1af704d0cd6f98bb83dfa828842d03"
+  },
+  {
+    "file": "reports/arithmetic_transfer_checks.json",
+    "bytes": 5351,
+    "sha256": "d0a7741f49a1c3c98f23b184beb613b9e407864d9979eb432435e88d6698ba3c"
+  },
+  {
+    "file": "audits/root_audit.txt",
+    "bytes": 2776,
+    "sha256": "6463194ce573e6e36451ab66058c4f82c5d91fbeeed869458f5f0273ff5086d1"
+  },
+  {
+    "file": "audits/witness_audit.txt",
+    "bytes": 4075,
+    "sha256": "3f3c0be9678360f1444195c90182bd0f7f2dd9956efe74d2662c208e66518154"
+  },
+  {
+    "file": "audits/denominator_audit.txt",
+    "bytes": 7583,
+    "sha256": "1d892888fbcebe3a012bc0760ac8a30481c0f88f98caa2fd5bbb7e59a7f40003"
+  },
+  {
+    "file": "audits/visual_qa_first_half.txt",
+    "bytes": 884,
+    "sha256": "1b0a3f8f0f90b241126f827506d8942c1cf576e6899fecf2c716111a49115206"
+  },
+  {
+    "file": "prior_work/friend_tree_uniformity_closure_bundle.zip",
+    "bytes": 2555316,
+    "sha256": "8424933274642592ec66b621a5d0e748d2cd0c3227e34b0ceef274e97af3bbf5"
+  },
+  {
+    "file": "source/fragments/eit_actual_kernel_transfer.tex",
+    "bytes": 22001,
+    "sha256": "1c5ecba3316e1d0af956dfa104eb8f57f07a923c450eb1b04ed09d787d7f8910"
+  },
+  {
+    "file": "source/fragments/denominator_transfer_continuation.tex",
+    "bytes": 11823,
+    "sha256": "019cee5490db7efde281ad35c71023f771f4d04b7e5011b841ef6bc368fa9b7c"
+  },
+  {
+    "file": "source/fragments/arithmetic_witness_continuation.tex",
+    "bytes": 13739,
+    "sha256": "a1f30e5d91690237bac86f76c28623f13e07c476402a7662f228cc729f648c8e"
+  },
+  {
+    "file": "source/fragments/discrete_eit_transfer_target.tex",
+    "bytes": 11253,
+    "sha256": "c3c973297dc48849083d92d1f7466f1b8cecfe3a520d15e053ab744741ff1c05"
+  },
+  {
+    "file": "code/check_arithmetic_transfer.py",
+    "bytes": 7647,
+    "sha256": "60ab0b6cc006862bf686029e2bdadcbc976ac49dfde6b81e3c87bb7d099a9e29"
+  },
+  {
+    "file": "code/check_denominator_transfer.py",
+    "bytes": 5248,
+    "sha256": "f56620a37c6e2286cf30fd6a01aa424f8427232dfc1d6c281aaf923f9aed99a5"
+  },
+  {
+    "file": "code/check_arithmetic_waiting_determinants.py",
+    "bytes": 3681,
+    "sha256": "3bf7178abaa3caca6bd6b88b5d00349c5f904f120ef550422ce331d539a31902"
+  },
+  {
+    "file": "code/core_clock_kernel.py",
+    "bytes": 19165,
+    "sha256": "ecb25b9104a5ccccd3f4ea5068e54fe695d85068f0212f5ba664b22224269058"
+  },
+  {
+    "file": "code/inert_growth_kernel.py",
+    "bytes": 15293,
+    "sha256": "a79c9c605980467f52b00713017b33773895e7b634e0cb850d240cf9a9a76cd6"
+  },
+  {
+    "file": "research_inputs/eit-1.tex",
+    "bytes": 45169,
+    "sha256": "b167f0a441c32e96b4c7dbe115f4eea984e0be48b51666f98a293b7a8f4eaca2"
+  },
+  {
+    "file": "research_inputs/eit-2.tex",
+    "bytes": 61056,
+    "sha256": "78b4d097501d9592b32869286d74d40751811b3ed6b0b2d358f99195fdf2389e"
+  }
+]

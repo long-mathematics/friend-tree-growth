@@ -1,0 +1,80 @@
+{
+  "title": "Certified numerical progress for the friend-tree exponent",
+  "date": "2026-11-25",
+  "files": [
+    {
+      "name": "README.txt",
+      "bytes": 4397,
+      "sha256": "764b536fecfc8b9209c84654268840d6d4a077b05ed24a5920e34f509c2b0e77"
+    },
+    {
+      "name": "friend_tree_certified_numerics.tex",
+      "bytes": 6563,
+      "sha256": "7ffd36694733032771dd9bde1fb6724d20e50883ddb9868a9248a9d61058cb71"
+    },
+    {
+      "name": "gold2_joint_reaggregation.tex",
+      "bytes": 9696,
+      "sha256": "386a163554ff7a733d4e6f537f849b52c2e4b65f46dba0dcdf2f066ab29a27c5"
+    },
+    {
+      "name": "star_boundary_section.tex",
+      "bytes": 11573,
+      "sha256": "1c45d9cf6bec040d676bd5a44948a1e0aed74218bcb269bdd676ef35e84e6dfe"
+    },
+    {
+      "name": "one_core_section.tex",
+      "bytes": 7282,
+      "sha256": "fdce6a369ecba132841041b3fc0f2a5fed7150193d4c4a422e30c88a9d5f325b"
+    },
+    {
+      "name": "gold2_joint_reaggregate.py",
+      "bytes": 11812,
+      "sha256": "dcc5b11377f5df789d9937064baa044ea8b987efc60cc6c41854e552891fb9ea"
+    },
+    {
+      "name": "star_boundary_probe.py",
+      "bytes": 5987,
+      "sha256": "e43849fade6774f8adb99d5ac7f312641be8eb45e2a265ec1ecb3fdec0a8881a"
+    },
+    {
+      "name": "one_core_solver.py",
+      "bytes": 6120,
+      "sha256": "b008e023e6e4df98be173ce0bffd710a99da67399a32e696f7ed2f3a1662191b"
+    },
+    {
+      "name": "gold2_original_receipt.json",
+      "bytes": 4222,
+      "sha256": "738d7f95e0963180898d554ae2e5d90d955a7b497a34af1023a01eb16ca2cd73"
+    },
+    {
+      "name": "gold2_joint_reaggregation_receipt.json",
+      "bytes": 4174,
+      "sha256": "48ca1a3e4db1631a16731ea55443e34bb6d7333faa027c81b2284d57bf777d20"
+    },
+    {
+      "name": "star_boundary_probe.json",
+      "bytes": 7831,
+      "sha256": "f161ff6acff1520f233e047212b11d13d417e36cbc34d6b685e29ce03d3da78f"
+    },
+    {
+      "name": "star_first_promotion.json",
+      "bytes": 4588,
+      "sha256": "27886bca4c39b8fd2255802f5564882589539485c38ea2e528c847c171314197"
+    },
+    {
+      "name": "one_core_solver_receipt.json",
+      "bytes": 5474,
+      "sha256": "1ff31bc56c2d18f7d73a4154e5fb79ca846386fa3ca03d884570f033ad56cfd5"
+    },
+    {
+      "name": "first_promotion_solver_receipt.json",
+      "bytes": 5538,
+      "sha256": "d2f646ebca9bdfb580199964d449c6c3d157f2888f5ce9a8f464ce355989016e"
+    }
+  ],
+  "upstream_revisions": {
+    "uzay-eth/friend-tree-exponent": "56f2d807ba63d19e9cb0e56d7678ae50843d3f6a",
+    "long-mathematics/friend-tree-growth": "5bd25a7d506cb64a8444b86334ab531d295f6c78"
+  }
+}

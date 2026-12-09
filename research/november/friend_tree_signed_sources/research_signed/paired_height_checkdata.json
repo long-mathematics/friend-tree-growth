@@ -1,0 +1,49 @@
+{
+  "status": "all exact assertions passed",
+  "moment_and_reciprocal_coefficients_checked": 13,
+  "paired_polynomials": [
+    {
+      "degree": 1,
+      "budget_decimal_digits": 9,
+      "cofactor_recovered": true,
+      "constant_bezout_identity": true,
+      "budget_clears_bezout_constant": true
+    },
+    {
+      "degree": 2,
+      "budget_decimal_digits": 17,
+      "cofactor_recovered": true,
+      "constant_bezout_identity": true,
+      "budget_clears_bezout_constant": true
+    },
+    {
+      "degree": 3,
+      "budget_decimal_digits": 26,
+      "cofactor_recovered": true,
+      "constant_bezout_identity": true,
+      "budget_clears_bezout_constant": true
+    },
+    {
+      "degree": 4,
+      "budget_decimal_digits": 34,
+      "cofactor_recovered": true,
+      "constant_bezout_identity": true,
+      "budget_clears_bezout_constant": true
+    },
+    {
+      "degree": 5,
+      "budget_decimal_digits": 42,
+      "cofactor_recovered": true,
+      "constant_bezout_identity": true,
+      "budget_clears_bezout_constant": true
+    },
+    {
+      "degree": 6,
+      "budget_decimal_digits": 51,
+      "cofactor_recovered": true,
+      "constant_bezout_identity": true,
+      "budget_clears_bezout_constant": true
+    }
+  ],
+  "scope": "Finite verification only; no subquadratic primitive-height bound or critical-value decay is asserted."
+}

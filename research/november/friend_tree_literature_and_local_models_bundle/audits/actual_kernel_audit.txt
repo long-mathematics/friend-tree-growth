@@ -1,0 +1,208 @@
+ACTUAL WAITING-KERNEL SECTION: TARGETED COLD AUDIT
+Date: 2026-11-23
+Agent: /root/branching_spectral_literature
+
+Target:
+  /workspace/scratch/7fe989c712f8/rft-derivation/friend_tree_literature_and_local_models.tex
+  Section "The actual waiting-event kernel: a sharper analytic target"
+  (approximately lines 158--329 in the inspected version).
+
+Verdict: PASS. The mathematical deductions are correct under the explicitly
+listed inputs from the preceding critical-generation working note. No claim
+of a completed original-model spectral or arithmetic theorem is made.
+
+One minor precision edit recommended:
+In the fixed-rational-s resolvent paragraph, explicitly choose rational
+epsilon>0 (with epsilon<=1 and s-epsilon>mu), so that the previously certified
+bound at rational discount s-epsilon is invoked directly. For real epsilon,
+a comparison with a smaller rational discount would also work, but is not
+needed here.
+
+An optional exposition clarification:
+The Yule expectations used before the first core ring concern the leaf
+evolution extended without core rings, or equivalently its law conditional
+on the independent core clock surviving. The text already specifies this.
+Naming that auxiliary leaf process would remove any possible ambiguity in
+the notation N(Y_t). No mathematical correction is required: the displayed
+first-moment upper bound also holds for the full process by rate domination.
+
+1. INPUT AND SCOPE CHECK
+-----------------------
+
+The section explicitly assumes, rather than reproves:
+- the actual retained inert-root state space and generator;
+- a positive pointwise critical eigenfunction h;
+- its conservative Doob transform and exact core-ring stopping defect;
+- the staged integer weights and fixed-discount uniform certificates.
+
+These inputs are clearly distinguished from deductions made in this section.
+The first core ring includes a null selection of the inert stub. Q_s is the
+first-core-clock kernel, not the first-promotion or tagged-generation kernel.
+
+The definition of B_F uses F(y)=w(N(y))C(y), distinct from the scalar VAN
+transform. No confusion of the two meanings occurs in the statements.
+
+2. MODERATE-WEIGHT ESTIMATE
+---------------------------
+
+Write a_n for the nonincreasing stage exponent. Since
+  w(n)>=floor(n^{a_n})>=n^{a_n}/2,
+every proposal at j between n and m satisfies
+  j^{a_j}=(j/n)^{a_j}n^{a_j}
+          <=(m/n)^{a_n}n^{a_n}
+          <=2(m/n)^{a_n}w(n).
+The running maximum also contains w(n), so the same bound controls w(m).
+Once a_n<=epsilon, this gives the required bound with constant2.
+
+The finite-prefix absorption is effective. If n_epsilon is an effective
+stage cutoff, for example K_epsilon=2 w(n_epsilon) suffices after treating
+n<n_epsilon via the intermediate index n_epsilon. Thus the proof uses the
+actual staged construction and does not infer this stronger property from
+arbitrary subpower growth.
+
+3. CORE-KILLED SEMIGROUP
+------------------------
+
+For an initial state with n vertices and k cores, the core clocks retain
+constant total rate k until their first ring. They are independent of the
+leaf-only drivers. The total leaf population is Yule, including the
+zero-start convention when needed. Thus
+  E N_leaf(t)=k+(n-k)e^t<=n e^t.
+
+For 0<epsilon<=1, Jensen gives
+  E[(N_leaf(t)/n)^epsilon]<=e^{epsilon t}.
+Combined with the moderate-weight estimate and independent survival
+probability e^{-kt}, this yields exactly
+  S_t F(y)<=K_epsilon e^{-(k-epsilon)t}F(y).
+
+The retained inert stub does not invalidate this calculation: its possible
+null selection happens only at a core clock, and that clock is included in T.
+
+4. Q_s NORM AND OPERATOR-NORM HOLOMORPHY
+--------------------------------------
+
+At the first core ring, N_post<=N_pre+1<=(3/2)N_pre because N_pre>=2.
+Also C_post<=k+1<=2k. Applying the moderate-weight estimate once, directly
+from N_initial to N_post, gives the coefficient
+  2 K_epsilon (3/2)^epsilon;
+there is no missing second factor K_epsilon.
+
+Integration against k e^{-kt}dt then gives
+  ||Q_s||_F <=2 K_epsilon (3/2)^epsilon
+                 sup_{k>=1} k/(Re(s)+k-epsilon).
+This supremum is finite whenever Re(s)+1>epsilon.
+
+The holomorphy claim is genuinely in operator norm. For every j>=0 the same
+argument gives
+  ||partial_s^j Q_s||_F
+     <=2 K_epsilon (3/2)^epsilon j!
+         sup_{k>=1} k/(Re(s)+k-epsilon)^{j+1}.
+On a compact subset of Re(s)>-1 choose one epsilon in(0,1] below the positive
+distance to -1. A small further exponential margin controls the Taylor
+remainders uniformly over all states, proving the claimed norm holomorphy.
+
+The section correctly does not infer compactness, an isolated eigenvalue,
+a Fredholm determinant, or membership of the existing pointwise h in B_F.
+
+5. SKELETON-DEPENDENT ESCAPE CRITERION
+-------------------------------------
+
+The exact stopping defect is an assumed previously established identity:
+  h(y)-Q_mu h(y)=lim_t E_y[e^{-mu t}h(Y_t);T>t]
+               =h(y)P_y^h(T=infinity).
+
+Before T the core skeleton and its k cores are unchanged. If on its leaf
+decorations h<=A_skel N^p with 0<=p<k+mu, Yule moments give
+  E[e^{-mu t}h(Y_t);T>t]
+     <=A_skel B_{y,p}e^{-(mu+k-p)t}->0.
+This proves Q_mu h=h at every initial state on that skeleton.
+
+Only the pre-ring skeleton needs the growth bound. Post-ring states may
+have another skeleton; their integrability is already supplied by the
+positive stopping identity Q_mu h<=h. Therefore no hidden uniform bound
+over child skeletons is required.
+
+The absolute one-leaf increment condition is sufficient:
+- choose one valid base decoration;
+- use the componentwise maximum of it and the target;
+- both comparisons use only leaf additions at existing cores;
+- each path remains a valid decoration of the same skeleton;
+- telescope the absolute increment bound along the two paths.
+
+This gives h(y)<=A+B N(y). The condition p=1<k+mu holds because k>=1 and
+mu>0. Constants may depend on the fixed skeleton. The use of an ABSOLUTE
+increment bound is necessary for the two-path comparison and is explicitly
+present in the proposition.
+
+6. FIXED-DISCOUNT WEIGHTED RESOLVENT BOUND
+----------------------------------------
+
+The stated bound is correct. Along a proper-birth path from population n_0
+to n, lambda_j<=j implies
+  product_{j=n_0}^{n-1}(s-epsilon+lambda_j)/(s+lambda_j)
+  <=exp[-epsilon sum_{j=n_0}^{n-1}1/(s+j)]
+  <=[(s+n_0)/(s+n)]^epsilon.
+
+After multiplying by w(n)/w(n_0)<=K_epsilon(n/n_0)^epsilon and using
+n_0>=2, the remaining factor is at most
+  K_epsilon(1+s/2)^epsilon.
+The final holding denominator is also reduced by replacing s with
+s-epsilon. Therefore
+  W_s(y)<=K_epsilon(1+s/2)^epsilon w(N(y))V_{s-epsilon}(y).
+The previous certificate V_{s-epsilon}<=a_{s-epsilon}C yields the displayed
+B_F norm bound. Rational epsilon gives a direct effective invocation.
+
+The distinction from the already established boundary gradient is correct.
+The earlier canonical_resolvent_series_closure.tex proves
+  |V_s(y^+)-V_s(y)|<=40 W(s)/s<=40 a_s/s
+for the UNWEIGHTED fixed-discount core-count resolvent V_s. Here the new
+target concerns the CRITICAL, WEIGHTED normalization
+  h_s=W_s/W_s(y_0)
+and its subsequential limit. Neither a uniform bound for
+||W_s||_F/W_s(y_0) near mu nor a uniform increment bound for that limit
+follows merely by quoting the existing V_s estimate. The section does not
+relabel the old result as open; its wording explicitly distinguishes the
+critical target.
+
+7. FULL-STATE HARRIS OBSTRUCTION
+-------------------------------
+
+The constructed h-process has positive proper jump rates, every proper
+jump increases N by1, and it is nonexplosive. Each successive holding time
+is finite almost surely, so N_t tends to infinity as t tends to infinity.
+
+For a proposed invariant probability pi on the space of finite full states,
+bounded convergence gives
+  pi{N<=M}=integral P_y^h{N_t<=M}pi(dy)->0
+for every finite M. The union of these level sets is the whole state
+space, a contradiction.
+
+The non-conservative Harris conclusion being discussed includes a positive
+countably additive left eigenmeasure gamma with finite normalization
+gamma(h)=1. It would induce the invariant probability h gamma for the
+conservative h-transform. Therefore that particular theorem cannot hold
+on this full growing-state space with that normalization.
+
+The section explicitly limits this obstruction. It does not rule out a
+boundary compactification, an exact recurrent quotient, sigma-finite
+invariant measures, finitely additive dual functionals, or other useful
+spectral descriptions. No overclaim was found.
+
+8. LITERATURE TRANSFER QUALIFICATIONS
+-------------------------------------
+
+The closing paragraph properly treats recurrence/minorization, exact
+quotient construction, two-norm spectral estimates, isolated spectral
+parts, and exact finite-type closure as genuine missing hypotheses.
+It does not use Swart, Nummelin, Keller--Liverani, or finite-type Markov
+renewal theory as if entrywise cutoff convergence supplied those premises.
+
+FINAL SCOPE
+-----------
+
+This audit checked the mathematical content of the requested actual-kernel
+section only. It did not redo upstream uniform-growth or boundary-comparison
+proofs, inspect unrelated arithmetic sections, or claim a new proof of the
+original exponent's irrationality. No further broad literature research or
+PDF reassembly was undertaken.
+

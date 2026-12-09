@@ -1,0 +1,386 @@
+\section{Fresh-prime arithmetic of the convergent factorial expansion}
+\label{ps:section}
+
+This section concerns the physical degree-two trigger, not the signed
+zero-gauge response.  Write its Laplace transform as $F(s)$, its generator
+as $\mathcal A=\widehat R$, its newborn state as $J$, and its reward as $h$.
+The Laurent coefficients are indexed by
+\[
+ F(s)\sim\sum_{j\geq0}d_j s^{-j-1},\qquad
+ d_j=(\mathcal A^j h)(J).
+\]
+Thus $d_j$ is the coefficient called $a_{j+1}$ in the source cited below.
+It is not the coefficient $u_j$ of the different signed response.
+Put $b=5/2$ and
+\begin{equation}\label{ps:factorial-coefficients}
+ v_n=\bigl((\mathcal A+bI)^{\overline n}h\bigr)(J),
+ \qquad
+ (X+b)^{\overline n}=\prod_{j=0}^{n-1}(X+b+j).
+\end{equation}
+There is no factor $n!$ in the definition of $v_n$.  We use the analytic
+factorial-expansion theorem separately established for this trigger:
+\begin{equation}\label{ps:factorial-series}
+ F(s)=\sum_{n\geq0}\frac{v_n}{(s+b)_{n+1}}.
+\end{equation}
+Here $(x)_m=x(x+1)\cdots(x+m-1)$ is the rising factorial.  The arithmetic
+statements below are finite identities and do not themselves establish the
+convergence, tail estimate, or critical identity $F(\mu)=1$ in
+\eqref{ps:factorial-series}.
+
+\subsection{The inherited prime input and its indexing}
+\label{ps:inherited-input}
+
+The input from Can Uzay's repository is the following statement about
+the physical trigger.  For every prime $p\geq23$,
+\begin{equation}\label{ps:physical-residue}
+ d_j\in\mathbb Z_{(p)}\quad(0\leq j<p-1),\qquad
+ d_{p-1}-\frac{(p-2)!(p-1)}{2p}\in\mathbb Z_{(p)}.
+\end{equation}
+Consequently
+\begin{equation}\label{ps:physical-residue-mod}
+ p d_{p-1}\equiv-\frac12\pmod p,\qquad
+ \nu_p(d_{p-1})=-1.
+\end{equation}
+The congruence uses Wilson's theorem.  We take
+\eqref{ps:physical-residue} as a sourced analytic-generator input, rather
+than claiming that the present arithmetic argument independently reconstructs
+the full trigger process.
+
+The precise source is the section ``Physical degree-two trigger'' of
+\href{https://github.com/uzay-eth/friend-tree-exponent/blob/56f2d807ba63d19e9cb0e56d7678ae50843d3f6a/round2/proofs/neon2/obstruction/REPORT.md}
+{the arithmetic obstruction report}, at commit
+\texttt{56f2d807ba63d19e9cb0e56d7678ae50843d3f6a}; its exact coefficient
+program is
+\href{https://github.com/uzay-eth/friend-tree-exponent/blob/56f2d807ba63d19e9cb0e56d7678ae50843d3f6a/round2/proofs/neon2/obstruction/verify_transcendence.py}
+{\texttt{verify\_transcendence.py}}.
+The source also treats the smaller primes $5\leq p\leq19$, with extra
+attention to the marks.  Restricting the general lemma to $p\geq23$
+avoids that bookkeeping, since all permanent mark denominators are then
+prime to $p$.
+
+For orientation, the source's path argument is as follows.  Before the
+source of action $p-1$, a planted state starting from size two cannot
+have a degree divisible by $p$.  Reaching degree $p$ at the earliest
+possible source requires $p-2$ consecutive gains at the original root,
+giving the top star and rate product $(p-2)!$.  At that source the only
+new $p$-singular term paying the degree-two trigger reward is the
+independent direct newborn production, with factor $(p-1)/(2p)$.
+The diagonal and other terminal transitions do not pay that reward.
+This explains both the first exceptional derivative index $p-1$ and the
+residue in \eqref{ps:physical-residue}.  The source supplies the full
+transition definitions and the justification that the other terms are
+$p$-integral.
+
+\begin{lemma}[Prime residue survives factorial acceleration]
+\label{ps:triangular-residue}
+Under \eqref{ps:physical-residue}, for every prime $p\geq23$,
+\[
+ v_n\in\mathbb Z_{(p)}\quad(0\leq n<p-1),\qquad
+ p v_{p-1}\equiv-\frac12\pmod p,
+ \qquad \nu_p(v_{p-1})=-1.
+\]
+\end{lemma}
+\begin{proof}
+Write $(X+b)^{\overline n}=\sum_{j=0}^n\gamma_{n,j}X^j$.
+Its coefficients belong to $\mathbb Z[1/2]$ and
+$\gamma_{n,n}=1$.  Hence
+$v_n=\sum_{j=0}^n\gamma_{n,j}d_j$ is a triangular combination with
+$p$-integral coefficients and leading coefficient one.  Apply
+\eqref{ps:physical-residue-mod}.
+\end{proof}
+
+\subsection{Exact valuations at every fixed positive rational argument}
+\label{ps:rational-arguments}
+
+For a fixed rational $r$ with $a:=r+b>0$, define
+\begin{equation}\label{ps:critical-residual}
+ L_p(r)=1-\sum_{n=0}^{p-1}\frac{v_n}{(r+b)_{n+1}}.
+\end{equation}
+The assertion below applies, in particular, to rational arguments in the
+certified interval for $\mu$.
+
+\begin{proposition}[Prime-square denominator and explicit residue]
+\label{ps:main-residue}
+Write $a=A/B$ in lowest terms, with $A,B\geq1$.
+Let $p>\max\{20,A+B\}$ be prime, let $j_p\in\{0,\ldots,p-1\}$ be
+the unique solution of
+\[
+ A+Bj_p\equiv0\pmod p,
+\]
+and put $t_p=(A+Bj_p)/p$.  Then $1\leq t_p\leq B<p$ and
+\begin{equation}\label{ps:valuation-residue}
+ \nu_p\bigl(L_p(r)\bigr)=-2,\qquad
+ p^2L_p(r)\equiv-\frac{B}{2t_p}\pmod p.
+\end{equation}
+In particular, every such rational residual is nonzero.
+\end{proposition}
+\begin{proof}
+The integers $A+Bj$, $0\leq j<p$, form a complete residue system
+modulo $p$.  They are positive and less than $p^2$, since $p>A+B$.
+Exactly one has valuation one and all the others have valuation zero.
+It follows that
+\[
+ \nu_p((a)_m)\in\{0,1\}\quad(1\leq m\leq p),\qquad
+ \nu_p((a)_p)=1.
+\]
+Lemma~\ref{ps:triangular-residue} now gives
+\[
+ \nu_p\left(\frac{v_n}{(a)_{n+1}}\right)\geq-1
+       \quad(n<p-1),\qquad
+ \nu_p\left(\frac{v_{p-1}}{(a)_p}\right)=-2.
+\]
+The last summand is the unique summand with smallest valuation, proving
+the first assertion of \eqref{ps:valuation-residue}.
+
+For the more precise assertion, Wilson's theorem and Fermat's theorem
+give
+\[
+ \frac{(a)_p}{p}
+ =B^{-p}t_p\!\prod_{\substack{0\leq j<p\\j\ne j_p}}(A+Bj)
+ \equiv-\frac{t_p}{B}\pmod p.
+\]
+Multiplication of \eqref{ps:critical-residual} by $p^2$ kills all
+terms except the last modulo $p$.  Therefore
+\[
+ p^2L_p(r)
+ \equiv-\frac{p v_{p-1}}{(a)_p/p}
+ \equiv-\frac{B}{2t_p}\pmod p.
+\]
+\end{proof}
+
+There is no positive-integer exception.  If $a=A$ is a positive integer,
+then $B=1$, $j_p=p-A$, and $t_p=1$ for all sufficiently large $p$.
+The residue becomes $p^2L_p(r)\equiv-1/2\pmod p$.
+The numerical cutoff $p>A+B$ is only a convenient sufficient condition.
+The same proof works at any smaller prime for which the coefficient
+congruence holds, $p\nmid B$, and the unique factor $A+Bj_p$ has
+valuation exactly one.
+
+If the analytic theorem gives convergence of
+\eqref{ps:factorial-series} at $s=\mu$ and $F(\mu)=1$, then
+$L_p(\mu)$ is its omitted tail.  Positivity of the omitted coefficients
+already makes that tail nonzero; Proposition~\ref{ps:main-residue}
+adds its exact $p$-adic valuation under a hypothetical rationality
+assumption.  Neither fact supplies the denominator-versus-error
+inequality required for irrationality.
+
+\subsection{Exact finite checks at the candidate \texorpdfstring{$99/175$}{99/175}}
+\label{ps:checks}
+
+The published coefficients $d_0,\ldots,d_{12}$ give, by the independent
+triangular calculation in \eqref{ps:factorial-coefficients},
+\[
+ v_0=\frac12,\quad v_1=\frac14,\quad v_2=\frac{17}{24},\quad
+ v_3=\frac{28}{9},\quad v_4=\frac{4703}{270},\quad
+ v_5=\frac{6713309}{57600}.
+\]
+All thirteen computed coefficients are positive.  At $r=99/175$,
+$a=1073/350$, the following calculations use exact rational arithmetic.
+The displayed decimals are explanatory approximations only.
+\[
+\begin{array}{c|r|r|r|r|r|r}
+ p&j_p&t_p&\nu_p(L_p)&p^2L_p\bmod p
+ &\text{digits in reduced denominator}&L_p\text{ (approximately)}\\\hline
+ 11&3&193&-2&2&43&0.767695030613317\\
+ 13&7&271&-2&3&59&0.762721520794634
+\end{array}
+\]
+The exact values are
+\begin{align*}
+ L_{11}(99/175)
+ &=\frac{5576010057183554736399491412768714113480926}
+ {7263313991662602024266020998343369262223651},\\
+ L_{13}(99/175)
+ &=\frac{12508662237978083258542977948283274476152201889456241738207}
+ {16400038411065234021876526918451797217677498655304140716032}.
+\end{align*}
+These primes are below the convenient general cutoff; their individual
+coefficient and denominator valuations were checked directly.  The
+corresponding partial sums are approximately $0.232304969386683$ and
+$0.237278479205366$.  Thus these small-order checks establish the
+arithmetic identities, not a close numerical approximation to the
+critical sum.  The input coefficients, all thirteen $v_n$, the exact
+residuals, and the valuations are recorded in
+\texttt{prime\_checkdata.json}.  This calculation uses the published
+exact derivative coefficients; it is not a replay of their full
+tree-generator enumeration.
+
+\section{A matching factorial-series counterexample}
+\label{ps:counterexample-section}
+
+The new arithmetic statement is useful but does not, even together
+with positivity and geometric convergence, force irrationality.
+The following construction has an arbitrary prescribed rational
+critical point and the same terminal-prime congruence.  It is a
+different positive reproduction kernel; no identification with the
+friend-tree microscopic transition rates is claimed.
+
+\begin{proposition}[Rational critical point with matching prime arithmetic]
+\label{ps:counterexample}
+Fix rational $q>0$, put $b=5/2$ and $a=q+b$, and choose any rational
+$0<\eta\leq1$.  For $n\geq2$ set
+\begin{equation}\label{ps:counterexample-tail}
+ R_n=\frac{(n-1)(n-1)!}{2n(a)_n},\qquad
+ \widetilde R_n=\eta^{n-1}R_n.
+\end{equation}
+Define weights
+\[
+ w_0=\frac1{2a},\qquad
+ w_1=1-w_0-\widetilde R_2,\qquad
+ w_n=\widetilde R_n-\widetilde R_{n+1}\quad(n\geq2),
+\]
+coefficients $c_n=w_n(a)_{n+1}$, and
+\begin{equation}\label{ps:counterexample-function}
+ \mathcal F_q(s)=\sum_{n\geq0}\frac{c_n}{(s+b)_{n+1}}.
+\end{equation}
+Then all $c_n$ are positive rational numbers, $c_0=1/2$, the series
+converges for $\Re(s+b)>0$, and $\mathcal F_q$ is the Laplace
+transform of a strictly positive reproduction density.  Its unique
+positive solution of $\mathcal F_q(s)=1$ is $s=q$, and that crossing
+is simple.
+
+For every sufficiently large prime $p$,
+\begin{equation}\label{ps:counterexample-coefficient-residue}
+ c_n\in\mathbb Z_{(p)}\quad(n<p-1),\qquad
+ p c_{p-1}\equiv-\frac12\pmod p.
+\end{equation}
+Furthermore, the critical truncation has the exact remainder
+\begin{equation}\label{ps:counterexample-critical-remainder}
+ 1-\sum_{n=0}^{p-1}\frac{c_n}{(q+b)_{n+1}}
+ =\eta^{p-1}R_p
+ \sim\frac{\Gamma(a)}2\eta^{p-1}p^{-a}.
+\end{equation}
+Writing $a=A/B$ and $t_p$ as in
+Proposition~\ref{ps:main-residue}, this remainder satisfies precisely
+the same valuation and congruence:
+\[
+ \nu_p(\eta^{p-1}R_p)=-2,\qquad
+ p^2\eta^{p-1}R_p\equiv-\frac{B}{2t_p}\pmod p.
+\]
+\end{proposition}
+\begin{proof}
+In fact the construction works for any rational $a>2/3$.
+For $n\geq2$,
+\[
+ \frac{R_{n+1}}{R_n}
+ =\frac{n^3}{(n^2-1)(n+a)}<1,
+\]
+because $a>n/(n^2-1)$ and the latter expression is at most $2/3$.
+The tails decrease to zero.  Also
+$\widetilde R_2\leq1/[4a(a+1)]$ and
+$1-1/(2a)-1/[4a(a+1)]>0$ for $a>2/3$.
+The weights are therefore positive and telescope to one.
+
+For $n\geq2$ there is the explicit formula
+\begin{equation}\label{ps:counterexample-explicit-coefficients}
+ c_n=\frac{\eta^{n-1}(n-1)!}{2}
+ \left(\frac{(n-1)(n+a)}n-\frac{\eta n^2}{n+1}\right).
+\end{equation}
+For $\eta=1$ it simplifies to
+\begin{equation}\label{ps:counterexample-unit-eta}
+ c_n=\frac{(n-1)!}{2}
+       \left(a-\frac an-\frac1{n+1}\right),\qquad
+ c_1=a^2+\frac a2-\frac34.
+\end{equation}
+When $\eta=1$, the summands in
+\eqref{ps:counterexample-function} are $O(n^{-\Re(s+b)-1})$
+locally on $\Re(s+b)>0$; when $\eta<1$, a geometric factor only
+improves convergence.  The beta-integral identity gives, by Tonelli,
+\[
+ \mathcal F_q(s)=\int_0^\infty e^{-st}\kappa_q(t)\,dt,
+ \qquad
+ \kappa_q(t)=e^{-bt}\sum_{n\geq0}\frac{c_n}{n!}
+                     (1-e^{-t})^n>0.
+\]
+The same estimates show that the integral of $t e^{-st}\kappa_q(t)$
+is finite for every real $s>0$.  Thus $\mathcal F_q'(s)<0$ there.
+At $s=q$, the summands equal $w_n$, so their sum is one.  This proves
+uniqueness and simplicity of the positive critical point.
+
+For all sufficiently large primes, the denominators of $a$ and $\eta$
+are prime to $p$.  In \eqref{ps:counterexample-explicit-coefficients},
+the coefficients with $n<p-1$ have denominators prime to $p$.
+At $n=p-1$, only the term involving $1/(n+1)$ is $p$-singular.
+Its residue is
+\[
+ p c_{p-1}\equiv
+ -\frac{\eta^{p-1}(p-2)!(p-1)^2}{2}
+ \equiv-\frac12\pmod p,
+\]
+by Fermat and Wilson.  This proves
+\eqref{ps:counterexample-coefficient-residue}.
+
+The remainder identity follows by telescoping the weights.  The
+gamma-ratio asymptotic gives $R_p\sim\Gamma(a)p^{-a}/2$.
+Finally,
+\[
+ p^2R_p
+ =\frac{(p-1)(p-1)!}{2((a)_p/p)}
+ \equiv-\frac{B}{2t_p}\pmod p,
+\]
+and $\eta^{p-1}\equiv1\pmod p$.  The residue is nonzero, proving
+the exact valuation as well.
+\end{proof}
+
+For example, take $q=99/175$, inside the certified enclosure of the
+original exponent.  This construction has rational critical point
+$99/175$, the same $b=5/2$, the same initial coefficient $1/2$, and
+the same fresh-prime congruences as the actual factorial series.
+Choosing $\eta$ small makes its critical tail converge as rapidly
+geometrically as desired.  The corresponding denominator cost still
+prevents an irrationality contradiction.
+
+For completeness, at $\eta=1$ the counterexample has the closed form
+\begin{equation}\label{ps:counterexample-closed-form}
+ \mathcal F_q(s)
+ =\frac{a}{2x^2}
+  +\frac{1-a/x}{2}\psi_1(x+1)
+  +\frac{a^2+a/2-1/2}{x(x+1)},\qquad x=s+b.
+\end{equation}
+This follows by inserting \eqref{ps:counterexample-unit-eta} into
+the beta integral and summing the elementary series for
+$\sum z^n/n$, $\sum z^n/n^2$, and $\sum z^n/[n(n+1)]$.
+Thus even the hypertranscendental trigamma dependence is compatible
+with the prescribed rational critical point.  The statement about
+hypertranscendence uses the standard consequence of H\"older's theorem:
+if $\psi_1=\psi'$ were differentially algebraic, so would be $\psi$
+and then $\Gamma$, a contradiction.  It is not needed for the
+counterexample's arithmetic conclusions; see \cite{HardouinSinger}
+for H\"older's theorem and its differential-algebraic context.
+
+\begin{lemma}[Matching any admissible finite prefix]
+\label{ps:prefix-extension}
+Let $q>0$ be rational, let $a=q+5/2$, and prescribe positive rational
+coefficients $e_0,\ldots,e_M$ with
+\[
+ S_M:=\sum_{n=0}^M\frac{e_n}{(a)_{n+1}}<1.
+\]
+There is a positive rational factorial series with these coefficients,
+unique positive critical point $q$, and the same eventual
+fresh-prime congruences and critical-tail formula as in
+Proposition~\ref{ps:counterexample}.
+\end{lemma}
+\begin{proof}
+Choose $N\geq M+2$ sufficiently large that
+$\widetilde R_N<1-S_M$.  Set
+$w_n=e_n/(a)_{n+1}$ for $n\leq M$, assign each of the indices
+$M+1,\ldots,N-1$ the positive rational weight
+$(1-S_M-\widetilde R_N)/(N-M-1)$, and retain
+$w_n=\widetilde R_n-\widetilde R_{n+1}$ for $n\geq N$.
+These weights sum to one.  The resulting coefficients
+$c_n=w_n(a)_{n+1}$ match the prescribed prefix and have exactly the
+same tail as before.  Only finitely many additional denominator
+primes arise from the altered prefix, so all sufficiently large prime
+congruences are unchanged.  For $p\geq N$, the omitted sum at $q$
+is still $\widetilde R_p$.  The Laplace positivity and strict
+monotonicity arguments are unchanged.
+\end{proof}
+
+The actual computed coefficients through $v_{12}$ satisfy the
+prefix hypothesis at $q=99/175$, since their normalized sum is
+approximately $0.237278479205366$.  Thus the available finite
+coefficient data, factorial positivity, and fresh-prime congruences
+cannot by themselves distinguish the original exponent from a
+rational critical parameter.  A proof for the original process must
+use additional structure, in particular a successful quantitative
+comparison between arithmetic height and approximation error.

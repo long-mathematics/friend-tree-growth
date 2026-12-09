@@ -1,0 +1,271 @@
+{
+  "status": "PASS",
+  "model": "Original free friend tree, signed integer tilt z=2",
+  "max_population": 60,
+  "original_tree_cutoff": 11,
+  "checks_by_category": {
+    "exact_stock_norm_bound": 59,
+    "reachable_stock_row_bounds": 17604,
+    "original_distribution_normalization": 10,
+    "first_derivative_defect_identities": 870,
+    "higher_defect_first_derivative_vanishings": 188,
+    "unlabelled_tree_shapes_enumerated": 435,
+    "first_derivative_two_layer_sum": 10,
+    "whole_signed_stock_vector_equalities": 10,
+    "whole_product_normalizations": 10,
+    "core_projection_equalities": 10,
+    "scalar_resolvent_jet_coefficients": 14,
+    "pending_activation_jet_coefficients": 14
+  },
+  "tree_comparison": [
+    {
+      "population": 2,
+      "unlabelled_trees": 1,
+      "nonzero_stocks": 1,
+      "a_n_at_2": "0",
+      "first_derivative_at_2": "0",
+      "zero_defect_derivative_contribution": "0",
+      "one_defect_derivative_contribution": "0",
+      "max_negative_high_degree_vertices": 0
+    },
+    {
+      "population": 3,
+      "unlabelled_trees": 1,
+      "nonzero_stocks": 2,
+      "a_n_at_2": "1",
+      "first_derivative_at_2": "0",
+      "zero_defect_derivative_contribution": "0",
+      "one_defect_derivative_contribution": "0",
+      "max_negative_high_degree_vertices": 0
+    },
+    {
+      "population": 4,
+      "unlabelled_trees": 2,
+      "nonzero_stocks": 3,
+      "a_n_at_2": "0",
+      "first_derivative_at_2": "-4/3",
+      "zero_defect_derivative_contribution": "-3/2",
+      "one_defect_derivative_contribution": "1/6",
+      "max_negative_high_degree_vertices": 1
+    },
+    {
+      "population": 5,
+      "unlabelled_trees": 3,
+      "nonzero_stocks": 5,
+      "a_n_at_2": "-3/4",
+      "first_derivative_at_2": "-7/3",
+      "zero_defect_derivative_contribution": "-3",
+      "one_defect_derivative_contribution": "2/3",
+      "max_negative_high_degree_vertices": 1
+    },
+    {
+      "population": 6,
+      "unlabelled_trees": 6,
+      "nonzero_stocks": 7,
+      "a_n_at_2": "-157/120",
+      "first_derivative_at_2": "-539/180",
+      "zero_defect_derivative_contribution": "-5923/1440",
+      "one_defect_derivative_contribution": "179/160",
+      "max_negative_high_degree_vertices": 1
+    },
+    {
+      "population": 7,
+      "unlabelled_trees": 11,
+      "nonzero_stocks": 10,
+      "a_n_at_2": "-2971/1728",
+      "first_derivative_at_2": "-21881/6480",
+      "zero_defect_derivative_contribution": "-495989/103680",
+      "one_defect_derivative_contribution": "48631/34560",
+      "max_negative_high_degree_vertices": 2
+    },
+    {
+      "population": 8,
+      "unlabelled_trees": 23,
+      "nonzero_stocks": 13,
+      "a_n_at_2": "-1697/840",
+      "first_derivative_at_2": "-7735391/2177280",
+      "zero_defect_derivative_contribution": "-122929/24192",
+      "one_defect_derivative_contribution": "3328219/2177280",
+      "max_negative_high_degree_vertices": 2
+    },
+    {
+      "population": 9,
+      "unlabelled_trees": 47,
+      "nonzero_stocks": 17,
+      "a_n_at_2": "-2889503/1290240",
+      "first_derivative_at_2": "-53503253/14929920",
+      "zero_defect_derivative_contribution": "-14623443/2867200",
+      "one_defect_derivative_contribution": "3170034527/2090188800",
+      "max_negative_high_degree_vertices": 2
+    },
+    {
+      "population": 10,
+      "unlabelled_trees": 106,
+      "nonzero_stocks": 21,
+      "a_n_at_2": "-1326013/552960",
+      "first_derivative_at_2": "-1983594426509/564350976000",
+      "zero_defect_derivative_contribution": "-3431019103/696729600",
+      "one_defect_derivative_contribution": "795531046921/564350976000",
+      "max_negative_high_degree_vertices": 3
+    },
+    {
+      "population": 11,
+      "unlabelled_trees": 235,
+      "nonzero_stocks": 26,
+      "a_n_at_2": "-14578999049/5806080000",
+      "first_derivative_at_2": "-1334879435274397/395045683200000",
+      "zero_defect_derivative_contribution": "-22529690698547/4877107200000",
+      "one_defect_derivative_contribution": "49002551130791/39504568320000",
+      "max_negative_high_degree_vertices": 3
+    }
+  ],
+  "stock_coefficients": [
+    {
+      "population": 2,
+      "nonzero_stocks": 1,
+      "a_n_at_2": "0",
+      "decimal_display_only": "0",
+      "numerator_bits": 0,
+      "denominator_bits": 1
+    },
+    {
+      "population": 3,
+      "nonzero_stocks": 2,
+      "a_n_at_2": "1",
+      "decimal_display_only": "1",
+      "numerator_bits": 1,
+      "denominator_bits": 1
+    },
+    {
+      "population": 4,
+      "nonzero_stocks": 3,
+      "a_n_at_2": "0",
+      "decimal_display_only": "0",
+      "numerator_bits": 0,
+      "denominator_bits": 1
+    },
+    {
+      "population": 5,
+      "nonzero_stocks": 5,
+      "a_n_at_2": "-3/4",
+      "decimal_display_only": "-0.75",
+      "numerator_bits": 2,
+      "denominator_bits": 3
+    },
+    {
+      "population": 6,
+      "nonzero_stocks": 7,
+      "a_n_at_2": "-157/120",
+      "decimal_display_only": "-1.308333333333333333333",
+      "numerator_bits": 8,
+      "denominator_bits": 7
+    },
+    {
+      "population": 7,
+      "nonzero_stocks": 10,
+      "a_n_at_2": "-2971/1728",
+      "decimal_display_only": "-1.719328703703703703704",
+      "numerator_bits": 12,
+      "denominator_bits": 11
+    },
+    {
+      "population": 8,
+      "nonzero_stocks": 13,
+      "a_n_at_2": "-1697/840",
+      "decimal_display_only": "-2.020238095238095238095",
+      "numerator_bits": 11,
+      "denominator_bits": 10
+    },
+    {
+      "population": 9,
+      "nonzero_stocks": 17,
+      "a_n_at_2": "-2889503/1290240",
+      "decimal_display_only": "-2.239508153521825396825",
+      "numerator_bits": 22,
+      "denominator_bits": 21
+    },
+    {
+      "population": 10,
+      "nonzero_stocks": 21,
+      "a_n_at_2": "-1326013/552960",
+      "decimal_display_only": "-2.398026982060185185185",
+      "numerator_bits": 21,
+      "denominator_bits": 20
+    },
+    {
+      "population": 11,
+      "nonzero_stocks": 26,
+      "a_n_at_2": "-14578999049/5806080000",
+      "decimal_display_only": "-2.510988317246748236332",
+      "numerator_bits": 34,
+      "denominator_bits": 33
+    },
+    {
+      "population": 12,
+      "nonzero_stocks": 31,
+      "a_n_at_2": "-69460506650233/26824089600000",
+      "decimal_display_only": "-2.589482352841268469369",
+      "numerator_bits": 46,
+      "denominator_bits": 45
+    },
+    {
+      "population": 20,
+      "nonzero_stocks": 91,
+      "a_n_at_2": "-9104973128343831976060076854430455973259053/3456095725955184674452301208040243200000000",
+      "decimal_display_only": "-2.634467864985837059270",
+      "numerator_bits": 143,
+      "denominator_bits": 142
+    },
+    {
+      "population": 30,
+      "nonzero_stocks": 211,
+      "a_n_at_2": "-2237795602611588799187137923378832599006349583393587232847219104377626077320114622759018929185266980525846001/971181164026955928228637497494706546103956447458633680194455924893791198260444973026898031411200000000000000",
+      "decimal_display_only": "-2.304199963406082853507",
+      "numerator_bits": 360,
+      "denominator_bits": 359
+    },
+    {
+      "population": 40,
+      "nonzero_stocks": 381,
+      "a_n_at_2": "-1815152066468235873573628529927569394944806833913123008620996946318724068601019358730864012508832085116594702932631956471497035558381952150705127126774456786001670022433215645497538250185066161553/921137673484097944793128746001219243877434424853874286831976746449039636041731219742158452355919153478908053895771140602553175314211389028328229084318244910356576042221568000000000000000000000000",
+      "decimal_display_only": "-1.970554585616535139340",
+      "numerator_bits": 649,
+      "denominator_bits": 648
+    },
+    {
+      "population": 50,
+      "nonzero_stocks": 601,
+      "a_n_at_2": "-637047863124010120925602078002471588333290507887323959705365405733656935725027096026592553575637649867403378151075378276705192610642967953174970526459846842776566379803934648254340471161164993643276095915680799631730120980067613071971416981757309365804913491639852509032925195176057691788076167203000647732962514313369454697661/376191936348787006661953229250637385352782801988444038838001439089437217344869279382830843554631460455664259189849364109068353644338675124008253883378558363106479460186053850211522677624494181726840555982403337025995203208502881550202065700831060203493347794598912373485958711581081600000000000000000000000000000000000000000000",
+      "decimal_display_only": "-1.693411797464393519169",
+      "numerator_bits": 1086,
+      "denominator_bits": 1085
+    },
+    {
+      "population": 60,
+      "nonzero_stocks": 871,
+      "a_n_at_2": "-625234085538376389060584659722829859587937559040013572512905561947524241279614978585427608414698164801839719936774714027579491310746848974634927374905675761759068173103115927344562746959880496477620738870118256956111120471084764456690724842414390790354040185629934853923507574745298993152710269171955096822869134323542037303787527837847185633336473059080981334407232213009048177393604001593836501603746520347671674756686014918176839968027409962734619315884331943752500666089744780999/425111554115032757548389624510455170825791813087961330727749413215180339089275756451635636220000596481204549737965265639052445540093614525191837065234530595997228448027626478846938274041123489909119815707868644210541053772838356231834707288875380401840880819409344713517611625514164748130449795362820063391325997035854999316231657498076055545421649150948788577171264247088183408480426768263520568422788719083350590688622251511644160000000000000000000000000000000000000000000000000000",
+      "decimal_display_only": "-1.470752981155604201634",
+      "numerator_bits": 1604,
+      "denominator_bits": 1604
+    }
+  ],
+  "resolvent_expansion": {
+    "orders_checked": 12,
+    "scalar_laplace_coefficients": [
+      "0",
+      "2",
+      "-10",
+      "20",
+      "-35",
+      "889/12",
+      "-693/4",
+      "36211/96",
+      "-23677/32",
+      "2214751/1600",
+      "-1842710533/672000",
+      "137398468649/22579200",
+      "-7231353340577/526848000"
+    ]
+  },
+  "scope": "Exact finite-population rational checks and formal resolvent jets. The all-population closure and analytic half-plane formula use the accompanying proof. No estimate or arithmetic classification of the original exponent mu is asserted."
+}

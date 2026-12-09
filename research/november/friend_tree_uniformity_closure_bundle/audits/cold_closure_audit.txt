@@ -1,0 +1,249 @@
+Cold audit of the new uniform-growth closure
+Reviewer scope: exit_resolvent_continuation.tex, with the three inputs
+authorized by root taken as assumptions: mu >= 0.565, mu <= lambda, and
+the strict hybrid exponent gap for each fixed sufficiently large M.
+Also reviewed bounded_control_lower_closure.tex at root's request.
+
+VERDICT
+
+I found no concrete gap or counterexample in the NEW central coupling and
+finite-horizon absorption proof. The claimed lambda = mu follows from
+the authorized inputs and the stated core generator. This is an analytic
+audit, not an inference from the finite certificate or test outcomes.
+The exact rational certificate was run and passed; the occupation
+recurrence and the all-large-degrees estimate were checked analytically.
+
+1. AGGREGATE COUPLING AND THE EVOLVING ELIGIBLE TREE
+
+The aggregate leaf-gain channel at core u has rate
+  a_u = L_u + sum_{v adjacent core} 1/D_v,
+whereas its promotion channel has rate b_u = L_u/D_u.
+These are genuinely different state transitions. Independent graphical
+channels for their common and residual rates give a Markovian coupling
+with the required generator in both projections. The original source
+clock need not be shared between the two copies: source identity is
+absent from the projected core-state generator. Thus the argument is not
+silently making the invalid source-clock coupling that could create a
+promotion and a neighbour infection at the same time.
+
+At an eligible uninfected core, its own leaf count, degree, and matching
+core-neighbour list coincide in the two copies. Its promotion rates are
+therefore identical, so its promotions are paired. Any matched new
+children born before infection join the common eligible tree. The only
+way to leave equality there is an unmatched leaf gain, which changes its
+degree difference from zero to exactly one. Because the core graph is a
+tree and all post-infection charged families attach only at an already
+infected eligible core, the infected eligible set remains connected.
+An uninfected eligible core has no unequal neighbour except possibly its
+predecessor toward the initially infected root. No previously grown
+common fringe is lost by freezing the neighbours at infection.
+
+The phrase "entire newborn family, permanently excluded" must apply to
+all descendants of a charged child. This is how the proof uses it, and
+it is clear from the partition argument; it prevents interpreting the
+earlier eligibility sentence as re-admitting descendants of an excluded
+family. This is an exposition point, not a defect in the construction.
+
+2. LOCAL DISCREPANCY AND UNIT-JUMP RESERVOIR
+
+The identity a_u = D_u - c_u^partial - sum h(D_v), h(D)=1-1/D,
+is exact. Degrees of cores are always at least two. Thus each paired
+neighbour with possibly different degrees contributes less than 1/2 to
+the difference of h-values. A single unmatched neighbour contributes
+less than one. Still-uninfected frozen neighbours have exactly equal
+contributions. The predecessor plus the B infected outward neighbours
+contribute at most (1+B)/2; all post-infection children are covered by
+R union promotions, with at most one per promotion. This proves
+  |a_u^+ - a_u^-| <= Z + R + (1+B)/2
+even with arbitrarily repeated feedback from all reached branches.
+
+An unmatched leaf gain changes |D_u^+ - D_u^-| by exactly one up or down.
+A common leaf gain leaves it unchanged. A promotion at u changes its
+leaf count and core-neighbour count in opposite directions and preserves
+its degree, so it increments R without changing Z. A frozen neighbour's
+infection increments B but does not change u's degree. These events are
+different channels, hence do not have simultaneous jumps. Therefore
+Q=Z+R+B really has unit upward jumps, not merely bounded individual
+coordinate intensities.
+
+At infection let d be the smaller degree. It is at least two, and both
+degrees remain at least d thereafter. Consequently, if their current
+absolute difference is Z,
+  |1/D_u^+ - 1/D_u^-| <= Z/[d(d+Z)].
+This remains valid if the identity of the larger copy changes. There
+are at most d-1 frozen outward neighbours: one port is the inert stub at
+the initial root, or the predecessor at later infected cores. Hence B's
+total intensity is at most (d-1)Z/[d(d+Z)] < 1. Union promotions have
+intensity max(b_u^+,b_u^-) <= 1. Summing yields upward intensity at most
+  Z+R+(1+B)/2+2 <= Q+5/2.
+
+A rate bound by an increasing function of the current Q, with only unit
+upward jumps and downward jumps allowed, gives the claimed adapted
+Poisson-measure domination by the pure-birth chain started at 1 with
+rate n+5/2. This construction can be made after each infection stopping
+time with fresh future randomness; it is uniform conditionally on the
+whole prior joint filtration. No independence between distinct infected
+cores is required.
+
+3. CONDITIONAL OFFSPRING MASS AND THE CERTIFICATE
+
+The infection compensator at u is bounded by
+  (d-1)/d * Z/(d+Z).
+Because Z <= Q <= Y in the domination and z/(d+z) is increasing, its
+discounted conditional expectation is bounded by m_d(s). The integer d
+is measurable at the infection time; taking a uniform supremum over d
+therefore creates no conditioning problem. Iterating conditional
+expectation by infection generation proves the expected total discounted
+infection mass <= (1-m(s))^{-1}; random eligibility growth does not
+change this genealogical argument. One may enumerate actual core labels
+and stop at finite population/generation to formalize every sum.
+
+For q_n=n+5/2 and s=11/20, discounted occupation satisfies
+  w_1=1/(q_1+s)=20/81,
+  w_(n+1)=q_n*w_n/(q_(n+1)+s)
+         =w_n*(20n+50)/(20n+81).
+The chain is nonexplosive and its occupation weights sum to 1/s=20/11.
+Subtracting the first 16 positive terms of sum w_n/(d+n) gives an UPPER
+bound on m_d, with the correct sign. verify_infection_kernel.py checks
+every d=2,...,63 exactly. Its maximum is at d=6, equal to
+1669075573443141901662377825/1772128093509182310390306279,
+approximately 0.9418481539548448, below 19/20.
+
+This finite check is supplemented by the analytic large-degree bound:
+E Y(t)=(7/2)e^t-5/2 <= (7/2)e^t. For d>=64, with A=7/(2d)<1,
+  m_d(11/20) <= integral_0^infinity e^(-t/2) min(1,A e^t) dt
+             = 4 sqrt(A)-2A
+             <= 4 sqrt(7/128)=sqrt(7/8)<15/16<19/20.
+Thus all integer degrees are covered; the proof is not relying on
+extrapolation of the finite calculation.
+
+4. CHARGING NEWBORN FAMILIES TO THE ORIGINAL W_T
+
+Eligible common cores contribute the same count to both copies forever,
+even when their later degrees or branches differ. Every remaining core
+has a unique first ancestor born from an already infected eligible core;
+it belongs to that charged family. Charged families are disjoint within
+each marginal. Counting all their cores in both copies therefore bounds
+the absolute difference of the two total core counts pathwise.
+
+The coupling can be made Markovian on the pair of trees together with
+pairing/infection marks. For any test function of one marginal alone,
+the joint generator acts as the required marginal generator, regardless
+of the other tree and the marks. This is the strong lumpability property
+needed here: conditional on the joint state at a charged birth stopping
+time, that marginal's future law is its ordinary Markov law. Merely
+having correct unconditional marginals would not suffice, but this
+specific coupling has the stronger property. Thus conditioning on the
+joint filtration does not turn the family into an adversarially
+controlled environment.
+
+Every charged child starts with one leaf and one core parent. Its whole
+ambient marginal at that time is a finite tree with the one original
+inert stub. Replacing that stub by a new genuine parent of degree R
+preserves all interior degrees. The internal paths can be coupled until
+the first arrival across this new edge; its hazard is at most 1/R, since
+the added parent's degree never decreases. The chance of disagreement
+by T is at most T/R. The newborn family's core count has total birth
+intensity at most its own core count, so its finite-horizon second
+moments are uniformly dominated by a Yule process started with one.
+Cauchy-Schwarz therefore gives vanishing error O(sqrt(T/R)), independently
+of exterior size. Each completed finite environment is an original
+newborn environment. The inert family reward is consequently <= W_T.
+
+If W_T's declared class includes profiles with several inert stubs,
+the same argument applies by completing each of the finitely many stubs
+with its own distinct degree-R parent. The discrepancy probability is
+at most hT/R for a fixed profile with h stubs. This proves equality of
+the genuine and finite-inert suprema at each finite T. The text spells
+out the one-stub case actually used by the gradient. Adding a sentence
+about this finite-many-stubs version would remove a harmless class
+bookkeeping ambiguity when taking the final supremum.
+
+At a union promotion there are at most two charged families. Each future
+discounted reward conditional on the joint birth state is bounded by
+W_(T-sigma)(s) <= W_T(s). The union promotion intensity per infected core
+is <=1. Integrating from its infection time gives the factor
+2W_T(s)e^(-s tau_u)/s. Summing over infected cores is justified by Tonelli
+and yields 2W_T/[s(1-m)] <= 40W_T/s. This uses only finite W_T, whose
+finiteness follows directly from the newborn core-count Yule bound.
+
+5. DYNKIN AND ABSORPTION
+
+After the parent's degree crosses M, the retained component's conditional
+generator is exactly L_infinity + q_t Delta_root, q_t=1/D_parent<=1/(M+1).
+The root's outward choices affect only the exterior, so are null for
+the retained state. No other external route enters a tree descendant
+component. The parent degree never decreases, making the bound permanent.
+
+For f_r=V_(s,r), the time-dependent discounted Dynkin formula produces
+  actual discounted reward
+  = reward before tau_M + inert continuation value at tau_M
+    + E integral_[tau_M,T] e^(-st) q_t Delta_root f_(T-t)(Y_t) dt.
+The first two terms have exactly the hybrid law, since before crossing
+the processes agree and after crossing the retained hybrid generator
+is L_infinity. Use tau_M wedge T, or an indicator tau_M<=T, if writing
+the stopped formula fully literally.
+
+Finite-horizon localization is legitimate. Core births have intensity
+at most C, so f_r(y) is bounded by C(y) times a finite constant depending
+on r,s. All state transition rates are finite at a finite state; real
+population has finite Yule moments on bounded horizons. These provide
+integrability for the finite-state stopped Dynkin identities and their
+limits. The root increment has already been bounded uniformly in the
+old state, so the perturbation term is bounded by 40 delta W_T/s^2.
+
+Taking the supremum over x uses only
+  sup_x E_x[hybrid integral] <= integral e^(-st) A_M(t) dt.
+There is no impermissible equality exchanging supremum and integration.
+Finite W_T permits rearrangement before T goes to infinity. For s above
+gamma_M the hybrid integral is finite, and monotone convergence gives
+W(s)<infinity whenever 40/[s^2(M+1)]<1. Since F_x is nondecreasing,
+  integral_t^infinity e^(-su)F_x(u)du >= e^(-st)F_x(t)/s,
+which yields the uniform bound F_x(t)<=s e^(st)W(s) and hence lambda<=s.
+
+With M>=132 the coefficient at s=11/20 is 16000/16093<1. Under a putative
+gap mu<lambda, the authorized hybrid input supplies gamma_M<lambda for
+a sufficiently large fixed M. Since lambda>=mu>=0.565>11/20, an s exists
+strictly between max(11/20,gamma_M) and lambda. Absorption gives the
+contradiction. No uniform quantitative hybrid gap in M has been used.
+
+6. ADDITIONAL COLD REVIEW: BOUNDED CONTROL LOWER BOUND
+
+bounded_control_lower_closure.tex is valid under its stated independent
+Poisson/thinning and nonanticipation convention. Suppressing the
+rate-Q control candidates on [0,2] costs e^(-2Q). On [0,1], root silence
+costs e^(-1), and its one-leaf Yule population equals M-1 with probability
+e^(-1)(1-e^(-1))^(M-2). On [1,2], exactly one root ring costs e^(-1);
+the conditional chance to choose a leaf is at least (M-1)/M. Silence
+of the promoted core and its new leaf after this ring costs at least
+e^(-2), by independent future Poisson increments. The sole root ring
+also ensures there is no later u-to-v arrival before time 2. Multiplying
+gives exactly the displayed p_(M,Q).
+
+Conditionally at time 2, degrees satisfy D_u>=M forever. Splitting the
+root clock into independent rate-1/M candidates and rate-(1-1/M)
+residual points, with acceptance M/D_u on the candidate channel, gives
+rate 1/D_u to v and rate
+  [(1/M)(1-M/D_u)+(1-1/M)]/(D_u-1)=1/D_u
+to every other neighbour. Thus it reproduces the correct source clock.
+The candidate stream is independent of the internal descendant drivers.
+On its no-point event, the descendant process at v is autonomous with
+its inert generator: v-to-u arrows are null internally, and an adaptive
+control changing u cannot send an incoming arrow without a candidate
+point. Feedback from the descendant to the outside does not break this
+one-way autonomy or the factor e^(-t/M)F_infinity(t).
+
+The lower estimate is uniform over policies, and fixed p_(M,Q)>0 and
+the two-unit shift vanish at the exponential scale. Letting M grow
+proves the uniform infimum exponent and every-policy assertion, provided
+the cited inert newborn exponent mu is an actual limit (as the document
+states), rather than merely a limsup. The bounded controlled upper
+estimate follows from the established canonical resolvent as written.
+The fixed-parent corollary is then just the constant bounded policy.
+
+One scope convention worth keeping explicit: "predictable input" here
+means a separate arrival channel realized by fresh Poisson thinning,
+as the new lower note states. An unrestricted point process permitted
+to make simultaneous compound jumps with intrinsic core transitions
+would require a different generator statement. This does not affect
+the actual-parent closure or the stated independent-thinning policies.

@@ -1,0 +1,287 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools,mathrsfs}
+\usepackage{booktabs,array,microtype}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=MidnightBlue,urlcolor=MidnightBlue,citecolor=MidnightBlue,
+ pdftitle={Friend-tree exponent: arithmetic obstructions and differential transcendence of its trigger},
+ pdfauthor={Research note prepared for Christopher D. Long}}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Friend-tree exponent: arithmetic progress}
+\fancyhead[R]{\small 25 November 2026}
+\fancyfoot[C]{\thepage}
+\setlength{\headheight}{14pt}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\DeclareMathOperator{\ev}{ev}
+\title{The friend-tree exponent:\\arithmetic obstructions and\\differential transcendence of its trigger}
+\author{Working research note prepared for Christopher D. Long}
+\date{25 November 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+We pursue an arithmetic proof for the growth exponent of the original
+random friend tree. The established degree-two physical trigger
+$T(\mu)=1$ is converted into a convergent positive factorial series
+with rational coefficients. A leading-prime calculation is extended
+from the first singular coefficient to an entire band. It proves that
+the reduced denominators of the rationally specialized partial residuals
+grow at least as $\exp((1/8-o(1))N^2)$. A polynomial lower bound for the
+critical tail then proves that their reduced numerators diverge under
+the hypothesis that $\mu$ is rational. Thus this specific positive
+approximation family cannot prove irrationality by producing small
+nonzero integers, even after specialization and complete cancellation.
+The same prime band proves that the actual trigger is differentially
+transcendental over $\mathbb C(s)$: it satisfies no nonzero algebraic
+differential equation, including nonlinear equations.
+Separately, the signed product at the nontrivial integer tilt $z=2$
+admits an exact local two-statistic recurrence and a scalar signed
+renewal transform, together with an exact defect-indexed expansion back
+to the original mean at finite population and sufficiently small times.
+These are constructive reductions for further cancellation work.
+No irrationality or transcendence proof for the
+original exponent is obtained.
+\end{abstract}
+
+\section{Scope, inputs, and the result of the investigation}
+\label{ov:section}
+
+In the original friend tree, choose a vertex uniformly, choose one of
+its neighbours uniformly, and attach a new leaf to that neighbour.
+Let $C_n$ count vertices of degree at least two after the population
+has reached $n$, starting from one edge. The exponent considered here
+is the original $\mu$ in $\mathbb E C_n\asymp n^\mu$; it is not an
+exponent of a local closure or a comparison process.
+
+This note uses two explicitly pinned upstream sources:
+Can Uzay's repository at revision \texttt{56f2d807}, and
+Christopher D. Long's repository at revision \texttt{5bd25a7d}.
+Their exact revisions and source paths are recorded in
+Section~\ref{src:section}. The supplied upstream analytic inputs are
+the positive nineteen-mark fringe construction, its degree-two trigger
+identity and residual supersolution, and the polynomial signed-product
+identities. The derivations below are conditional on those stated
+inputs; we do not repeat their full proofs.
+
+The certified enclosure used only for orientation is
+\[
+ 0.565713486333\le\mu\le0.565736986679.
+\]
+The integer $19$ counts the retained permanent birth marks. It does
+not bound current vertex degrees, and the matrix entries still encode
+unbounded residual evolution. A finite matrix size alone supplies no
+arithmetic-specialization theorem.
+
+The principal conclusions derived here are as follows.
+\begin{enumerate}
+\item A positive, rational, convergent realization of the actual
+characteristic is available:
+$T(s)=\sum_{n\ge0}v_n/(s+5/2)_{n+1}$.
+Its coefficients have explicit two-sided estimates and rational
+truncation-error bounds; see Theorem~\ref{fs:theorem}.
+\item The exact extended prime congruence in
+Lemma~\ref{ds:prime-band} gives a quadratic lower bound for reduced
+denominator growth. Corollary~\ref{ds:numerator-obstruction}
+proves failure of the direct small-integer construction for these
+truncations, rather than merely leaving its estimates unresolved.
+\item The same prime band proves that the time response and the
+actual Laplace response $T(s)$ are differentially transcendental;
+see Section~\ref{dt:section}. The elementary non-D-finiteness
+consequence is proved separately in Corollary~\ref{ds:not-dfinite}.
+These conclusions concern functions, not the arithmetic nature
+of their critical point.
+\item At $z=2$, the signed product reduces whole-tree weighted first
+moments to a countable local stock system, with polynomial finite-size
+arithmetic cost. Theorems~\ref{it:recurrence} and
+\ref{it:scalar-resolvent} give the recurrence and its scalar transform.
+Proposition~\ref{it:defect-expansion} supplies the precise small-time
+connection to $z=0$, and identifies the missing critical-time estimate.
+\end{enumerate}
+The negative Hankel determinant in Section~\ref{hs:section} also rules
+out a positive real spectral measure for the actual trigger. The
+counterexample in Appendix~\ref{ps:counterexample-section} shows why
+fresh-prime residues, positivity, and even geometric convergence do
+not by themselves imply an irrational critical point. That
+counterexample matches the first fresh-prime congruence, not the full
+extended prime band proved here.
+
+\input{factorial_section.tex}
+\input{denominator_section.tex}
+\input{functional_section.tex}
+\input{integer_tilt_section.tex}
+
+\section{The arithmetic target that remains}
+\label{next:section}
+
+The results change the immediate research target. Merely computing
+more positive factorial coefficients cannot repair this particular
+small-integer argument: its reduced numerator has the wrong
+asymptotic behaviour. A successful construction must alter the
+arithmetic cost, the real error, or both.
+
+One concrete target is a family of rational signed approximants
+$Q_N(s)$ derived from the original trigger or from identities that
+are proved to retain its critical equation. At a hypothetical rational
+critical point $r$, let $D_N(r)$ be an explicit integer clearing the
+denominator of $Q_N(r)$. The required package is
+\[
+ Q_N(r)\ne0,\qquad
+ D_N(r)Q_N(r)\in\mathbb Z,\qquad
+ D_N(r)|Q_N(r)|\longrightarrow0
+ \quad\text{if }\mu=r.
+\]
+Within the factorial family, the prime-band calculation identifies
+exactly which top-star contributions a candidate cancellation must
+remove or compensate.
+The $z=2$ recurrence supplies an inexpensive exact setting for
+developing signed identities. However, $z=2$ and the original parameter
+$z=0$ are distinct. Proposition~\ref{it:defect-expansion} gives an exact
+finite-population transfer and a small-time resummation, organized by
+the number of negative vertices of degree at least three. Uniform
+control near the critical Laplace discount remains a separate
+necessary step and is not supplied by that small-time result.
+
+There are two natural levels of an arithmetic conclusion. For an
+integer-polynomial construction $P_N\in\mathbb Z[X]$, with degree
+$d_N\ge1$ and $P_N(\mu)\ne0$, the condition
+\[
+ \frac{-\log|P_N(\mu)|}{d_N}\longrightarrow+\infty
+\]
+would imply irrationality. Indeed, for a rational $\mu=a/b$,
+$b^{d_N}P_N(\mu)$ is a nonzero integer but would tend to zero.
+If $H_N$ is the maximum absolute coefficient of $P_N$, the stronger
+condition
+\[
+ \frac{-\log|P_N(\mu)|}{\log(1+H_N)+d_N}
+       \longrightarrow+\infty
+\]
+would imply transcendence. For any fixed algebraic $\alpha$ of degree
+$D$, the elementary norm argument gives
+\[
+ -\log|P_N(\alpha)|
+ \le (D-1)\log H_N+O_\alpha(d_N+\log(d_N+1))
+\]
+whenever $P_N(\alpha)\ne0$. These criteria describe what must be
+proved; neither estimate has been obtained here.
+
+Determinantal irrationality criteria can sometimes improve the
+usual approximation-error threshold, but they require additional
+moment structure and denominator control. Zudilin's criterion
+\cite{Zudilin} is an example. Its hypotheses are not established for
+the present characteristic. The negative Hankel determinant rules
+out one direct positive spectral-moment implementation; it does not
+rule out every transformed moment or determinant construction.
+
+Differential transcendence excludes an algebraic differential equation
+for the trigger itself. It supplies no general theorem about the
+arithmetic nature of a solution of $T(s)=1$. The rational-critical
+counterexample in the appendix already illustrates that distinction.
+
+The most defensible next direction is therefore a growing-order
+signed cancellation scheme tied explicitly to the physical trigger,
+with arithmetic estimates performed after primitive reduction. An
+arithmetic theorem for the auxiliary tilt alone, functional
+transcendence of a response, or additional digits of $\mu$ would
+leave the original specialization problem open.
+
+\section{Exact verification and reproducibility}
+\label{check:section}
+
+The accompanying code uses only the Python standard library. It
+uses rational arithmetic throughout every assertion. Decimal outputs
+are explanatory displays, not proof inputs.
+\begin{itemize}
+\item \texttt{friend\_tree\_arithmetic\_checks.py} reconstructs the
+marked-fringe residual generator. It recomputes derivatives through
+order eight and checks factorial coefficients by both generator-row
+iteration and the independent triangular polynomial transform.
+It checks the exact negative Hankel determinants and the two
+rational specializations recorded in
+\texttt{prime\_checkdata.json}. Derivatives of orders nine through
+twelve in that file are published inputs, not newly enumerated
+whole-tree values.
+\item The same program extracts the $p^{-1}$ parts of the actual
+generator at degree-$p$ stars and checks six consecutive singular
+steps for $p=23,29,31$. This tests the local reduction used in
+Lemma~\ref{ds:prime-band}; the all-prime statement is proved in the
+text and is not inferred from finite testing.
+\item \texttt{integer\_tilt\_checks.py} compares the entire local
+stock vector with an independent enumeration of the original
+source/neighbour choices through $n=11$ (435 tree shapes across
+the levels). It computes through $n=60$ and checks the scalar
+resolvent identity through twelve generator orders. It also verifies
+870 first-derivative defect identities over the two colourings of
+those trees, including 188 vanishings with at least two defects.
+This validates
+finite identities; the all-population and analytic statements use
+the proofs in Section~\ref{it:section}.
+\end{itemize}
+The recorded runs pass every assertion. Reproduction commands and
+file descriptions are supplied in \texttt{README.txt}.
+
+\section{Source record}
+\label{src:section}
+
+\begin{description}
+\item[Original scalar trigger and residual estimate.]
+Can Uzay,
+\href{https://github.com/uzay-eth/friend-tree-exponent/blob/56f2d807ba63d19e9cb0e56d7678ae50843d3f6a/round2/proofs/astra/source/round2/finite/gauge/physical-trigger.md}
+{\emph{Physical degree-two trigger}},
+revision \texttt{56f2d807ba63d19e9cb0e56d7678ae50843d3f6a}.
+\item[Marked residual generator.]
+Same revision,
+\href{https://github.com/uzay-eth/friend-tree-exponent/blob/56f2d807ba63d19e9cb0e56d7678ae50843d3f6a/round2/proofs/astra/source/round2/fringe/finite-kernel.md}
+{\emph{Finite marked kernel}}.
+\item[Published derivative coefficients and first-prime input.]
+Same revision,
+\href{https://github.com/uzay-eth/friend-tree-exponent/blob/56f2d807ba63d19e9cb0e56d7678ae50843d3f6a/round2/proofs/neon2/obstruction/REPORT.md}
+{\emph{Arithmetic obstruction report}}.
+\item[Certified numerical enclosure.]
+Same revision,
+\href{https://github.com/uzay-eth/friend-tree-exponent/blob/56f2d807ba63d19e9cb0e56d7678ae50843d3f6a/round2/verify/gold/RESULTS.md}
+{\emph{Gold verification results}}.
+\item[Signed product and core insertions.]
+Christopher D. Long,
+\href{https://github.com/long-mathematics/friend-tree-growth/blob/5bd25a7d506cb64a8444b86334ab531d295f6c78/sections/transcendence/bipartite_product_martingale.tex}
+{\emph{A signed hypergeometric product martingale}}, and
+\href{https://github.com/long-mathematics/friend-tree-growth/blob/5bd25a7d506cb64a8444b86334ab531d295f6c78/sections/transcendence/product_martingale_insertions.tex}
+{\emph{Core and color insertions into the signed product}},
+revision \texttt{5bd25a7d506cb64a8444b86334ab531d295f6c78}.
+\end{description}
+
+\begin{thebibliography}{9}
+\bibitem{KR}
+C. Krattenthaler and T. Rivoal,
+\emph{Arithmetic properties of the Taylor coefficients of differentially
+algebraic power series}, 2025.
+\href{https://arxiv.org/abs/2502.09259}{arXiv:2502.09259}.
+Equation (1.2) recalls the general P\'olya--Popken denominator bound;
+the more restrictive split-polynomial hypothesis of that paper's
+Theorem 1 is not needed here.
+\bibitem{Zudilin}
+W. Zudilin, \emph{A determinantal approach to irrationality},
+Constructive Approximation \textbf{45} (2017), 301--310.
+\href{https://arxiv.org/abs/1507.05697}{arXiv:1507.05697}.
+\bibitem{HardouinSinger}
+C. Hardouin and M. F. Singer,
+\emph{Differential Galois theory of linear difference equations},
+\href{https://arxiv.org/abs/0801.1493}{arXiv:0801.1493}.
+The discussion of H\"older's theorem provides background for the
+optional functional-transcendence example in the appendix.
+\end{thebibliography}
+
+\appendix
+\input{prime_section.tex}
+
+\end{document}

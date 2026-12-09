@@ -1,0 +1,156 @@
+Cold mathematical audit: actual waiting-kernel arithmetic
+Reviewer: denominator_transfer agent
+Date: 2026-11-23
+
+Reviewed current versions of:
+  eit_actual_kernel_transfer.tex
+  arithmetic_witness_continuation.tex
+
+Conclusion: the requested finite-generator factorization, simple-pole
+statement, population-cutoff tail estimate, and determinant-witness
+primitive gcd formulas are mathematically sound under their stated
+retained-state and uniform-resolvent assumptions. This is an independent
+proof audit, not a claim that finite sampling proves all parameters.
+
+1. FINITE-GENERATOR FACTORIZATION -- PASS
+
+At population n, leaf clocks have total rate L=n-k and core clocks
+total rate k. The leaf process killed at a core ring and at the population
+boundary therefore has generator L_N^+ - diag(n), including its original
+diagonal loss at the boundary. Its discounted potential is A_N(s)^(-1).
+Multiplication by B_N on the right gives the backward one-core-ring
+kernel Q_{s,N}; no excursion can leave the cutoff and return.
+
+A_N(s)-B_N=sI-G_N, so
+  I-Q_{s,N}=A_N(s)^(-1)(sI-G_N),
+  (I-Q_{s,N})^(-1)=(sI-G_N)^(-1) A_N(s).
+The matrix order is correct. The killed reward must be A_N(s)^(-1) C.
+Using the uncut k/(s+k) reward would be incorrect at the boundary; the
+note explicitly avoids this error.
+
+2. SIMPLE POLES AND UNIVERSAL INTEGER CLEARER -- PASS
+
+After removal of genuine null events, the holding rate is
+lambda(y)=n-1/d. Every proper event adds one real vertex. Consequently
+every path in the finite Neumann expansion uses at most one holding
+factor per population. Distinct populations have poles in disjoint
+intervals (-n,-n+1/2], and d=2,...,n gives distinct poles at fixed n.
+Thus no path has a repeated pole, even if the full matrix has repeated
+diagonal eigenvalues arising from different states at the same n.
+Finite summation cannot increase the pole order. Multiplication by
+the polynomial matrix A_N cannot introduce additional poles.
+
+At s=p/q in lowest terms, each holding factor is
+  qd/[d(p+qn)-q].
+Every proper transition rate at population n has denominator dividing
+L_n=lcm(1,...,n), including sums of rates leading to the same state.
+The proposed product contains one L_n for each possible proper birth
+population and every distinct holding factor at each possible visited
+population. The integer terminal reward C introduces no new denominator.
+It is therefore a valid universal clearer, not necessarily primitive.
+
+Explicit size bound. Set
+  M=(N-n0+1)(N+n0-2)/2 = sum_{n=n0}^N (n-1).
+The exact logarithm of the chosen clearer is
+  log D = sum_{n=n0}^{N-1} log L_n
+          + sum_{n=n0}^N sum_{d=2}^n log[d(p+qn)-q].
+Since d(p+qn)-q <= N(p+qN),
+  log D <= sum_{n=n0}^{N-1} log(n!)
+           + M log[N(p+qN)].
+In particular,
+  log D <= ((N-n0)(N+n0-1)/2) log N
+           + M log[N(p+qN)],
+which is O_{p,q,n0}(N^2 log N).
+
+A sharper elementary estimate uses L_n <= 4^n:
+  log D <= (log 2)(N-n0)(N+n0-1)
+           + M log[N(p+qN)]
+         = N^2 log N + O_{p,q,n0}(N^2).
+For a direct proof of L_n<=4^n, put m=ceil(n/2). The quotient L_n/L_m
+is squarefree and divides binom(n,floor(n/2)): each new maximal prime
+power lies in (m,n] and contributes a carry to that binomial coefficient.
+For even n the binomial is at most 2^n; for odd n its two equal central
+terms show it is at most 2^(n-1). Induction gives log L_n<=2n log 2.
+
+These are bounds on a sufficient common clearing factor. They do not
+establish a lower bound on an actual reduced resolvent denominator and
+must not be described as a primitive-denominator obstruction.
+
+3. POPULATION-CUTOFF TAIL -- PASS
+
+Let tau_N be the first population-N+1 time with null events removed.
+Conditional on the entire finite proper-birth state path, the holding
+times are independent Exp(lambda_n) variables and independent of the
+embedded transition choices. Therefore for each fixed path and terminal
+nonnegative reward F the ratio of its s-discounted to t-discounted weight
+is product (lambda_n+t)/(lambda_n+s). For 0<t<s the factor is increasing
+in lambda_n, since its derivative is (s-t)/(lambda_n+s)^2>0. The bound
+lambda_n<=n gives precisely
+  R_N(s,t)=product_{n=n0}^N (n+t)/(n+s).
+This comparison is pathwise after conditioning, so averaging does not
+require independence between the terminal state and the holding rates.
+
+The process is nonexplosive because its proper total birth rates are
+bounded above by the Yule rates n. The strong Markov decomposition is
+  V_s(y)-V_{s,N}(y)=E_y[e^(-s tau_N) V_s(Y_tau_N)].
+Using V_s<=V_t, the preceding pathwise comparison with F=V_t, and the
+strong Markov decomposition of V_t gives
+  0 <= V_s(y)-V_{s,N}(y) <= R_N(s,t) V_t(y)
+                           <= R_N(s,t) a_t C(y).
+Every inequality has the correct direction. The product tends to zero
+at rate N^(-(s-t)). The hypothesis of a certified finite a_t is essential;
+this is a supercritical computation theorem, not a critical small-form
+estimate at s=mu. The note states that limitation correctly.
+
+Optional strict sharpening, with no change of proof: d<=n implies
+lambda_n<=n-1/n. Thus one can replace R_N by
+  product_{n=n0}^N (n^2+tn-1)/(n^2+sn-1).
+This is again rational for rational t,s and has the same power-law rate.
+The displayed simpler R_N is already valid.
+
+4. DETERMINANT-WITNESS GCD -- PASS
+
+For the reachable core-path family at fixed population N_k and root
+degree 2, no transition joins distinct family members because proper
+transitions increase population. The principal determinant is therefore
+  [1-1/(2(s+N_k))]^(M_k).
+At s=p/q its scalar numerator and denominator before reduction are
+  2(p+qN_k)-q and 2(p+qN_k).
+Their gcd is
+  gcd(q,2(p+qN_k))=gcd(q,2p)=gcd(q,2),
+since gcd(p,q)=1. Thus the stated A_k,B_k are coprime, and their powers
+remain coprime. The exact reduced denominator is B_k^(M_k); multiplying
+the positive determinant by it gives the diverging integer A_k^(M_k).
+The logarithmic ratio cancels M_k exactly and is asymptotic to
+1/[2N_k log N_k]. No oversized chosen denominator is used here.
+
+5. ASSOCIATED SPECTRAL CLAIMS -- PASS ON REVIEW
+
+The core-path family is reachable and has exponentially many rooted
+isomorphism types with root degree 2. It makes every finite-p diagonal
+sum diverge. The supplied singular-value proof of the diagonal Schatten
+inequality is correct for p>=1; the separate S_p subset S_1 argument
+covers p<1. The conclusion is restricted to diagonal weighted coordinate
+Hilbert-space realizations, as required.
+
+For the self-loop-removed operator, strict population increase in the
+backward convention means (I-P_L) Qtilde P_L=0. A compact realization
+has a tail block tending to zero in operator norm. The upper-block
+triangular inversion argument correctly proves quasinilpotence.
+
+On B_C, f_K=(C-K)_+ has norm one, pairwise separated dyadic subsequences,
+and residual norm at most (s+1)/K. The finite-dimensional-kernel plus
+closed-range argument correctly rules out Fredholmness of I-Q_s.
+The polynomial bound ||Q_s^R||_C<=R+1 and high-core row-mass lower bound
+correctly give spectral radius one at every s>0.
+
+6. CROSS-REVIEW FIX TO OWN DENOMINATOR NOTE
+
+The beta LCD bound is a pre-neighbor-choice bound. The original wording
+'rowwise denominator bound' could incorrectly include the extra degree
+choice factor. It has been replaced by explicit pre-choice wording.
+For example, s=1,J=0 at the newborn gives beta=1/3 but null entry=1/6.
+The separate exact actual-entry denominator formulas already account
+for this additional factor and did not require correction.
+
+No irrationality or transcendence of mu follows from any audited result.

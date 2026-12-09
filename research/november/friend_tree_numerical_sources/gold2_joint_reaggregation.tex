@@ -1,0 +1,248 @@
+\section{Sharper aggregation of the published Gold2 certificate}
+\label{jr:section}
+
+The existing Gold2 local inequalities give a stronger exponent enclosure
+when their positive higher-motif caps are aggregated using the core tree.
+The improvement below uses the published verifier outputs and the
+published support cutoffs. It changes neither potential table nor local
+generator inequality.
+
+Let \(K\) be a finite core tree, \(C=|V(K)|\), and
+\(c_v=\deg_K(v)\). For \(C\ge2\), put \(a_v=c_v-1\), so
+\begin{equation}
+ a_v\ge0,\qquad \sum_v a_v=C-2.
+ \label{jr:degree-budget}
+\end{equation}
+For each side of the certificate, the signed residual in integer ticks
+is bounded by
+\begin{equation}
+ \sigma S(\mathcal L\Phi-\lambda\Phi)
+ \le e_f C+e_g(C-1)
+       +h_3N_{H_3}+p_4N_{P_4}+s_3N_{S_3}
+       +p_5N_{P_5}+b_5N_{B_5}+s_4N_{S_4}.
+ \label{jr:residual-input}
+\end{equation}
+Here \(S=2^{40}\), \(\sigma=-1\) on the lower side and \(+1\)
+on the upper side, and each \(N\) counts supported unoriented
+embeddings of its shape. The six caps are positive. Their published
+values are
+\[
+\begin{array}{c|rr|rrrrrr}
+ &e_f&e_g&h_3&p_4&s_3&p_5&b_5&s_4\\\hline
+ \text{lower}&55&792&408&68&162&35&41&89\\
+ \text{upper}&2359&463&233&68&75&36&44&50
+\end{array}
+\]
+The support conditions imply the following core-degree restrictions:
+an \(H_3\) center has degree at most ten; both \(P_4\) internal
+vertices and an \(S_3\) hub have degree at most seven; the three
+\(P_5\) internal vertices have degree at most five; a \(B_5\) hub
+has degree at most six and its arm at most five; and an \(S_4\) hub
+has degree at most six. Minimum internal degrees are imposed by the
+shapes themselves. Dropping further total-degree restrictions gives
+valid upper bounds on these counts.\footnote{Source at revision
+\texttt{56f2d807ba63d19e9cb0e56d7678ae50843d3f6a}:
+\href{https://github.com/uzay-eth/friend-tree-exponent/blob/56f2d807ba63d19e9cb0e56d7678ae50843d3f6a/round2/proofs/neon2/quintet-cert/PROOF.md}
+{Gold2 proof, Sections 2--4},
+\href{https://github.com/uzay-eth/friend-tree-exponent/blob/56f2d807ba63d19e9cb0e56d7678ae50843d3f6a/round2/proofs/neon2/quintet-cert/verify_quintet.cpp}
+{exact verifier, higher-family aggregation}, and
+\href{https://github.com/uzay-eth/friend-tree-exponent/blob/56f2d807ba63d19e9cb0e56d7678ae50843d3f6a/round2/proofs/neon2/quintet-cert/certificate_gold2.json}
+{published exact receipt}.}
+
+\subsection{A joint parent-degree allocation}
+
+Root \(K\) at a leaf. Every eligible internal center then has a
+parent. Define
+\[
+ f(c)=\frac{h_3c}{2}\mathbf1_{2\le c\le10}
+   +\frac{s_3c(c-2)}6\mathbf1_{3\le c\le7}
+   +\frac{s_4c(c-2)(c-3)}{24}\mathbf1_{4\le c\le6}.
+\]
+The centered \(H_3,S_3,S_4\) caps at a vertex of degree \(c\)
+total at most \((c-1)f(c)\).
+
+For a child of core degree \(c\) whose parent has degree \(p\), put
+\begin{align}
+ G(c,p)={}& f(c)
+ +p_4(p-1)\mathbf1_{2\le c,p\le7}\notag\\
+ &+b_5\binom{p-1}{2}\mathbf1_{2\le c\le5,\ 3\le p\le6}
+ +\frac{b_5(c-2)(p-1)}2
+                  \mathbf1_{3\le c\le6,\ 2\le p\le5}\notag\\
+ &+2p\,p_5\mathbf1_{2\le c,p\le5}.
+ \label{jr:G}
+\end{align}
+Then the total higher-family contribution in
+\eqref{jr:residual-input} is at most
+\begin{equation}
+ \sum_{v\ne r}a_vG(c_v,c_{p(v)}).
+ \label{jr:joint-allocation}
+\end{equation}
+
+To verify \eqref{jr:joint-allocation}, charge every \(P_4\) to the
+child endpoint of its internal edge. An internal edge \(u\to v\)
+has at most \(a_ua_v\) such paths, giving the first edge term of
+\eqref{jr:G}. For a broom, charge both possible hub orientations of
+its hub--arm edge to its child endpoint. Their counts are
+\[
+ \binom{a_u}{2}a_v
+ \mathbf1_{3\le c_u\le6,\ 2\le c_v\le5}
+ +\binom{a_v}{2}a_u
+ \mathbf1_{3\le c_v\le6,\ 2\le c_u\le5}.
+\]
+Dividing by \(a_v\) gives the two broom terms in \eqref{jr:G}.
+
+Finally, a five-vertex path centered at \(u\) uses an unordered pair
+of eligible neighbors \(v,w\) and has \(a_va_w\) endpoint choices.
+For a parent--child pair, charge its whole count to the child. For a
+pair of children, charge half to each. The charge to an eligible child
+\(v\) of \(u\), divided by \(a_v\), is
+\[
+ a_{p(u)}\mathbf1_{2\le c_{p(u)}\le5}
+ +\frac12\sum_{\substack{w\text{ child of }u,\ w\ne v\\2\le c_w\le5}}a_w.
+\]
+If \(c_u=p\le5\), this is at most
+\(4+\tfrac12\cdot4(p-2)=2p\). The root is a leaf and cannot be
+such a center. This proves the last term and completes the allocation.
+
+\begin{proposition}[Exact improved higher-motif constants]
+\label{jr:constants}
+For the lower and upper Gold2 cap vectors, respectively,
+\[
+ M_-:=\max_{c,p}G(c,p)=2781,
+ \qquad M_+:=\max_{c,p}G(c,p)=\frac{3985}{2}.
+\]
+Therefore the higher-family contribution is at most
+\(M_\pm(C-2)\) whenever \(C\ge2\).
+\end{proposition}
+
+The maximization is finite: take \(2\le c\le10\) and
+\(1\le p\le8\), with \(p=8\) representing all larger parent
+degrees. Children of degree one or greater than ten incur no charge.
+For reproducibility, the maxima over \(p\), listed by \(c\), are
+\[
+\begin{array}{c|rrrrrrrrr}
+ c&2&3&4&5&6&7&8&9&10\\\hline
+ \text{lower}&1276&1643&6281/3&10601/4&2739&2781&1632&1836&2040\\
+ \text{upper}&1129&1371&4964/3&3985/2&1773&1661&932&2097/2&1165
+\end{array}
+\]
+The lower maximum occurs at \((c,p)=(7,7)\), and the upper maximum
+at \((5,5)\).
+
+\subsection{Sharpness using only the family caps and supports}
+
+These two aggregation constants cannot be reduced using only the six
+family maxima and their support cutoffs. This assertion concerns the
+weighted motif-count upper bound, not the actual state-specific
+residuals of the potential tables.
+
+For the lower side, take a path \(H\) on \(n\ge2\) vertices and
+attach \(7-\deg_H(v)\) core leaves to each vertex. The resulting
+core tree has \(C=6n+2\). Its supported centered counts are
+\(N_{H_3}=21n\), \(N_{S_3}=35n\); its four-path count is
+\(36(n-1)\); and the other three higher counts are zero. Its weighted
+sum is exactly
+\[
+ 16686n-2448=2781(C-2)-2448.
+\]
+
+For the upper side, let \(H\) be any tree whose vertex degrees are
+one or five. There are arbitrarily large such trees. If it has \(n\)
+vertices, exactly \((n-2)/4\) have degree five. Attach
+\(5-\deg_H(v)\) core leaves to every vertex. Now \(C=4n+2\),
+the centered counts \((N_{H_3},N_{S_3},N_{S_4})\) are
+\((10n,10n,5n)\), and
+\[
+ N_{P_4}=16(n-1),\qquad N_{B_5}=48(n-1),\qquad
+ N_{P_5}=16\sum_{v\in H}\binom{\deg_H(v)}2=40(n-2).
+\]
+The weighted sum is exactly
+\[
+ 7970n-6080=\frac{3985}{2}(C-2)-6080.
+\]
+Choose physical degrees \(D_v=\max(2,c_v)\), adding one physical
+leaf to each core leaf. All relevant Gold2 degree cutoffs hold.
+In particular, its sum cutoffs are \(S_{P4}=32\), \(S_{P5}=24\),
+and \(S_{B5}=18\), whereas the largest needed sums in these examples
+are fourteen, fifteen, and ten. Dividing the two exact weighted sums
+by \(C-2\) and letting \(n\to\infty\) proves the stated sharpness.
+
+\subsection{A sharper lower-potential comparability constant}
+
+The original lower comparability minimum was
+\(99\,227\,205\,820\) ticks, determined by a coarse analytic-tail
+bound for all \(c\ge3\). The published finite-state minimum is
+\(151\,897\,828\,745\). The analytic tail is actually larger than
+this finite-state minimum in every degree class.
+
+For the lower side, write
+\[
+ w(q,x)=f_{p0}q-f_{p1}q^2-f_{p2}qx,
+ \qquad q=1-c/D,\quad x=1/D,\quad D\ge4000.
+\]
+The validated header bound is
+\(\lvert f_{p0}\rvert,\lvert f_{p1}\rvert,\lvert f_{p2}\rvert
+\le16S\), so \(\lvert\partial_qw\rvert\le64S\) on
+\([0,1]^2\). The receipt gives
+\[
+ w(1-2/D,1/D)\ge1\,808\,171\,389\,394,
+ \quad g_{\mathrm{far,min}}=-175\,650\,701\,124,
+ \quad\alpha_{\mathrm{ticks}}=274\,877\,906\,944.
+\]
+For \(c=3\), the shifted local score is therefore at least
+\[
+ 1\,808\,171\,389\,394-\frac{64S}{4000}
+ -175\,650\,701\,124+274\,877\,906\,944
+ >151\,897\,828\,745.
+\]
+For \(c\ge4\), the existing global analytic bound \(w\ge0\)
+already gives
+\[
+ w+g_{\mathrm{far,min}}+\alpha_{\mathrm{ticks}}(c-2)
+ \ge374\,105\,112\,764>151\,897\,828\,745.
+\]
+The unchanged \(c=0,1,2\) analytic checks also exceed the finite
+minimum. Hence the valid global lower comparability constant improves
+to
+\begin{equation}
+ m_- =151\,897\,828\,745,
+ \qquad m_+ =158\,369\,484\,035
+ \label{jr:comparability}
+\end{equation}
+for the lower and upper sides, respectively; the upper constant is
+unchanged.\footnote{The coefficient bound \(Q5\_MAX\_W=16S\) and
+its validation are in
+\href{https://github.com/uzay-eth/friend-tree-exponent/blob/56f2d807ba63d19e9cb0e56d7678ae50843d3f6a/round2/proofs/neon2/quintet-cert/quintet_format.hpp}
+{\texttt{quintet\_format.hpp}}. The analytic bounds are the exact
+Bernstein outputs in the published Gold2 receipt.}
+
+\subsection{The resulting original-model exponent enclosure}
+
+For \(C\ge2\), the improved residual bound is
+\[
+ e_fC+e_g(C-1)+M(C-2)\le(e_f+e_g+M)C.
+\]
+For \(C=1\), there are no edges or higher motifs, and the singleton
+bound is sufficient. Thus the new per-core errors are
+\[
+ E_-=55+792+2781=3628,
+ \qquad E_+=2359+463+\frac{3985}{2}=\frac{9629}{2}.
+\]
+The nominal parameters are unchanged:
+\(\lambda_-=56571368/10^8\),
+\(\lambda_+=56573686/10^8\).
+The original stopped-Dynkin and comparability argument consequently
+gives the certified interval
+\begin{equation}
+ \boxed{\quad
+ \frac{56571368}{10^8}-\frac{3628}{151897828745}
+ \ \le\ \mu\ \le\
+ \frac{56573686}{10^8}+\frac{9629}{316738968070}.
+ \quad}
+ \label{jr:final-interval}
+\end{equation}
+All inputs are exact integer or rational quantities. The accompanying
+\path{gold2_joint_reaggregate.py} supplies reduced fractions,
+directed decimal endpoints, and exact checks of the allocation. It
+reuses the published local certificate results; it does not claim a
+new scan of the hundreds of millions of local rows.

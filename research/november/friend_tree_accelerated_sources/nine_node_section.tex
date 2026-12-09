@@ -1,0 +1,157 @@
+\section{A finite accuracy budget for twenty decimal places of the original exponent}
+\label{nn:section}
+
+This section reduces the remaining numerical target to nine global
+primal--dual witnesses. It proves a sufficient condition; the witnesses
+themselves have not yet been constructed. In particular, the following
+polynomial is a prescribed form, not a polynomial whose nine full-model
+values have already been computed.
+
+\subsection{A sharper local inverse estimate}
+
+Keep the signed operator $B_s=s-L^0-C\Delta$ and its bounded inverse
+$R_s$ from Section~\ref{pd:section}. Throughout
+\[
+ I=[a_0,b_0]=[0.56571365,\,0.56573690],
+ \qquad \|R_s\|\le K_{a_0}<47.
+\]
+The pointwise generator domain causes no gap in the resolvent argument.
+For a bounded $f$ and $g=R_t f$, the intrinsic integral equation gives
+$L^0g=tg-C\Delta g-f$, which is bounded. Hence
+$B_sg=f+(s-t)g$. Bounded uniqueness implies
+\begin{equation}
+ R_s-R_t=(t-s)R_sR_t.
+ \label{nn:resolvent}
+\end{equation}
+The inverses commute, are locally norm-analytic, and satisfy
+$R'_s=-R_s^2$. With $u(s)=U_s(J)=e_J^*R_sb$ and $\|b\|_\infty\le1$,
+\begin{equation}
+ |u''(s)|\le 2\|R_s\|^3<207646.
+ \label{nn:second}
+\end{equation}
+This argument needs no strong continuity assertion on all of
+$\ell^\infty$ for the unbounded-rate intrinsic semigroup.
+
+The inherited critical-point theorem gives
+\[
+ u(\mu)=1,\qquad -u'(\mu)>1/845,
+ \qquad |x-\mu|\le471522|1-u(x)|
+\]
+on the encompassing certified window. If
+$E=|1-u(x)|\le10^{-18}$ and $x\in I$, the coarse estimate and
+\eqref{nn:second} give, throughout the segment from $x$ to $\mu$,
+\[
+ -u'(s)>\frac1{845}-207646\cdot471522\cdot10^{-18}
+ >\frac1{846}.
+\]
+Integration therefore proves the substantially stronger local estimate
+\begin{equation}
+ \boxed{|x-\mu|\le846\,|1-u(x)|
+ \quad\text{if }|1-u(x)|\le10^{-18}.}
+ \label{nn:bootstrap}
+\end{equation}
+Only the derivative bound at the actual root is inherited. The uniform
+local conclusion is obtained here from the second derivative and the
+coarse localization; global monotonicity of the signed score is not
+assumed.
+
+\subsection{Nine exact rational sampling nodes}
+
+Set $m=(a_0+b_0)/2$, $h=(b_0-a_0)/2=93/8000000$, and
+\[
+ t_j=-1+j/4,\qquad s_j=m+ht_j,\qquad 0\le j\le8.
+\]
+Let $\ell_j(t)$ be the Lagrange basis on the nine $t_j$ and let
+$\omega(t)=\prod_{j=0}^{8}(t-t_j)$. Repeated application of
+\eqref{nn:resolvent} gives the exact operator identity
+\begin{equation}
+ R_s-\sum_{j=0}^8\ell_j((s-m)/h)R_{s_j}
+ =-h^9\omega((s-m)/h)R_s\prod_{j=0}^8R_{s_j}.
+ \label{nn:interpolation}
+\end{equation}
+The minus sign is the sign of the ninth divided difference of a resolvent.
+The accompanying exact-arithmetic script constructs every basis
+polynomial and verifies interpolation and partition of unity. On each
+interval between adjacent nodes, the signs of the basis polynomials are
+constant. A further subdivision into sixteen equal intervals followed
+by Bernstein coefficient bounds proves
+\begin{align}
+ \max_{-1\le t\le1}\sum_j|\ell_j(t)|
+ &\le\Lambda:=\frac{276585777437447}{25254407700480}
+ <10.951981,\\
+ \max_{-1\le t\le1}|\omega(t)|
+ &\le W:=\frac{21182229813941}{1125899906842624}
+ <0.018813600.
+\end{align}
+The inherited contraction $\rho=430025563/500000000$ gives
+\[
+ K_{a_0}=\frac1{a_0}+\frac{2}{a_0^2(1-\rho)}
+ =\frac{415834197664786020000000}{8957621755767575843173}
+ <46.422389.
+\]
+Thus the interpolation error alone, per unit bounded forcing, is
+\begin{equation}
+ Wh^9K_{a_0}^{10}<3.390654\cdot10^{-30}.
+ \label{nn:interpolation-budget}
+\end{equation}
+This small number uses the already narrow original-model window. It does
+not assume small errors in the nine evaluations.
+
+\subsection{A concrete sufficient condition}
+
+At each node $s_j$, suppose that a bounded global score $g_j$ and a
+finite-support dual row $y_j$ have been constructed and checked, with
+\[
+ r_j=b-B_{s_j}g_j,\qquad d_j=e_J^*-y_jB_{s_j},
+ \qquad \|r_j\|_\infty\le10^{-13},\quad \|d_j\|_1\le10^{-13}.
+\]
+All norms here include the entire original shape domain. Define the
+corrected samples and polynomial
+\[
+ z_j=g_j(J)+y_jr_j,\qquad
+ P(s)=\sum_{j=0}^8\ell_j((s-m)/h)z_j.
+\]
+Proposition~\ref{pd:main} and \eqref{nn:interpolation} give uniformly on $I$
+\begin{align}
+ |u(s)-P(s)|
+ &\le\Lambda K_{a_0}10^{-26}+Wh^9K_{a_0}^{10}\\
+ &<5.084175\cdot10^{-24}.
+ \label{nn:scalar-budget}
+\end{align}
+
+There is then at least one real root of $P(s)-1$ in $I$. Indeed, the
+existing exact enclosure has endpoints
+\[
+ L=\frac{214826690138359329}{379744571862500000},\qquad
+ U=\frac{895954594322810301}{1583694840350000000},
+\]
+strictly inside $I$. The inherited sign theorem and inverse estimate
+imply
+\[
+ u(a_0)-1\ge\frac{L-a_0}{471522},\qquad
+ 1-u(b_0)\ge\frac{b_0-U}{471522}.
+\]
+The smaller of these two positive margins exceeds
+$1.2969753\cdot10^{-14}$, far exceeding \eqref{nn:scalar-budget}.
+Therefore the same endpoint signs hold for $P-1$.
+
+Choose a rational $x\in I$ for which $|P(x)-1|\le10^{-26}$.
+For example, exact polynomial bisection suffices; uniqueness of the
+polynomial root is unnecessary. Equations~\eqref{nn:scalar-budget} and
+\eqref{nn:bootstrap} yield
+\begin{equation}
+ \boxed{|x-\mu|<4.309672\cdot10^{-21},\qquad
+ \text{enclosure width}<8.619343\cdot10^{-21}.}
+ \label{nn:final-budget}
+\end{equation}
+This is narrower than one unit in the twentieth decimal place. To report
+a correctly rounded twenty-place decimal, the final interval must also
+be checked against a decimal rounding boundary; if it straddles one,
+the residual targets can be tightened further.
+
+Every numerical constant and implication in this section is checked
+with rational arithmetic by \texttt{nine\_node\_budget.py}. Its receipt
+explicitly records that the required nine full-domain primal and dual
+witnesses are still missing. The result identifies a reduced accuracy
+target and supplies a complete downstream certificate. It does not
+establish that the representation or cost of those witnesses is small.

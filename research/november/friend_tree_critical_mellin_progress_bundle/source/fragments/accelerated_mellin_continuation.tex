@@ -1,0 +1,505 @@
+% Signed, exponentially accelerated forms for the actual newborn period.
+% Labels use amc:. No assertion about irrationality of the growth exponent.
+\section{Signed acceleration of the actual newborn Mellin period}
+\label{amc:section}
+
+The local difference reduction leaves the actual newborn null weight
+\[
+ U(s)=1-(s+1)\psi_1(s+2),\qquad s>0.
+\]
+This section constructs explicit signed rational forms in that remaining
+period. Their error is positive up to a prescribed alternating sign and
+decays exponentially. Thus the construction improves substantially on
+the power-law truncation of the original positive burst series. It does
+not identify a critical equation forcing this local period to be rational
+when $s=\mu$.
+
+The construction is a rational-parameter version of the classical
+Ap\'ery--Beukers method; the identities needed here are proved below.
+For the classical source see F.~Beukers, \emph{A Note on the Irrationality
+of $\zeta(2)$ and $\zeta(3)$}, Bull. London Math. Soc. 11 (1979),
+268--272, \url{https://doi.org/10.1112/blms/11.3.268}.
+
+\subsection{An exact signed form with a positive remainder}
+
+Put $a=s+1$, so the target trigamma value is $\psi_1(a+1)$.
+The following formulas are valid more generally for $a\ge0$.
+For integers $n\ge0$ define
+\begin{equation}\label{amc:R}
+ R_n(t;a)=\frac{n!\prod_{j=1}^n(t-j)}
+                    {\prod_{j=0}^n(t+a+j)^2},\qquad
+ I_n(a)=\sum_{t=1}^{\infty}R_n(t;a).
+\end{equation}
+The first $n$ summands vanish and every subsequent summand is strictly
+positive. The series converges because $R_n(t;a)=O(t^{-n-2})$.
+
+Write $H_j=\sum_{h=1}^j h^{-1}$ and
+\[
+ H_k^{(m)}(a)=\sum_{h=1}^k(a+h)^{-m},\qquad H_0=H_0^{(m)}(a)=0.
+\]
+Define the explicitly computable rational functions
+\begin{align}
+ c_{n,k}(a)
+   &=\binom nk^2\binom{a+n+k}{n},\label{amc:c}\\
+ d_{n,k}(a)
+   &=-\frac{\partial}{\partial a}c_{n,k}(a)
+                 +2c_{n,k}(a)(H_k-H_{n-k})\notag\\
+   &=c_{n,k}(a)\left[-\sum_{j=1}^n\frac1{a+k+j}
+                         +2H_k-2H_{n-k}\right],\label{amc:d}\\
+ A_n(a)&=\sum_{k=0}^n c_{n,k}(a),\label{amc:A}\\
+ B_n(a)&=\sum_{k=0}^n
+       \left[c_{n,k}(a)H_k^{(2)}(a)
+                   +d_{n,k}(a)H_k^{(1)}(a)\right].\label{amc:B}
+\end{align}
+In particular, $A_n(a)>0$.
+
+\begin{theorem}[Exact accelerated newborn form]\label{amc:exact}
+For every $a\ge0$ and $n\ge0$,
+\begin{equation}\label{amc:linear-form}
+ \boxed{A_n(a)\psi_1(a+1)-B_n(a)=(-1)^n I_n(a),\qquad I_n(a)>0.}
+\end{equation}
+Equivalently, for the actual newborn period $U(s)$ and $a=s+1$,
+\begin{equation}\label{amc:actual-form}
+ \boxed{A_n(a)-aB_n(a)-A_n(a)U(s)=(-1)^n aI_n(a).}
+\end{equation}
+Thus the forms have a proved, nonzero sign for every positive rational
+candidate $s$, without relying on a numerical nonvanishing test.
+\end{theorem}
+\begin{proof}
+The double-pole coefficient of $R_n(t;a)$ at $t=-a-k$ is
+$(-1)^n c_{n,k}(a)$. Differentiating the remaining factor gives the
+simple-pole coefficient $(-1)^n d_{n,k}(a)$. Therefore
+\[
+ R_n(t;a)=(-1)^n\sum_{k=0}^n
+       \left[\frac{c_{n,k}(a)}{(t+a+k)^2}
+                        +\frac{d_{n,k}(a)}{t+a+k}\right].
+\]
+There is no polynomial part. Since the left side is $O(t^{-2})$ or
+better, comparison of the coefficient of $1/t$ gives
+\begin{equation}\label{amc:d-cancellation}
+ \sum_{k=0}^n d_{n,k}(a)=0.
+\end{equation}
+Summing the double poles over $t\ge1$ gives
+$\psi_1(a+1)-H_k^{(2)}(a)$. Summing the simple poles first to a
+common finite cutoff and then using \eqref{amc:d-cancellation} cancels
+the common divergent harmonic term and leaves
+$-\sum_kd_{n,k}(a)H_k^{(1)}(a)$. This proves
+\eqref{amc:linear-form}. Positivity follows directly from
+\eqref{amc:R}. Substitution of
+$U(s)=1-a\psi_1(a+1)$ gives \eqref{amc:actual-form}.
+\end{proof}
+
+The first nontrivial form is particularly transparent:
+\[
+ A_1(a)=2a+3,\qquad
+ B_1(a)=2+\frac{2a+3}{(a+1)^2},\qquad
+ B_1(a)-(2a+3)\psi_1(a+1)=I_1(a)>0.
+\]
+At the rational parameter $s=13/23$, one has $a=36/23$ and
+\[
+ A_1=\frac{141}{23},\qquad B_1=\frac{10205}{3481}.
+\]
+This example is a specialization of an actual row weight, not an
+auxiliary model for the growth exponent.
+
+\subsection{Exact exponential rate and rational enclosures}
+
+Put
+\begin{equation}\label{amc:rho}
+ r=\frac{\sqrt5-1}{2},\qquad
+ \rho=r^5=\frac{5\sqrt5-11}{2}<\frac1{11}.
+\end{equation}
+
+\begin{theorem}[Positive integral and acceleration rate]\label{amc:rate}
+For $a\ge0$,
+\begin{equation}\label{amc:integral}
+ I_n(a)=\int_0^1\!\int_0^1
+ \frac{(xy)^a}{1-xy}
+ \left[\frac{xy(1-x)(1-y)}{1-xy}\right]^n\,dx\,dy.
+\end{equation}
+Consequently
+\begin{equation}\label{amc:bound}
+ 0<I_n(a)\le\psi_1(a+1)\rho^n
+       \le\frac{a+2}{(a+1)^2}\rho^n,
+ \qquad \lim_{n\to\infty}I_n(a)^{1/n}=\rho.
+\end{equation}
+Also
+\begin{equation}\label{amc:A-rate}
+ \lim_{n\to\infty}A_n(a)^{1/n}=\rho^{-1},\qquad
+ \lim_{n\to\infty}
+ \left|\psi_1(a+1)-\frac{B_n(a)}{A_n(a)}\right|^{1/n}=\rho^2.
+\end{equation}
+\end{theorem}
+\begin{proof}
+Using $B(t+a,n+1)=n!/(t+a)_{n+1}$ and
+$\prod_{j=1}^n(t-j)=n!\binom{t-1}{n}$, the summand in
+\eqref{amc:R} is a product of two beta integrals times
+$\binom{t-1}{n}$. The generating-function identity
+\[
+ \sum_{t=n+1}^{\infty}\binom{t-1}{n}z^{t-1}
+       =\frac{z^n}{(1-z)^{n+1}}
+\]
+and monotone convergence give \eqref{amc:integral}.
+
+For $z=\sqrt{xy}$, the inequality $x+y\ge2z$ gives
+\[
+ \frac{xy(1-x)(1-y)}{1-xy}
+ \le \frac{z^2(1-z)}{1+z}.
+\]
+The derivative of the right side is
+$2z(1-z-z^2)/(1+z)^2$. Thus its unique interior maximum is
+$r^5=\rho$, attained in the original square at $x=y=r$.
+The remaining positive weight in \eqref{amc:integral} has integral
+$I_0(a)=\psi_1(a+1)$. Comparing the trigamma series with its decreasing
+integrand gives
+$\psi_1(a+1)\le(a+1)^{-2}+(a+1)^{-1}$.
+These observations prove the upper bounds. Every sufficiently small
+neighborhood of $(r,r)$ has positive weight and has the bracket
+larger than $\rho-\varepsilon$. This proves the matching lower root
+bound and hence the exact root limit.
+
+For the coefficient growth, first take $a=0$. With $k/n\to x$,
+Stirling's formula gives exponential rate
+\[
+ f(x)=(1+x)\log(1+x)-3x\log x
+                       -2(1-x)\log(1-x)
+\]
+for $\binom nk^2\binom{n+k}{n}$, with the usual continuous endpoint
+values. The maximum-term bound on the finite sum is exact on the
+exponential scale. Since
+\[
+ f'(x)=\log\frac{(1+x)(1-x)^2}{x^3},
+\]
+its maximum occurs at $x=r$ and is $f(r)=-5\log r$.
+For a fixed $a\ge0$,
+\[
+ 1\le\frac{\binom{a+n+k}{n}}{\binom{n+k}{n}}
+ =\prod_{j=1}^n\left(1+\frac a{k+j}\right)
+ \le e^{aH_n},
+\]
+uniformly in $k$. This changes the sum by at most a polynomial
+factor, proving the first limit in \eqref{amc:A-rate}. The second
+follows from \eqref{amc:linear-form} and the root limit for $I_n$.
+\end{proof}
+
+In particular this gives completely rational, certified enclosures
+without evaluating an integral or special function. Put
+\[
+ u_n(s)=1-a\frac{B_n(a)}{A_n(a)},\qquad
+ e_n(s)=\frac{a(a+2)}{(a+1)^2 A_n(a)11^n},\qquad a=s+1.
+\]
+Then
+\begin{equation}\label{amc:enclosures}
+ \begin{cases}
+ u_n(s)-e_n(s)\le U(s)<u_n(s),&n\text{ even},\\
+ u_n(s)<U(s)\le u_n(s)+e_n(s),&n\text{ odd}.
+ \end{cases}
+\end{equation}
+The strict side follows from $I_n>0$. All endpoints are rational
+at rational $s$, and all arithmetic in their computation is finite.
+
+\subsection{An exact recurrence and the overconvergent period}
+
+The accelerated forms have additional structure beyond their numerical
+decay. Put $x_n=n(n+1)$, $w_n=2n+1$, and
+\begin{align*}
+ h_n&=2a^2+6an+5n^2,\\
+ P_n^+&=(n+1)^2(a+n+1)^2h_n,\\
+ P_n^-&=-n^2(a+n)^2h_{n+1},\\
+ P_n^0&=4w_na^5+14w_n^2a^4+16w_n(5x_n+1)a^3\\
+ &\quad+2(117x_n^2+41x_n+3)a^2
+       +2x_nw_n(44x_n+9)a+5x_n^2(11x_n+3).
+\end{align*}
+
+\begin{theorem}[Exact second-order recurrence]\label{amc:recurrence}
+For $n\ge1$,
+\begin{align}
+ P_n^+I_{n+1}+P_n^0I_n+P_n^-I_{n-1}&=0,\label{amc:I-recurrence}\\
+ P_n^+Z_{n+1}-P_n^0Z_n+P_n^-Z_{n-1}&=0,
+              \qquad Z=A\text{ or }B.\label{amc:AB-recurrence}
+\end{align}
+Together with $A_0=1,B_0=0$ and the displayed formulas for $A_1,B_1$,
+this is another exact finite algorithm for the rational forms.
+At $a=0$, cancellation of the common factor $5n^2(n+1)^2$ gives
+the classical Ap\'ery recurrence
+\[
+ (n+1)^2Z_{n+1}-(11n^2+11n+3)Z_n-n^2Z_{n-1}=0.
+\]
+\end{theorem}
+\begin{proof}
+Here is an explicit telescoping certificate. Define
+\begin{align*}
+ u_2&=(a+n)^2h_{n+1},\\
+ u_1&=\frac{(5n^2+4an+2n+2a)u_2-P_n^0}{n+1},\\
+ u_0&=(n+1)^4h_n-P_n^0-(a+n)^4h_{n+1},\\
+ \Sigma_n(t)&=u_0+u_1t+u_2t^2.
+\end{align*}
+Direct multiplication by $(t-n)(t+a+n+1)^2$ proves the rational
+identity
+\begin{align}\label{amc:telescoper}
+ P_n^+R_{n+1}(t;a)+P_n^0R_n(t;a)+P_n^-R_{n-1}(t;a)
+ ={}&R_n(t+1;a)\Sigma_n(t+1)\notag\\
+    &-R_n(t;a)\Sigma_n(t).
+\end{align}
+After division by $R_n(t;a)$ it is a polynomial identity of degree
+at most four in $t$ with rational coefficients in $n,a$.
+At the lower summation endpoint, $R_n(1;a)=0$ for $n\ge1$.
+At infinity, $R_n(t;a)\Sigma_n(t)=O(t^{-n})\to0$.
+Summing therefore proves \eqref{amc:I-recurrence}.
+
+The sum of the double-pole coefficients of a rational function is
+unchanged by translating its argument. Hence the total double-pole
+coefficient of the right side of \eqref{amc:telescoper} is zero.
+The partial fractions used above identify the total on its left as
+$(-1)^n[-P_n^+A_{n+1}+P_n^0A_n-P_n^-A_{n-1}]$.
+This proves the recurrence for $A$. Substituting the exact linear
+form \eqref{amc:linear-form} into the recurrence for $I$ then proves
+the recurrence for $B$, without any assumption about irrationality
+of a trigamma value.
+\end{proof}
+
+Define the power series
+\[
+ \mathcal A_a(z)=\sum_{n\ge0}A_n(a)z^n,\qquad
+ \mathcal B_a(z)=\sum_{n\ge0}B_n(a)z^n,
+ \qquad
+ \mathcal E_a(z)=\psi_1(a+1)\mathcal A_a(z)-\mathcal B_a(z).
+\]
+The first two series have radius $\rho$; their prescribed linear
+combination has radius $\rho^{-1}$. In fact there is an exact
+continuation much farther than the original disk:
+\begin{equation}\label{amc:overconvergent-period}
+ \boxed{
+ \mathcal E_a(z)=\int_0^1\!\int_0^1
+ \frac{(xy)^a\,dx\,dy}
+ {1-xy+zxy(1-x)(1-y)},\qquad
+ z\in\mathbb C\setminus(-\infty,-\rho^{-1}].
+ }
+\end{equation}
+Indeed, its Taylor coefficients are $(-1)^nI_n(a)$; summing the
+geometric series proves the formula near zero. For a compact subset
+of the stated slit plane, the factor $1+zv$ is uniformly bounded
+away from zero for $0\le v\le\rho$. The integrable positive
+weight in \eqref{amc:integral} therefore proves analyticity throughout
+that slit plane and gives the continuation.
+
+For a fixed rational $a=r_0/q$, setting $x=u^q,y=v^q$ writes this
+as the rational two-variable period
+\begin{equation}\label{amc:rational-period}
+ \mathcal E_a(z)=q^2\int_0^1\!\int_0^1
+ \frac{u^{r_0+q-1}v^{r_0+q-1}\,du\,dv}
+ {1-u^qv^q+zu^qv^q(1-u^q)(1-v^q)}.
+\end{equation}
+Thus every rational specialization gives a concrete algebraic
+integration problem rather than an unspecified special-function symbol.
+
+There is also an explicit differential equation. With
+$\theta=z\,d/dz$ and the polynomials $P^\pm,P^0$ above, set
+\[
+ \mathcal L_a=P^+(\theta-1)-zP^0(\theta)+z^2P^-(\theta+1).
+\]
+Here the argument replaces the index $n$, and multiplication by $z$
+is on the left. Summing \eqref{amc:AB-recurrence} gives
+\begin{equation}\label{amc:ODE}
+ \mathcal L_a\mathcal A_a=0,\qquad
+ \mathcal L_a\mathcal B_a=2a^2(2a^2+6a+5)z.
+\end{equation}
+This displayed operator has order at most six; applying $\theta-1$
+homogenizes the second equation. No minimal-order claim is made.
+At a rational parameter, the denominator bounds proved next, their
+divisibility as $n$ increases, and the exponential coefficient bounds
+show that both $\mathcal A_a$ and $\mathcal B_a$ are $G$-functions.
+For example $T_n\le\Lambda_{r_0+qn}\le4^{r_0+qn}$ makes the
+required exponential common-denominator bound explicit.
+
+This exact differential equation and slit-plane continuation are
+concrete data for an arithmetic holonomy or a strengthened EIT
+approach. They do not constitute an arithmetic specialization theorem
+for the coefficient $\psi_1(a+1)$ of the overconvergent combination.
+
+\subsection{A denominator theorem for the accelerated forms}
+
+Write $a=r_0/q\ge0$ in lowest terms, where $q\ge1$. For $a=0$ take
+$r_0=0,q=1$. Define
+\begin{align}
+ F_n(q)&=q^n(n!)_{[q]},\label{amc:F}\\
+ L_n(r_0,q)&=\operatorname{lcm}\{r_0+q,r_0+2q,\ldots,r_0+nq\},
+ \label{amc:L}\\
+ T_n(r_0,q)&=\operatorname{lcm}\bigl(1,2,\ldots,n,
+                       r_0+q,r_0+2q,\ldots,r_0+nq\bigr),
+ \label{amc:T}\\
+ D_n(r_0,q)&=F_n(q)T_n(r_0,q)^2.\label{amc:D}
+\end{align}
+All empty least common multiples are one.
+
+\begin{theorem}[Explicit coefficient clearers]\label{amc:denominator}
+For every $n\ge0$,
+\begin{equation}\label{amc:clear}
+ F_n(q)c_{n,k}(a)\in\mathbb Z,\qquad
+ F_n(q)\Lambda_n d_{n,k}(a)\in\mathbb Z,\qquad
+ D_n(r_0,q)A_n(a),\ D_n(r_0,q)B_n(a)\in\mathbb Z,
+\end{equation}
+where $\Lambda_n=\operatorname{lcm}(1,\ldots,n)$.
+In fact $F_n(q)$ is the exact least common denominator of the
+individual coefficients $c_{n,k}(a)$, $0\le k\le n$.
+Moreover
+\begin{equation}\label{amc:T-sharp}
+ T_n(r_0,q)=(\Lambda_n)_{[q]} L_n(r_0,q).
+\end{equation}
+The common denominator of the \emph{sums} $A_n,B_n$ may be smaller
+than the displayed $D_n$.
+\end{theorem}
+\begin{proof}
+For any integer shift $b$ and $m\ge0$, the rational binomial
+$\binom{a+b}{m}$ has denominator dividing $F_m(q)$: each prime not
+dividing $q$ occurs at least as often in the $m$ consecutive progression
+factors as in $m!$, and every prime dividing $q$ occurs in none of
+those factors. Applying this to \eqref{amc:c} proves the first
+assertion. At $k=0$, there is no prefactor $\binom nk^2$; the remaining
+binomial has denominator exactly $F_n(q)$. This proves the exact
+least-common-denominator assertion for the individual coefficients.
+
+The polynomial identity
+\[
+ \frac d{dx}\binom xn
+ =\sum_{j=1}^n\frac{(-1)^{j-1}}j\binom{x}{n-j}
+\]
+follows by differentiating the generating function $(1+z)^x$.
+Since $F_{n-j}(q)$ divides $F_n(q)$, it proves that
+$F_n(q)\Lambda_n\partial_a c_{n,k}(a)$ is an integer. The ordinary
+harmonic numbers in \eqref{amc:d} have denominators dividing
+$\Lambda_n$, proving the second assertion of \eqref{amc:clear}.
+The shifted harmonic sums $H_k^{(1)}(a),H_k^{(2)}(a)$ have
+denominators dividing $L_n$ and $L_n^2$ respectively. Both
+$\Lambda_nL_n$ and $L_n^2$ divide $T_n^2$, so the formula for $B_n$
+is cleared by $F_nT_n^2$.
+
+Finally, the progression factors are coprime to $q$. If a prime power
+$\ell^e\le n$ has $\ell\nmid q$, an interval of $n$ consecutive
+progression indices contains a multiple of $\ell^e$. Thus the part
+of $\Lambda_n$ prime to $q$ divides $L_n$, proving
+\eqref{amc:T-sharp}.
+\end{proof}
+
+For the actual form \eqref{amc:actual-form}, multiplying by $qD_n$
+clears all three rational coefficients. This extra fixed factor has
+no effect on an exponential rate. No claim that $D_n$ is the least
+denominator of the final two summed coefficients is intended.
+
+\subsection{What the acceleration proves arithmetically}
+
+\begin{proposition}[A precise transfer criterion for the local period]
+\label{amc:criterion}
+Let $a\ge0$ be rational. Suppose positive integers $E_n$ clear both
+$A_n(a)$ and $B_n(a)$ along an infinite subsequence, and
+\[
+ \liminf E_n I_n(a)=0
+\]
+along that subsequence. Then $\psi_1(a+1)$ is irrational. It suffices
+to prove, along the same subsequence,
+\[
+ \limsup E_n^{1/n}<\rho^{-1}.
+\]
+\end{proposition}
+\begin{proof}
+If $\psi_1(a+1)=u/v$ were rational, then
+$vE_n[A_n(a)\psi_1(a+1)-B_n(a)]$ would be a nonzero integer by
+\eqref{amc:linear-form}. Its absolute value would tend to zero along
+a further subsequence, a contradiction. The sufficient exponential
+condition follows from \eqref{amc:bound}.
+\end{proof}
+
+For integral $a=r_0\ge0$, one has $F_n=1$ and, eventually,
+$T_n=\Lambda_{n+r_0}$. The prime number theorem gives
+$\log\Lambda_{n+r_0}=n+o(n)$, so the supplied clearer satisfies
+$D_n^{1/n}\to e^2<\rho^{-1}$. This recovers the classical
+irrationality conclusion for these integer trigamma specializations.
+It is a consistency check on the construction, not a new result about
+the friend-tree exponent.
+
+At a nonintegral rational parameter, put
+\[
+ \kappa_q=\log q+\sum_{\ell\mid q}\frac{\log\ell}{\ell-1}.
+\]
+Legendre's formula gives $F_n(q)^{1/n}\to e^{\kappa_q}$. Hence
+the particular clearer $D_n$ above satisfies
+\begin{equation}\label{amc:q-threshold}
+ \liminf_{n\to\infty}(D_n I_n(a))^{1/n}
+       \ge e^{\kappa_q}\rho.
+\end{equation}
+For every rational candidate $s$ in the certified friend-tree interval,
+its reduced denominator is at least $23$. The shift $a=s+1$ preserves
+that denominator. Since $\kappa_q\ge\log q$ and $23\rho>1$, the
+displayed sufficient clearer does \emph{not} meet the criterion for
+any such candidate; in fact $D_n I_n(a)$ diverges exponentially.
+This assertion concerns the supplied clearer. Potential cancellations
+in the summed coefficients must be analyzed separately before making
+a primitive obstruction claim.
+
+There is nevertheless an exact primitive check on a useful subsequence.
+\begin{proposition}[Prime-power subsequence without cancellation]
+\label{amc:primitive-subsequence}
+Let $a=r_0/q$ be reduced, let an odd prime $\ell$ divide $q$, and
+put $n=\ell^m$. Then
+\begin{equation}\label{amc:valuation}
+ v_\ell(A_n(a))=-n v_\ell(q)-v_\ell(n!).
+\end{equation}
+If $q=\ell^e$, the exact reduced denominator of $A_n(a)$ is
+$F_n(q)$. In particular, for prime $q\ge11$ and $n=q^m$, even the
+least common denominator of the final coefficients $A_n,B_n$ times
+$I_n(a)$ diverges exponentially along this subsequence.
+\end{proposition}
+\begin{proof}
+The polynomial
+\[
+ P_n(X)=n!A_n(X)=\sum_{k=0}^n\binom nk^2(X+k+1)_n
+\]
+has integer coefficients and leading coefficient
+$\sum_k\binom nk^2=\binom{2n}{n}$.
+For $n=\ell^m$ and odd $\ell$, Legendre's formula gives
+$v_\ell\binom{2n}{n}=0$. Therefore
+\[
+ q^nP_n(r_0/q)\equiv\binom{2n}{n}r_0^n\not\equiv0\pmod\ell.
+\]
+Dividing by $q^n n!$ proves \eqref{amc:valuation}. If $q$ is an
+$\ell$-power, the previously proved common denominator $F_n$ has
+no other primes, so it is exact for this summed coefficient.
+For prime $q\ge11$, one has
+$\kappa_q=(q/(q-1))\log q> -\log\rho$; this holds at $q=11$
+and the expression increases thereafter. For an exact check at $11$,
+use $\rho>1/12$ and $11^{11}>12^{10}$. The root limit for $I_n$
+now proves the final assertion.
+\end{proof}
+
+This last statement does not exclude a more favorable subsequence
+or a different family of forms. It does show, for example, that
+the parameter $s=13/23$ cannot gain the necessary cancellation on
+the natural subsequence $n=23^m$ merely by summing the $c_{n,k}$.
+
+\paragraph{Connection to the remaining problem.}
+The construction supplies the analytic acceleration and genuine
+nonvanishing missing from the raw positive truncations. It also
+supplies explicit integer clearers. Two additional tasks remain
+before it can address irrationality of $\mu$: obtain arithmetic
+control that beats the actual primitive coefficient denominators
+at every rational candidate, and derive a critical boundary relation
+linking the global friend-tree exponent to the resulting local or
+composed periods. Rationality of a parameter $s$ alone does not
+force $U(s)$, or any other kernel period, to be rational.
+
+No general irrationality assertion for all rational trigamma arguments
+is assumed. Recent work of Calegari, Dimitrov, and Tang proves
+$\mathbb Q$-linear independence of $1,\zeta(2),L(2,\chi_{-3})$ and
+in particular irrationality of $\psi_1(m/6)$ for positive integers
+$m$; see their author-hosted paper
+\url{https://math.uchicago.edu/~fcale/papers/L2chi.pdf}. That theorem
+does not by itself cover the arbitrary denominators in this problem.
+
+\paragraph{Exact verification.}
+The program \texttt{check\_accelerated\_mellin.py} checks the partial-fraction
+identity, cancellation of simple-pole coefficients, exact finite
+endpoint formulas, all displayed coefficient clearers, the primitive
+subsequence valuation, and the first-form example. It also constructs
+the rational enclosures \eqref{amc:enclosures}. The integral positivity
+and all-parameter exponential limits are proved above; finite checks
+are not substituted for those proofs.

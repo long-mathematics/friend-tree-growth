@@ -1,0 +1,1330 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype,booktabs}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black,citecolor=blue!50!black]{hyperref}
+\hypersetup{pdftitle={The friend-tree exponent: uniform growth and effective computation},pdfauthor={Research note prepared for Christopher D. Long}}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\title{The friend-tree exponent:\\uniform growth and effective computation}
+\author{Research note prepared for Christopher D. Long}
+\date{November 23, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We close the uniform-growth gap in the preceding friend-tree research
+notes.  A coupling of aggregate leaf-gain and core-promotion transitions
+explores the common core tree dynamically, while charging every new
+family born from an affected core from its birth time.  An auxiliary
+pure birth process with rates $n+5/2$ bounds all return influences.
+Its discounted outward reproduction mass is uniformly at most $19/20$
+at discount $11/20$, as verified by a short exact rational certificate
+and an analytic large-degree bound.  This proves a bound, independent
+of the old component, for adding one leaf at its retained root.
+Combined with the previously proved parent-cutoff theorem, the bound
+identifies the uniform newborn exponent $\lambda$ with the original
+exponent $\mu$.  The established lower and upper certificate searches
+then give a terminating two-sided computation of $\mu$.  We also obtain
+an effectively convergent series for the canonical resolvent of the
+exact eliminated kernel and a uniformly bounded root increment for
+that resolvent at every $s>\mu$.  The proof does not identify $\mu$
+with a fitted finite kernel and does not establish irrationality or
+transcendence.  No new numerical enclosure of $\mu$ is asserted.
+\end{abstract}
+\newpage
+\tableofcontents
+\newpage
+
+\section{Definitions, scope, and previously established inputs}
+
+In the random friend tree, a new vertex chooses a uniformly random
+existing vertex and attaches to a uniformly random neighbour of that
+vertex~\cite{KR}.  Its continuous-time embedding gives every real
+vertex an independent rate-one source clock.  A core is a vertex of
+full degree at least two.  The original exponent $\mu$ satisfies
+\[
+ \mathbb E C_n=n^{\mu+o(1)}.
+\]
+The existence and almost-sure identification of this exponent are
+inputs from the pinned work of Can Uzay~\cite{Uzay}; the present note
+does not reprove them.  The preceding notes use the certified interval
+\[
+ \frac{113}{200}\le\mu\le
+ \frac{2832242711}{5000000000}=0.5664485422,
+\]
+where the upper endpoint comes from the earlier certificate
+refinement~\cite{Uniform}.  Only $\mu>11/20$ is needed for the new
+closure argument.
+
+A retained component has one permanently inert parent stub at its
+root.  The stub contributes one to the root degree, sends no arrivals,
+and gives a null transition if selected by the root.  The inert newborn
+has a root core, one real leaf, and this stub.  The inert semigroup is
+$P_t^\infty$, its generator is $\mathcal L_\infty$, and $C(y)$ denotes
+the number of real cores in a finite retained state $y$.
+
+For a newborn core in an admissible actual finite exterior $x$, put
+\[
+ F_x(t)=\mathbb E_x C_{\rm tag}(t),\qquad
+ G(t)=\sup_xF_x(t),\qquad H(t)=1+\int_0^tG(u)\,du.
+\]
+The finite inert profiles used by the previous locality construction
+can be included in the supremum: their fixed-horizon tagged rewards
+are limits of rewards in genuine finite trees.  The original and
+uniform exponents are related by the previously proved statements
+\begin{equation}\label{main:inputs}
+ \lim_{t\to\infty}\frac{\log F_\infty(t)}t=\mu,\qquad
+ \mu\le\lambda:=\lim_{t\to\infty}\frac{\log G(t)}t
+ =\inf_{T>0}\frac{\log H(T)}T.
+\end{equation}
+Also $H$ is submultiplicative, $G\le H\le e^t$, and every old retained
+component satisfies
+\[
+ P_t^\infty C(y)\le C(y)H(t).
+\]
+Each rational-time value $H(T)$ is effectively computable by finite
+profiles, finite-population truncation, and rational uniformization.
+The earlier exact generation-pressure construction gives a complete
+search for strict lower bounds on $\mu$~\cite{Growth,Exactness}.
+
+The other essential input is the following theorem, proved in the
+preceding boundary-likelihood note~\cite{Boundary}.  It is restated
+here to make the dependency of the new argument explicit.
+
+\begin{theorem}[Previously proved parent-cutoff theorem]
+\label{pup:hybrid}
+Let $\tau_M$ be the first time the external parent degree exceeds $M$,
+with $\tau_M=0$ if it is initially above $M$.  Form a hybrid process
+which agrees with the actual process through $\tau_M$ and then
+suppresses parent-to-tag arrivals.  Let $A_M(t)$ be the supremum of
+its retained newborn mean over the initial finite exterior.  If
+$\mu<\lambda$ and $1/(M+1)<\lambda-\mu$, then
+\[
+ \limsup_{t\to\infty}\frac{\log A_M(t)}t<\lambda.
+\]
+\end{theorem}
+
+The proof of this input uses controlled moments, inverse-degree
+occupation estimates, and a stopped likelihood comparison with fixed
+finite seeds.  It does not assume the new root-leaf estimate or
+$\lambda=\mu$.  Its complete source and the preceding proof notes
+are included with this continuation.  A bound on its prefactor or
+its exponent gap uniform in $M$ is not among the inputs.
+
+\paragraph{What is new here.}
+The next section proves the uniform root-leaf estimate, including
+feedback from old and newly born branches.  The following section
+uses it to prove $\lambda=\mu$.  We then give the canonical-kernel
+series, the terminating computation of $\mu$, and the precise
+remaining arithmetic target.  Earlier notes that left this equality
+open are historical dependencies, not competing conclusions.
+
+% New continuation.  This file does not alter the earlier conditional notes.
+% The closure below uses the previously proved hybrid-gap theorem.
+% Its new numerical ingredient is certified in verify_infection_kernel.py.
+\section{A summable disagreement exploration on the evolving old core}
+\label{erc:section}
+
+The preceding return criterion charged the entire old component after
+one boundary arrival.  The comparison here instead charges only newborn
+families issued from cores reached by a disagreement.  Previously born
+common fringes remain in the exploration, and every return from an
+already reached neighbour is retained in its rate bound.
+
+Write
+\[
+ W_T(s)=\sup_x\mathbb E_x\int_0^T e^{-st}C_{\rm tag}(t)\,dt,
+ \qquad
+ V_{s,T}(y)=\int_0^T e^{-st}P_t^\infty C(y)\,dt.
+\]
+The first supremum is over the existing admissible newborn-environment
+class, including finite inert-boundary profiles.  A future child in a
+finite component with an inert ancestor belongs to this class.
+For finite $T$, core-count Yule domination gives
+$W_T(s)\le\int_0^T e^{(1-s)t}\,dt<\infty$.
+No finiteness of $W(s)=\sup_TW_T(s)$ will be assumed in the comparison.
+
+There is no enlargement of the supremum hidden in the use of a family
+inside a finite inert tree.  Replace its ancestor's inert stub by an
+edge to a genuine parent of degree $R$, completed by $R-1$ leaves.
+The full degree at the old stub endpoint is unchanged.  Couple all
+interior transitions, treating outward choices as null in the inert
+copy.  The interiors agree until a parent-to-interior arrival, whose
+rate is at most $1/R$ because parent degrees never decrease.  Thus the
+probability of disagreement through a fixed horizon $T$ is at most
+$T/R$.
+
+The tagged newborn core counts have Yule second moments bounded
+uniformly in $R$.  Cauchy--Schwarz therefore bounds the discrepancy in
+their expected finite-horizon discounted rewards by a constant
+depending only on $s,T$ times $\sqrt{T/R}$, which tends to zero.
+Each genuine finite exterior has reward at most $W_T(s)$, so the same
+holds in the inert limit.  This argument applies to the fixed finite
+state encountered at any charged birth.  It uses only an inert
+boundary: it does not identify a constant-rate controlled environment
+with an original finite exterior.
+If a finite exterior profile has several inert stubs, complete each
+one in this way.  For $b$ stubs the disagreement probability is at most
+$bT/R$, and the same fixed-profile limit applies.
+
+\subsection{The coupling uses aggregate transitions}
+
+For a core $u$, let $D_u$ be its full degree, $L_u$ its leaf count,
+and $c_u^\partial$ its number of inert stubs.  Here there is one inert
+stub at the retained root and no others.  The inert core generator has
+the following two transition types at $u$:
+\begin{align}
+ a_u&=L_u+\sum_{v\sim u,\ v\text{ core}}\frac1{D_v},
+ &&\text{add one leaf at }u,\label{erc:gain-rate}\\
+ b_u&=\frac{L_u}{D_u}\le1,
+ &&\text{promote a leaf of }u\text{ to a new core with one leaf}.
+ \label{erc:bud-rate}
+\end{align}
+The second transition changes $L_u$ and the number of core neighbours
+by opposite amounts and leaves $D_u$ unchanged.
+
+Couple two copies by maximal coupling of the aggregate leaf-gain
+channels at each paired core, and, separately, by maximal coupling of
+their promotion channels.  These are distinct continuous-time channels.
+A promotion at $u$ and a leaf gain at a neighbour therefore do not
+occur simultaneously in this coupling.  This construction has precisely
+the required generator in each marginal.  It does not impose a common
+source-clock ring between the copies; the source identity is absent
+from the core-state transition.  Leaves attached to a given core are
+exchangeable, so paired promotions may always be matched as new paired
+core children.
+
+Start the copies from $y$ and $y^+$, where $y^+$ has one additional
+leaf at the retained root.  Mark that root infected at time zero.
+The word ``infected'' is solely a coupling mark.  It never changes
+either marginal process.
+
+Orient the core tree away from the retained root.  Common cores born
+before their parent's first infection remain eligible for exploration;
+all cores present initially are eligible.
+When an eligible uninfected core first receives an unmatched leaf gain,
+mark it infected permanently.  At its infection, freeze its list of
+currently existing common core neighbours.  Every paired or unpaired
+new core child born from it \emph{after} its infection is instead
+charged as an entire newborn family, permanently excluded from the
+exploration.  The actual evolution and feedback of that family remain
+present in the coupling.
+Every later descendant of a charged family remains in that same
+charged family and is also excluded from the exploration.
+
+An eligible uninfected core has identical local state in both copies.
+Its only possible infected neighbour is its predecessor toward the
+root.  Indeed, the infected part of the eligible common tree is
+connected, and a charged family attaches to that tree only at its
+already infected parent.  Before an uninfected core is reached, its
+common promotions can grow arbitrary common fringes; those fringes
+are included when their attachment core is eventually infected.
+Thus no initial or subsequently grown common fringe is discarded.
+
+\subsection{A local reservoir controls all return influences}
+
+Fix an infected eligible core $u$ and reset its age to zero at infection.
+Let $d\ge2$ be its smaller full degree then.  The two degrees differ
+by exactly one at that time.  Define, at subsequent age $t$,
+\[
+ Z_u(t)=|D_u^+(t)-D_u^-(t)|,\qquad
+ R_u(t)=\#\{\text{union promotions at }u\text{ after infection}\},
+\]
+and let $B_u(t)$ count its frozen outward neighbours subsequently
+infected from $u$.  A simultaneous promotion in the two marginals
+counts once in $R_u$, even though two newborn families are charged.
+Initially $(Z_u,R_u,B_u)=(1,0,0)$.
+
+There are at most $d-1$ frozen outward candidates.  For the initial
+root this follows from its inert stub; for all later infected cores
+one neighbour is their infected predecessor.  This is the reason the
+estimate below is a root-boundary increment estimate.
+
+Put $h(D)=1-1/D$.  Rewriting \eqref{erc:gain-rate} gives
+\[
+ a_u=D_u-c_u^\partial-
+       \sum_{v\sim u,\ v\text{ core}} h(D_v).
+\]
+Every still-uninfected frozen neighbour makes equal contributions in
+the two copies.  The infected predecessor and $B_u$ infected outward
+neighbours make at most $(1+B_u)/2$ difference, because
+$h(D)\in[1/2,1)$ for a core.  For each union promotion after infection,
+a paired child contributes at most $1/2$ difference; a single child
+contributes $h(D)<1$.  Consequently, at every time,
+\begin{equation}\label{erc:local-discrepancy}
+ |a_u^+-a_u^-|
+ \le Z_u+R_u+\frac{1+B_u}{2}.
+\end{equation}
+This bound includes arbitrary repeated feedback through the predecessor
+and through all already infected or charged branches.
+
+An unpaired leaf gain changes $Z_u$ by one in absolute value; its total
+rate is $|a_u^+-a_u^-|$.  A union promotion increments $R_u$ by one
+at rate $\max(b_u^+,b_u^-)\le1$.  For an uninfected frozen outward
+neighbour $v$, the only unequal term in its aggregate leaf-gain rate
+is the contribution from $u$.  Its infection rate is therefore
+\begin{equation}\label{erc:edge-rate}
+ \left|\frac1{D_u^+}-\frac1{D_u^-}\right|
+ \le \frac{Z_u}{d(d+Z_u)}.
+\end{equation}
+Full degrees never decrease, which proves the inequality even if the
+sign of the degree difference changes.  In particular the birth rate
+of $B_u$ is at most $(d-1)Z_u/[d(d+Z_u)]\le1$.
+
+It follows that
+\[
+ Q_u=Z_u+R_u+B_u
+\]
+has unit upward jumps with total predictable rate at most
+\begin{equation}\label{erc:reservoir-rate}
+ Z_u+R_u+\frac{1+B_u}{2}+1+1
+ \le Q_u+\frac52.
+\end{equation}
+Downward jumps can only improve the comparison.  The absence of a
+simultaneous promotion and neighbour infection is important here:
+it follows from the aggregate-channel coupling, not from coupling
+the original source clocks.
+
+Conditionally at infection, $Q_u$ is thus dominated by a pure birth
+process $Y$ started at $1$, with transition rate
+\begin{equation}\label{erc:dominating-chain}
+ n\longrightarrow n+1\quad\text{at rate }n+\frac52.
+\end{equation}
+For example, a common Poisson measure constructs this domination,
+since the upward rate bound is increasing in the current state;
+downward jumps of $Q_u$ preserve the order.  The comparison is uniform
+in the whole prior history and all states of the attached branches.
+
+\subsection{An exact rational reproduction certificate}
+
+For $d\ge2$ and $s>0$ define
+\begin{equation}\label{erc:mass}
+ m_d(s)=\frac{d-1}{d}\,
+ \mathbb E\int_0^\infty e^{-st}\frac{Y(t)}{d+Y(t)}\,dt,
+ \qquad m(s)=\sup_{d\ge2}m_d(s).
+\end{equation}
+The compensator of the infections from $u$, together with
+\eqref{erc:edge-rate} and the increasing function $z/(d+z)$, gives
+\begin{equation}\label{erc:offspring}
+ \mathbb E\left[
+   \sum_{v:\,u\to v}e^{-s(\tau_v-\tau_u)}
+      \,\middle|\,\mathcal F_{\tau_u}\right]
+ \le m_d(s)\le m(s).
+\end{equation}
+No independence of different infected cores is asserted or needed.
+
+\begin{lemma}[A rational discount below the original exponent]
+\label{erc:certificate}
+For every $s\ge s_0:=11/20$,
+\begin{equation}\label{erc:subcritical-mass}
+ m(s)\le\frac{19}{20}<1.
+\end{equation}
+\end{lemma}
+\begin{proof}
+It suffices to use $s=s_0$, by monotonicity in the discount.
+Let $w_n$ be the expected discounted occupation time of state $n$ for
+\eqref{erc:dominating-chain}.  The exponential holding times give
+\[
+ w_1=\frac{20}{81},\qquad
+ w_{n+1}=w_n\frac{20n+50}{20n+81},\qquad
+ \sum_{n\ge1}w_n=\frac{20}{11}.
+\]
+Consequently, for every integer $N\ge1$,
+\begin{equation}\label{erc:rational-upper}
+ m_d(s_0)
+ =\frac{d-1}{d}\left(\frac{20}{11}
+                  -d\sum_{n\ge1}\frac{w_n}{d+n}\right)
+ \le\frac{d-1}{d}\left(\frac{20}{11}
+                  -d\sum_{n=1}^N\frac{w_n}{d+n}\right).
+\end{equation}
+With $N=16$, exact rational comparison for $2\le d\le63$ gives a
+maximum of the displayed upper bounds at $d=6$, equal to
+\[
+ \frac{1669075573443141901662377825}
+      {1772128093509182310390306279}
+ <\frac{19}{20}.
+\]
+The complete finite calculation, using only integer arithmetic and
+rational fractions, is in \texttt{verify\_infection\_kernel.py}.
+
+For the remaining degrees, the mean of $Y$ is
+$\mathbb EY(t)=(7/2)e^t-5/2\le(7/2)e^t$.  Hence, for $d\ge64$,
+\begin{align*}
+ m_d(s_0)
+ &\le\int_0^\infty e^{-t/2}
+            \min\{1,(7/(2d))e^t\}\,dt\\
+ &=4\sqrt{\frac7{2d}}-\frac7d
+ \le\sqrt{\frac78}<\frac{15}{16}<\frac{19}{20}.
+\end{align*}
+The first inequality uses $s_0\ge1/2$ and
+$Y/(d+Y)\le\min\{Y/d,1\}$; the expectation of this minimum is
+bounded by the minimum of the expectation and one.  The last radical
+comparison is equivalently the rational inequality
+$7/8<(15/16)^2$.  This covers every integer degree.
+\end{proof}
+
+Generation by generation in the infection tree, conditional expectation
+and \eqref{erc:offspring} now give
+\begin{equation}\label{erc:total-infections}
+ \mathbb E\sum_{u\text{ infected}}e^{-s\tau_u}
+ \le\sum_{k\ge0}m(s)^k\le20
+ \qquad(s\ge s_0).
+\end{equation}
+For a fully formal construction, first stop at finite population and
+infection generation, use the compensator identities there, and then
+pass to the limit by Tonelli and monotone convergence.  All finite
+horizons are nonexplosive by real-population Yule domination.
+
+\subsection{The old-state boundary gradient}
+
+\begin{theorem}[One boundary leaf has a uniform resolvent effect]
+\label{erc:gradient}
+For every finite retained inert state $y$, every finite $T$, and
+$s\ge11/20$, addition of one leaf at its root satisfies
+\begin{equation}\label{erc:gradient-bound}
+ \boxed{
+ |V_{s,T}(y^+)-V_{s,T}(y)|
+ \le\frac{2W_T(s)}{s(1-m(s))}
+ \le\frac{40}{s}W_T(s).
+ }
+\end{equation}
+The bound is uniform in the number of old cores, their degrees, and
+their attached finite fringes.
+\end{theorem}
+\begin{proof}
+Every eligible common core is present in both copies for all time
+after its paired birth.  Those cores contribute equally to the two
+core counts, whether or not they are eventually infected.  Every other
+core belongs to a unique charged family: take its first ancestor born
+from an eligible infected core after that core's infection.  These
+families are disjoint within each marginal.  This partitions all
+possible contributions to the absolute core-count difference.
+
+At each union promotion from an infected core, at most two newborn
+families are charged.  Conditionally on their birth time and the joint
+present, each marginal has the correct future generator, so each
+remaining discounted reward is bounded by $W_T(s)$.  This assertion
+does not require independence from the other family or from the
+infection exploration.  The birth time is a stopping time and every
+such family starts in an admissible newborn environment.
+
+The union-promotion rate at $u$ is at most one.  Its expected discounted
+charge is therefore at most
+\[
+ 2W_T(s)\,\mathbb E\int_{\tau_u}^T e^{-st}\,dt
+ \le\frac{2W_T(s)}s\,\mathbb E e^{-s\tau_u}.
+\]
+Sum over infected eligible cores and use
+\eqref{erc:total-infections}, or its sharper bound $1/(1-m(s))$.
+Pathwise domination of the absolute count difference by the charged
+family counts and Tonelli's theorem give \eqref{erc:gradient-bound}.
+Every occurrence of $W_T$ has finite horizon, so the argument is not
+assuming the uniform resolvent conclusion it will prove.
+\end{proof}
+
+\section{Closing the uniform-growth gap}
+\label{erc:closure-section}
+
+For an actual newborn environment, let $\tau_M$ be the first time its
+external parent degree exceeds $M$, taking $\tau_M=0$ if it is already
+larger.  Let the hybrid agree with the actual process through
+$\tau_M$, and thereafter delete parent-to-root arrivals.  Write
+$A_M(t)$ for the supremum of its retained core mean.  The previous
+hybrid theorem, Theorem~\ref{pup:hybrid}, proves that if
+$\mu<\lambda$ and $\delta=1/(M+1)<\lambda-\mu$, then
+\begin{equation}\label{erc:hybrid-assumption}
+ \gamma_M:=\limsup_{t\to\infty}t^{-1}\log A_M(t)<\lambda.
+\end{equation}
+This previously proved theorem includes arbitrary old states at the
+crossing.  Only this strict gap for each sufficiently large fixed $M$
+is needed below; no bound on its size uniform in $M$ is required.
+
+\begin{proposition}[A return coefficient independent of the exit mass]
+\label{erc:absorb}
+For every $s\ge11/20$ and finite $T$,
+\begin{equation}\label{erc:absorb-finite}
+ W_T(s)\le\int_0^T e^{-st}A_M(t)\,dt
+                 +\frac{40}{s^2(M+1)}W_T(s).
+\end{equation}
+In particular, if $s>\gamma_M$ and $40/[s^2(M+1)]<1$, then
+\begin{equation}\label{erc:absorb-bound}
+ W(s)\le
+ \frac{\int_0^\infty e^{-st}A_M(t)\,dt}
+      {1-40/[s^2(M+1)]}<\infty,
+ \qquad\lambda\le s.
+\end{equation}
+\end{proposition}
+\begin{proof}
+After the crossing, the actual retained component has conditional
+generator $\mathcal L_\infty+q_t\Delta_{\rm root}$, where
+$0\le q_t\le\delta$.  For $f_r(y)=V_{s,r}(y)$, the finite-horizon
+resolvent identity is
+\[
+ \partial_rf_r=C+(\mathcal L_\infty-s)f_r,\qquad f_0=0.
+\]
+Apply the time-dependent discounted Dynkin identity to
+$e^{-st}f_{T-t}(Y_t)$ from $\tau_M\wedge T$ through $T$, with no
+post-crossing term on $\{\tau_M\ge T\}$.  The reward before
+$\tau_M$ and the inert continuation value at $\tau_M$ give exactly
+the hybrid reward through $T$.  The remaining term is
+\[
+ \mathbb E_x\int_{\tau_M}^T e^{-st}q_t
+             \Delta_{\rm root}V_{s,T-t}(Y_t)\,dt.
+\]
+The theorem above, $W_{T-t}(s)\le W_T(s)$, and
+$\int_0^T e^{-st}dt\le1/s$ bound this term from above by
+$40\delta W_T(s)/s^2$.  Localization is justified by finite-horizon
+population moments; the resulting boundary increment is already
+uniform in the old state.  Taking the supremum over initial newborn
+environments proves \eqref{erc:absorb-finite} without interchanging a
+supremum and an integral.
+
+The coefficient is strictly less than one, so division is legitimate
+at finite $T$.  Monotone convergence then proves finiteness of $W$.
+Finally each $F_x(t)$ is nondecreasing, and hence
+$F_x(t)\le se^{st}\int_0^\infty e^{-su}F_x(u)du\le se^{st}W(s)$.
+Taking the supremum over $x$ gives $\lambda\le s$.
+\end{proof}
+
+\begin{theorem}[Equality of the original and uniform exponents]
+\label{erc:equality}
+The original friend-tree mean exponent and the uniform newborn mean
+exponent agree:
+\begin{equation}\label{erc:lambda-mu}
+ \boxed{\lambda=\mu.}
+\end{equation}
+\end{theorem}
+\begin{proof}
+The existing comparison gives $\mu\le\lambda$, and the certified lower
+bound on the original exponent gives $\mu\ge0.565>11/20$.
+Suppose $\mu<\lambda$.  Choose a fixed integer $M\ge132$ large enough
+that $1/(M+1)<\lambda-\mu$.  Then \eqref{erc:hybrid-assumption} holds.
+Choose
+\[
+ \max\{11/20,\gamma_M\}<s<\lambda.
+\]
+The elementary rational inequality
+$40/[(11/20)^2\cdot133]=16000/16093<1$ ensures
+$40/[s^2(M+1)]<1$.  Proposition~\ref{erc:absorb} therefore yields
+$\lambda\le s$, contradicting $s<\lambda$.
+\end{proof}
+
+\subsection{Consequences for effective computation and supersolutions}
+
+The earlier finite-profile calculation computes each $H(T)$ with
+certified error, and its submultiplicative characterization now becomes
+\begin{equation}\label{erc:computable-upper}
+ \mu=\inf_{T\in\mathbb Q_{>0}}\frac{\log H(T)}T.
+\end{equation}
+It supplies a decreasing computable sequence of rational upper bounds
+converging to $\mu$.  The existing exact pressure or genealogical
+certificates give the matching complete search for strict rational
+lower bounds.  Dovetailing these two searches and stopping when their
+gap is smaller than the requested positive rational error is a
+terminating two-sided computation of $\mu$.  No efficient complexity
+bound is asserted.
+
+Likewise the existing finite-window search and eliminated-kernel lift,
+previously complete above $\lambda$, are now complete at every rational
+$s>\mu$.  In particular they construct an effectively evaluable
+supersolution with uniformly bounded ordinary-birth increments at
+every such discount.
+
+The canonical inert resolvent itself also has a uniform root increment.
+Since $W(s)<\infty$ for $s>\mu=\lambda$, passage to the limit in
+Theorem~\ref{erc:gradient} gives
+\begin{equation}\label{erc:infinite-gradient}
+ |V_s(y^+)-V_s(y)|\le\frac{40}{s}W(s),\qquad s>\mu.
+\end{equation}
+An explicit effective upper constant follows from any certified block
+$e^{-sT}H(T)\le q<1$.  Submultiplicativity and $G\le H\le e^t$ give
+\[
+ W(s)\le\int_0^\infty e^{-st}H(t)\,dt
+ \le\frac1{1-q}\int_0^T e^{(1-s)t}\,dt.
+\]
+Thus \eqref{erc:infinite-gradient} has an effectively computable
+uniform upper bound once that finite block is certified.
+The old-component resolvent estimate also gives
+\[
+ \frac{C(y)}s\le V_s(y)\le\frac{C(y)}s(1+W(s)).
+\]
+These bounds justify the pointwise resolvent generator equation and
+finite-horizon localization.  More explicitly, the same certified
+block bounds the integral tail after $nT$ by
+\[
+ \int_{nT}^\infty e^{-st}P_t^\infty C(y)\,dt
+ \le\frac{C(y)q^n}{1-q}\int_0^T e^{(1-s)r}\,dr.
+\]
+Together with the existing finite-state calculation on $[0,nT]$,
+this is an effective evaluator for $V_s$ itself at every finite state.
+
+\begin{corollary}[Uniform growth under bounded predictable boundary input]
+\label{erc:bounded-controls}
+Fix $Q<\infty$ and allow any nonanticipating root-leaf input with
+predictable intensity $0\le q_t\le Q$.  The supremum of its newborn
+mean core counts has exponential growth rate $\mu$.
+\end{corollary}
+\begin{proof}
+For $s>\mu$, write $K_s=40W(s)/s$ and define
+\[
+ U_s(y)=V_s(y)+\frac{QK_s}{s}.
+\]
+The canonical resolvent identity and
+\eqref{erc:infinite-gradient} give, for every $q\in[0,Q]$,
+\[
+ (s-\mathcal L_\infty-q\Delta_{\rm root})U_s
+ =C-q\Delta_{\rm root}V_s+QK_s\ge C.
+\]
+Also $V_s\ge C/s$, because core counts never decrease.  Localization
+and the nonnegative Lyapunov inequality therefore imply
+$\mathbb E_q C(t)\le sU_s(x_\infty)e^{st}$, uniformly over all such
+policies.  The controlled process is nonexplosive since its real
+population has birth rate at most $N+Q$.
+Letting $s\downarrow\mu$ gives the upper exponent.  The policy $q=0$
+is included and its inert newborn mean has exponent $\mu$, giving the
+matching lower exponent.
+\end{proof}
+
+These analytic conclusions do not classify the arithmetic nature of
+$\mu$.  The separate irrationality or transcendence target still
+requires an arithmetic theorem for the exact characteristic structure.
+
+% New strengthening of the bounded-input upper theorem.
+% No edit to the finalized exit_resolvent_continuation.tex is required.
+\section{Every bounded predictable input has the same mean exponent}
+\label{bcl:section}
+
+Fix $Q<\infty$, and let $\mathcal Q_Q$ be the nonanticipating policies
+that add a leaf at the retained root with predictable intensity
+$0\le q_t\le Q$.  Apart from these arrivals the retained component
+has the inert generator.  Policies may depend on the observed component
+and additional nonanticipating randomness.  They do not anticipate
+the future Poisson driving measures.  The component starts from the
+inert newborn state $x_\infty$.  Put
+\[
+ F_q(t)=\mathbb E_q C(t),\qquad
+ F_Q^-(t)=\inf_{q\in\mathcal Q_Q}F_q(t),\qquad
+ F_Q^+(t)=\sup_{q\in\mathcal Q_Q}F_q(t).
+\]
+The preceding resolvent argument proves that $F_Q^+$ has exponent
+$\mu$.  The lower argument below strengthens this to every policy,
+uniformly over the class, without an ordering of the tree laws under
+different input rates.
+
+\begin{lemma}[Uniform preparation and isolation of an inert descendant]
+\label{bcl:preparation}
+For every integer $M\ge2$, every $q\in\mathcal Q_Q$, and every $t\ge0$,
+\begin{equation}\label{bcl:uniform-lower}
+ \boxed{
+ F_q(t+2)\ge p_{M,Q}e^{-t/M}F_\infty(t),\qquad
+ p_{M,Q}=\frac{M-1}{M}\,e^{-2Q-5}
+                         (1-e^{-1})^{M-2}>0.
+ }
+\end{equation}
+Here $F_\infty$ is the inert newborn mean, already known to have
+exponent $\mu$.  Only a fixed preparation interval suppresses the
+external input.  No suppression of that input is imposed after time
+two.
+\end{lemma}
+\begin{proof}
+Write $u$ for the original retained root.  Realize the controlled
+arrivals by thinning an independent rate-$Q$ candidate process,
+accepting a candidate with conditional probability $q_t/Q$ when
+$Q>0$.  For $Q=0$ this channel is absent.  Suppress all candidates
+on $[0,2]$, at probability cost $e^{-2Q}$, independently of the
+internal driving clocks.  On this event the preparation is the same
+for every admissible policy.
+
+In the first unit interval keep $u$'s clock silent and require its
+initial one-leaf Yule family to have exactly $M-1$ leaves at time one.
+The root silence has probability $e^{-1}$, and the Yule probability is
+\[
+ e^{-1}(1-e^{-1})^{M-2}.
+\]
+The full degree of $u$ at time one is then $M$, counting its inert
+stub.  There are no other cores in this prepared component.
+
+In the second unit interval require exactly one ring of $u$'s clock.
+This has probability $e^{-1}$.  Before that ring all its real
+neighbours are leaves, whose number can only increase, so the
+probability of choosing a leaf is at least $(M-1)/M$.  This promotion
+creates a core child $v$ with one leaf.  Require $v$ and its new leaf
+to have no rings before time two.  Given the promotion time, this has
+probability at least $e^{-2}$.  Thus at time two $v$ is exactly a
+newborn retained core, attached to the real parent $u$ of degree at
+least $M$.  Multiplication of these conditional probability bounds
+gives the displayed $p_{M,Q}$.  Other leaves at $u$ are free to grow
+throughout the second interval; this cannot decrease its full degree.
+
+Condition on the whole preparation history at time two.  Split $u$'s
+future rate-one clock into a rate-$1/M$ candidate stream for the edge
+$u\to v$ and a rate-$(1-1/M)$ residual stream, with independent fresh
+increments.  At a candidate ring choose $v$ with probability
+$M/D_u$.  If the candidate is rejected, choose uniformly among the
+other $D_u-1$ neighbours; at a residual ring use the same uniform
+choice among those other neighbours.  This is a correct construction
+of the original source choices: the rate to $v$ is $1/D_u$, and the
+rate to any other neighbour is
+\[
+ \frac{(1/M)(1-M/D_u)+(1-1/M)}{D_u-1}
+ =\frac1{D_u}.
+\]
+It remains valid forever because degrees are nondecreasing and
+$D_u\ge M$.
+
+The probability that this candidate stream has no ring in the next
+$t$ units of time is exactly $e^{-t/M}$.  The stream is independent
+of the internal drivers of $v$ and its future descendants.  On its
+no-ring event there can be no arrival from $u$ into $v$.  The retained
+descendant component at $v$ consequently follows exactly the inert
+newborn process.  An outward choice $v\to u$ changes only the parent
+and is a null transition for this descendant component.  The external
+control, even if it reacts to the descendant history, also changes
+only $u$ and cannot send an arrival across the edge without a point
+of the reserved candidate stream.
+
+Conditional on the preparation history, the expected core reward of
+this descendant component multiplied by the no-candidate indicator is
+therefore $e^{-t/M}F_\infty(t)$.  Its cores are all counted in the
+original retained component.  Averaging over the preparation event
+proves~\eqref{bcl:uniform-lower}.
+\end{proof}
+
+\begin{theorem}[Matching upper and lower rates uniformly over controls]
+\label{bcl:matching}
+For every fixed finite $Q\ge0$,
+\begin{equation}\label{bcl:inf-sup}
+ \boxed{
+ \lim_{t\to\infty}\frac{\log F_Q^-(t)}t
+ =\lim_{t\to\infty}\frac{\log F_Q^+(t)}t
+ =\mu.
+ }
+\end{equation}
+In particular, every single admissible predictable policy has mean
+exponent $\mu$.  The conclusion also holds for horizon-dependent
+choices of policies with the same common bound $Q$.
+\end{theorem}
+\begin{proof}
+For fixed $M$, Lemma~\ref{bcl:preparation} and the inert exponent give
+\[
+ \liminf_{t\to\infty}\frac{\log F_Q^-(t)}t
+ \ge\mu-\frac1M.
+\]
+The fixed time shift and the positive preparation probability disappear
+at the exponential scale.  Let $M\to\infty$.
+
+For completeness, the upper bound uses the new canonical resolvent
+$V_s$, not a monotonicity claim.  At any $s>\mu$, write
+$K_s=40W(s)/s$ and
+\[
+ U_s=V_s+\frac{QK_s}{s}.
+\]
+The established root increment bound and resolvent identity give
+\[
+ (s-\mathcal L_\infty-q\Delta_{\rm root})U_s\ge C
+ \qquad(0\le q\le Q),\qquad U_s\ge C/s.
+\]
+Stopped Dynkin and nonnegativity give
+\[
+ F_Q^+(t)\le sU_s(x_\infty)e^{st}.
+\]
+The controlled population is nonexplosive, since its birth rate is at
+most its real population plus $Q$.  Fatou's lemma removes the
+localization.  Let $s\downarrow\mu$.  Since
+$F_Q^-\le F_q\le F_Q^+$, both the uniform statement and the assertion
+for each policy follow.
+\end{proof}
+
+\begin{corollary}[A permanently fixed parent has exponent $\mu$]
+\label{bcl:fixed-parent}
+If the parent has permanently fixed degree $d\ge2$, supplying its
+newborn child with independent rate-$1/d$ arrivals, then
+\[
+ \boxed{\lim_{t\to\infty}\frac1t\log F_d(t)=\mu.}
+\]
+\end{corollary}
+\begin{proof}
+Take the constant policy $q_t=1/d$ in
+Theorem~\ref{bcl:matching}.
+\end{proof}
+
+The argument extends to every fixed finite retained starting component
+with one inert parent stub and a core root.  Its upper constant is
+$sU_s(y)$.  For the lower bound, a finite positive-probability
+preparation first creates a root leaf if necessary, then builds a
+large root degree and a fresh child as above.  Such a root has at
+least one real neighbour, and prescribing a choice of the root by
+that neighbour has positive probability.  Suppressing rate-$Q$
+candidates during this finite preparation keeps its probability
+uniform in the policy.  The resulting constant may depend on the
+fixed initial component; the exponent remains $\mu$.
+
+\paragraph{Why the inverse-occupation obstruction does not prevent this.}
+The earlier sharp divergence of
+$\mathbb E\exp(p\int_0^\infty D_u(t)^{-1}dt)$ for $p\ge2/d$
+under a fixed parent remains valid.  Equality of the mean exponents
+does not require extending that moment range.  The upper proof uses
+a uniformly controlled resolvent increment; the lower proof places a
+fresh inert descendant behind an arbitrarily large real parent and
+pays the arbitrarily small exponential cost $1/M$.  Neither proof
+reweights the entire fixed-parent history by a high inverse-occupation
+moment.
+
+% Canonical positive series after the uniform-growth gap has been closed.
+% Requires amsmath, amssymb, amsthm; standard theorem/proposition/proof.
+% Internal labels have prefix crc:.
+\section{An effective series for the eliminated kernel}
+\label{crc:section}
+
+The equality $\lambda=\mu$ makes the following construction available
+at \emph{every} rational discount $s>\mu$.  It evaluates the canonical
+inert resolvent, rather than merely a chosen supersolution:
+\[
+ V_s(y)=\mathbb E_y^\infty\int_0^\infty e^{-st}C(Y_t)\,dt.
+\]
+All finite computations below use rational arithmetic.  A certified
+finite block supplies the convergence modulus; no unknown value of
+$V_s$ appears in the stopping rule.
+
+\subsection{The explicit positive backward kernel}
+
+Represent a retained state as $y=(H,\boldsymbol\ell)$, where $H$ is
+the finite rooted core tree with $k\ge1$ vertices, $\ell_i$ is the
+number of leaves at core $i$, and $c_i$ is its number of core neighbours
+plus its inert stub, if present.  Write $\ell=\sum_i\ell_i$ and let
+$\eta_i\in\{0,1\}$ indicate that stub.  There is one stub, at the
+retained root.  Degrees include it.
+
+Until the next core clock rings, the leaf populations are independent
+unit-rate Yule processes.  The next core-ring time has rate $k$ and
+is independent of those processes.  For a final leaf vector
+$\boldsymbol m$, put $m=\sum_i m_i$ and
+\begin{equation}\label{crc:beta-weight}
+ b_{s,y}(\boldsymbol m)=
+ B(s+k+\ell,m-\ell+1)
+ \prod_{i:\ell_i>0}\binom{m_i-1}{\ell_i-1}.
+\end{equation}
+Its support is $m_i\ge\ell_i$ when $\ell_i>0$, and $m_i=0$ when
+$\ell_i=0$.  This is the joint discounted weight of the burst and
+one \emph{specified} ringing core; there is no additional factor $k$
+in \eqref{crc:beta-weight}.
+
+Write $y_{\boldsymbol m}$ for the state after that burst.  If core
+$i$ chooses a core neighbour $j$, let $y_{\boldsymbol m}^{+j}$ add
+one leaf at $j$.  If it chooses a leaf, let
+$y_{\boldsymbol m}^{\uparrow i}$ promote that leaf into a new core
+child of $i$ with one leaf: replace $m_i$ by $m_i-1$, increase $c_i$
+by one, and give the new core one core neighbour and one leaf.
+The promotion term is omitted when $m_i=0$.
+
+The full backward core-ring kernel is
+\begin{align}
+ (Q_sf)(y)
+ =\sum_{\boldsymbol m}b_{s,y}(\boldsymbol m)
+ \sum_{i=1}^k\Bigg[
+ &\frac{m_i}{m_i+c_i}f(y_{\boldsymbol m}^{\uparrow i})
+ +\sum_{j\sim_H i}\frac{f(y_{\boldsymbol m}^{+j})}{m_i+c_i}
+ \notag\\[-1mm]
+ &+\frac{\eta_i}{m_i+c_i}f(y_{\boldsymbol m})\Bigg].
+ \label{crc:kernel}
+\end{align}
+The last term keeps the null ring that chooses the inert stub.
+Every row has total discounted mass
+\begin{equation}\label{crc:row-mass}
+ Q_s\mathbf1(y)=\frac{k}{s+k}.
+\end{equation}
+The discounted core reward before the next ring is
+\begin{equation}\label{crc:immediate}
+ h_s(y)=\frac{k}{s+k}.
+\end{equation}
+These two quantities happen to coincide because the waiting rate and
+the constant waiting-interval core count both equal $k$.
+
+Formula \eqref{crc:beta-weight} follows by multiplying the independent
+Yule probabilities and substituting $q=e^{-t}$ in the waiting-time
+integral.  At rational $s$, every displayed finite weight is rational:
+for an integer $r\ge1$,
+$B(z,r)=(r-1)!/[z(z+1)\cdots(z+r-1)]$.
+In particular the later neighbour-choice denominators in
+\eqref{crc:kernel} remain exact; the leaf vector is not replaced by its
+total when those choices are made.
+
+\subsection{A computable linear bound from one finite block}
+
+Use the previously established function $H(t)$ with
+\[
+ P_t^\infty C(y)\le C(y)H(t),\qquad
+ H(t+u)\le H(t)H(u),\qquad H(t)\le e^t,
+ \qquad\lim_{t\to\infty}\frac{\log H(t)}t=\mu.
+\]
+The finite-profile algorithm computes $H(T)$ with certified error.
+For rational $s>\mu$, its complete search therefore finds a rational
+$T>0$ and a rational $q\in(0,1)$ with a certificate
+\begin{equation}\label{crc:block}
+ e^{-sT}H(T)\le q<1.
+\end{equation}
+Define the explicitly computable real number
+\[
+ B_{s,T}=\int_0^T e^{(1-s)r}\,dr
+ =\begin{cases}
+ (e^{(1-s)T}-1)/(1-s),&s\ne1,\\
+ T,&s=1.
+ \end{cases}
+\]
+Choose a rational $a$ with
+\begin{equation}\label{crc:a}
+ a\ge\frac1s,\qquad a\ge\frac{B_{s,T}}{1-q}.
+\end{equation}
+Rational upper enclosures for the exponential supply such an $a$.
+Submultiplicativity, block by block, proves
+\begin{equation}\label{crc:linear-bound}
+ \frac{C(y)}s\le V_s(y)
+ \le C(y)\int_0^\infty e^{-st}H(t)\,dt
+ \le aC(y).
+\end{equation}
+The first inequality uses monotonicity of the core count in time.
+
+\subsection{An effective error bound for the canonical series}
+
+\begin{theorem}\label{crc:positive-series}
+For the rational data $s,a$ above and every finite state $y$ with
+$k=C(y)$,
+\begin{equation}\label{crc:series}
+ \boxed{V_s(y)=\sum_{j=0}^\infty(Q_s^jh_s)(y).}
+\end{equation}
+If $S_R=\sum_{j=0}^{R-1}Q_s^jh_s$, then
+\begin{align}
+ 0\le V_s(y)-S_R(y)
+ &\le ak\,p_R(k),\label{crc:ring-tail}\\
+ p_R(k)&=\prod_{j=0}^{R-1}
+       \left(1-\frac1{a(s+k+j)}\right)
+ \le\left(\frac{s+k}{s+k+R}\right)^{1/a}
+ \longrightarrow0.
+ \label{crc:product}
+\end{align}
+The product bound is rational and effectively computable.
+\end{theorem}
+\begin{proof}
+Splitting the canonical reward at the next core ring gives
+$V_s=h_s+Q_sV_s$.  From \eqref{crc:linear-bound},
+\[
+ h_s(y)=\frac{k}{s+k}\ge\frac{V_s(y)}{a(s+k)},
+ \qquad
+ Q_sV_s(y)\le
+ \left(1-\frac1{a(s+k)}\right)V_s(y).
+\]
+The factors lie in $[0,1]$ because $a\ge1/s$.
+Every core-ring transition has either $k$ or $k+1$ cores, and
+$p_R(k)$ is increasing in $k$.  Inductively, positivity gives
+\[
+ Q_s^{R+1}V_s(y)
+ \le p_R(k+1)Q_sV_s(y)
+ \le p_{R+1}(k)V_s(y).
+\]
+Iteration of the exact kernel identity yields
+$V_s-S_R=Q_s^RV_s$, proving \eqref{crc:ring-tail}.
+Finally, $\log(1-u)\le-u$ and the harmonic-sum integral bound give
+\eqref{crc:product}.  In particular the remainder tends to zero,
+proving \eqref{crc:series}.
+
+Equivalently, the series partitions the reward into successive
+core-ring intervals.  Those ring times tend to infinity almost surely:
+their rate is $C$, and a ring increases $C$ by at most one, so their
+count is dominated by the births of a nonexplosive Yule process.
+\end{proof}
+
+The same iteration shows that $V_s$ is the unique nonnegative solution
+of $F=h_s+Q_sF$ among functions bounded by a finite constant times
+$C$.  No uniqueness assertion for arbitrary unbounded solutions is
+needed.
+
+\subsection{A fully finite rational calculation}
+
+The powers of $Q_s$ in \eqref{crc:series} still sum over arbitrarily
+large Yule bursts.  This second truncation also has an explicit error.
+Fix an integer $P\ge2$.  At a visited state with $j$ cores and $\ell$
+leaves, keep only final burst vectors whose total is strictly below
+\[
+ M_P=\lceil P(\ell+j+s)\rceil.
+\]
+Let $Q_s^{[P]}$ denote this positive finite-row truncation and put
+\[
+ S_R^{[P]}=\sum_{j=0}^{R-1}(Q_s^{[P]})^jh_s.
+\]
+For a fixed $R$ the full retained computation is finite, even though
+the cutoff is adapted to the currently visited state.
+
+Write $\alpha=s+j$.  When $\ell\ge1$, the discarded row mass is
+exactly
+\[
+ \frac{j}{s+j}\prod_{v=\ell}^{M_P-1}\frac{v}{v+\alpha}.
+\]
+Indeed the total leaf population is a Yule process; its time to reach
+$M_P$ is the sum of independent rate-$v$ exponentials for
+$v=\ell,\ldots,M_P-1$.  Taking its Laplace transform at $s+j$ and
+then integrating the independent core-ring time gives this formula.
+When $\ell=0$ the discarded mass is zero.  Moreover
+\[
+ \prod_{v=\ell}^{M_P-1}\frac{v}{v+\alpha}
+ \le\left(\frac{\ell+\alpha}{M_P+\alpha}\right)^\alpha
+ \le P^{-\alpha}.
+\]
+For the first inequality use
+$\log(1+\alpha/v)\ge\alpha/(v+\alpha)$ and compare the resulting
+sum with its integral.
+
+At the first discarded ring in a depth-$R$ computation there are at
+most $k+R$ cores.  The discarded remaining reward is at most
+$a(k+R)$ by \eqref{crc:linear-bound}.  There are at most $R$ possible
+depths for that first discarded ring, and earlier retained discounted
+path masses are at most one.  Since core counts never decrease, the
+discarded row mass is always at most $P^{-(k+s)}\le P^{-k}$.
+Consequently
+\begin{equation}\label{crc:finite-interval}
+ \boxed{
+ 0\le V_s(y)-S_R^{[P]}(y)
+ \le ak\,p_R(k)+R\,a(k+R)P^{-k}.
+ }
+\end{equation}
+Both the lower endpoint and this error are exact rational numbers.
+
+For a requested positive rational error $\varepsilon$, the following
+is a terminating algorithm at every rational $s>\mu$:
+\begin{enumerate}
+\item Find a certified block \eqref{crc:block} and a rational $a$
+      satisfying \eqref{crc:a}.
+\item Increase $R$ until $akp_R(k)\le\varepsilon/2$.
+\item Increase the integer $P\ge2$ until
+      $Ra(k+R)P^{-k}\le\varepsilon/2$.
+\item Evaluate the finite rational sum $S_R^{[P]}(y)$ using
+      \eqref{crc:beta-weight}--\eqref{crc:kernel}, and return the
+      interval in \eqref{crc:finite-interval}.
+\end{enumerate}
+Every stopping comparison is rational.  The construction supplies an
+effective modulus, not a useful general complexity bound: the exponent
+$1/a$ can be very small near the growth threshold.
+
+\subsection{The exponent and the boundary supersolution}
+
+For the inert newborn state $y_0$, the established mean growth rate
+gives the exact characterization
+\begin{equation}\label{crc:abscissa}
+ \boxed{
+ \mu=\inf\left\{s>0:
+     \sum_{j=0}^\infty(Q_s^jh_s)(y_0)<\infty\right\}.
+ }
+\end{equation}
+For every $s>0$, partitioning the reward at the nonexplosive successive
+core-ring times and applying Tonelli's theorem gives
+$\sum_{j\ge0}Q_s^jh_s(y_0)=\mathbb E_{y_0}^\infty
+\int_0^\infty e^{-st}C(Y_t)\,dt$ as an equality of extended
+nonnegative quantities, independently of whether either side is finite.
+The series is finite for $s>\mu$ and infinite for $0<s<\mu$;
+no assertion at the boundary $s=\mu$ is required.  Together with the
+complete block search for strict upper bounds and the existing exact
+lower-certificate search, this gives effective two-sided computation
+of $\mu$.  It is a countable positive-kernel characterization, not a
+finite scalar special-function equation.
+
+The canonical resolvent satisfies
+$(s-\mathcal L_\infty)V_s=C$, so it is itself an exact generator
+supersolution.  The independently proved disagreement exploration,
+not an exchange of limits in the series, supplies its uniform boundary
+increment.  Since $W(s)\le\int_0^\infty e^{-st}H(t)dt\le a$,
+\begin{equation}\label{crc:boundary}
+ |V_s(y^+)-V_s(y)|\le\frac{40}{s}W(s)
+ \le K_s:=\frac{40a}{s}.
+\end{equation}
+Thus the series computes the exact resolvent with an explicit rational
+bound on the effect of one boundary leaf.
+
+For example, for a prescribed rational boundary-rate bound $Q\ge0$,
+the computable function
+\[
+ U_{s,Q}(y)=V_s(y)+\frac{QK_s}{s}
+\]
+satisfies, simultaneously for every $0\le q\le Q$,
+\[
+ (s-\mathcal L_\infty-q\Delta_{\rm root})U_{s,Q}
+ =C-q\Delta_{\rm root}V_s+QK_s\ge C.
+\]
+It has the same uniform boundary-increment bound and is obtained
+directly from the eliminated waiting-event kernel.  The earlier
+finite-window supersolution searches are also now complete above
+$\mu$.  None of these convergence or boundary estimates implies
+irrationality or transcendence of $\mu$; that remains a separate
+arithmetic question.
+
+% Consequences of the new root-leaf comparison. No arithmetic classification.
+\section{Effective computation of the exact exponent}
+\label{ecc:section}
+
+The new comparison identifies the two thresholds that the earlier notes
+had kept distinct.  This section makes the algorithmic consequence precise.
+It uses the finite-time locality and scalar lower-certificate constructions
+already proved in those notes, rather than presuming a convergence rate for
+the original large-time exponent limit.
+
+\subsection{The two exact characterizations}
+
+For a newborn core in an admissible finite environment $x$, let
+\[
+ F_x(t)=\mathbb E_x C_{\rm tag}(t),\qquad
+ G(t)=\sup_x F_x(t),\qquad H(t)=1+\int_0^tG(u)\,du.
+\]
+The supremum includes the finite inert environments used by the pruning
+construction; their finite-horizon rewards are limits of rewards in
+genuine finite trees.  The earlier future-child decomposition proves
+$H(t+u)\le H(t)H(u)$ and $G(t)\le H(t)\le1+tG(t)$.
+The equality $\lambda=\mu$ proved above therefore gives
+\begin{equation}\label{ecc:inf-characterization}
+ \boxed{\displaystyle
+ \mu=\inf_{T\in\mathbb Q_{>0}}\frac{\log H(T)}{T}.}
+\end{equation}
+Restricting to rational times is valid by continuity of $H$.
+Every fixed rational-time value $H(T)$ is effectively computable.
+
+There is also the exact scalar pressure equation from the inert newborn
+process.  Give its initial root core genealogical depth zero.  Let
+$\sigma_v$ be the birth time of a future core $v$, and put
+\[
+ A_m^\infty(s)=\mathbb E_\infty
+       \sum_{v:\,\operatorname{depth}(v)=m}e^{-s\sigma_v},
+ \qquad m\ge1,\quad s>0.
+\]
+The preceding generation theorem proves that
+\begin{equation}\label{ecc:pressure}
+ r_\infty(s)=\lim_{m\to\infty}A_m^\infty(s)^{1/m}
+\end{equation}
+exists, is positive, continuous, and strictly decreasing, and that
+\begin{equation}\label{ecc:unique-root}
+ \boxed{r_\infty(\mu)=1.}
+\end{equation}
+Moreover,
+\begin{equation}\label{ecc:lower-witness}
+ s<\mu\quad\Longleftrightarrow\quad
+ A_m^\infty(s)>12(s+3)\text{ for some finite }m.
+\end{equation}
+The older constant $12(s+3)$ is sufficient here; no sharper minorization
+constant is needed for computability.
+
+The pressure equation was already exact before the new comparison.
+The advance is that its critical parameter now has terminating upper
+as well as lower searches.  Equality of any two pressure functions
+away from their critical point is neither assumed nor required.
+
+\subsection{What the finite upper calculation consists of}
+
+Here are the effective ingredients for $H(T)$, recalled explicitly so
+that the infimum in~\eqref{ecc:inf-characterization} is usable.
+Prune the newborn exterior at depth $R$ or its first vertex of degree
+at least $M$.  The resulting profile set is finite and explicitly
+enumerable.  For all $0\le t\le T$, the earlier locality coupling bounds
+the error between the true supremum and the maximum of the retained
+profile means by
+\begin{equation}\label{ecc:profile-error}
+ e^T\left(\frac{T^R}{R!}+\frac{e^T-1}{M}\right).
+\end{equation}
+For a fixed profile with $n$ initial real vertices, stop above total
+population $N$.  The remaining finite generator has rational rates.
+Its matrix exponential is computed by uniformization, using a rational
+Poisson-series enclosure.  The omitted mean is at most
+\begin{equation}\label{ecc:population-error}
+ \frac{n(n+1)e^{2T}-ne^T}{N}.
+\end{equation}
+Finally $G$ is $e^T$-Lipschitz on $[0,T]$, so rational-grid quadrature,
+together with~\eqref{ecc:profile-error}--\eqref{ecc:population-error},
+computes $H(T)$ with any specified positive rational error.
+All exponential and logarithmic quantities in these bounds admit
+elementary certified rational enclosures.
+
+Consequently the following upper search is sound and complete:
+enumerate positive rational $T$ and improving certified bounds
+$H(T)\le\overline h$, and stop when
+\begin{equation}\label{ecc:upper-witness}
+ \overline h<e^{sT}
+\end{equation}
+has been certified by rational enclosures.  Success implies $\mu<s$.
+For every rational $s>\mu$, submultiplicativity and
+\eqref{ecc:inf-characterization} supply a strict witness, so this search
+eventually stops.  It is not claimed to stop when $s=\mu$.
+
+For the lower search, enumerate finite histories of the exactly
+eliminated waiting-event kernel.  At rational $s$, all retained beta
+weights are rational and nonnegative.  The earlier program
+\texttt{inert\_growth\_kernel.py} computes increasing finite sums
+$L_{m,R,N}(s)\le A_m^\infty(s)$.  Enumerating $m,R,N$ and stopping when
+\[
+ L_{m,R,N}(s)>12(s+3)
+\]
+is therefore sound and, by~\eqref{ecc:lower-witness}, complete for
+$s<\mu$.  Each attempted certificate is finite exact arithmetic.
+
+\begin{theorem}[Effective two-sided computation]\label{ecc:computable}
+For every positive rational $\varepsilon$, there is an algorithm which
+halts and outputs rational $a<b$ with
+\[
+ a<\mu<b,\qquad b-a<\varepsilon.
+\]
+Thus the original random friend-tree exponent is a computable real.
+\end{theorem}
+\begin{proof}
+Enumerate pairs of positive rationals $a<b$ with $b-a<\varepsilon$.
+Dovetail the lower search at $a$ and the upper search at $b$ for every
+pair: at each finite stage perform finitely many additional steps of
+finitely many searches, ensuring that each fixed search receives
+unboundedly many steps.  Return the first pair for which both
+certificates have been found.
+
+Each returned interval is sound.  Density of the rationals supplies
+a pair $a<\mu<b$ of the required width.  For that pair both searches
+halt, so the dovetailed algorithm halts.  The algorithm never needs to
+decide whether a proposed rational test value equals $\mu$.
+\end{proof}
+
+\subsection{A convergent rational series with a certified remainder}
+
+Start from $a_0=1/2$ and $b_0=3/5$, which strictly bracket the known
+exponent.  At stage $n\ge1$, use the preceding search restricted to
+\[
+ a_{n-1}<a_n<b_n<b_{n-1},\qquad b_n-a_n<2^{-n}.
+\]
+Because the previous interval strictly contains $\mu$, every stage
+terminates.  Fix a computable ordering and dovetailing schedule, so
+the rational sequence is uniquely specified by this algorithm.
+It follows that
+\begin{equation}\label{ecc:rational-series}
+ \boxed{\displaystyle
+ \mu=\frac12+\sum_{n=1}^{\infty}(a_n-a_{n-1}),\qquad
+ 0<\mu-a_n<2^{-n}.}
+\end{equation}
+All summands are positive rationals obtained by finite certificate
+searches.  The midpoint $q_n=(a_n+b_n)/2$ satisfies
+$|q_n-\mu|<2^{-n-1}$.
+
+This is an algorithmic convergent series with an explicit remainder
+bound after each completed stage.  It is not a claimed closed formula
+for the summands or an efficient high-precision numerical method.
+The search may be extremely expensive, and this work gives no useful
+running-time estimate as $\varepsilon\downarrow0$.  Those qualifications
+do not weaken the termination or error guarantees.
+
+\section{What this resolves for EIT, and what remains arithmetic}
+\label{ecc:arithmetic-scope}
+
+The new result supplies the missing analytic part of the proposed
+extension: exact elimination of waiting events, a comparison of the
+evolving core environments, and effective identification of the critical
+growth parameter.  The root-leaf estimate is uniform over the size and
+shape of the old retained component.  Consequently a finite-model
+approximation is no longer being substituted for the original exponent.
+
+This does not classify the arithmetic nature of $\mu$.  In particular,
+the following implications would be invalid:
+\[
+ \text{computable critical root}\ \Longrightarrow\ \text{irrational},
+ \qquad
+ \text{positive Mellin kernel}\ \Longrightarrow\ \text{transcendental}.
+\]
+The preceding arithmetic note~\cite{Arithmetic} already provides counterexamples to the
+second inference within positive rational-polynomial Mellin--exponential
+kernels.  For example,
+\[
+ p_c(x)=c(1-x)+2x^2+x^3\quad(c>0)
+\]
+is strictly positive on $[0,1]$, and the unique solution $s>-1$ of
+\[
+ \int_0^1x^s e^{x-1}p_c(x)\,dx=1
+\]
+is exactly $s=\sqrt c-1$.  With rational $c$, this can be rational or
+algebraic irrational.  At $c=49/20$, this auxiliary root even lies
+inside the current friend-tree interval.  It is not identified with
+$\mu$.
+
+For a finite polynomial kernel $p\in\mathbb Q[x]$, the earlier normal
+form is
+\[
+ I_p(s)=B_p(s)+C_p(s)J(s),\qquad
+ J(s)=\int_0^1x^s e^{x-1}\,dx.
+\]
+The exceptional polynomial $\gcd(C_p,B_p-1)$ detects exact algebraic
+cancellation; at rational parameters the relevant specialization theorem
+gives a complete rational-root test.  No exact reduction of the original
+infinite friend-tree pressure to one such finite polynomial kernel has
+been proved.  Nor does the root-leaf comparison provide an arithmetic
+specialization theorem for the infinite operator.
+
+The next arithmetic theorem must therefore identify and exclude an
+exceptional mechanism for the \emph{actual} characteristic structure,
+or construct nonzero arithmetic witnesses at every proposed rational
+or algebraic parameter with a denominator and height estimate strong
+enough to contradict criticality.  Effective approximation alone
+supplies neither nonvanishing nor such height control.  Irrationality
+and transcendence of the original $\mu$ remain open in this work.
+
+\section{Verification and reproducibility}
+
+The scalar reproduction certificate is deliberately small.
+\texttt{verify\_infection\_kernel.py} uses only the Python standard
+library.  It checks sixteen exact rational occupation terms for each
+of the sixty-two integer degrees from $2$ through $63$, the rational
+inequalities that cover all larger degrees, and the absorption
+coefficient $16000/16093<1$.  Floating-point decimal output is only
+a display aid; no proof decision uses floating point.  Run it with
+\begin{quote}\small\ttfamily
+python3 verify\_infection\_kernel.py
+\end{quote}
+The saved report contains the exact maximizing fraction and all
+certificate parameters.
+
+Independent mathematical audits checked the aggregate transition
+law, the unit sizes of the auxiliary process's upward jumps, the
+adaptive common-tree frontier, the disjoint family partition, the
+finite-inert-exterior comparison, and the finite-horizon Dynkin
+identity.  The preceding controlled-moment, likelihood, and
+finite-profile inputs were checked for circularity with the new
+estimate.  Audit records and source hashes are included in the
+bundle.  These are mathematical reviews and exact finite arithmetic;
+they are not a proof-assistant formalization or external peer review.
+
+The effective-computability theorem supplies a terminating algorithm
+at each precision, but the full universal finite-profile search is
+not packaged as a practical high-precision solver.  The bundle
+includes the existing exact inert-generation calculator and its
+eliminated-kernel dependency, as well as the new scalar checker and
+the complete proof sources.  No new decimal digits of $\mu$ are
+certified in this continuation.
+
+\begin{thebibliography}{9}
+\bibitem{KR} P. L. Krapivsky and S. Redner,
+\emph{Emergent Network Modularity}, J. Stat. Mech. (2017), 073405.
+\href{https://arxiv.org/abs/1706.01514}{arXiv:1706.01514}.
+\bibitem{Uzay} Can Uzay,
+\emph{The random friend tree exponent is not 17/30},
+\href{https://github.com/uzay-eth/friend-tree-exponent}{friend-tree-exponent repository},
+revision \texttt{ba2ec2e1935e0858e6bae2b40a9ee07c9b5665aa}.
+\bibitem{Growth} \emph{Friend-tree uniform growth and exact characteristic
+equations}, preceding note in this research program.  Supplied as
+\texttt{friend\_tree\_uniform\_growth.pdf}.
+\bibitem{Exactness} \emph{The friend-tree exponent: exactness and
+computability}, preceding note in this research program.  Supplied as
+\texttt{friend\_tree\_exactness\_and\_computability.pdf}.
+\bibitem{Uniform} \emph{Friend-tree resolvents: constructive completeness
+at the uniform growth threshold}, preceding note, November 22, 2026.
+Supplied as \texttt{friend\_tree\_uniform\_threshold\_continuation.pdf}.
+\bibitem{Boundary} \emph{Friend-tree growth: controlled moments,
+boundary returns, and arithmetic witnesses}, preceding note,
+November 23, 2026.  Supplied as
+\texttt{friend\_tree\_boundary\_arithmetic\_progress.pdf}.
+\bibitem{Arithmetic} \emph{Friend-tree conjectures: exceptional loci
+and resolvent returns}, preceding note, November 23, 2026.  Supplied
+as \texttt{friend\_tree\_conjecture\_continuation.pdf}.
+\end{thebibliography}
+\end{document}

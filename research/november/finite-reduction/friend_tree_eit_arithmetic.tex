@@ -1,0 +1,466 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black,citecolor=blue!50!black]{hyperref}
+\hypersetup{pdftitle={Friend-tree growth and EIT: arithmetic results and the missing reduction},pdfauthor={Research note prepared for Christopher D. Long}}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Qbar}{\overline{\mathbb Q}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\K}{\mathcal K}
+\newcommand{\1}{\mathbf 1}
+\title{Friend-tree growth and EIT:\\arithmetic results and the missing reduction}
+\author{Research note prepared for Christopher D. Long}
+\date{November 22, 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The irrationality and transcendence of the original random friend-tree exponent
+$\mu$ remain unproved. This addendum records the arithmetic conclusions that
+do follow from compact exponential-period methods, and identifies the
+additional reduction needed to reach $\mu$. We prove that
+$J(s)=\int_0^1x^s e^{x-1}\,dx$ is transcendental for every rational $s>-1$.
+Consequently, the roots of two characteristic equations associated with the
+related DAN and PAN models are irrational. For the original-model comparison
+kernels, we prove a radius-one obstruction to a direct $E$-function argument,
+transcendence of nonzero finite kernels at algebraic times, and a complete
+arithmetic classification of rational dyadic block certificates. None of these
+finite statements classifies the limiting exponent.
+\end{abstract}
+
+\paragraph{Status and inputs.}
+For isotropic redirection~\cite{KR}, write $C_n$ for the number of non-leaves.
+The exponent theorem and the interval
+\[
+ \E C_n=n^{\mu+o(1)},\qquad
+ \frac{113}{200}\le\mu\le\frac{1133}{2000}<\frac{17}{30}
+\]
+are inputs from the preprint-level repository~\cite{Uzay}, not newly established
+here. Its exclusion of $17/30$ is not a proof of irrationality.
+The EIT results used below are the stated results of Papers I and II
+at the pinned repository revision
+\begin{center}\small
+\texttt{92db79eedeb064694ff20e9201d73fc2bc0857f4}.
+\end{center}
+The direct application is checked against their hypotheses. An independent
+Beukers argument is also given for the theorem about $J$.
+
+\section{The exact compact-period input}
+
+Paper I~\cite{EITI} treats
+\[
+ I_{q,\Delta}(z)=\int_\Gamma e^{zq(x)}\,dx,
+ \qquad q\in\Qbar[x]\ \text{nonconstant},
+\]
+where $\Gamma$ is a compact finite chain and its boundary $\Delta$ is a
+degree-zero cycle supported at algebraic points, with algebraic coefficients.
+Its algebraic-value rigidity theorem states
+\[
+ I_{q,\Delta}(1)\in\Qbar
+ \quad\Longleftrightarrow\quad I_{q,\Delta}\equiv0.
+\]
+In particular, for distinct $A,B\in\Qbar$, the integral
+$\int_A^B e^{q(x)}\,dx$ is transcendental.
+
+Polynomial amplitudes require the additional reduction in Paper II~\cite{EITII}.
+For a phase $q$ of degree $d\ge2$, each polynomial amplitude has the unique
+form
+\[
+ r=R'+q'R+\rho,\qquad \deg\rho\le d-2.
+\]
+The $R'+q'R$ part is a boundary exponential. The transfer theorem applies to
+the reduced periods
+\[
+ F_j(z)=\int_{\Gamma_j}\rho_j(x)e^{zq_j(x)}\,dx,
+ \qquad \deg\rho_j\le\deg q_j-2.
+\]
+For distinct algebraic $\beta_\nu$, an algebraic-coefficient relation
+\[
+ \sum_j a_jF_j(1)+\sum_\nu b_\nu e^{\beta_\nu}=0
+\]
+holds if and only if $\sum_j a_jF_j(z)\equiv0$ and all $b_\nu=0$.
+
+\begin{remark}
+Neither statement is a theorem for arbitrary infinite sums of periods.
+Paper I is specifically a $dx$ statement; it must not be applied unchanged to
+an unreduced polynomial amplitude. Nor does compact algebraic-boundary
+rigidity apply to the noncompact integral
+$\int_0^\infty e^{-cx}\,dx=1/c$.
+\end{remark}
+
+\section{A direct arithmetic result for the related characteristic integral}
+
+For real $s>-1$, set
+\[
+ J(s)=\int_0^1 x^s e^{x-1}\,dx.
+\]
+Integration by parts, with the endpoint at zero legitimate because $s>-1$,
+gives
+\begin{equation}\label{eq:Jrec}
+ J(s+1)=1-(s+1)J(s),\qquad J(0)=1-e^{-1}.
+\end{equation}
+
+\begin{theorem}\label{thm:J}
+For every rational $s>-1$, the number $J(s)$ is transcendental.
+\end{theorem}
+\begin{proof}
+First suppose $s$ is not an integer. Write $s=a+m$ with
+$m=\lceil s\rceil\ge0$ and
+\[
+ a=\frac pq-1\in(-1,0),\qquad 1\le p<q,\quad \gcd(p,q)=1.
+\]
+Substitute $x=t^q$:
+\[
+ J(a)=q\int_0^1 t^{p-1}e^{t^q-1}\,dt.
+\]
+The phase $t^q-1$ has degree $q\ge2$, and the amplitude
+$q\,t^{p-1}$ has degree at most $q-2$. It is already reduced.
+Define
+\[
+ F(z)=q\int_0^1t^{p-1}e^{z(t^q-1)}\,dt.
+\]
+If $F(1)=c\in\Qbar$, then $F(1)-c e^0=0$. Paper II's transfer theorem
+would imply $F\equiv0$ and $c=0$. But $F(0)=q/p\ne0$.
+Thus $J(a)$ is transcendental.
+
+Iterating~\eqref{eq:Jrec} gives
+\[
+ J(a+m)=A_m+B_mJ(a),\qquad A_m\in\mathbb Q,\qquad
+ B_m=(-1)^m\prod_{j=1}^m(a+j)\in\mathbb Q^\times.
+\]
+The empty product is one. Hence $J(s)$ is transcendental.
+If $s$ is an integer, then $s\ge0$, and the same recurrence starts at
+$J(0)=1-e^{-1}$. Lindemann--Weierstrass and the nonzero recurrence
+coefficient complete this case.
+\end{proof}
+
+\paragraph{Independent check using Beukers.}
+For rational $a>-1$, let
+\[
+ F_a(z)=\int_0^1x^a e^{z(x-1)}\,dx.
+\]
+Writing $a+1=p/q>0$ and substituting $x=t^q$ shows that $F_a$ is an
+$E$-function. More explicitly,
+$e^zF_a(z)=\sum_{n\ge0}qz^n/((p+qn)n!)$; its common denominators have
+at most exponential growth, and the function is holonomic.
+It satisfies
+\begin{equation}\label{eq:inhom}
+ zF_a'(z)+(z+a+1)F_a(z)=1.
+\end{equation}
+The entire function $F_a$ is not rational: otherwise it would be a polynomial,
+and the highest-degree term in~\eqref{eq:inhom} is impossible.
+Thus $1,F_a$ are linearly independent over $\Qbar(z)$.
+Their first-order system has no singularity at $z=1$.
+Beukers' linear lifting theorem~\cite{Beukers} therefore implies that
+$1,F_a(1)$ are linearly independent over $\Qbar$.
+This proves Theorem~\ref{thm:J} without depending on the EIT drafts.
+
+\subsection*{What this proves for DAN and PAN}
+
+Hartle, Krapivsky, Redner and Zhang~\cite[eqs.~(5a)--(5b)]{HKRZ}
+give the related characteristic equations
+\begin{equation}\label{eq:DANPAN}
+ J(\sigma_D)=1-\sigma_D^2,\qquad
+ J(\sigma_P)=1-\sigma_P.
+\end{equation}
+Each equation has a unique root in $(0,1)$. For PAN, the difference
+$1-s-J(s)$ is strictly decreasing on $[0,1]$, since
+$-J'(s)<\int_0^1(-\log x)\,dx=1$.
+For DAN, the difference $1-s^2-J(s)$ is strictly concave, starts positive,
+and ends negative, so its positive crossing is unique.
+
+\begin{corollary}
+The roots $\sigma_D,\sigma_P$ of~\eqref{eq:DANPAN} are irrational.
+\end{corollary}
+\begin{proof}
+A rational root would make the right-hand side rational and the left-hand
+side transcendental by Theorem~\ref{thm:J}.
+\end{proof}
+This is an arithmetic conclusion about those equations. It does not
+independently audit all asymptotic scaling arguments in~\cite{HKRZ}, and it
+does not identify either root with the original isotropic-redirection
+exponent $\mu$. No transcendence conclusion for these two roots is claimed.
+
+\section{Algebraic irrational parameters}
+
+The rational substitution in Theorem~\ref{thm:J} cannot simply be reused at
+an algebraic irrational parameter. There is a sharper obstruction.
+
+\begin{proposition}\label{prop:notE}
+If $a>-1$ is real algebraic and irrational, then the entire function
+$F_a(z)=\int_0^1x^a e^{z(x-1)}\,dx$ is not an $E$-function.
+\end{proposition}
+\begin{proof}
+Differentiating~\eqref{eq:inhom} gives
+\begin{equation}\label{eq:minimal}
+ zF_a''+(z+a+2)F_a'+F_a=0.
+\end{equation}
+This homogeneous equation has minimal order two over $\Qbar(z)$.
+Indeed, a homogeneous first-order equation would have $F_a'=R F_a$
+for rational $R$. Substitution in~\eqref{eq:inhom} would make $F_a$
+rational, which was excluded above; the coefficient cannot vanish
+identically because the right side is one.
+
+The indicial polynomial of~\eqref{eq:minimal} at zero is
+$\rho(\rho+a+1)$, so its local exponents are $0$ and $-a-1$.
+An $E$-function is annihilated by an $E$-operator, whose singularity at
+zero is regular with rational exponents. Its minimal annihilator is a right
+factor and inherits this rational-exponent property; see the introduction
+and discussion of right factors in~\cite{Rivoal}. The irrational exponent
+$-a-1$ is a contradiction.
+\end{proof}
+The proposition concerns this natural parameter-dependent function. It
+does not prove that every possible period representation at algebraic
+irrational $a$ is unavailable, and it does not determine the arithmetic
+nature of the single value $J(a)=F_a(1)$.
+
+\section{Arithmetic of the original friend-tree kernels}
+
+In the original continuous-time process every vertex rings at rate one.
+For a tree $T$ of size $n$, attachment to $w$ has rate
+$a_w(T)=\sum_{v\sim w}D_v^{-1}$. Its discounted transition weight is
+$a_w(T)/(n+s)$. Thus all finite history weights, and all fixed matrix
+entries of the tagged core-child kernel $\K_s$, are rational when $s$ is
+positive rational, and algebraic when $s$ is positive algebraic.
+
+The companion renewal characterization~\cite{Companion} retains the whole
+environment and gives
+\[
+ A_m(s)=(\K_s^m\1)(T_3,r),\qquad
+ r(s)=\limsup_{m\to\infty}A_m(s)^{1/m},\qquad r(\mu)=1.
+\]
+An infinite row sum or $A_m(s)$ need not be rational. More importantly, this
+characteristic equation is not an evaluation of a specified finite compact
+exponential period.
+
+\begin{proposition}[An exactly rational original-model renewal sum]
+For $s>0$ and a star with $n\ge3$ vertices, the discounted probability of its first
+promotion has total mass $1/(s+1)$.
+\end{proposition}
+\begin{proof}
+Before the first promotion, the core has one vertex. Its promotion rate is
+one, and its leaf-only growth rate is the population minus one.
+The discounted weight of $r$ leaf-only births followed by promotion is
+\[
+ w_r(s)=\frac{a_r(s)}{n+r+s},\qquad
+ a_r(s)=\prod_{j=0}^{r-1}\frac{n+j-1}{n+j+s}.
+\]
+Since $a_r-a_{r+1}=(s+1)w_r$, $a_0=1$, and $a_r\to0$,
+the positive series telescopes to $\sum_{r\ge0}w_r=1/(s+1)$.
+\end{proof}
+This identity already shows why positive exponential waiting-time kernels
+cannot be assigned compact-period rigidity without an additional reduction.
+
+\section{What the finite killed kernels do and do not imply}
+
+For completeness, specify the comparison kernel. Start with a rooted
+$k$-vertex tree, $k\ge2$. At the distinguished root, replace the denominator
+$d$ for each internal neighbor by $d+1$; the remaining root rate kills the
+process. Add independent killing of rate $1/M$, with integer $M\ge2$.
+Let $\alpha_j$ be the sum of products of accepted jump rates over all
+histories of $j$ births, weighted by terminal internal core count.
+These numbers are nonnegative
+rational numbers. Define
+\[
+ G(z)=\sum_{j\ge0}\frac{\alpha_j}{j!}z^j.
+\]
+
+\begin{proposition}\label{prop:radius}
+The radius of convergence of $G$ is exactly one, and $G(1)$ diverges.
+In particular, $G$ is not an $E$-function in $z$.
+\end{proposition}
+\begin{proof}
+At population $n$, the total accepted birth rate is
+$n-1/(d_{\rm root}+1)\in[n-\tfrac12,n]$.
+After $j\ge1$ accepted births the core count lies between one and $k+j$.
+Consequently, with $(b)_j=b(b+1)\cdots(b+j-1)$,
+\[
+ (k-\tfrac12)_j\le\alpha_j\le(k)_j(k+j),\qquad j\ge1.
+\]
+Dividing by $j!$ gives bounds with polynomial growth and $j$th root
+tending to one. The lower bound is asymptotic to
+$j^{k-3/2}/\Gamma(k-\tfrac12)$, so the series diverges at one.
+An $E$-function is entire.
+\end{proof}
+
+If accepted births beyond population $R$ are killed, the exact finite
+expected terminal core count is~\cite{Companion}
+\begin{equation}\label{eq:finitekernel}
+ f_R(t)=e^{-(k+1/M)t}
+ \sum_{j=0}^{R-k}\frac{\alpha_j}{j!}(1-e^{-t})^j.
+\end{equation}
+
+\begin{proposition}
+Every nonzero kernel~\eqref{eq:finitekernel} has a transcendental value
+at every nonzero algebraic time $t$.
+\end{proposition}
+\begin{proof}
+Expand the polynomial:
+\[
+ f_R(t)=\sum_{\ell=0}^{R-k}b_\ell
+ e^{-(k+1/M+\ell)t},\qquad b_\ell\in\mathbb Q.
+\]
+The coefficients are not all zero: $b_0=\sum_j\alpha_j/j!>0$ in the
+nonzero case. For nonzero algebraic $t$, the displayed exponents are distinct,
+nonzero algebraic numbers. An algebraic value of $f_R(t)$ would give a
+nontrivial algebraic linear relation among their exponentials and $e^0$,
+contrary to Lindemann--Weierstrass~\cite{Baker}.
+\end{proof}
+The zero exception includes the edge seed with no allowed births.
+This finite theorem coexists with Proposition~\ref{prop:radius}: passing to
+the infinite kernel leaves the entire-function setting in the variable $z$.
+
+\begin{proposition}[Arithmetic of each dyadic block exponent]
+Let $b\in\mathbb Q_{>0}$ and $H\in\mathbb Z_{>0}$. Then
+\[
+ \lambda=\frac{\log b}{H\log2}
+\]
+is rational if $b=2^m$ for an integer $m$, and is transcendental otherwise.
+\end{proposition}
+\begin{proof}
+If $\lambda$ is rational, then $b=2^{H\lambda}$ is a rational power of two
+which is rational. Prime valuations force $H\lambda$ to be an integer.
+Conversely such an integer gives $\lambda=m/H$.
+If $H\lambda$ were algebraic irrational, Gelfond--Schneider would make
+$2^{H\lambda}$ transcendental, contradicting $b\in\mathbb Q$~\cite{Baker}.
+\end{proof}
+
+This classifies the exact finite planting-certificate rates, but it does not
+classify their limit. For example,
+\[
+ b_H=\frac{2^H}{3},\qquad
+ \lambda_H=1-\frac{\log_2 3}{H}\longrightarrow1.
+\]
+Every $\lambda_H$ is transcendental; the limit is rational. The example has
+exactly the form of a fixed multiplicative planting loss spread over an
+increasing block duration.
+
+\section{A sufficient reduction for the original exponent}
+
+The following identifies a concrete missing theorem rather than asserting
+that an arithmetic connection is impossible.
+
+\begin{proposition}[Sufficient compact-phase criterion]\label{prop:criterion}
+Let $I=[113/200,1133/2000]$. Suppose one can derive from the original model
+an exact identity
+\begin{equation}\label{eq:missing}
+ \int_A^B e^{P(\mu,x)}\,dx=c(\mu),
+\end{equation}
+where $A\ne B$ are algebraic, $P(s,x)\in\Qbar(s)[x]$, and
+$c(s)\in\Qbar(s)$. Assume that, for every $\alpha\in I\cap\Qbar$,
+these rational functions have no pole at $\alpha$ and
+$P(\alpha,x)$ is nonconstant in $x$. Then $\mu$ is transcendental,
+by Paper I's rigidity theorem.
+\end{proposition}
+\begin{proof}
+If $\mu$ were algebraic, the right-hand side of~\eqref{eq:missing} would be
+algebraic and its left-hand side would be a nonzero compact polynomial-phase
+integral with distinct algebraic endpoints. Paper I makes that value
+transcendental, a contradiction.
+\end{proof}
+
+A finite reduced linear-period relation with a proved nonzero specialized
+functional class would offer a corresponding route through Paper II.
+A determinant requires the appropriate polynomial-period comparison as well.
+No identity of these kinds has been established for $r(\mu)=1$.
+
+A finite regeneration reduction would supply another sufficient route.
+If one proved the exact identity $2^{H\mu}=\rho$, where
+$H\in\mathbb Z_{>0}$ and $\rho>0$ is algebraic and multiplicatively
+independent of $2$, then $\mu$ would be transcendental.
+Indeed, rational $\mu$ would force a multiplicative relation between
+$\rho$ and $2$, whereas algebraic irrational $\mu$ would contradict
+Gelfond--Schneider. An exact finite algebraic transfer matrix could in
+principle supply such a $\rho$, provided the independence were proved.
+The existing finite block certificates give bounds on $\mu$, not this
+identity.
+
+It is essential to control the infinite reduction itself. Even positive
+compact exponential periods can have an algebraic infinite sum:
+\[
+ \sum_{n=0}^{\infty}\int_n^{n+1}e^{-x}\,dx
+ =\lim_{N\to\infty}(1-e^{-(N+1)})=1.
+\]
+Each individual integral and each nonempty finite partial sum is
+transcendental. Therefore finite compact-period rigidity alone cannot be
+passed to the limit.
+
+The completed arithmetic conclusions are Theorem~\ref{thm:J}, irrationality
+of the two roots in~\eqref{eq:DANPAN}, and the finite-kernel and finite-block
+results above. For the original $\mu$, the outstanding task is an exact
+finite arithmetic reduction such as~\eqref{eq:missing}, or a new theorem
+controlling the relevant infinite specialization. Neither irrationality nor
+transcendence of that $\mu$ is proved here.
+
+\begin{thebibliography}{9}\small
+
+\bibitem{KR}
+P.~L.~Krapivsky and S.~Redner,
+\emph{Emergent Network Modularity},
+J.\ Stat.\ Mech.\ (2017), 073405.
+\href{https://arxiv.org/abs/1706.01514}{arXiv:1706.01514}.
+
+\bibitem{Uzay}
+C.~Uzay,
+\emph{The random friend tree exponent is not 17/30},
+research repository, commit
+\texttt{ba2ec2e1935e0858e6bae2b40a9ee07c9b5665aa} (2026).
+\href{https://github.com/uzay-eth/friend-tree-exponent/tree/ba2ec2e1935e0858e6bae2b40a9ee07c9b5665aa}{Pinned repository}.
+
+\bibitem{EITI}
+C.~D.~Long and A.-A.~Le~Blanc,
+\emph{Algebraic Exponential Integrals: Transcendence and Linear Relations},
+Paper I, working manuscript (2026).
+\href{https://github.com/long-mathematics/exponential-integral-theorem/blob/92db79eedeb064694ff20e9201d73fc2bc0857f4/papers/01-exponential-integral-theorem/exponential-integral-theorem.tex}{Pinned source: algebraic-value rigidity and pure-transcendence corollaries}.
+
+\bibitem{EITII}
+C.~D.~Long and A.-A.~Le~Blanc,
+\emph{A Linear Kontsevich--Zagier Theorem for Compact Exponential Periods
+on the Affine Line},
+Paper II, working manuscript (2026).
+\href{https://github.com/long-mathematics/exponential-integral-theorem/blob/92db79eedeb064694ff20e9201d73fc2bc0857f4/papers/02-compact-polynomial-line-kz/linear-kz-affine-line.tex}{Pinned source: transfer and separation; algebraic-value normal form}.
+
+\bibitem{HKRZ}
+H.~Hartle, P.~L.~Krapivsky, S.~Redner and Y.~Zhang,
+\emph{Anomalous scaling in redirection networks} (2026),
+especially equations (5a)--(5b).
+\href{https://arxiv.org/abs/2604.01540v1}{arXiv:2604.01540v1}.
+
+\bibitem{Beukers}
+F.~Beukers,
+\emph{A refined version of the Siegel--Shidlovskii theorem},
+Ann.\ of Math.\ \textbf{163} (2006), 369--379.
+\href{https://doi.org/10.4007/annals.2006.163.369}{doi:10.4007/annals.2006.163.369}.
+
+\bibitem{Rivoal}
+T.~Rivoal,
+\emph{Factors of $E$-operators with an $\eta$-apparent singularity at zero},
+author-hosted manuscript dated December 30, 2021;
+see the introduction and discussion of right factors.
+\href{https://rivoal.perso.math.cnrs.fr/articles/factorseop.pdf}{Author's PDF}.
+
+\bibitem{Baker}
+A.~Baker,
+\emph{Transcendental Number Theory},
+Cambridge University Press (1975; later reissues).
+\href{https://doi.org/10.1017/CBO9780511565977}{doi:10.1017/CBO9780511565977}.
+
+\bibitem{Companion}
+\emph{Exact renewal characterizations of the random friend-tree exponent},
+companion research note prepared for Christopher D.~Long,
+November 22, 2026. Distributed with the exact enumeration scripts
+\texttt{killed\_kernel.py} and \texttt{genealogy\_kernel.py}.
+
+\end{thebibliography}
+\end{document}
+

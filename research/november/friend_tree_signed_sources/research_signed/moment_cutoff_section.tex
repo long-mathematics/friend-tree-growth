@@ -1,0 +1,523 @@
+\section{Population cutoffs and exact signed forms for the original exponent}
+\label{mc:section}
+
+This section concerns the original, unweighted friend-tree exponent.
+Put \(a_n=\mathbb E C_n\), starting from one edge, and let
+\(F(t)=\mathbb E C(T(t))\). We use two established inputs:
+\begin{equation}
+ a_n\asymp n^\mu\quad(n\ge3),\qquad
+ F(t)=A e^{\mu t}+O(e^{\sigma t}),\quad A>0,\quad \sigma<\mu.
+ \label{mc:inputs}
+\end{equation}
+The first follows from the original-model mean theorem; the second is
+the stronger uniform mean expansion in the current finite-renewal
+proof.\footnote{Sources: \href{https://github.com/long-mathematics/friend-tree-growth/blob/5bd25a7d506cb64a8444b86334ab531d295f6c78/sections/transcendence/critical_resolvent_compactness.tex}
+{Long, critical resolvent compactness, revision \texttt{5bd25a7}};
+\href{https://github.com/uzay-eth/friend-tree-exponent/blob/56f2d807ba63d19e9cb0e56d7678ae50843d3f6a/paper/friend-tree-exponent.tex}
+{Uzay, uniform mean expansion, revision \texttt{56f2d80}}.
+The geometric derivative-ratio consequence of the second input is
+already known in the present comparison; it is recalled here to fix
+the error against which a rational cutoff must be compared.}
+After increasing a constant \(B\), we may assume
+\(\lvert F(t)-Ae^{\mu t}\rvert\le B e^{\sigma t}\) for all \(t\ge0\).
+
+\subsection{The exact rational moments and the artificial poles}
+
+For \(s>\mu\), define
+\[
+ B_m(s)=\frac1{m!}\int_0^\infty t^m e^{-st}F(t)\,dt,
+ \qquad
+ B_{m,N}(s)=\sum_{n=3}^N a_n w_n(s)h_m(x_n(s)),
+\]
+where
+\[
+ w_n(s)=\frac{(n-1)!}{\prod_{j=2}^n(s+j)},\qquad
+ x_n(s)=\left(\frac1{s+2},\ldots,\frac1{s+n}\right)
+\]
+and \(h_m\) is the complete homogeneous polynomial of degree \(m\).
+These formulas follow by differentiating the exact Yule mixture
+\[
+ F(t)=e^{-2t}\sum_{n\ge3}(n-1)a_n(1-e^{-t})^{n-2}.
+\]
+Every \(B_{m,N}(s)\) is positive and rational when \(s>0\) is rational.
+Write
+\[
+ \theta_{m,N}=s-\frac{B_{m,N}(s)}{B_{m+1,N}(s)}.
+\]
+
+\begin{proposition}[No finite-population pole is cancelled]
+\label{mc:residues}
+For every \(N\ge3\), the rational transform
+\(M_N(s)=\sum_{n=3}^N a_n w_n(s)\) has a nonzero simple pole at
+each of \(-2,-3,\ldots,-N\). Its residues are
+\begin{equation}
+ R_{j,N}=(-1)^{j-2}
+ \sum_{n=\max(j,3)}^N (n-1)a_n\binom{n-2}{j-2},
+ \qquad 2\le j\le N.
+ \label{mc:residue-formula}
+\end{equation}
+Consequently
+\[
+ B_{m,N}(s)=\sum_{j=2}^N\frac{R_{j,N}}{(s+j)^{m+1}}.
+\]
+In particular, at fixed \(N\), \(\theta_{m,N}\to-2\).
+\end{proposition}
+
+\begin{proof}
+The residue of \(w_n\) at \(-j\) is
+\((-1)^{j-2}(n-1)\binom{n-2}{j-2}\).
+All terms in the sum in \eqref{mc:residue-formula} have the same sign,
+and at least one is nonzero. Partial fractions and differentiation
+give the remaining assertions.
+\end{proof}
+
+The same obstruction applies to a fixed-rank Hankel pole extractor.
+Indeed, with \(x_j=(s+j)^{-1}\), the Cauchy--Binet expansion is
+\begin{align*}
+ \det[B_{m+i+j,N}]_{i,j=0}^{k-1}
+ &=\sum_{\substack{J\subset\{2,\ldots,N\}\\|J|=k}}
+ \left(\prod_{j\in J}R_{j,N}x_j^{m+1}\right)
+ \prod_{i<j,\ i,j\in J}(x_i-x_j)^2.
+\end{align*}
+The dominant summand has \(J=\{2,\ldots,k+1\}\). In the corresponding
+shifted Hankel pencil one multiplies each summand by
+\(\prod_{j\in J}(x_j-y)\). After normalization, its zeros therefore
+converge to \((s+2)^{-1},\ldots,(s+k+1)^{-1}\), yielding the exponents
+\(-2,\ldots,-(k+1)\). This conclusion assumes fixed \(N\) and fixed
+\(1\le k\le N-1\); it is not a claim about arbitrary joint limits.
+
+\subsection{The exact joint-cutoff threshold}
+
+For positive functions, \(\asymp\) below denotes bounds with constants
+independent of \(N\ge3\) and of \(t\ge\log2\). Set
+\[
+ \lambda=s-\mu,\qquad a=s+2,\qquad \beta=\mu+2,
+ \qquad I(x)=x-1-\log x.
+\]
+Thus \(a=\lambda+\beta\).
+
+\begin{lemma}[Two elementary cutoff profiles]
+\label{mc:profiles}
+If
+\[
+ g_N(t)=\sum_{n=3}^N(n-1)a_n(1-e^{-t})^{n-2},
+ \qquad F_N(t)=e^{-2t}g_N(t),
+\]
+then
+\begin{align}
+ g_N(t)&\asymp\min\{e^{\beta t},N^\beta\},\label{mc:g-profile}\\
+ g_N'(t)&\asymp\min\{e^{\beta t},N^{\beta+1}e^{-t}\}.
+ \label{mc:gp-profile}
+\end{align}
+In particular,
+\(F_N(t)\asymp\min\{e^{\mu t},N^{\mu+2}e^{-2t}\}\).
+\end{lemma}
+
+\begin{proof}
+Put \(u=e^{-t}\le1/2\). The inequalities
+\(e^{-2u}\le1-u\le e^{-u}\), together with
+\((n-1)a_n\asymp n^{\beta-1}\), reduce the first assertion to
+\[
+ \sum_{n=3}^N n^{\beta-1}e^{-cnu}
+ \asymp\min\{N^\beta,u^{-\beta}\},\qquad c\in\{1,2\}.
+\]
+For the upper bound, compare with the complete exponential integral
+and with \(\sum_{n\le N}n^{\beta-1}\). For the lower bound, retain
+the terms up to a fixed positive fraction of \(\min(N,u^{-1})\);
+the finitely many small values of that minimum are absorbed into
+the constants. Differentiation introduces a factor
+\(u(n-2)/(1-u)\), and the same argument with exponent \(\beta\)
+proves \eqref{mc:gp-profile}.
+\end{proof}
+
+\begin{proposition}[Phase diagram for the rational derivative ratio]
+\label{mc:phase}
+Let \(s>\mu\) be fixed and let \(N_m\ge3\) satisfy
+\(m^{-1}\log N_m\to\kappa\in[0,\infty]\). Then
+\begin{equation}
+ \lim_{m\to\infty}\theta_{m,N_m}=
+ \begin{cases}
+  -2,&0\le\kappa\le1/(s+2),\\
+  s-1/\kappa,&1/(s+2)\le\kappa\le1/(s-\mu),\\
+  \mu,&1/(s-\mu)\le\kappa\le\infty.
+ \end{cases}
+ \label{mc:phase-formula}
+\end{equation}
+The formulas agree at the two boundaries. If
+\(1/(s-\mu)<\kappa<\infty\), then the relative missing moment has
+the sharp exponential rate
+\begin{equation}
+ \lim_{m\to\infty}\frac1m
+ \log\frac{B_m(s)-B_{m,N_m}(s)}{B_m(s)}
+ =-I\big((s-\mu)\kappa\big).
+ \label{mc:tail-rate}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+The measure with density proportional to
+\(t^m e^{-st}F_{N_m}(t)\) has
+\[
+ \frac{B_{m,N_m}}{B_{m+1,N_m}}
+ =\frac{m+1}{\mathbb E_m t}.
+\]
+After setting \(t=my\), Lemma~\ref{mc:profiles} gives the exponential
+weight, up to constants and the common factor \(m^m\),
+\[
+ \exp\{m\Phi_\kappa(y)+o(m)\},\qquad
+ \Phi_\kappa(y)=
+ \begin{cases}
+  \log y-\lambda y,& y\le\kappa,\\
+  \log y-a y+\beta\kappa,&y\ge\kappa.
+ \end{cases}
+\]
+For finite positive \(\kappa\), the convergence of the exponent is
+uniform on every compact subinterval of \((0,\infty)\).
+This strictly concave function has its unique maximum at
+\[
+ y_* = \min\{\max\{\kappa,1/a\},1/\lambda\}.
+\]
+The logarithm controls the contribution near zero, and the negative
+linear term controls the contribution at infinity. The usual split
+into a small neighbourhood of \(y_*\), a compact complement, and
+the two tails therefore proves both concentration and
+\(\mathbb E_m(t/m)\to y_*\). The same estimates apply at
+\(\kappa=0\); for \(\kappa=\infty\), any fixed compact set is
+eventually in the first branch. This proves
+\eqref{mc:phase-formula}, including its boundary cases.
+
+For \eqref{mc:tail-rate}, a comparison of the omitted sum with an
+exponential integral gives, with constants independent of \(N,t\),
+\[
+ F(t)-F_N(t)\le C e^{\mu t}
+ (1+(Ne^{-t})^\beta)e^{-cNe^{-t}},
+\]
+when \(Ne^{-t}\ge1\), and the bound \(Ce^{\mu t}\) always.
+For \(t\ge\log N+1\), retaining terms with
+\(e^t\le n\le2e^t\) also gives
+\(F(t)-F_N(t)\ge c'e^{\mu t}\).
+Split the integral at \(\log N-2\log m\). The part below the split
+is at most \(e^{-c''m^2}\) times a complete gamma integral. The part
+above it is bounded by the upper tail of a gamma integral with rate
+\(\lambda\); the preceding lower bound supplies the matching gamma
+tail starting at \(\log N+1\). For a gamma density proportional to
+\(t^m e^{-\lambda t}\), these two tails have logarithmic rate
+\(-I(\lambda\kappa)\), because \(\kappa>1/\lambda\).
+Finally \(B_m(s)\asymp\lambda^{-m-1}\) by \eqref{mc:inputs}.
+\end{proof}
+
+Thus increasing the derivative order while keeping only a polynomial
+number of population coefficients recovers an artificial pole.
+Recovering the critical pole by this particular positive truncation
+requires an exponential population budget. When the cutoff is above
+the threshold, the two available errors are
+\[
+ |\theta_{m,N_m}-\mu|
+ \le C\left(\frac{s-\mu}{s-\sigma}\right)^m
+  +\exp\{-m I((s-\mu)\kappa)+o(m)\}.
+\]
+This estimate is a convergence statement with constants inherited
+from \eqref{mc:inputs}; it is not a numerical certificate for \(\mu\).
+
+\subsection{An obstruction that survives removal of integer content}
+
+\begin{proposition}[Primitive integer linear forms grow in the wrong-pole phase]
+\label{mc:primitive}
+For rational \(s>\mu\), write
+\(\theta_{m,N}=P_{m,N}/Q_{m,N}\) in lowest terms, with \(Q_{m,N}>0\).
+For every \(m\ge0,N\ge3\),
+\begin{equation}
+ \theta_{m,N}>-2,\qquad
+ Q_{m,N}\ge\frac1{\theta_{m,N}+2}.
+ \label{mc:primitive-bound}
+\end{equation}
+An explicit upper bound, valid when its denominator is positive, is
+\begin{equation}
+ 0<\theta_{m,N}+2\le
+ \frac{(s+2)(N-2)((s+2)/(s+3))^{m+1}}
+ {1-(N-2)((s+2)/(s+3))^{m+2}}.
+ \label{mc:elementary-bound}
+\end{equation}
+More sharply, if \(m^{-1}\log N_m\to\kappa<1/(s+2)\), put
+\[
+ h_a(\kappa)=
+ \begin{cases}
+ \log((a+1)/a)-\kappa,&0\le\kappa\le1/(a+1),\\
+ a\kappa-1-\log(a\kappa),&1/(a+1)\le\kappa<1/a,
+ \end{cases}\qquad a=s+2.
+\]
+Then \(h_a(\kappa)>0\),
+\begin{equation}
+ \lim_{m\to\infty}\frac1m\log(\theta_{m,N_m}+2)
+ =-h_a(\kappa),\qquad
+ \liminf_{m\to\infty}\frac1m
+ \log|Q_{m,N_m}\mu-P_{m,N_m}|
+ \ge h_a(\kappa)>0.
+ \label{mc:primitive-rate}
+\end{equation}
+At the boundary \(\kappa=1/(s+2)\), the primitive form still tends to
+\(+\infty\), although no positive exponential rate is asserted.
+More generally, if \(0\le\kappa<1/(s-\mu)\), let
+\(\vartheta_s(\kappa)<\mu\) denote
+the limit in \eqref{mc:phase-formula}. Then
+\begin{equation}
+ \liminf_{m\to\infty}|Q_{m,N_m}\mu-P_{m,N_m}|
+ \ge\mu-\vartheta_s(\kappa)>0.
+ \label{mc:all-subcritical-cutoffs}
+\end{equation}
+Thus no cutoff strictly below the critical exponential budget in
+Proposition~\ref{mc:phase} produces primitive integer linear forms
+tending to zero by this method.
+\end{proposition}
+
+\begin{proof}
+Integration by parts gives the exact identity
+\[
+ \theta_{m,N}+2=
+ \frac{\int_0^\infty t^{m+1}e^{-(s+2)t}g_N'(t)\,dt}
+ {\int_0^\infty t^{m+1}e^{-(s+2)t}g_N(t)\,dt}>0.
+\]
+Since \(P_{m,N}+2Q_{m,N}\) is a positive integer,
+\eqref{mc:primitive-bound} follows without any assumption about
+the size of a nonprimitive denominator.
+
+For \eqref{mc:elementary-bound}, put
+\(A_N=\sum_{n=3}^N(n-1)a_n\) and
+\(C_N=\sum_{n=3}^N(n-1)(n-2)a_n\le(N-2)A_N\).
+Bernoulli's inequality gives
+\[
+ 0\le \frac{A_N}{a^{m+1}}-B_{m,N}
+ \le\frac{C_N}{(a+1)^{m+1}}.
+\]
+Writing \(B_{m,N}=A_N a^{-m-1}(1-E_m)\) gives
+\(0\le E_m\le(N-2)(a/(a+1))^{m+1}\).
+Insert this expression into
+\(\theta+2=a(E_m-E_{m+1})/(1-E_{m+1})\).
+
+For the sharp rate, use the two profiles in
+Lemma~\ref{mc:profiles} in the integration-by-parts quotient.
+When \(\kappa<1/a\), the denominator's maximum exponential weight
+is \(-\log a-1+\beta\kappa\). The numerator's maximum is
+\(-\log(a+1)-1+(\beta+1)\kappa\) if
+\(\kappa\le1/(a+1)\), and \(\log\kappa-\lambda\kappa\)
+otherwise. Their difference is exactly \(-h_a(\kappa)\).
+Finally \(\theta_{m,N_m}\to-2\), so
+\(\mu-\theta_{m,N_m}\) is bounded below by a positive constant.
+Multiplying \eqref{mc:primitive-bound} by this difference proves
+the final assertion.
+At \(\kappa=1/a\), Proposition~\ref{mc:phase} still gives
+\(\theta_{m,N_m}+2\to0\), so \eqref{mc:primitive-bound} makes
+\(Q_{m,N_m}\to\infty\). For
+\eqref{mc:all-subcritical-cutoffs}, simply combine
+\(Q_{m,N_m}\ge1\) with the strictly smaller limiting value of
+\(\theta_{m,N_m}\).
+\end{proof}
+
+\subsection{A nonvanishing quadratic with an exact critical error}
+
+The preceding obstruction does not make every finite rational
+construction vacuous. There is a simple way to obtain nonzero integer
+forms with an explicit link to the original critical pole.
+
+\begin{lemma}[Strict monotonicity in the population cutoff]
+\label{mc:monotone}
+For fixed \(m\ge0,s>0\), \(\theta_{m,N}\) is strictly increasing
+in \(N\ge3\).
+\end{lemma}
+
+\begin{proof}
+Let \(v_{m,n}=w_n(s)h_m(x_n(s))\). The ratio
+\(v_{m+1,n}/v_{m,n}\) is \((m+1)^{-1}\) times the mean of \(t\)
+under the density proportional to
+\(t^m e^{-(s+2)t}(1-e^{-t})^{n-2}\).
+Increasing \(n\) multiplies this density by the strictly increasing
+function \(1-e^{-t}\). Its mean therefore increases strictly: the
+difference of means has the sign of the positive covariance of
+\(t\) and \(1-e^{-t}\). Thus \(v_{m,n}/v_{m+1,n}\) decreases
+strictly in \(n\). The ratio \(B_{m,N}/B_{m+1,N}\) is a weighted
+average of these decreasing ratios with positive weights
+\(a_n v_{m+1,n}\). Adding the next term decreases the average.
+\end{proof}
+
+Specialize to \(s=2\), and write \(L_j=\operatorname{lcm}(1,\ldots,j)\).
+An explicit denominator for the original population mean is
+\[
+ q_n=(n-1)!\prod_{j=1}^{n-2}L_j,\qquad q_na_n\in\mathbb Z.
+\]
+Indeed, a specified source--neighbour transition from population \(k\)
+has probability \(1/(kd)\) with \(1\le d\le k-1\).
+Define
+\[
+ D_{m,N}=q_{N+1}L_{N+3}^{m+4},\qquad
+ \ell_{m,N}(X)=B_{m,N}(2)-(2-X)B_{m+1,N}(2),
+\]
+and the integer polynomial
+\begin{equation}
+ \mathcal P_{m,N}(X)=D_{m,N}^2
+ \big(\ell_{m,N}(X)^2+\ell_{m,N+1}(X)^2\big).
+ \label{mc:quadratic}
+\end{equation}
+The factor \(D_{m,N}\) clears all four moments: here
+\(w_n(2)=6/[n(n+1)(n+2)]\), and the variables in
+\(h_{m+1}(x_n(2))\) have denominators at most \(N+3\).
+
+\begin{proposition}[An exact, everywhere positive integer form]
+\label{mc:quadratic-prop}
+The polynomial \(\mathcal P_{m,N}\) has degree two, has integer
+coefficients, and is strictly positive on the whole real line.
+Let \(H(P)\) denote the maximum absolute coefficient. Then
+\[
+ H(\mathcal P_{m,N})\le128D_{m,N}^2.
+\]
+Let \(U_{m,N}(2)\) be any certified upper bound on
+\(B_m(2)-B_{m,N}(2)\), decreasing in \(N\), and put
+\[
+ \lambda=2-\mu,\quad\delta=2-\sigma,\quad q=\lambda/\delta,
+ \qquad
+ E_{m,N}=B(1+q)\delta^{-m-1}+U_{m,N}(2)+\lambda U_{m+1,N}(2).
+\]
+Then the exact connection with the original exponent is
+\begin{equation}
+ 0<\mathcal P_{m,N}(\mu)\le2D_{m,N}^2E_{m,N}^2.
+ \label{mc:quadratic-error}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+The two linear factors inside the sum of squares have distinct real
+zeros by Lemma~\ref{mc:monotone}. Hence the sum never vanishes on
+\(\mathbb R\). Since \(C(T(t))\le N(t)-2\),
+\(F(t)\le2(e^t-1)\); consequently \(B_m(2)\le2\).
+The coefficient \(\ell^1\)-norm of each linear polynomial is at most
+\(B_{m,N}+3B_{m+1,N}\le8\). The \(\ell^1\)-norm of
+\eqref{mc:quadratic} is therefore at most \(128D_{m,N}^2\).
+
+The leading pole cancels exactly in
+\(B_m(2)-\lambda B_{m+1}(2)\). From \eqref{mc:inputs}, its absolute
+value is at most \(B(1+q)\delta^{-m-1}\). The two omitted positive
+moment tails contribute at most
+\(U_{m,N}+\lambda U_{m+1,N}\). This proves
+\eqref{mc:quadratic-error}.
+\end{proof}
+
+For completeness, an entirely rational tail bound valid for \(s>1\) is
+\begin{align*}
+ U_{m,N}(s)=Nw_N(s)\bigg[&\frac{N-1}{s-1}
+ h_m\left(x_N(s),\frac1{s-1}\right)\\
+ &+\frac2{s(s-1)}
+ h_m\left(x_N(s),\frac1s,\frac1{s-1}\right)\bigg].
+\end{align*}
+It follows from \(a_n\le n-2\); the formula and its telescoping
+verification are in Long's exact beta-derivative tools.\footnote{
+\href{https://github.com/long-mathematics/friend-tree-growth/blob/5bd25a7d506cb64a8444b86334ab531d295f6c78/scripts/laplace_derivative_tools.py}
+{Long, \texttt{laplace\_derivative\_tools.py}, revision \texttt{5bd25a7}}.}
+
+The construction supplies a signed integer form, a true critical-pole
+cancellation, unconditional nonvanishing, and explicit normalization
+and error. It does not yet prove irrationality. For that conclusion one
+would need the right side of \eqref{mc:quadratic-error}, possibly after
+removing polynomial content, to tend to zero. The known bounds do not
+show this. At the population budget required by
+Proposition~\ref{mc:phase}, the displayed denominator grows much faster
+than the proved exponential error in the moment order. An upper bound
+on a clearing denominator alone is not a lower bound on primitive
+height; the separate obstruction in Proposition~\ref{mc:primitive} is
+what proves failure after content removal in its stated regime.
+
+\subsection{A residual resolvent cutoff with no artificial population pole}
+
+There is also a direct integer-polynomial construction from the finite
+residual resolvent. It has a rigorous critical connection, although its
+currently proved error is too weak for the desired arithmetic result.
+Use the nineteen newborn marks, the finite residual generator \(R_N\),
+the direct-production matrix \(B_N\), and the restriction matrix \(J_N\)
+of the finite-kernel construction. Thus
+\[
+ K_N(s)=J_N(sI-R_N)^{-1}B_N\le K(s),\qquad r(K(\mu))=1.
+\]
+The matrices \(R_N\) and \(B_NJ_N\) act on the \(\mathfrak d_N\) retained
+planted states. Put
+\[
+ \mathcal A_N=R_N+B_NJ_N,\qquad
+ \Lambda_N=\operatorname{lcm}(1,\ldots,\max\{N+1,20\}),
+ \qquad
+ \mathcal Q_N(X)=\det(\Lambda_N X I-\Lambda_N\mathcal A_N).
+\]
+All degrees in retained states are at most \(N+1\), and all marks have
+denominator at most twenty, so \(\Lambda_N\mathcal A_N\) is an integer matrix.
+The determinant lemma gives the exact identity
+\begin{equation}
+ \mathcal Q_N(s)=\Lambda_N^{\mathfrak d_N}
+ \det(sI-R_N)\det(I-K_N(s)).
+ \label{mc:renewal-charpoly}
+\end{equation}
+For every finite cutoff, a positive path can exit the cutoff and then
+produce a direct child. Hence \(K_N(\mu)\ne K(\mu)\). Since
+\(K(\mu)\) is a positive matrix, strict Perron comparison gives
+\(r(K_N(\mu))<1\). Both determinants on the right of
+\eqref{mc:renewal-charpoly} are positive at \(s=\mu\), and therefore
+\begin{equation}
+ \mathcal Q_N\in\mathbb Z[X],\qquad \mathcal Q_N(\mu)>0.
+ \label{mc:renewal-nonzero}
+\end{equation}
+The determinant positivity follows, for example, by continuity from
+large real \(s\): neither factor can vanish on \([\mu,\infty)\).
+
+Here are fully explicit, deliberately coarse bounds. Put
+\[
+ \begin{gathered}
+ C_N=3N+2,\qquad
+ \overline H_N=[\Lambda_N(1+C_N)]^{\mathfrak d_N},\\
+ H=\frac1{(3/20)(113/200-51/100)},\qquad
+ C_*=19\cdot19!\,H(1+H)^{18}.
+ \end{gathered}
+\]
+The sum of absolute entries of every row of \(\mathcal A_N\) and \(R_N\)
+is at most \(C_N\): intrinsic rates total at most \(N\), the diagonal
+loss is at most \(N+1/2\), copy rates total at most \((N-1)/2\), and
+the direct-production rate is at most one. Principal minors and
+Hadamard's inequality then give
+\begin{equation}
+ H(\mathcal Q_N)\le\overline H_N,\qquad
+ 0<\mathcal Q_N(\mu)\le
+ \overline H_N C_*\left(\frac2{N+1}\right)^{1/24}.
+ \label{mc:renewal-height-error}
+\end{equation}
+For the second estimate, use the published entrywise error
+\(0\le K(\mu)-K_N(\mu)\le
+H(2/(N+1))^{1/24}\). A telescoping expansion of the nineteen-factor
+products in the determinant bounds its change by
+\(19\cdot19!(1+H)^{18}\) times the entrywise error. The other
+determinant in \eqref{mc:renewal-charpoly} is bounded by
+\((1+C_N)^{\mathfrak d_N}\), since \(0<\mu<1\).
+
+This construction resums the residual returns before taking a critical
+determinant, and so does not have the fixed-population derivative
+obstruction. It gives an exact integer polynomial known to be nonzero
+at the original \(\mu\). The proved error in
+\eqref{mc:renewal-height-error} is only a power of the population cutoff,
+while the normalization contains a determinant on all retained states.
+It therefore supplies no irrationality or transcendence conclusion.
+Improving that height--error comparison, or proving a large content
+cancellation with a sharper error, remains a specific unproved step.
+\footnote{Finite residual matrices and their error bound:
+\href{https://github.com/uzay-eth/friend-tree-exponent/blob/56f2d807ba63d19e9cb0e56d7678ae50843d3f6a/round2/proofs/astra/source/round2/fringe/finite-kernel.md}
+{Uzay, \emph{A finite matrix of explicit series and rational enclosures},
+revision \texttt{56f2d80}}. The conversion to the integer characteristic
+polynomial and the bounds above are consequences recorded here.}
+
+\paragraph{Verification scope.}
+The accompanying \texttt{moment\_cutoff\_checks.py} enumerates the original
+unlabelled free-tree law with exact source--neighbour probabilities
+through population eleven. It checks the residue formula, homogeneous
+moment formula, cutoff monotonicity, elementary primitive-denominator
+bound, denominator clearing, strict positivity of the quadratic, and
+small Hankel determinant expansions. The recorded run passed 3,141
+exact checks, using 435 tree shapes and 104 positive integer quadratic
+forms. For a numerical illustration of the primitive obstruction, at
+\(s=2,N=11,m=32\) it gives \(\theta_{m,N}\approx-1.9966922633\),
+a primitive denominator with 182 decimal digits, and the certified
+lower bound \(Q_{m,N}\mu-P_{m,N}>10^{182}\), using the published
+lower endpoint for \(\mu\). These finite tests support the
+algebraic identities; the asymptotic phase diagram and the residual
+matrix conclusions rest on the proofs and imported hypotheses above.

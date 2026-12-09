@@ -1,0 +1,284 @@
+% Canonical positive series after the uniform-growth gap has been closed.
+% Requires amsmath, amssymb, amsthm; standard theorem/proposition/proof.
+% Internal labels have prefix crc:.
+\section{An effective series for the eliminated kernel}
+\label{crc:section}
+
+The equality $\lambda=\mu$ makes the following construction available
+at \emph{every} rational discount $s>\mu$.  It evaluates the canonical
+inert resolvent, rather than merely a chosen supersolution:
+\[
+ V_s(y)=\mathbb E_y^\infty\int_0^\infty e^{-st}C(Y_t)\,dt.
+\]
+All finite computations below use rational arithmetic.  A certified
+finite block supplies the convergence modulus; no unknown value of
+$V_s$ appears in the stopping rule.
+
+\subsection{The explicit positive backward kernel}
+
+Represent a retained state as $y=(H,\boldsymbol\ell)$, where $H$ is
+the finite rooted core tree with $k\ge1$ vertices, $\ell_i$ is the
+number of leaves at core $i$, and $c_i$ is its number of core neighbours
+plus its inert stub, if present.  Write $\ell=\sum_i\ell_i$ and let
+$\eta_i\in\{0,1\}$ indicate that stub.  There is one stub, at the
+retained root.  Degrees include it.
+
+Until the next core clock rings, the leaf populations are independent
+unit-rate Yule processes.  The next core-ring time has rate $k$ and
+is independent of those processes.  For a final leaf vector
+$\boldsymbol m$, put $m=\sum_i m_i$ and
+\begin{equation}\label{crc:beta-weight}
+ b_{s,y}(\boldsymbol m)=
+ B(s+k+\ell,m-\ell+1)
+ \prod_{i:\ell_i>0}\binom{m_i-1}{\ell_i-1}.
+\end{equation}
+Its support is $m_i\ge\ell_i$ when $\ell_i>0$, and $m_i=0$ when
+$\ell_i=0$.  This is the joint discounted weight of the burst and
+one \emph{specified} ringing core; there is no additional factor $k$
+in \eqref{crc:beta-weight}.
+
+Write $y_{\boldsymbol m}$ for the state after that burst.  If core
+$i$ chooses a core neighbour $j$, let $y_{\boldsymbol m}^{+j}$ add
+one leaf at $j$.  If it chooses a leaf, let
+$y_{\boldsymbol m}^{\uparrow i}$ promote that leaf into a new core
+child of $i$ with one leaf: replace $m_i$ by $m_i-1$, increase $c_i$
+by one, and give the new core one core neighbour and one leaf.
+The promotion term is omitted when $m_i=0$.
+
+The full backward core-ring kernel is
+\begin{align}
+ (Q_sf)(y)
+ =\sum_{\boldsymbol m}b_{s,y}(\boldsymbol m)
+ \sum_{i=1}^k\Bigg[
+ &\frac{m_i}{m_i+c_i}f(y_{\boldsymbol m}^{\uparrow i})
+ +\sum_{j\sim_H i}\frac{f(y_{\boldsymbol m}^{+j})}{m_i+c_i}
+ \notag\\[-1mm]
+ &+\frac{\eta_i}{m_i+c_i}f(y_{\boldsymbol m})\Bigg].
+ \label{crc:kernel}
+\end{align}
+The last term keeps the null ring that chooses the inert stub.
+Every row has total discounted mass
+\begin{equation}\label{crc:row-mass}
+ Q_s\mathbf1(y)=\frac{k}{s+k}.
+\end{equation}
+The discounted core reward before the next ring is
+\begin{equation}\label{crc:immediate}
+ h_s(y)=\frac{k}{s+k}.
+\end{equation}
+These two quantities happen to coincide because the waiting rate and
+the constant waiting-interval core count both equal $k$.
+
+Formula \eqref{crc:beta-weight} follows by multiplying the independent
+Yule probabilities and substituting $q=e^{-t}$ in the waiting-time
+integral.  At rational $s$, every displayed finite weight is rational:
+for an integer $r\ge1$,
+$B(z,r)=(r-1)!/[z(z+1)\cdots(z+r-1)]$.
+In particular the later neighbour-choice denominators in
+\eqref{crc:kernel} remain exact; the leaf vector is not replaced by its
+total when those choices are made.
+
+\subsection{A computable linear bound from one finite block}
+
+Use the previously established function $H(t)$ with
+\[
+ P_t^\infty C(y)\le C(y)H(t),\qquad
+ H(t+u)\le H(t)H(u),\qquad H(t)\le e^t,
+ \qquad\lim_{t\to\infty}\frac{\log H(t)}t=\mu.
+\]
+The finite-profile algorithm computes $H(T)$ with certified error.
+For rational $s>\mu$, its complete search therefore finds a rational
+$T>0$ and a rational $q\in(0,1)$ with a certificate
+\begin{equation}\label{crc:block}
+ e^{-sT}H(T)\le q<1.
+\end{equation}
+Define the explicitly computable real number
+\[
+ B_{s,T}=\int_0^T e^{(1-s)r}\,dr
+ =\begin{cases}
+ (e^{(1-s)T}-1)/(1-s),&s\ne1,\\
+ T,&s=1.
+ \end{cases}
+\]
+Choose a rational $a$ with
+\begin{equation}\label{crc:a}
+ a\ge\frac1s,\qquad a\ge\frac{B_{s,T}}{1-q}.
+\end{equation}
+Rational upper enclosures for the exponential supply such an $a$.
+Submultiplicativity, block by block, proves
+\begin{equation}\label{crc:linear-bound}
+ \frac{C(y)}s\le V_s(y)
+ \le C(y)\int_0^\infty e^{-st}H(t)\,dt
+ \le aC(y).
+\end{equation}
+The first inequality uses monotonicity of the core count in time.
+
+\subsection{An effective error bound for the canonical series}
+
+\begin{theorem}\label{crc:positive-series}
+For the rational data $s,a$ above and every finite state $y$ with
+$k=C(y)$,
+\begin{equation}\label{crc:series}
+ \boxed{V_s(y)=\sum_{j=0}^\infty(Q_s^jh_s)(y).}
+\end{equation}
+If $S_R=\sum_{j=0}^{R-1}Q_s^jh_s$, then
+\begin{align}
+ 0\le V_s(y)-S_R(y)
+ &\le ak\,p_R(k),\label{crc:ring-tail}\\
+ p_R(k)&=\prod_{j=0}^{R-1}
+       \left(1-\frac1{a(s+k+j)}\right)
+ \le\left(\frac{s+k}{s+k+R}\right)^{1/a}
+ \longrightarrow0.
+ \label{crc:product}
+\end{align}
+The product bound is rational and effectively computable.
+\end{theorem}
+\begin{proof}
+Splitting the canonical reward at the next core ring gives
+$V_s=h_s+Q_sV_s$.  From \eqref{crc:linear-bound},
+\[
+ h_s(y)=\frac{k}{s+k}\ge\frac{V_s(y)}{a(s+k)},
+ \qquad
+ Q_sV_s(y)\le
+ \left(1-\frac1{a(s+k)}\right)V_s(y).
+\]
+The factors lie in $[0,1]$ because $a\ge1/s$.
+Every core-ring transition has either $k$ or $k+1$ cores, and
+$p_R(k)$ is increasing in $k$.  Inductively, positivity gives
+\[
+ Q_s^{R+1}V_s(y)
+ \le p_R(k+1)Q_sV_s(y)
+ \le p_{R+1}(k)V_s(y).
+\]
+Iteration of the exact kernel identity yields
+$V_s-S_R=Q_s^RV_s$, proving \eqref{crc:ring-tail}.
+Finally, $\log(1-u)\le-u$ and the harmonic-sum integral bound give
+\eqref{crc:product}.  In particular the remainder tends to zero,
+proving \eqref{crc:series}.
+
+Equivalently, the series partitions the reward into successive
+core-ring intervals.  Those ring times tend to infinity almost surely:
+their rate is $C$, and a ring increases $C$ by at most one, so their
+count is dominated by the births of a nonexplosive Yule process.
+\end{proof}
+
+The same iteration shows that $V_s$ is the unique nonnegative solution
+of $F=h_s+Q_sF$ among functions bounded by a finite constant times
+$C$.  No uniqueness assertion for arbitrary unbounded solutions is
+needed.
+
+\subsection{A fully finite rational calculation}
+
+The powers of $Q_s$ in \eqref{crc:series} still sum over arbitrarily
+large Yule bursts.  This second truncation also has an explicit error.
+Fix an integer $P\ge2$.  At a visited state with $j$ cores and $\ell$
+leaves, keep only final burst vectors whose total is strictly below
+\[
+ M_P=\lceil P(\ell+j+s)\rceil.
+\]
+Let $Q_s^{[P]}$ denote this positive finite-row truncation and put
+\[
+ S_R^{[P]}=\sum_{j=0}^{R-1}(Q_s^{[P]})^jh_s.
+\]
+For a fixed $R$ the full retained computation is finite, even though
+the cutoff is adapted to the currently visited state.
+
+Write $\alpha=s+j$.  When $\ell\ge1$, the discarded row mass is
+exactly
+\[
+ \frac{j}{s+j}\prod_{v=\ell}^{M_P-1}\frac{v}{v+\alpha}.
+\]
+Indeed the total leaf population is a Yule process; its time to reach
+$M_P$ is the sum of independent rate-$v$ exponentials for
+$v=\ell,\ldots,M_P-1$.  Taking its Laplace transform at $s+j$ and
+then integrating the independent core-ring time gives this formula.
+When $\ell=0$ the discarded mass is zero.  Moreover
+\[
+ \prod_{v=\ell}^{M_P-1}\frac{v}{v+\alpha}
+ \le\left(\frac{\ell+\alpha}{M_P+\alpha}\right)^\alpha
+ \le P^{-\alpha}.
+\]
+For the first inequality use
+$\log(1+\alpha/v)\ge\alpha/(v+\alpha)$ and compare the resulting
+sum with its integral.
+
+At the first discarded ring in a depth-$R$ computation there are at
+most $k+R$ cores.  The discarded remaining reward is at most
+$a(k+R)$ by \eqref{crc:linear-bound}.  There are at most $R$ possible
+depths for that first discarded ring, and earlier retained discounted
+path masses are at most one.  Since core counts never decrease, the
+discarded row mass is always at most $P^{-(k+s)}\le P^{-k}$.
+Consequently
+\begin{equation}\label{crc:finite-interval}
+ \boxed{
+ 0\le V_s(y)-S_R^{[P]}(y)
+ \le ak\,p_R(k)+R\,a(k+R)P^{-k}.
+ }
+\end{equation}
+Both the lower endpoint and this error are exact rational numbers.
+
+For a requested positive rational error $\varepsilon$, the following
+is a terminating algorithm at every rational $s>\mu$:
+\begin{enumerate}
+\item Find a certified block \eqref{crc:block} and a rational $a$
+      satisfying \eqref{crc:a}.
+\item Increase $R$ until $akp_R(k)\le\varepsilon/2$.
+\item Increase the integer $P\ge2$ until
+      $Ra(k+R)P^{-k}\le\varepsilon/2$.
+\item Evaluate the finite rational sum $S_R^{[P]}(y)$ using
+      \eqref{crc:beta-weight}--\eqref{crc:kernel}, and return the
+      interval in \eqref{crc:finite-interval}.
+\end{enumerate}
+Every stopping comparison is rational.  The construction supplies an
+effective modulus, not a useful general complexity bound: the exponent
+$1/a$ can be very small near the growth threshold.
+
+\subsection{The exponent and the boundary supersolution}
+
+For the inert newborn state $y_0$, the established mean growth rate
+gives the exact characterization
+\begin{equation}\label{crc:abscissa}
+ \boxed{
+ \mu=\inf\left\{s>0:
+     \sum_{j=0}^\infty(Q_s^jh_s)(y_0)<\infty\right\}.
+ }
+\end{equation}
+For every $s>0$, partitioning the reward at the nonexplosive successive
+core-ring times and applying Tonelli's theorem gives
+$\sum_{j\ge0}Q_s^jh_s(y_0)=\mathbb E_{y_0}^\infty
+\int_0^\infty e^{-st}C(Y_t)\,dt$ as an equality of extended
+nonnegative quantities, independently of whether either side is finite.
+The series is finite for $s>\mu$ and infinite for $0<s<\mu$;
+no assertion at the boundary $s=\mu$ is required.  Together with the
+complete block search for strict upper bounds and the existing exact
+lower-certificate search, this gives effective two-sided computation
+of $\mu$.  It is a countable positive-kernel characterization, not a
+finite scalar special-function equation.
+
+The canonical resolvent satisfies
+$(s-\mathcal L_\infty)V_s=C$, so it is itself an exact generator
+supersolution.  The independently proved disagreement exploration,
+not an exchange of limits in the series, supplies its uniform boundary
+increment.  Since $W(s)\le\int_0^\infty e^{-st}H(t)dt\le a$,
+\begin{equation}\label{crc:boundary}
+ |V_s(y^+)-V_s(y)|\le\frac{40}{s}W(s)
+ \le K_s:=\frac{40a}{s}.
+\end{equation}
+Thus the series computes the exact resolvent with an explicit rational
+bound on the effect of one boundary leaf.
+
+For example, for a prescribed rational boundary-rate bound $Q\ge0$,
+the computable function
+\[
+ U_{s,Q}(y)=V_s(y)+\frac{QK_s}{s}
+\]
+satisfies, simultaneously for every $0\le q\le Q$,
+\[
+ (s-\mathcal L_\infty-q\Delta_{\rm root})U_{s,Q}
+ =C-q\Delta_{\rm root}V_s+QK_s\ge C.
+\]
+It has the same uniform boundary-increment bound and is obtained
+directly from the eliminated waiting-event kernel.  The earlier
+finite-window supersolution searches are also now complete above
+$\mu$.  None of these convergence or boundary estimates implies
+irrationality or transcendence of $\mu$; that remains a separate
+arithmetic question.

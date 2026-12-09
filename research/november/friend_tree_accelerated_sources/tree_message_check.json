@@ -1,0 +1,126 @@
+{
+  "status": "PASS",
+  "s": "99/175",
+  "alpha": "-1/100",
+  "global_score_definition": "g=F+alpha*C*g on every finite planted fringe",
+  "background_global_defect": "8/25",
+  "background_norm": "50719/40000",
+  "commutator_bound": 3,
+  "global_message_norm_bound_exact": "50719/39600",
+  "global_message_defect_bound_exact": "486319/1306800",
+  "global_message_defect_bound_decimal": "0.37214493419038873584328129782675237220691766146312",
+  "depth_order": 7,
+  "full_generator_tail_bound_exact": "41962567/13068000000000000000000",
+  "full_generator_tail_bound_decimal": "3.2110932812978267523722069176614631160085705540251E-15",
+  "exact_generator_and_gradient_identity_checks": 1194,
+  "background_certificate_replay": [
+    {
+      "degrees": [
+        5,
+        3,
+        4,
+        2
+      ],
+      "accepted_boxes": 1,
+      "splits": 0,
+      "maximum_depth": 0,
+      "minimum_Bernstein_lower": "168011/25000000"
+    },
+    {
+      "degrees": [
+        5,
+        3,
+        4,
+        2
+      ],
+      "accepted_boxes": 9,
+      "splits": 8,
+      "maximum_depth": 6,
+      "minimum_Bernstein_lower": "75363411/89600000000"
+    }
+  ],
+  "finite_fit_diagnostics": [
+    {
+      "alpha": "0",
+      "coefficients": [
+        [
+          0,
+          0,
+          "11031/20000"
+        ],
+        [
+          0,
+          1,
+          "180197/200000"
+        ],
+        [
+          1,
+          0,
+          "-784463/1000000"
+        ],
+        [
+          0,
+          2,
+          "-6131/31250"
+        ],
+        [
+          1,
+          1,
+          "-160393/1000000"
+        ],
+        [
+          2,
+          0,
+          "784459/500000"
+        ]
+      ],
+      "fixture_count": 1053,
+      "maximum_fixture_core_count": "124999000003374994250005749997500001",
+      "maximum_finite_fixture_defect_exact": "54603382097796497555618592457443/175000350000175000000000000000000",
+      "maximum_finite_fixture_defect_decimal": "0.31201870223540635366002065907612468423441254934781",
+      "scope": "Exact evaluation of a rounded floating-point fit on a finite fixture set only; no global defect claim."
+    },
+    {
+      "alpha": "-1/2",
+      "coefficients": [
+        [
+          0,
+          0,
+          "173327/200000"
+        ],
+        [
+          0,
+          1,
+          "3947/250000"
+        ],
+        [
+          1,
+          0,
+          "-705347/1000000"
+        ],
+        [
+          0,
+          2,
+          "276281/1000000"
+        ],
+        [
+          1,
+          1,
+          "493491/1000000"
+        ],
+        [
+          2,
+          0,
+          "-903343/1000000"
+        ]
+      ],
+      "fixture_count": 1053,
+      "maximum_fixture_core_count": "124999000003374994250005749997500001",
+      "maximum_finite_fixture_defect_exact": "1218390113095315229586561318876056025025851/3500007000003500000000000000000000000000000",
+      "maximum_finite_fixture_defect_decimal": "0.34811076466249834412052392314404919512870883624434",
+      "scope": "Exact evaluation of a rounded floating-point fit on a finite fixture set only; no global defect claim."
+    }
+  ],
+  "scope": "A bounded computable all-depth hierarchy with a global defect below.373. This bound is weaker than the background's .32. No global1e-13 witness or new exponent endpoint is claimed.",
+  "seconds": 0.60072061900064
+}

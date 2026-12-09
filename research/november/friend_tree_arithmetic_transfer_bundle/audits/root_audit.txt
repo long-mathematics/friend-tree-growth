@@ -1,0 +1,49 @@
+Root synthesis and verification record
+Date: 2026-11-23
+
+The all-parameter arguments in the new continuation were read against
+the earlier actual-kernel and pressure definitions, and reviewed by
+independent mathematics agents. The root additionally constructed an
+exact finite cross-check between beta burst enumeration and the actual
+leaf/core continuous-time rates, through population six at four rational
+discounts. This cross-check passed, including the corrected killed reward
+and the finite-resolvent integer clearer.
+
+Two substantive scope clarifications were incorporated before delivery:
+1. The progression LCD applies to pre-neighbor-choice burst weights.
+   Complete transition entries also contain the degree-choice factors,
+   for which the note gives separate exact reduced denominators.
+2. The inert pressure r_infinity is not identified with the free
+   three-vertex pointed pressure away from the critical point. The tagged
+   operator retains the whole environment and its original inert stub;
+   changing the tag does not move the stub or discard the exterior. Its
+   finite-population assertion is restricted to the free/one-stub state
+   class. Null loops are resummed before the finite-history rationality
+   argument in the retained model.
+
+The local rational-difference nonexactness theorem, integration by parts,
+Yule/Mellin representation, and integer-separation criterion passed two
+independent mathematical reviews. The polynomial formulation is described
+as another sufficient target, not as an unproved constructive equivalence
+with all candidate-specific witness constructions.
+
+The finite pole theorem uses a proper-birth path with at most one state
+per population. Thus repeated diagonal eigenvalues at one population
+do not create repeated poles. The displayed integer denominator for the
+whole resolvent is only a sufficient universal clearer. Only the separate
+beta, newborn-entry, tail, and determinant formulas assert primitive
+denominators.
+
+The population-cutoff modulus requires 0<t<s with a certified finite
+uniform V_t/C bound. It is not asserted at s=mu. The boundary at infinite
+population is precisely the missing ingredient in a critical arithmetic
+witness. No conjecture of irrationality or transcendence has been resolved.
+
+Visual QA (root): rendered pages 13-23 inspected in pairs. Equations,
+proofs, references and page boundaries are legible, with no overlaps or
+clipped content. The generated 23-page PDF has no TeX warning/overfull
+messages in its final build, and text-span checks found no margin escape.
+Pages 1-12 have a separate independent visual inspection record.
+
+Scope: mathematical review and exact finite arithmetic, not proof-assistant
+formalization or external peer review. No new numerical enclosure for mu.

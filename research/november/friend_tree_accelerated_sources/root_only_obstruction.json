@@ -1,0 +1,73 @@
+{
+  "s": "99/175",
+  "max_fixture_root_or_child_degree": 3,
+  "lower_bound": "5075306775/204166678921",
+  "lower_bound_decimal": 0.02485864393652518,
+  "l1_norm": "1",
+  "fixtures": [
+    {
+      "root_D": 2,
+      "root_L": 0,
+      "child_D": 2,
+      "child_L": 0,
+      "signed_weight": "24118565625/204166678921"
+    },
+    {
+      "root_D": 2,
+      "root_L": 0,
+      "child_D": 3,
+      "child_L": 0,
+      "signed_weight": "-366714950/204166678921"
+    },
+    {
+      "root_D": 2,
+      "root_L": 0,
+      "child_D": 3,
+      "child_L": 1,
+      "signed_weight": "-53972503200/204166678921"
+    },
+    {
+      "root_D": 2,
+      "root_L": 1,
+      "child_D": 2,
+      "child_L": 1,
+      "signed_weight": "12046460650/204166678921"
+    },
+    {
+      "root_D": 3,
+      "root_L": 0,
+      "child_D": 2,
+      "child_L": 0,
+      "signed_weight": "33351142421/408333357842"
+    },
+    {
+      "root_D": 3,
+      "root_L": 0,
+      "child_D": 2,
+      "child_L": 1,
+      "signed_weight": "-74653637571/408333357842"
+    },
+    {
+      "root_D": 3,
+      "root_L": 0,
+      "child_D": 3,
+      "child_L": 2,
+      "signed_weight": "31251907575/204166678921"
+    },
+    {
+      "root_D": 3,
+      "root_L": 1,
+      "child_D": 2,
+      "child_L": 0,
+      "signed_weight": "17990834400/204166678921"
+    },
+    {
+      "root_D": 3,
+      "root_L": 2,
+      "child_D": 2,
+      "child_L": 1,
+      "signed_weight": "-10417302525/204166678921"
+    }
+  ],
+  "scope": "Every score depending only on root degree and root leaf count; no continuity, polynomial, boundedness, or norm assumptions."
+}

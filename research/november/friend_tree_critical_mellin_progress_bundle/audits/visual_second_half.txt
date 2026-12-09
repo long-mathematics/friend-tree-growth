@@ -1,0 +1,21 @@
+Visual QA: critical Mellin progress PDF, pages 13-23
+Reviewer: arithmetic_witness
+Date: 2026-11-23
+
+Inspected the actual rendered images review-07.png through review-12.png
+in rft-derivation/tmp/critical_mellin_progress_qa. These cover every page
+13-23, including the final references page.
+
+RESULT: PASS.
+
+No text overlap, clipping, missing glyphs, equation-number collisions,
+formula overflow, or broken boxes were observed. The long recurrence
+coefficients, boxed continuation integral, denominator displays, explicit
+rational node centres, moment inequalities, and theorem statements fit
+within the margins. Page continuations remain readable. The source-code
+commands on page22 and references/URLs on page23 are legible and contained.
+
+The displayed signs and normalization in the sampled formulas agree with
+the independently audited fragments; no evident mathematical typesetting
+error was found. This is a visual review, not a new full proof audit.
+No source was edited and no PDF was rebuilt.

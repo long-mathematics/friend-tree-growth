@@ -1,0 +1,41 @@
+{
+  "status": "PASS",
+  "scope": "Sufficient certificate for the original exponent; the required nine full-domain approximations have not been constructed.",
+  "window": [
+    "11314273/20000000",
+    "5657369/10000000"
+  ],
+  "rational_nodes": [
+    "11314273/20000000",
+    "90514649/160000000",
+    "45257557/80000000",
+    "90515579/160000000",
+    "22629011/40000000",
+    "90516509/160000000",
+    "45258487/80000000",
+    "90517439/160000000",
+    "5657369/10000000"
+  ],
+  "polynomial_degree": 8,
+  "lebesgue_upper_exact": "276585777437447/25254407700480",
+  "lebesgue_upper_decimal": "10.951980371814067507175361218095636692176870748300",
+  "unit_interval_product_upper_exact": "21182229813941/1125899906842624",
+  "unit_interval_product_upper_decimal": "0.01881359940187099510922053013928234577178955078125",
+  "inherited_signed_kernel_norm": "430025563/500000000",
+  "resolvent_norm_upper_exact": "415834197664786020000000/8957621755767575843173",
+  "resolvent_norm_upper_decimal": "46.422388553863794616505703719596087844018070007259",
+  "second_derivative_bound": "207646",
+  "coarse_inverse_factor": "471522",
+  "local_inverse_factor": "846",
+  "bootstrap_scalar_threshold": "1/1000000000000000000",
+  "required_primal_defect": "1/10000000000000",
+  "required_dual_defect": "1/10000000000000",
+  "single_corrected_sample_error_upper": "4.6422388553863794616505703719596087844018070007259E-25",
+  "operator_interpolation_error_upper": "3.3906531795460025139762052428989905415706115576252E-30",
+  "uniform_scalar_error_upper": "5.0841742731996026757496725847181564860771722667337E-24",
+  "permitted_polynomial_root_residual": "1/100000000000000000000000000",
+  "resulting_mu_absolute_error_upper": "4.3096714351268638636842230066715603872212877376567E-21",
+  "resulting_mu_interval_width_upper": "8.6193428702537277273684460133431207744425754753133E-21",
+  "certified_opposite_endpoint_sign_margin": "1.2969753896932732439869158456957503109806089535462E-14",
+  "checks": "Exact Lagrange interpolation identities; piecewise Bernstein bounds; derivative bootstrap; original-model root-error and endpoint-sign budgets."
+}

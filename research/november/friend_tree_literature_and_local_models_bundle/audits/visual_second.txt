@@ -1,0 +1,42 @@
+SECOND VISUAL QA VERDICT
+Date: 2026-11-23
+Reviewer: /root/mellin_arithmetic_literature
+Document: output/pdf/friend_tree_literature_and_local_models.pdf
+Scope: pages 13--22, viewed directly in paired PNGs review-07.png through review-11.png.
+
+VERDICT: VISUAL PASS. One minor bibliography metadata discrepancy is flagged
+for the root author to confirm; no source or output PDF edits were made.
+
+Pages 13--14: Section 4 formulas, proposition, proof, and discussion are legible.
+No clipping, overlapping text, equation-number collisions, or footer collisions.
+Pages 15--16: Partial-fraction theorem and proof are readable; the theorem/proof
+page transition is clean. The five-coordinate formula fits the page width and
+clears the footer. URL line breaks are readable.
+Pages 17--18: Positivity, capacity estimates, and conditional targets fit cleanly.
+The six-row finite denominator table has readable headers and adequate spacing.
+Pages 19--20: Arithmetic literature and remaining-transfer discussion are readable.
+The numbered priorities and verification record have no layout defects.
+Pages 21--22: Appendix counterexample and bibliography are readable, with no clipped
+URLs or overlapping references.
+
+EXACT TABLE CROSS-CHECK AGAINST mellin_gram_denominator_report.json
+Twist    Family   Matrix size   log(d)/e printed   Required bound printed
+36/23    two      4             12.2103            3.7723
+36/23    two      9             13.0292            3.7723
+36/23    five     6             12.1354            5.6584
+36/23    five     16            13.8962            5.6584
+-10/23   five     6              9.0567            5.6584
+-10/23   five     16            10.7645            5.6584
+All six rows match exact-report logarithms at the printed four-decimal rounding.
+The displayed example d_2=2*23^4*41^3*59^6 matches the exact coefficient clearer.
+The untwisted checks 2^4, 2^18*3^16, 2^10, 2^45*3^30 agree with the report.
+The statement that the full run contains 27 finite cases is correct.
+The finite-only and asymptotic caveats are present and explicit.
+
+METADATA ITEM FOR CONFIRMATION
+Page 21, reference [11], describes the Brown manuscript inspected as dated
+August 24, 2026. The copy used by this reviewer,
+tmp/literature_sources/brown_mellin_2026.pdf, has "Date: April 23, 2026."
+on its first page. If the root author independently inspected an August 24
+version, no change is needed. Otherwise remove or correct the inspected-date
+phrase. This is a bibliography detail, not a visual or mathematical defect.

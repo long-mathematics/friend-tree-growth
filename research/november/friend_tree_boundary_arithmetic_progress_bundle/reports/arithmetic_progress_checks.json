@@ -1,0 +1,181 @@
+{
+  "status": "PASS",
+  "scope": "Exact finite verification of killed-chain calculations and pressure constants; the all-state conclusions use the symbolic identities and probability proofs in the note.",
+  "kappa": [
+    {
+      "steps": 0,
+      "exact": "1/6"
+    },
+    {
+      "steps": 1,
+      "exact": "1/6"
+    },
+    {
+      "steps": 2,
+      "exact": "43/216"
+    },
+    {
+      "steps": 3,
+      "exact": "43/216"
+    },
+    {
+      "steps": 4,
+      "exact": "40087/194400"
+    },
+    {
+      "steps": 5,
+      "exact": "40231/194400"
+    },
+    {
+      "steps": 6,
+      "exact": "3591958541/17146080000"
+    },
+    {
+      "steps": 7,
+      "exact": "515108819/2449440000"
+    },
+    {
+      "steps": 8,
+      "exact": "639913081491851/3024568512000000"
+    },
+    {
+      "steps": 9,
+      "exact": "91717250000609/432081216000000"
+    },
+    {
+      "steps": 10,
+      "exact": "13754992835720721419831/64557600147532800000000"
+    },
+    {
+      "steps": 11,
+      "exact": "492555479582165959451/2305628576697600000000"
+    },
+    {
+      "steps": 12,
+      "exact": "49879965904884088440283978945159/232872407659540847278080000000000"
+    }
+  ],
+  "two_jump_survival_bound": "43/216",
+  "old_minorization": "1/[12*(s+3)]",
+  "new_minorization": "43/[432*(s+3)]",
+  "critical_reward_upper": "(432/43)*(mu+3)",
+  "old_to_new_ratio": "36/43",
+  "old_critical_residual_lower_bound": "7/43",
+  "strict_finite_root_gap_coefficient": "35/86",
+  "symbolic_generator_identity": {
+    "range": "integer x >= 3",
+    "expression": "(x-3)/(3*x*(x+1))",
+    "cleared_numerator_coefficients": [
+      -3,
+      1
+    ],
+    "boundary_x1": "0",
+    "boundary_x2": "7/36"
+  },
+  "subharmonic_state_checks": [
+    {
+      "x": 1,
+      "generator_h": "0",
+      "jump_increment": "0"
+    },
+    {
+      "x": 2,
+      "generator_h": "7/36",
+      "jump_increment": "7/108"
+    },
+    {
+      "x": 3,
+      "generator_h": "0",
+      "jump_increment": "0"
+    },
+    {
+      "x": 4,
+      "generator_h": "1/60",
+      "jump_increment": "1/300"
+    },
+    {
+      "x": 5,
+      "generator_h": "1/45",
+      "jump_increment": "1/270"
+    },
+    {
+      "x": 6,
+      "generator_h": "1/42",
+      "jump_increment": "1/294"
+    },
+    {
+      "x": 7,
+      "generator_h": "1/42",
+      "jump_increment": "1/336"
+    },
+    {
+      "x": 8,
+      "generator_h": "5/216",
+      "jump_increment": "5/1944"
+    },
+    {
+      "x": 9,
+      "generator_h": "1/45",
+      "jump_increment": "1/450"
+    },
+    {
+      "x": 10,
+      "generator_h": "7/330",
+      "jump_increment": "7/3630"
+    },
+    {
+      "x": 11,
+      "generator_h": "2/99",
+      "jump_increment": "1/594"
+    },
+    {
+      "x": 12,
+      "generator_h": "1/52",
+      "jump_increment": "1/676"
+    },
+    {
+      "x": 13,
+      "generator_h": "5/273",
+      "jump_increment": "5/3822"
+    },
+    {
+      "x": 14,
+      "generator_h": "11/630",
+      "jump_increment": "11/9450"
+    },
+    {
+      "x": 15,
+      "generator_h": "1/60",
+      "jump_increment": "1/960"
+    },
+    {
+      "x": 16,
+      "generator_h": "13/816",
+      "jump_increment": "13/13872"
+    },
+    {
+      "x": 17,
+      "generator_h": "7/459",
+      "jump_increment": "7/8262"
+    },
+    {
+      "x": 18,
+      "generator_h": "5/342",
+      "jump_increment": "5/6498"
+    },
+    {
+      "x": 19,
+      "generator_h": "4/285",
+      "jump_increment": "1/1425"
+    },
+    {
+      "x": 20,
+      "generator_h": "17/1260",
+      "jump_increment": "17/26460"
+    }
+  ],
+  "monotonicity_comparisons": 12,
+  "strict_comparisons_from_step_3": 9,
+  "degree_bound_checks": 400,
+  "no_mu_arithmetic_classification_claimed": true
+}

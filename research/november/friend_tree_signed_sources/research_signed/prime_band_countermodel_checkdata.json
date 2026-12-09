@@ -1,0 +1,33 @@
+{
+  "status": "PASS",
+  "scope": "One selected prime in each independent rational countermodel. These do not represent the actual trigger or a simultaneous all-prime construction.",
+  "examples": [
+    {
+      "selected_prime": 23,
+      "Pade_degree": 15,
+      "larger_unforced_exponent": 4,
+      "primitive_leading_coefficient_p_valuation": 2,
+      "primitive_height_decimal_digits": 44,
+      "hankel_nonsingular": true,
+      "all_first_band_coefficients_checked": 22
+    },
+    {
+      "selected_prime": 29,
+      "Pade_degree": 19,
+      "larger_unforced_exponent": 5,
+      "primitive_leading_coefficient_p_valuation": 2,
+      "primitive_height_decimal_digits": 60,
+      "hankel_nonsingular": true,
+      "all_first_band_coefficients_checked": 28
+    },
+    {
+      "selected_prime": 31,
+      "Pade_degree": 20,
+      "larger_unforced_exponent": 5,
+      "primitive_leading_coefficient_p_valuation": 2,
+      "primitive_height_decimal_digits": 65,
+      "hankel_nonsingular": true,
+      "all_first_band_coefficients_checked": 30
+    }
+  ]
+}

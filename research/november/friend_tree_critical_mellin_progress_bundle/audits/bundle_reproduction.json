@@ -1,0 +1,22 @@
+{
+  "status": "PASS",
+  "checks": [
+    {
+      "artifact": "means",
+      "exact_reproduction": "PASS"
+    },
+    {
+      "artifact": "mellin",
+      "exact_reproduction": "PASS"
+    },
+    {
+      "artifact": "moments",
+      "exact_reproduction": "PASS"
+    },
+    {
+      "artifact": "completion",
+      "exact_reproduction": "PASS"
+    }
+  ],
+  "scope": "Extracted deliverable runs with its documented standard-library commands; recomputed JSON exactly matches each supplied reference."
+}

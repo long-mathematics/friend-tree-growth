@@ -1,0 +1,85 @@
+{
+  "status": "PASS",
+  "rational_parameters_checked": 130,
+  "counts": {
+    "simple_pole_cancellation": 1170,
+    "exact_individual_c_lcd": 1170,
+    "progression_lcm_factorization": 1170,
+    "coefficient_clearing": 11700,
+    "summed_form_clearing": 3510,
+    "partial_fraction_identity": 6500,
+    "remainder_term_sign": 6500,
+    "finite_endpoint_identity": 3380,
+    "rational_recurrences": 2080,
+    "universal_telescoper_interpolation_certificate": 594,
+    "primitive_prime_power_subsequence": 54,
+    "first_actual_row_example": 2,
+    "negative_controls": 2
+  },
+  "total_exact_checks": 37832,
+  "actual_row_enclosures": [
+    {
+      "s": "13/23",
+      "n": 1,
+      "rational_lower": "41147/163607",
+      "rational_upper": "475249/1799677",
+      "lower_decimal": "0.251499018990629985269579",
+      "upper_decimal": "0.264074608943716011262021",
+      "certified_width": "0.0125755899530860259924420",
+      "A_denominator": "23",
+      "joint_coefficient_denominator_bits": 17
+    },
+    {
+      "s": "13/23",
+      "n": 2,
+      "rational_lower": "4773312606928/18663196864279",
+      "rational_upper": "39470559256/154241296399",
+      "lower_decimal": "0.255760716753946295404927",
+      "upper_decimal": "0.255901371276699807168352",
+      "certified_width": "0.000140654522753511763425600",
+      "A_denominator": "529",
+      "joint_coefficient_denominator_bits": 34
+    },
+    {
+      "s": "13/23",
+      "n": 4,
+      "rational_lower": "1977176614118512591125071/7727215869614053427507200",
+      "rational_upper": "135043830661664885631/527779241145690419200",
+      "lower_decimal": "0.255871797485743779843731",
+      "upper_decimal": "0.255871811798650894851302",
+      "certified_width": "1.43129071150075709536823E-8",
+      "A_denominator": "279841",
+      "joint_coefficient_denominator_bits": 63
+    },
+    {
+      "s": "13/23",
+      "n": 8,
+      "rational_lower": "3437050962386016654095546112988770239438974808782419/13432706636388218953656410559244367804464653748940800",
+      "rational_upper": "1940125664533153588927932101268147166170941979/7582412706301515417000267311847781591751372800",
+      "lower_decimal": "0.255871810158892117986510",
+      "upper_decimal": "0.255871810158892226010846",
+      "certified_width": "1.08024335637424906781223E-16",
+      "A_denominator": "78310985281",
+      "joint_coefficient_denominator_bits": 133
+    },
+    {
+      "s": "13/23",
+      "n": 16,
+      "rational_lower": "84035331190071290303366432823021056708452844664628846463116433132989137678256705716009713251069460549989963/328427469747006208362615699906622909030681569338201413463029626449085472649905844688892990845011966976307200",
+      "rational_upper": "221291291683083205071042917915337745941804297428087991772838800561751669468706411833370203443/864852175570512918779069416062125519716005824006559762367610321203322454919838905522286899200",
+      "lower_decimal": "0.255871810158892219729932",
+      "upper_decimal": "0.255871810158892219729932",
+      "certified_width": "3.96720592303366610123305E-33",
+      "A_denominator": "266635235464391245607",
+      "joint_coefficient_denominator_bits": 262
+    }
+  ],
+  "all_assertions_exact": true,
+  "telescoper_certificate_degree_bounds": {
+    "a": 8,
+    "n": 10,
+    "t": 5
+  },
+  "telescoper_certificate_is_universal": true,
+  "scope": "Exact accelerated local Mellin forms; no irrationality claim for mu."
+}

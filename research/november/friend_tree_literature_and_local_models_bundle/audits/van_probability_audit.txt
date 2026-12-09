@@ -1,0 +1,96 @@
+VAN PROBABILITY FRAGMENT: COLD AUDIT AND SCOPE
+Date: 2026-11-23
+Auditor: /root/branching_spectral_literature
+
+Fragment:
+  /workspace/scratch/7fe989c712f8/rft-derivation/van_probability_theorem.tex
+Temporary research note:
+  /workspace/scratch/7fe989c712f8/rft-derivation/tmp/literature_branching_spectral.txt
+
+VERDICT
+The exact modified-VAN theorem is supported by a complete probabilistic argument:
+for every finite omega>=0 and every finite nontrivial tree seed,
+C_n/n^{alpha_omega} converges almost surely to a finite strictly positive random
+variable. The unique alpha_omega in (0,1) is the stated explicit root and is
+effectively computable for computable omega. This fragment makes no arithmetic
+classification itself and no assertion about original isotropic-redirection mu.
+
+CHECKED POINTS
+1. Correct exact model. Core-to-core redirection is forbidden. Positive-leaf cores
+   have down rate 1; their leaves give up rate ell; zero-leaf cores activate at rate
+   omega. Newborn cores start at ell = 1. The embedded proper-birth chain is VAN(omega),
+   including PAN after deleting null rejected choices and DAN at omega = 1.
+2. Branching independence is exact only for this modified model. Old core edges
+   do not enter rates; child future drivers can be assigned independently.
+3. Whole graph nonexplosion follows from total birth rate
+   N+(omega-1)C0 <= max(1,omega)N.
+4. Hitting transform verified by the backward equation and bounded stopping:
+   h_ell(s)=1/(ell-1)! integral_0^1 x^s(1-x)^{ell-1}exp(x-1)dx.
+   The ell = 1 boundary term is 1; h_ell<=1/ell! removes high-level boundaries.
+5. Zero-state waiting elimination gives
+   m_omega(s)=(s+omega)(1-F)/(s(s+omega-omega F)).
+   Algebraic rearrangement to the paper's equation is exact on 0 < s < 1.
+6. Root existence/uniqueness: m(s) decreases from infinity to below 1 at s = 1.
+   Finite omega is essential. First birth isExp(1), giving -m'(s)>=1/(1+s)^2.
+7. CMJ hypotheses: independent reproduction; nonlattice first birth; finite
+   positive mean discounted childbearing age; discounted second moments for
+   every theta > 0 by rate-one Poisson domination; bounded count characteristic.
+   Iksanov--Kolesko--Meiners Section 2.2 explicitly permits infinite lifetime
+   offspring, while requiring local finiteness and discounted moments.
+8. Intrinsic martingale nondegeneracy: xlogx holds by the second-moment bound.
+   Every individual has a first child a.s.; genealogical extinction has
+   probability 0. Olofsson Theorem 2.1 and the IKM formulation give W>0.
+   Independently, this can be verified from the generation martingale:
+   Var W_{n+1}=m(2alpha)Var W_n+Var xi_hat(alpha), with m(2alpha) < 1.
+   Its L2 limit has mean 1. The smoothing identity q=E[q^K], K >= 1 a.s. and
+   P(K>=2)>0, forces P(W=0)=q=0. This optional check is not needed for
+   an additional population convergence claim.
+9. Arbitrary initial leaf-count upgrade (parent's argument) is valid:
+   stop at hittingell or first core birth; all-up event has probability 1/ell.
+   On this event the future is exactly a family started atell, with no existing
+   descendants. The good normalized-amplitude property is unchanged by finite
+   time shifts, and strong Markov transfers its probability 1. This proves
+   existence/positivity, not a specified amplitude distribution.
+10. Initial ell = 0: Exp(omega) activation for omega > 0, inert forever for omega = 0.
+    Finite initial cores give finitely many independent families. At least one
+    initial core is active for every tree with n >= 3. An edge seed becomes an ell = 2
+    core after one finite event.
+11. The seed continuous-time mean bound follows from the ordinary mean renewal
+    inequality and initial reproduction intensity <= 1. It is only a proof input.
+12. Leaves jump by +1 at rate L + omega C_0. Since alpha < 1, the normalized immigration
+    drift is integrable; the normalized compensated martingale has finite
+    expected quadratic variation. Thus e^-t L(t)->V<infinity a.s.
+    A Yule lower coupling gives V > 0; e^-t C(t)->0 then gives e^-tN(t)->V.
+13. Evaluating at population hitting times directly yields the full a.s. ratio
+    C_n/n^alpha -> A/V^alpha. No unjustified interchange of expectation and
+    random stopping time is used.
+14. Effective root computation: factorial series tail bound forF, rational
+    enclosure of exp(-1), computable omega, and slope bound >= 1/4 on (0,1).
+    The interval algorithm does not need to decide exact equality at a trial
+    rational point.
+
+SCOPE LIMITS
+- No statement about the arithmetic nature or exact equation of original
+  isotropic-redirection/friend-tree mu.
+- No transfer of independence to interacting original cores.
+- No discrete graph-size mean asymptotics or L1 limit is asserted.
+- The limiting VAN(infinity) model is excluded.
+- No claimed explicit distribution or effective computation of the random
+  amplitudes A,V.
+- Classical CMJ results are cited; this is an exact application, not a claim
+  that the underlying branching theorem is new.
+- The separate E-function argument proves irrationality of these modified
+  exponents for finite algebraic omega; it is outside this probability fragment.
+
+STRUCTURAL / TYPESETTING CHECK
+- 23 labels, all unique and prefixed van:.
+- Balanced theorem and display environments.
+- Required citation keys are exactly HRKZ2026, IKM2024, Olofsson1998.
+- No preamble included in the reusable fragment.
+- Temporary test wrapper: 11pt article, 1-inch margins, amsmath/amssymb/amsthm.
+- Two-pass pdflatex-equivalent build completed cleanly: 6 pages including short
+  bibliography stubs; no overfull box or LaTeX warning.
+- Temporary check output is in tmp/van_probability_typeset_check/.
+- The main report's own final style may slightly change pagination and should
+  be checked by the parent during assembly.
+

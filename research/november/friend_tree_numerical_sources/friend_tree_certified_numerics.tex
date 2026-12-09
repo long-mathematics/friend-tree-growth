@@ -1,0 +1,140 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,microtype}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=MidnightBlue,urlcolor=MidnightBlue,
+ pdftitle={Certified numerical progress for the friend-tree exponent},
+ pdfauthor={Research note prepared for Christopher D. Long}}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Certified friend-tree numerics}
+\fancyhead[R]{\small 25 November 2026}
+\fancyfoot[C]{\thepage}
+\setlength{\headheight}{14pt}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\title{Certified numerical progress\\for the friend-tree exponent}
+\author{Research note prepared for Christopher D. Long}
+\date{25 November 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+We obtain a modestly sharper certified interval for the original
+friend-tree exponent by improving the aggregation and comparability
+steps of the published Gold2 certificate. The interval is approximately
+$[0.565713656115524297,\,0.565736890400427389]$, a width reduction of
+$1.132154\%$. The new higher-motif aggregation constants are optimal
+given only the published global family caps and support restrictions.
+
+For the numerical bottleneck, we construct rational residual barriers
+that sum unbounded leaf growth to high precision. A complete nineteen-mark
+one-core block, retaining all total degrees and all direct-newborn
+generations, is computed with an interval width of $9\cdot10^{-70}$.
+A nonzero first-promotion continuation gives a larger certified lower
+comparison. An exact Schur-complement identity isolates the missing
+multicore continuation vector and bounds its error amplification by
+less than $3.473$ at the critical root. These results do not yet provide
+twenty digits of $\mu$: the necessary two-sided multicore continuation
+estimate remains unresolved.
+\end{abstract}
+
+\section{The numerical target and the result}
+
+At each discrete step of the friend-tree process, choose a vertex
+uniformly, choose a neighbor uniformly, and attach a new leaf to that
+neighbor. If $C_n$ counts vertices of degree at least two, the original
+exponent is the number $\mu$ in $\mathbb E C_n\asymp n^\mu$.
+The exact physical scalar trigger used here is
+\[
+ f_s=(s-A)^{-1}h,\qquad T(s)=f_s(J_{1/2}),\qquad T(\mu)=1,
+\]
+where $A=\widehat R$ sets aside degree-two direct births and
+$h=\tfrac12\mathbf1_{\rm virgin}$. The permanent birth marks are
+$1/2,\ldots,1/20$; present degrees remain unbounded. These definitions
+and the critical identity are inherited from the
+\href{https://github.com/uzay-eth/friend-tree-exponent/blob/56f2d807ba63d19e9cb0e56d7678ae50843d3f6a/round2/proofs/astra/source/round2/finite/gauge/physical-trigger.md}
+{physical-trigger construction} at revision \texttt{56f2d807}.
+Long's \href{https://github.com/long-mathematics/friend-tree-growth/blob/5bd25a7d506cb64a8444b86334ab531d295f6c78/sections/original/computability.tex}
+{effective-computability theorem}, revision \texttt{5bd25a7d},
+provides arbitrary-precision computability in principle. This note
+addresses practical, certified numerical improvements.
+
+The new exact original-model enclosure is
+\begin{equation}
+ \frac{214826690138359329}{379744571862500000}
+ \le\mu\le
+ \frac{895954594322810301}{1583694840350000000}.
+ \label{intro:new-bound}
+\end{equation}
+Outward rounding gives
+\[
+ \boxed{0.56571365611552429698\le\mu\le0.56573689040042738876.}
+\]
+The width is $0.000023234284903091761621578326\ldots$.
+The displayed endpoint precision is not the number of known digits
+of $\mu$: this enclosure still certifies only $\mu=0.5657$ rounded
+to four decimal places.
+
+The proof of \eqref{intro:new-bound} reuses the published Gold2 local
+verifier outputs. Its new counting, analytic-tail comparison and exact
+endpoint arithmetic are proved and checked below. The multi-gigabyte
+potential tables and hundreds of millions of original local rows were
+not rebuilt in this computation. All claims about those rows retain
+the explicit upstream certificate dependency.
+
+\input{gold2_joint_reaggregation.tex}
+\input{star_boundary_section.tex}
+\input{one_core_section.tex}
+
+\section{Verification and reproducibility}
+
+The companion archive contains the proof sources, standard-library
+Python programs, exact receipts and source links. The Gold2 checker
+uses the supplied published receipt and verifies the new finite
+maximization and analytic comparisons using rational arithmetic. It
+also independently counts all supported motifs on the $987$
+unlabelled core-tree shapes through twelve vertices, checking both
+certificate sides, and verifies explicit extremal families. The
+general inequalities are proved in Section~\ref{jr:section}; the
+finite checks supplement those proofs.
+
+The star program clears the exact residual polynomial and checks its
+degree before constructing barriers. Its endpoints are rational.
+The matrix solver rounds outwards and includes its finite iteration
+error. The moment equations, the positive-subprocess interpretation,
+the first-promotion bounds and the exact critical connection received
+independent mathematical checks. An additional noncertifying
+high-precision hypergeometric evaluation agreed with the certified
+star coefficient to eighty digits; it is not needed by the proof.
+
+From the extracted source directory, reproduce the results with:
+\begin{verbatim}
+python3 gold2_joint_reaggregate.py \
+  --output gold2_joint_reaggregation_receipt.json
+python3 star_boundary_probe.py
+python3 one_core_solver.py
+python3 one_core_solver.py --first-promotion \
+  --output first_promotion_solver_receipt.json
+\end{verbatim}
+Run without Python optimization flags, so the exact assertions remain
+enabled. No external numerical package is required for these checks.
+
+The two high-precision comparison values do not by themselves improve
+the root enclosure. Their purpose is to supply a rigorous, implemented
+boundary component and to expose the remaining quantity in
+\eqref{oc:missing-vector}. A twenty-decimal computation of the original
+$\mu$ still requires a uniformly certified two-sided continuation
+estimate of approximately $10^{-21}$ accuracy. No conclusion about
+irrationality or transcendence follows from the numerical work here.
+\end{document}

@@ -1,0 +1,19 @@
+{
+  "status": "PASS",
+  "s": "99/175",
+  "fixtures_checked": 9,
+  "largest_physical_fringe_size": 7,
+  "full_generator_rows_checked": true,
+  "exact_null_balance": true,
+  "signed_weight_l1_norm": "1",
+  "source_sum": "5075306775/204166678921",
+  "universal_root_only_defect_lower_bound": "5075306775/204166678921",
+  "simpler_strict_lower_bound": "1/41",
+  "bounded_score_operator_window": [
+    ".565658",
+    ".565798"
+  ],
+  "bounded_score_window_defect_lower_bound": "14951994377078909/717394955558921091",
+  "bounded_score_window_simpler_lower_bound": "1/49",
+  "scope": "Any score determined by root degree and root leaf count; no regularity, boundedness, or polynomial assumptions."
+}

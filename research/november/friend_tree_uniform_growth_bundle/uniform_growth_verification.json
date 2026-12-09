@@ -1,0 +1,311 @@
+{
+  "title": "Uniform lower growth and Mellin arithmetic for the random friend tree",
+  "date": "2026-11-22",
+  "inert_coefficient_checks": {
+    "status": "PASS",
+    "ordered_event_comparisons": 180,
+    "checks": [
+      "burst BFS versus individual-clock recursion",
+      "null rings counted without consuming a real birth",
+      "potential generation-profile and exact ring-tail identities",
+      "one-ring scalar partial sums",
+      "one-birth null-chain identity for every tested ring budget",
+      "nested positive approximations and certified intervals"
+    ],
+    "scope": "Finite identities and tail bounds; no new numerical exponent bracket."
+  },
+  "arithmetic_checks": {
+    "status": "PASS",
+    "arithmetic_progression_cases": 770,
+    "binomial_divisibility_cases": 5150,
+    "compressed_history_checks": 737,
+    "polynomial_height_cases": 24,
+    "rational_separation_cases": 96,
+    "pell_resultant_cases": 20,
+    "burst_formula_comparisons": 35,
+    "finite_history_table": [
+      {
+        "inert": false,
+        "initial_population": 3,
+        "rings": 1,
+        "birth_cut": 1,
+        "histories": 1,
+        "mass_at_s_1": "1/4",
+        "denominator_degree": 1
+      },
+      {
+        "inert": false,
+        "initial_population": 3,
+        "rings": 1,
+        "birth_cut": 2,
+        "histories": 2,
+        "mass_at_s_1": "7/20",
+        "denominator_degree": 2
+      },
+      {
+        "inert": false,
+        "initial_population": 3,
+        "rings": 1,
+        "birth_cut": 3,
+        "histories": 3,
+        "mass_at_s_1": "2/5",
+        "denominator_degree": 3
+      },
+      {
+        "inert": false,
+        "initial_population": 3,
+        "rings": 1,
+        "birth_cut": 4,
+        "histories": 4,
+        "mass_at_s_1": "3/7",
+        "denominator_degree": 4
+      },
+      {
+        "inert": false,
+        "initial_population": 3,
+        "rings": 2,
+        "birth_cut": 1,
+        "histories": 0,
+        "mass_at_s_1": "0",
+        "denominator_degree": 1
+      },
+      {
+        "inert": false,
+        "initial_population": 3,
+        "rings": 2,
+        "birth_cut": 2,
+        "histories": 4,
+        "mass_at_s_1": "1/10",
+        "denominator_degree": 2
+      },
+      {
+        "inert": false,
+        "initial_population": 3,
+        "rings": 2,
+        "birth_cut": 3,
+        "histories": 16,
+        "mass_at_s_1": "1/6",
+        "denominator_degree": 3
+      },
+      {
+        "inert": false,
+        "initial_population": 3,
+        "rings": 2,
+        "birth_cut": 4,
+        "histories": 40,
+        "mass_at_s_1": "22/105",
+        "denominator_degree": 4
+      },
+      {
+        "inert": false,
+        "initial_population": 4,
+        "rings": 1,
+        "birth_cut": 1,
+        "histories": 4,
+        "mass_at_s_1": "2/5",
+        "denominator_degree": 1
+      },
+      {
+        "inert": false,
+        "initial_population": 4,
+        "rings": 1,
+        "birth_cut": 2,
+        "histories": 12,
+        "mass_at_s_1": "8/15",
+        "denominator_degree": 2
+      },
+      {
+        "inert": false,
+        "initial_population": 4,
+        "rings": 1,
+        "birth_cut": 3,
+        "histories": 24,
+        "mass_at_s_1": "62/105",
+        "denominator_degree": 3
+      },
+      {
+        "inert": false,
+        "initial_population": 4,
+        "rings": 1,
+        "birth_cut": 4,
+        "histories": 40,
+        "mass_at_s_1": "13/21",
+        "denominator_degree": 4
+      },
+      {
+        "inert": false,
+        "initial_population": 4,
+        "rings": 2,
+        "birth_cut": 1,
+        "histories": 0,
+        "mass_at_s_1": "0",
+        "denominator_degree": 1
+      },
+      {
+        "inert": false,
+        "initial_population": 4,
+        "rings": 2,
+        "birth_cut": 2,
+        "histories": 20,
+        "mass_at_s_1": "1/6",
+        "denominator_degree": 2
+      },
+      {
+        "inert": false,
+        "initial_population": 4,
+        "rings": 2,
+        "birth_cut": 3,
+        "histories": 102,
+        "mass_at_s_1": "86/315",
+        "denominator_degree": 3
+      },
+      {
+        "inert": false,
+        "initial_population": 4,
+        "rings": 2,
+        "birth_cut": 4,
+        "histories": 324,
+        "mass_at_s_1": "85/252",
+        "denominator_degree": 4
+      },
+      {
+        "inert": true,
+        "initial_population": 2,
+        "rings": 1,
+        "birth_cut": 1,
+        "histories": 3,
+        "mass_at_s_1": "13/36",
+        "denominator_degree": 2
+      },
+      {
+        "inert": true,
+        "initial_population": 2,
+        "rings": 1,
+        "birth_cut": 2,
+        "histories": 5,
+        "mass_at_s_1": "17/40",
+        "denominator_degree": 3
+      },
+      {
+        "inert": true,
+        "initial_population": 2,
+        "rings": 1,
+        "birth_cut": 3,
+        "histories": 7,
+        "mass_at_s_1": "34/75",
+        "denominator_degree": 4
+      },
+      {
+        "inert": true,
+        "initial_population": 2,
+        "rings": 1,
+        "birth_cut": 4,
+        "histories": 9,
+        "mass_at_s_1": "59/126",
+        "denominator_degree": 5
+      },
+      {
+        "inert": true,
+        "initial_population": 2,
+        "rings": 2,
+        "birth_cut": 1,
+        "histories": 5,
+        "mass_at_s_1": "1/12",
+        "denominator_degree": 4
+      },
+      {
+        "inert": true,
+        "initial_population": 2,
+        "rings": 2,
+        "birth_cut": 2,
+        "histories": 15,
+        "mass_at_s_1": "1837/10800",
+        "denominator_degree": 6
+      },
+      {
+        "inert": true,
+        "initial_population": 2,
+        "rings": 2,
+        "birth_cut": 3,
+        "histories": 33,
+        "mass_at_s_1": "5527/25920",
+        "denominator_degree": 8
+      },
+      {
+        "inert": true,
+        "initial_population": 2,
+        "rings": 2,
+        "birth_cut": 4,
+        "histories": 64,
+        "mass_at_s_1": "7550861/31752000",
+        "denominator_degree": 10
+      }
+    ],
+    "scope": "Exact finite arithmetic checks, not an exponent or irrationality certificate."
+  },
+  "mellin_checks": {
+    "status": "PASS",
+    "exact_reference_identities": 5,
+    "additional_symbolic_decompositions": 3,
+    "independent_hypergeometric_quadrature_cases": 4,
+    "working_decimal_precision": 65,
+    "asserted_absolute_error_threshold": "1e-50",
+    "maximum_displayed_absolute_error": "1.0089e-65",
+    "scope": "One-burst identities; no arithmetic classification of the exponent."
+  },
+  "proof_review": {
+    "uniform_minorization": "Separate audit found no substantive gap.",
+    "planting_and_inert_exponent": "Separate audit found no substantive gap.",
+    "exact_critical_root_bridge": "Separate audit found no substantive gap.",
+    "arithmetic_results": "Separate audit found no gap after the geometric-error criterion was corrected to expose the common-denominator obstruction.",
+    "formal_proof_assistant_verification": false
+  },
+  "scope": [
+    "The inert-parent generation-growth limit and its original critical root are proved in the note, using the cited exponent and planting inputs.",
+    "The scalar and uniform matrix lower-certificate hierarchies are complete.",
+    "No new numerical exponent bracket is computed.",
+    "Uniform upper radius equality, a spectral gap, effective outer convergence, and arithmetic classification of mu remain unresolved."
+  ],
+  "worked_scalar_coefficient_example": {
+    "s": "1",
+    "generation": 1,
+    "core_rings": 6,
+    "real_birth_budget": 8,
+    "lower_exact": "33038470171322316736554112757/82975189875572736000000000000",
+    "upper_exact": "34798429831558585621019904924894793/48998536783719837253632000000000000",
+    "birth_budget_error_exact": "12433125666094660211402587112390351/73497805175579755880448000000000000",
+    "core_ring_error_exact": "1/7",
+    "lower_decimal_approx": 0.39817287819245584,
+    "upper_decimal_approx": 0.7101932448546229,
+    "states_per_layer": [
+      1,
+      17,
+      94,
+      322,
+      698,
+      1028,
+      1174
+    ],
+    "certificate_threshold_exact": "48",
+    "certifies_s_less_than_mu": false,
+    "is_exponent_interval": false
+  },
+  "document_verification": {
+    "pages": 18,
+    "latex_passes": 2,
+    "latex_warnings_or_box_warnings": [],
+    "unique_labels": 60,
+    "all_pages_rendered_and_visually_reviewed": true,
+    "visual_review_result": "All 18 pages reviewed; no clipping, equation overflow, or broken references observed.",
+    "source_is_standalone": true
+  },
+  "sha256": {
+    "friend_tree_uniform_growth.pdf": "b3cf2cd8eacd21e56b03d8b9f614a4d98c26466bf9f9e9e6c07414d66ab59312",
+    "friend_tree_uniform_growth.tex": "3f371a695bc26c361bf0827c8211b29b284fa0cb13fa99149beece1833e61f10",
+    "inert_growth_kernel.py": "a79c9c605980467f52b00713017b33773895e7b634e0cb850d240cf9a9a76cd6",
+    "mellin_polygamma.py": "413f3d605ec5b5e267f69d6a3c38fa9ba02631880b3aef81042e484d8fca1c74",
+    "verify_growth_arithmetic.py": "ab4ee243be18339dce93eeec33f511c03d4f4124c5b1700048026a7fca51d95c",
+    "core_clock_kernel.py": "ecb25b9104a5ccccd3f4ea5068e54fe695d85068f0212f5ba664b22224269058",
+    "uniform_growth_README.txt": "732cb99d2ba6626dc12a70057008f4ab26b0b9842a82f1a068f6a78caa5a5233"
+  }
+}

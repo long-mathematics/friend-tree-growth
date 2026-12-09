@@ -1,0 +1,377 @@
+% Arithmetic continuation, November 23, 2026.
+% Fragment: uses amsmath, amssymb, amsthm, proposition/theorem/corollary/proof.
+% All labels have prefix ap:. No new external theorem is used.
+
+\section{A sharper permanent comparison and a critical-residual obstruction}
+\label{ap:minorization-section}
+
+The killed exterior process in the permanent boundary comparison has,
+at state $x\ge1$, a birth rate $x$ and a death-clock rate one. At a
+death-clock ring it is killed with probability $1/x$; otherwise its
+state decreases by one. Let $S(x)$ be its probability of never being
+killed. The preceding boundary lemma proves $S(x)\ge h(x)$, where
+\[
+ h(1)=\frac16,\qquad h(x)=1-\frac4{3x}\quad(x\ge2).
+\]
+The same lemma gives a strict improvement after exposing two jumps.
+
+\begin{proposition}[Improved permanent survival and minorization]
+\label{ap:minorization}
+The permanent survival probability satisfies $S(1)\ge43/216$. Hence,
+uniformly over all newborn environments $x$, all $m\ge1$, and $s>0$,
+\begin{equation}\label{ap:better-minorization}
+ A_m(s;x)\ge\gamma_s^* A_m^\infty(s),\qquad
+ \gamma_s^*=\frac{43}{432(s+3)}.
+\end{equation}
+At the true pointed exponent,
+\begin{equation}\label{ap:better-critical}
+ A_m^\infty(\mu)\le\frac{432(\mu+3)}{43}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+From state one, the first jump is a birth to state two with probability
+$1/2$; the other outcome is killing. From state two, the next jump is a
+birth to state three with probability $2/3$, a surviving death to state
+one with probability $1/6$, or killing with probability $1/6$.
+The strong Markov property and $S\ge h$ therefore give
+\[
+ S(1)\ge\frac12\left(\frac23h(3)+\frac16h(1)\right)
+ =\frac12\left(\frac23\frac59+\frac16\frac16\right)
+ =\frac{43}{216}.
+\]
+The discounted preparation factor in the permanent comparison is
+$1/[2(s+3)]$. Its proof otherwise remains unchanged, giving
+\eqref{ap:better-minorization}. Applying that comparison to successive
+tagged generations makes $\gamma_s^*A_m^\infty(s)$ supermultiplicative.
+Its exponential rate is the already established $r_\infty(s)$.
+Fekete's lemma gives $\gamma_s^*A_m^\infty(s)\le r_\infty(s)^m$.
+Set $s=\mu$ and use $r_\infty(\mu)=1$.
+\end{proof}
+
+\begin{corollary}[The existing scalar residual never becomes small]
+\label{ap:uniform-residual-gap}
+For every $m\ge1$,
+\begin{equation}\label{ap:residual-gap}
+ \boxed{1-\frac{A_m^\infty(\mu)}{12(\mu+3)}\ge\frac7{43}.}
+\end{equation}
+The inequality is strict when $A_m^\infty$ is replaced by any finite
+positive history truncation.
+\end{corollary}
+\begin{proof}
+The ratio of the old minorization constant to the improved one is
+$[12(s+3)]^{-1}/\gamma_s^*=36/43$. Apply
+\eqref{ap:better-critical}. A finite population cutoff omits strictly
+positive descendant mass, as proved explicitly below.
+\end{proof}
+
+This is a statement about the actual friend-tree model. It rules out
+using the old residuals as small nonzero arithmetic quantities, even
+if the growth theorem and every kernel evaluation become effective.
+Their $m$th-root normalization still converges to one at the critical
+point; the unnormalized residual has the fixed gap \eqref{ap:residual-gap}.
+The improved constant also strengthens the complete scalar lower tests:
+$s<\mu$ if and only if
+$A_m^\infty(s)>432(s+3)/43$ for some $m$.
+
+\paragraph{The obstruction persists for every fixed finite improvement.}
+Let $P$ be the substochastic embedded jump kernel of the killed exterior
+chain and set $\kappa_r=(P^rh)(1)$. These are computable rational lower
+bounds on $S(1)$. Since $Ph\ge h$, they are nondecreasing. They are
+strictly increasing for $r\ge3$: with positive probability the first
+$r$ jumps are births, reaching $r+1\ge4$, where $Ph-h>0$ by the strict
+generator inequality for the original $h$. Hence every finite
+$\kappa_r$ is strictly smaller than some later $\kappa_R$.
+For the normalization $\gamma_{s,r}=\kappa_r/[2(s+3)]$, the comparison
+using $\kappa_R$ proves
+\[
+ 1-\gamma_{\mu,r}A_m^\infty(\mu)
+ \ge1-\frac{\kappa_r}{\kappa_R}>0
+ \qquad\text{for every }m.
+\]
+Thus replacing the original constant by another fixed finite-step
+survival certificate cannot make these critical residuals vanish.
+This conclusion does not rule out a genuinely different witness family,
+or a simultaneous limit in the comparison itself with proved arithmetic
+control.
+
+\section{Strict algebraic lower roots and a quantitative arithmetic bridge}
+\label{ap:section}
+
+This section extracts a concrete arithmetic test from the exact pointed
+pressure. It does not identify the uniform exponent with the pointed
+exponent, and it does not prove irrationality. Its new feature is that
+nonvanishing at the actual exponent is automatic for the proposed
+polynomial witnesses: it follows from the strictly positive omitted
+history mass.
+
+Write $x_\infty$ for the newborn inert state, with $n=2$ real vertices,
+and let $A_m^\infty(s)$ be its discounted generation-$m$ reward. The
+previous exact pressure theorem gives
+\begin{equation}\label{ap:input}
+ A_m^\infty(\mu)\le 12(\mu+3),\qquad
+ s<\mu\ \Longleftrightarrow\
+ A_m^\infty(s)>12(s+3)\text{ for some }m.
+\end{equation}
+Fix once and for all rational $0<a<\mu\le b<1$; for example,
+$a=1/2$ and $b=2832242711/5000000000$ are available.
+
+A finite positive history truncation $A_j(s)$ means a finite sum of
+complete discounted histories contributing to some $A_{m_j}^\infty(s)$,
+with nonnegative multiplicities. The histories use at most $R_j$ core
+rings and at most $N_j$ actual births. All outward choices of the inert
+root are retained as null events, and are counted among the core rings.
+The index $j$ may enumerate all such truncations; no convergence rate
+for that enumeration is assumed. Put
+\[
+ f_j(s)=\frac{A_j(s)}{12(s+3)}.
+\]
+Each $f_j$ is a rational function over $\mathbb Q$, positive and strictly
+decreasing on $(0,\infty)$ when its history sum is nonempty, and tends
+to zero as $s\to\infty$.
+
+\begin{proposition}[Strict algebraic lower approximants]
+\label{ap:strict-roots}
+Retain the indices with $f_j(a)>1$. Each retained function has a unique
+root $\alpha_j\in(a,b)$ of $f_j(\alpha_j)=1$, and
+\begin{equation}\label{ap:strictness}
+ \boxed{\alpha_j\in\overline{\mathbb Q},\qquad \alpha_j<\mu.}
+\end{equation}
+The running maxima of the retained roots increase to $\mu$. They are
+computable real algebraic numbers, even though no computable convergence
+modulus is asserted here.
+\end{proposition}
+\begin{proof}
+All transition rates are rational; discounting a waiting time at real
+population $v$ introduces only a factor $(s+v)^{-1}$. Thus $f_j$ is
+rational over $\mathbb Q$. Strict decrease follows term by term, including
+the additional positive factor $(s+3)^{-1}$.
+
+Every finite population cutoff omits strictly positive generation-$m_j$
+reward for every $s>0$: the initial leaf can undergo an arbitrarily long
+finite Yule burst before the first core ring, and a prescribed finite
+sequence of subsequent promotions can create a descendant of generation
+$m_j$. Each such finite history has positive probability and positive
+discount. In particular,
+\[
+ A_j(\mu)<A_{m_j}^\infty(\mu)\le12(\mu+3),
+ \qquad f_j(\mu)<1.
+\]
+Together with $f_j(a)>1$, continuity and strict monotonicity give exactly
+one root in $(a,\mu)$. Clearing the positive denominator proves its
+algebraicity; rational root isolation computes it.
+
+For every $s\in(a,\mu)$, \eqref{ap:input} supplies an $m$ with a strict
+margin. Finite positive histories exhaust $A_m^\infty(s)$, so some
+truncation has $f_j(s)>1$. Its root is larger than $s$. Hence the supremum
+of the retained roots is $\mu$, which proves the assertion about running
+maxima.
+\end{proof}
+
+The finite sums in this proposition need not use identical $m,N,R$.
+After taking a running maximum, retain one of its witnessing indices
+and use that index's arithmetic complexity in the statements below.
+
+\subsection{A waiting-time derivative bound}
+
+Define the explicit rational constant
+\begin{equation}\label{ap:derivative-constant}
+ L_j=\frac1{a+3}
+      +\sum_{v=n}^{n+N_j-1}\frac1{a+v}
+      +\frac{R_j}{a+n}.
+\end{equation}
+The middle sum is empty if $N_j=0$.
+
+\begin{lemma}\label{ap:derivative}
+For $s\ge a$,
+\[
+ 0<-f_j'(s)\le L_j f_j(s).
+\]
+Consequently, for every retained index,
+\begin{equation}\label{ap:critical-residual}
+ \boxed{0<1-f_j(\mu)\le L_j(\mu-\alpha_j).}
+\end{equation}
+\end{lemma}
+\begin{proof}
+A fully expanded history has discount dependence equal to a positive
+constant times a product of $(s+v)^{-1}$, one factor for each event
+waiting time. Each actual birth increases the real population by one.
+There are therefore at most $N_j$ birth factors, at distinct populations
+$n,n+1,\ldots,n+N_j-1$. Every additional repeated-population event is
+an inert outward choice, and there are at most $R_j$ such null events.
+Its logarithmic derivative, together with $(s+3)^{-1}$, is bounded by
+\eqref{ap:derivative-constant}. Exact leaf-burst elimination sums histories
+with the same discount factors and does not change this bound.
+Summing the positive terms proves the differential inequality.
+On $[\alpha_j,\mu]$, one has $f_j(s)\le f_j(\alpha_j)=1$; integrate
+$-f_j'$ over that interval and use Proposition~\ref{ap:strict-roots}.
+\end{proof}
+
+This derivative estimate grows only as $O(R_j+\log(N_j+1))$ for fixed
+initial state and fixed $a$. It avoids an unnecessary coefficient-height
+factor in converting a root error to a critical residual.
+
+Combining the lemma with the actual-model gap
+\eqref{ap:residual-gap} gives the unconditional lower bound
+\begin{equation}\label{ap:root-speed-obstruction}
+ \boxed{\mu-\alpha_j>\frac7{43L_j}.}
+\end{equation}
+Thus these particular lower roots cannot approach the critical exponent
+faster than their inverse waiting-time complexity. In particular, with
+$a=1/2$, $n=2$, and the common-denominator degree
+$d_j=R_j(N_j+1)+1$ used below, one has
+\[
+ L_j\le\frac27+\frac25(N_j+R_j)\le\frac25d_j,
+ \qquad
+ \mu-\alpha_j>\frac{35}{86d_j}.
+\]
+Here $R_j\ge1$ because a retained generation is positive. The degree in
+this statement is the specified common-denominator degree; no assertion
+replaces it by the smaller degree after possible cancellation.
+
+\subsection{A fully explicit algebraic exclusion certificate}
+
+Let $\Lambda_B=\operatorname{lcm}(1,\ldots,B)$ and use the safe inert
+history denominator already established in the preceding arithmetic note:
+\[
+ D_j(X)=\left[\Lambda_{n+N_j}
+                  \prod_{v=n}^{n+N_j}(X+v)\right]^{R_j},
+ \qquad A_j(X)=\frac{B_j(X)}{D_j(X)},
+\]
+where $B_j\in\mathbb Z[X]$ has nonnegative coefficients and degree at
+most $\deg D_j$. Then put
+\begin{equation}\label{ap:polynomial}
+ P_j(X)=12(X+3)D_j(X)-B_j(X),\quad
+ d_j=\deg P_j,\quad H_j=\max(1,H(P_j)).
+\end{equation}
+Here $d_j=R_j(N_j+1)+1$, and $H_j\le49D_j(1)$; the sharper actual
+height may be used. All these quantities are obtained by finite exact
+calculations. Most importantly,
+\begin{equation}\label{ap:nonvanishing}
+ \boxed{P_j(\mu)>0.}
+\end{equation}
+This conclusion is unconditional and does not need a spectral gap,
+a nonvanishing conjecture, or an arithmetic hypothesis on $\mu$.
+
+For an algebraic number $\xi$, write
+$\mathfrak M(\xi)$ for the Mahler measure of its primitive minimal
+polynomial with positive leading coefficient.
+
+\begin{theorem}[Finite degree--height exclusion]
+\label{ap:exclusion}
+Suppose a rational upper certificate $b_j$ is available with
+$\mu\le b_j\le b$. Let $E\ge1$ be an integer and $M_0\ge1$ a rational
+number. Define the positive rational number
+\begin{equation}\label{ap:separation}
+ \delta_j(E,M_0)=
+ \frac{M_0^{-d_j}}
+ {12(b+3)D_j(b)\bigl[(d_j+1)H_j\bigr]^{E-1}}.
+\end{equation}
+If the exactly decidable inequality
+\begin{equation}\label{ap:test}
+ \boxed{L_j(b_j-\alpha_j)<\delta_j(E,M_0)}
+\end{equation}
+holds, then $\mu$ is not algebraic of degree at most $E$ and Mahler
+measure at most $M_0$.
+\end{theorem}
+\begin{proof}
+Suppose instead that $\mu$ has degree $e\le E$ and Mahler measure at
+most $M_0$. Since $P_j(\mu)\ne0$, the nonzero integer resultant of
+$P_j$ with the primitive minimal polynomial of $\mu$ gives
+\[
+ |P_j(\mu)|\ge
+ \mathfrak M(\mu)^{-d_j}
+ \bigl[(d_j+1)H_j\bigr]^{-(e-1)}.
+\]
+Indeed, bound each other conjugate factor by
+$(d_j+1)H_j\max(1,|\mu_i|)^{d_j}$ and use the defining product for the
+Mahler measure. Since $0<\mu<b<1$, the omitted real factor in that
+product is one. Dividing by the positive denominator
+$12(\mu+3)D_j(\mu)$ and using its monotonicity gives
+\[
+ 1-f_j(\mu)\ge\delta_j(E,M_0).
+\]
+But Lemma~\ref{ap:derivative} bounds the same quantity above by
+$L_j(\mu-\alpha_j)\le L_j(b_j-\alpha_j)$, a contradiction.
+\end{proof}
+
+For rationality one may sharpen the certificate by using numerical
+denominators at a proposed rational candidate $q=p/d\in[a,b]$ in lowest
+terms. Let $Q_j(q)$ be the actual reduced denominator of $1-f_j(q)$.
+If $1-f_j(q)=0$, then $q\ne\mu$ already follows from
+\eqref{ap:nonvanishing}. Otherwise the hypothesis $q=\mu$ forces
+\begin{equation}\label{ap:rational-gap}
+ \mu-\alpha_j\ge\frac1{L_jQ_j(q)}.
+\end{equation}
+A safe, generally much larger replacement is
+\[
+ Q_j(q)\le
+ 12(p+3d)\Lambda_{d(n+N_j)+p}^{2R_j}.
+\]
+Thus an available upper gap $b_j-\alpha_j$ can be tested against the
+actual reduced denominator rather than a worst-case bound. The exact
+arithmetic exclusion is useful only if the inequality is actually
+verified; mere convergence of the brackets does not imply it.
+
+\begin{corollary}[A sufficient route to transcendence]
+\label{ap:superheight}
+If retained indices and certified upper bounds can be constructed so that
+\[
+ \frac{-\log\bigl(L_j(b_j-\alpha_j)\bigr)}
+ {d_j+\log H_j+\log D_j(b)}\longrightarrow\infty,
+\]
+then $\mu$ is transcendental.
+\end{corollary}
+\begin{proof}
+For each fixed $E,M_0$, the negative logarithm of
+\eqref{ap:separation} is
+$O_{E,M_0}(d_j+\log H_j+\log D_j(b))$.
+The stated limit eventually verifies \eqref{ap:test}. Every algebraic
+number has finite degree and finite Mahler measure.
+\end{proof}
+
+\subsection{Why effective computability does not close this test}
+
+Even after an effective convergence theorem supplies arbitrarily narrow
+brackets, their widths must still be compared with the complexity of
+the \emph{witnessing} polynomial, not with an independently chosen
+precision index. No convergence result currently proves
+\eqref{ap:test} for arbitrarily large degree and height bounds.
+For a fixed witnessing index, refining its upper certificate only makes
+$b_j-\alpha_j$ decrease to the positive number $\mu-\alpha_j$; it cannot
+force this arithmetic test by numerical precision alone.
+
+There is an additional loss intrinsic to the complete scalar lower
+certificates. It is present even in the one-type soluble model
+\[
+ A_m(s)=(q/s)^m,\qquad 0<q<1,
+\]
+whose exact growth exponent is the rational number $q$. Let $\alpha_m$
+solve
+\[
+ \frac{(q/\alpha_m)^m}{12(\alpha_m+3)}=1.
+\]
+Taking logarithms and expanding at $\alpha_m=q$ gives
+\begin{equation}\label{ap:one-type-rate}
+ q-\alpha_m
+ =\frac{q\log(12(q+3))}{m}+O(m^{-2}).
+\end{equation}
+To justify the expansion, first use the equation to obtain
+$\alpha_m\to q$ and $q-\alpha_m=O(1/m)$, then expand both logarithms.
+Thus even an exact spectral formula and a zero-error evaluation of all
+$A_m$ can leave these particular strict lower roots converging only at
+order $1/m$. Their universal preparation constant creates this loss.
+
+The result is a precise arithmetic bridge, not an arithmetic solution.
+It removes nonvanishing as an extra hypothesis for the scalar certificate
+polynomials and identifies an exact finite inequality which would exclude
+bounded algebraic complexity. A proof of irrationality or transcendence
+still requires a better approximant construction, denominator cancellation,
+or a specialization theorem which actually verifies the required scale.
+For the fixed old normalization used in this section,
+Corollary~\ref{ap:uniform-residual-gap} is stronger: it proves
+$L_j(b_j-\alpha_j)>7/43$ for every such witness and upper certificate.
+Thus the sufficient super-height convergence hypothesis above cannot hold
+for these old normalized witnesses. The criterion remains a useful template
+for a different witness family whose critical residual is proved to tend
+to zero. Merely improving the accuracy with which the same fixed-normalization
+lower roots are computed cannot supply that family.

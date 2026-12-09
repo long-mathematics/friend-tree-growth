@@ -1,0 +1,213 @@
+\section{Five phase evaluations cover the entire exponent window}
+\label{pi:section}
+
+A fixed core phase need not be solved again at every discount used by an
+outer root search.  The narrow certified window permits a uniform
+quartic interpolation, with an explicit operator error.  The calculation
+below also supplies a separate, equally accurate interpolation of the
+discount derivative.  Its accuracy is certified throughout the window,
+not only at the five interpolation nodes.
+
+\subsection{An exact operator remainder}
+
+Let \(M\) be the gain-phase generator killed at the next promotion,
+with exterior root mark \(a\).  Suppose the promotion hazard on its
+invariant degree domain is at least \(\beta\ge0\).  For
+\[
+ R(s)=(s+a-M)^{-1},\qquad s\in[l,r],\qquad
+ \kappa=l+a+\beta>0,
+\]
+the positive killed semigroup gives
+\begin{equation}
+ \|R(s)\|_\infty\le\kappa^{-1},\qquad
+ R'(s)=-R(s)^2.
+ \label{pi:norm}
+\end{equation}
+The resolvent identity follows directly by integrating the semigroup
+convolution, so these statements apply to every bounded payoff without
+requiring a bounded generator.
+
+For five distinct real nodes \(s_j\in[l,r]\), let \(\ell_j\) be their
+Lagrange basis and let \(\omega(s)=\prod_{j=0}^4(s-s_j)\).  Repeated
+use of the resolvent identity gives the exact formula
+\begin{equation}
+ R(s)-\sum_{j=0}^4\ell_j(s)R(s_j)
+   =-\omega(s)R(s)\prod_{j=0}^4R(s_j).
+ \label{pi:exact-remainder}
+\end{equation}
+All these resolvents commute.  One proof is to use the divided-difference
+identity
+\(R[s_0,\ldots,s_m]=(-1)^m\prod_{i=0}^mR(s_i)\), which follows
+inductively from the two-point resolvent identity.  Formula
+\eqref{pi:exact-remainder} extends continuously to interpolation nodes.
+It implies
+\begin{equation}
+ \left\|R(s)-\sum_j\ell_j(s)R(s_j)\right\|_\infty
+       \le |\omega(s)|\kappa^{-6}.
+ \label{pi:operator-error}
+\end{equation}
+
+There is an especially useful derivative version.  Translate \(s\) and
+all five nodes by the same real parameter, so that the Lagrange weights
+and \(\omega\) remain unchanged, and differentiate
+\eqref{pi:exact-remainder}.  This gives
+\begin{align}
+ R'(s)-\sum_j\ell_j(s)R'(s_j)
+ &=\omega(s)R(s)\prod_jR(s_j)
+       \left(R(s)+\sum_jR(s_j)\right),\label{pi:exact-derivative}\\
+ \left\|R'(s)-\sum_j\ell_j(s)R'(s_j)\right\|_\infty
+ &\le 6|\omega(s)|\kappa^{-7}.\label{pi:derivative-error}
+\end{align}
+Thus the derivative can be interpolated directly with the same fifth
+power of the window width.  This avoids the loss of one power that
+would arise from differentiating a value approximation and estimating
+the resulting error.
+
+\subsection{Rational nodes and exact interpolation norms}
+
+Use the rational window
+\[
+ l=\frac{56571365}{10^8},\qquad
+ r=\frac{56573690}{10^8},\qquad
+ c=\frac{l+r}{2}=\frac{22629011}{40000000},\qquad
+ h=\frac{r-l}{2}=\frac{93}{8000000}.
+\]
+It contains the improved interval for the original exponent.  Take
+\(s_j=c+ht_j\), where
+\[
+ (t_0,t_1,t_2,t_3,t_4)=(-1,-1/2,0,1/2,1).
+\]
+Writing \(t=(s-c)/h\), the normalized node polynomial is
+\[
+ w(t)=t(t^2-1/4)(t^2-1),\qquad \omega(s)=h^5w(t).
+\]
+Exact rational Bernstein coefficients on the four node intervals prove
+\begin{equation}
+ \sup_{[-1,1]}\sum_j|\ell_j(t)|\le\frac{21}{8},\qquad
+ \sup_{[-1,1]}|w(t)|\le\frac3{20}.
+ \label{pi:lebesgue}
+\end{equation}
+For reproducibility, the Bernstein upper bounds on the two outer
+intervals are \(21/8\) for the absolute Lagrange sum and \(3/20\) for
+\(|w|\).  On the two inner intervals they are \(37/24\) and
+\(19/320\), respectively.  Each Lagrange polynomial has fixed sign
+between adjacent nodes, so its absolute sum is a single polynomial
+there.  The checker constructs and verifies all these coefficients
+exactly.
+
+Let \(f\) be a fixed bounded payoff with \(\|f\|_\infty\le H\).
+Suppose node approximations \(\widetilde u_j\) and
+\(\widetilde g_j\) have certified errors
+\[
+ \|\widetilde u_j-R(s_j)f\|_\infty\le e_j,\qquad
+ \|\widetilde g_j-R'(s_j)f\|_\infty\le d_j.
+\]
+The two quartics
+\(P(s)=\sum_j\ell_j(s)\widetilde u_j\) and
+\(Q(s)=\sum_j\ell_j(s)\widetilde g_j\) therefore satisfy uniformly
+throughout the window
+\begin{align}
+ \|R(s)f-P(s)\|_\infty
+ &\le \frac{21}{8}\max_j e_j+\frac{3Hh^5}{20\kappa^6},
+ \label{pi:value-certificate}\\
+ \|R'(s)f-Q(s)\|_\infty
+ &\le \frac{21}{8}\max_j d_j+\frac{9Hh^5}{10\kappa^7}.
+ \label{pi:derivative-certificate}
+\end{align}
+For scalar evaluations at a selected initial state, the same formulas
+apply to the scalar node values.  The operator estimates
+\eqref{pi:operator-error} and \eqref{pi:derivative-error} hold uniformly
+for every bounded payoff.
+
+\subsection{Computing the derivative data with the phase solver}
+
+No finite difference is required.  First compute a piecewise reciprocal
+approximation \(\widetilde u_j\) to \(u_j=R(s_j)f\), with its global
+phase error \(e_j\).  Apply the same phase solver a second time with
+payoff \(\widetilde u_j\), and pass \(e_j\) as the uniform payoff
+error on every degree piece.  Its residual account then certifies
+\(R(s_j)u_j=R(s_j)^2f\), including the uncertainty from the first
+solve.  Negating this second result gives a certificate for
+\(g_j=R'(s_j)f\).
+
+The supplied computation uses the two-core geometry from initial
+degrees \((2,2)\), exterior mark \(a=1/2\), and root-promotion payoff
+\(f(D,E)=1-2/D\).  Here \(H=1\), the child promotion hazard is at
+least \(1/2\), and the root promotion hazard is nonnegative.  Thus
+\(\beta=1/2\) and
+\[
+ \kappa=l+1=1.56571365.
+\]
+Each node uses the all-degree phase certificate with reciprocal order
+\(22\), degree interface \(24\), and the checked coefficient-rounding
+error.  The operator-only interpolation errors are less than
+\[
+ 2.162\,10^{-27}\quad\text{for values},\qquad
+ 8.284\,10^{-27}\quad\text{for derivatives}.
+\]
+After including all node errors, the complete enclosing intervals have
+uniform widths
+\begin{equation}
+ \begin{split}
+  \text{value width}&<1.971\,10^{-24},\\
+  \text{derivative width}&<5.133\,10^{-24}.
+ \end{split}
+ \label{pi:executed-widths}
+\end{equation}
+Building both quartics and carrying out the independent check below
+took approximately \(2.64\) seconds in the recorded run.
+
+At \(s=99/175\), which is not an interpolation node, the quartic
+certificate gives
+\[
+\begin{split}
+ u(s)\in[&0.0385397885716125396788947905867855706,\\
+         &0.0385397885716125396788967608589418445],\\
+ u'(s)\in[&-0.0342220928196543163962803091200010440,\\
+          &-0.0342220928196543163962751767807404173].
+\end{split}
+\]
+Fresh direct phase solves at this nonnode produced value and derivative
+intervals wholly contained in these interpolation intervals.  The
+checker also verifies both operator identities on exact scalar
+resolvents.  The certificate \texttt{phase\_interpolation.json} stores
+the quartic coefficients and error bounds as exact rationals.  The
+command
+\begin{verbatim}
+python phase_interpolation.py --evaluate 99/175
+\end{verbatim}
+evaluates the saved certificate with rational arithmetic and no new
+phase solve.
+
+For interval Newton calculations, \(Q(s)\) and its error bound supply
+the derivative enclosure.  In particular, a Bernstein bound for this
+quartic over the entire window gives
+\[
+ -0.034222120668920535872150027
+   <u'(s)<
+ -0.034221102155788418720244202.
+\]
+The direct derivative interpolation is a separate polynomial from the
+value interpolation.
+
+\subsection{What is reusable in a coupled calculation}
+
+For a fixed payoff, five stored phase evaluations replace repeated
+solves as the outer discount varies; both value and derivative can be
+read from the two certified quartics.  For a finite payoff basis, the
+same construction can be applied to the corresponding phase operator
+columns.  A new bounded payoff then uses the stored linear action and
+the operator error times its norm.  Five scalar values for one payoff
+do not represent those entire operator columns.
+
+If a coupled continuation payoff itself depends on \(s\), its derivative
+is
+\[
+ \frac{d}{ds}\bigl(R(s)f(s)\bigr)
+   =R'(s)f(s)+R(s)f'(s).
+\]
+Both terms must be included when differentiating the assembled system.
+The estimates above reduce the cost of the phase evaluations in that
+system.  They do not identify the phase root-promotion probability with
+the full physical trigger, or supply the still-required error bound for
+arbitrarily large core geometries.

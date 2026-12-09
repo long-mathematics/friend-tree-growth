@@ -1,0 +1,236 @@
+% Reusable fragment; labels use mgp:. Requires amsmath, amssymb, amsthm, url.
+% This is a local-period construction, not an irrationality proof for mu.
+\section{Exact Gram forms for the rationally twisted Mellin period}
+\label{mgp:section}
+
+Fix $a>-1$ and write
+\[
+ d\nu_a(x,y)=\frac{(xy)^a}{1-xy}\,dx\,dy,
+ \qquad \xi_a=\psi_1(a+1)
+       =\int_{(0,1)^2}d\nu_a.
+\]
+The measure is positive and finite.  Define
+\[
+ f_1=\frac{y(1-x)}{1-xy},\qquad f_2=x(1-y),\qquad
+ J_{m,n}(a)=\int_{(0,1)^2}f_1^mf_2^n\,d\nu_a
+ \quad(m,n\ge0).
+\]
+Since $0<f_1,f_2<1$ in the open square, these integrals converge.
+The diagonal $J_{n,n}$ is the accelerated Beukers integral for the local
+trigamma period.  The integral-family precedent is
+R.~Dougherty-Bliss, C.~Koutschan and D.~Zeilberger,
+\emph{Tweaking the Beukers Integrals In Search of More Miraculous
+Irrationality Proofs \`A La Ap\'ery}, Ramanujan J.~58 (2022), 973--994,
+\url{https://sites.math.rutgers.edu/~zeilberg/mamarim/mamarimPDF/beukers.pdf}.
+Their normalized family satisfies
+$J_{n,n}(a)=(a+1)^{-2}I_2(-a,0,-a,0)(n)$.
+
+\subsection{Partial fractions and digamma cancellation}
+
+For $r\ge0$, let $(z)_r=z(z+1)\cdots(z+r-1)$, with $(z)_0=1$,
+and put $H_r^{(b)}(a)=\sum_{h=1}^r(a+h)^{-b}$.
+
+\begin{proposition}[Exact two-parameter coefficients]\label{mgp:coefficients}
+For every $a>-1$ and $m,n\ge0$,
+\begin{equation}\label{mgp:beta-sum}
+ \begin{aligned}
+ J_{m,n}(a)&=\sum_{t=0}^{\infty}R_{m,n}(t;a),\\
+ R_{m,n}(t;a)&=
+ \frac{n!(t+1)_m}
+ {(t+a+n+1)_{m+1}(t+a+m+1)_{n+1}}.
+ \end{aligned}
+\end{equation}
+There are explicitly computable $A_{m,n}\in\mathbb Q[a]$ and
+$B_{m,n}\in\mathbb Q(a)$ such that
+\begin{equation}\label{mgp:linear-form}
+ J_{m,n}(a)=A_{m,n}(a)\xi_a+B_{m,n}(a).
+\end{equation}
+Here are finite formulas for these coefficients.  Set
+\[
+ \mathcal J=\{n+1,\ldots,n+m+1\}\cup
+             \{m+1,\ldots,m+n+1\},
+\]
+and, for $j\in\mathcal J$, let $r_j\in\{1,2\}$ be its multiplicity
+in the two displayed intervals.  Write
+\[
+ P(t)=n!(t+1)_m,\quad z_j=-a-j,\quad
+ Q_j=\prod_{\substack{\ell\in\mathcal J\\\ell\ne j}}
+                  (\ell-j)^{r_\ell}.
+\]
+If $r_j=2$, define
+\[
+ c_{2,j}=\frac{P(z_j)}{Q_j},\qquad
+ c_{1,j}=\frac{P'(z_j)}{Q_j}
+       -c_{2,j}\sum_{\substack{\ell\in\mathcal J\\\ell\ne j}}
+                    \frac{r_\ell}{\ell-j}.
+\]
+If $r_j=1$, define $c_{2,j}=0$ and $c_{1,j}=P(z_j)/Q_j$.
+Then
+\begin{align}
+ A_{m,n}(a)&=\sum_{j\in\mathcal J}c_{2,j},\label{mgp:A}\\
+ B_{m,n}(a)&=-\sum_{j\in\mathcal J}
+       \left(c_{2,j}H_{j-1}^{(2)}(a)
+                     +c_{1,j}H_{j-1}^{(1)}(a)\right).
+ \label{mgp:B}
+\end{align}
+\end{proposition}
+
+\begin{proof}
+The integrand defining $J_{m,n}$ is
+\[
+ \frac{x^{a+n}(1-x)^m y^{a+m}(1-y)^n}{(1-xy)^{m+1}}.
+\]
+Expand $(1-xy)^{-m-1}$ into its nonnegative binomial series and apply
+Tonelli's theorem.  The two beta integrals give
+\[
+ \binom{t+m}{m}
+ \frac{m!}{(t+a+n+1)_{m+1}}
+ \frac{n!}{(t+a+m+1)_{n+1}},
+\]
+which is exactly the summand in \eqref{mgp:beta-sum}.
+The displayed residue formulas give
+\[
+ R_{m,n}(t;a)=\sum_{j\in\mathcal J}
+       \left(\frac{c_{2,j}}{(t+a+j)^2}
+                    +\frac{c_{1,j}}{t+a+j}\right).
+\]
+There is no polynomial part, since $R_{m,n}(t;a)=O(t^{-n-2})$.
+Comparison of the coefficient of $t^{-1}$ therefore gives the exact identity
+\begin{equation}\label{mgp:simple-cancellation}
+ \sum_{j\in\mathcal J}c_{1,j}=0.
+\end{equation}
+The double-pole sums are
+\[
+ \sum_{t\ge0}(t+a+j)^{-2}=\xi_a-H_{j-1}^{(2)}(a).
+\]
+For the simple poles, first sum every term to the same finite cutoff $T$.
+For each fixed $j$,
+\[
+ \sum_{t=0}^T\frac1{t+a+j}
+ =\sum_{t=0}^T\frac1{t+a+1}-H_{j-1}^{(1)}(a)+o(1)
+ \qquad(T\longrightarrow\infty).
+\]
+Identity \eqref{mgp:simple-cancellation} cancels the common harmonic
+sum; equivalently, it cancels the common digamma contribution.
+The remaining terms are exactly \eqref{mgp:A}--\eqref{mgp:B}.
+Every $Q_j$ is a nonzero integer, while $P(z_j)$ and $P'(z_j)$ are
+polynomials in $a$ with rational coefficients.  This also proves the stated
+coefficient fields.
+\end{proof}
+
+For checks at the first indices, these formulas give
+\[
+ J_{0,0}=\xi_a,\qquad
+ J_{1,0}=(a+1)\xi_a-1,\qquad
+ J_{0,1}=-\xi_a+\frac{a+2}{(a+1)^2},
+\]
+and
+\[
+ J_{1,1}=-(2a+3)\xi_a+2+\frac{2a+3}{(a+1)^2}.
+\]
+
+\subsection{The full five-coordinate period space}
+
+Set
+\[
+ (u_1,u_2,u_3,u_4,u_5)
+ =\left(x,\frac{1-x}{1-xy},\frac{1-y}{1-xy},y,1-xy\right).
+\]
+The same two-period space suffices for every nonnegative monomial in the
+$u_i$.  To see this explicitly, take exponents $(h,i,j,k,\ell)$ and put
+$c=i+j-\ell+1$.  If $c>0$, beta integration gives
+\begin{equation}\label{mgp:five-sum}
+ \int u_1^hu_2^iu_3^ju_4^ku_5^\ell\,d\nu_a
+ =\frac{i!j!}{(c-1)!}
+ \sum_{t\ge0}
+ \frac{(t+1)_{c-1}}
+ {(t+a+h+1)_{i+1}(t+a+k+1)_{j+1}}.
+\end{equation}
+This rational summand decays as $O(t^{-\ell-2})$, has only simple and
+double poles at $-a$ minus positive integers, and hence satisfies the same
+simple-pole cancellation argument.  If $c\le0$, expanding the polynomial
+$(1-xy)^{-c}$ instead gives the finite rational sum
+\[
+ \sum_{d=0}^{-c}(-1)^d\binom{-c}{d}
+ \frac{i!}{(a+h+d+1)_{i+1}}
+ \frac{j!}{(a+k+d+1)_{j+1}}.
+\]
+Consequently every such integral belongs to
+$\mathbb Q(a)+\mathbb Q(a)\xi_a$, with effective finite formulas.
+For rational $a=r/q>-1$, the substitution $x=v^q$, $y=w^q$ also writes
+the measure as the rational differential form
+\[
+ d\nu_a=\frac{q^2v^{r+q-1}w^{r+q-1}}{1-v^qw^q}\,dv\,dw.
+\]
+
+\subsection{Nonvanishing and the precise missing arithmetic estimate}
+
+Put
+\[
+ f=f_1f_2,\qquad \rho=\frac{5\sqrt5-11}{2},\qquad
+ H_N(a)=\left(\int f^{i+j}\,d\nu_a\right)_{0\le i,j<N}.
+\]
+The image of $f$ is $[0,\rho]$ after taking closure.  Its pushforward
+measure has support throughout this interval.  Thus $H_N(a)$ is positive
+definite: every nonzero polynomial has strictly positive squared integral.
+For monic Chebyshev polynomials $p_k$ on $[0,\rho]$,
+\[
+ \sup|p_k|\le2(\rho/4)^k\quad(k\ge1).
+\]
+The monic change of basis preserves the Gram determinant.  Hadamard's
+inequality proves the unconditional bound
+\begin{equation}\label{mgp:chebyshev}
+ 0<\det H_N(a)\le
+ \xi_a^N4^{N-1}(\rho/4)^{N(N-1)}.
+\end{equation}
+
+At rational $a$, write the formal determinant as $P_N(X)\in\mathbb Q[X]$,
+of degree at most $N$, with $P_N(\xi_a)=\det H_N(a)$.  Let $d_N$ be the
+least positive integer such that $d_NP_N\in\mathbb Z[X]$.
+Then the sufficient arithmetic condition
+\begin{equation}\label{mgp:one-target}
+ \limsup_{N\to\infty}d_N^{1/N^2}<4/\rho
+\end{equation}
+would prove $\xi_a$ irrational.  Indeed, if $\xi_a=u/v\in\mathbb Q$,
+then $v^Nd_NP_N(\xi_a)$ is a positive integer, whereas
+\eqref{mgp:chebyshev} and \eqref{mgp:one-target} make it tend to zero.
+
+For completeness, Brown's geometric bounds provide analogous concrete
+targets for the larger modules.  See F.~Brown,
+\emph{Mellin transforms, transfinite diameter and rational approximations
+of integrals}, arXiv:2604.20741, Corollary~7.3, Proposition~9.3 and
+Section~9.5, \url{https://arxiv.org/pdf/2604.20741}.
+On the rectangular basis $f_1^if_2^j$, $0\le i,j<n$, set
+$N_n=n^2$ and $e_n=n^2(n-1)$.
+On the five-coordinate basis consisting of $1$ and
+$u_i^hu_{i+1}^j$ with cyclic indices, $h\ge1$, $j\ge0$, $h+j\le n$,
+set
+\[
+ N_n=1+\frac{5n(n+1)}2,\qquad
+ e_n=\frac{5n(n+1)(2n+1)}6.
+\]
+The corresponding Gram matrices are positive definite.  The rational twist
+does not change their support geometry; in the determinant integral its
+total mass contributes at most $\xi_a^{N_n}$, which is negligible on the
+$e_n$ scale.  Brown's bounds give, respectively,
+\[
+ \limsup(\det Q_n)^{1/e_n}\le\frac{23}{1000},\qquad
+ \limsup(\det Q_n)^{1/e_n}\le\left(\frac{23}{1000}\right)^{3/2}.
+\]
+If $d_n$ clears the formal determinant polynomial coefficients, sufficient
+arithmetic targets are therefore, respectively,
+\[
+ \limsup d_n^{1/e_n}<\frac{1000}{23},\qquad
+ \limsup d_n^{1/e_n}<\left(\frac{1000}{23}\right)^{3/2}.
+\]
+The contradiction under $\xi_a=u/v$ again uses the positive integer
+$v^{N_n}d_nP_n(\xi_a)$ and $N_n/e_n\to0$.
+These statements are conditional arithmetic targets, not estimates already
+proved for the rationally twisted denominators.
+
+The companion script \texttt{check\_mellin\_gram\_denominators.py}
+computes formal determinant polynomials and their least integer coefficient
+clearers in exact rational arithmetic.  Its finite output does not prove
+asymptotic failure or irrationality.  Moreover, even an irrationality proof
+for $\xi_a$ would need a separate proved critical relation before it could
+imply irrationality of the original friend-tree growth exponent.

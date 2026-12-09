@@ -1,0 +1,62 @@
+{
+  "date": "2026-11-25",
+  "purpose": "Research note and reproducible exact checks; original exponent arithmetic remains open",
+  "sources": {
+    "uzay-eth/friend-tree-exponent": "56f2d807ba63d19e9cb0e56d7678ae50843d3f6a",
+    "long-mathematics/friend-tree-growth": "5bd25a7d506cb64a8444b86334ab531d295f6c78"
+  },
+  "files": {
+    "README.txt": {
+      "bytes": 2889,
+      "sha256": "8e24b4558b6010903efadd8290ec4ef8d5c797d9f18a135e81a00759fc06e38b"
+    },
+    "friend_tree_arithmetic_progress.pdf": {
+      "bytes": 594842,
+      "sha256": "448ef2697a7cef0c186cb8512bf9666e20cda3463688f168a96e2cc25f907e8c"
+    },
+    "friend_tree_arithmetic_progress.tex": {
+      "bytes": 13805,
+      "sha256": "971631bde81e6c3f65c0f5717adac7f27b04e6c5dec846a876e7c6575df914fb"
+    },
+    "factorial_section.tex": {
+      "bytes": 9082,
+      "sha256": "5fdddb63e6077319e716146e4171d8c6f35a891eb7aaeab3bcf01f06de71e947"
+    },
+    "denominator_section.tex": {
+      "bytes": 14873,
+      "sha256": "6f5ee855b5327831e0cba1037aef2cb3ca369031f4dd76dce4c67de07a78cf24"
+    },
+    "functional_section.tex": {
+      "bytes": 8707,
+      "sha256": "620e48b1f857470ca46a09e0179108d13285b6a2a82495f32d9af073b9ce2ea8"
+    },
+    "integer_tilt_section.tex": {
+      "bytes": 17922,
+      "sha256": "c095aecec2f55aa4758fc7f88e8d1cb52c22ed0ac6b6768546abb059a372c9b7"
+    },
+    "prime_section.tex": {
+      "bytes": 15830,
+      "sha256": "5f6ea583eb4a73658f5e9aca2dbececc7f669aee4b65fb9eb0cc87aa3f282723"
+    },
+    "friend_tree_arithmetic_checks.py": {
+      "bytes": 8796,
+      "sha256": "3995fe238d7bc85693d5d35935243b657b1f0c3358609d1389d0d8d9856f0f43"
+    },
+    "integer_tilt_checks.py": {
+      "bytes": 14570,
+      "sha256": "f883286178f393bc7c3216e136b834903a88827084ac1cbaf95c6ff2a76f1ba9"
+    },
+    "arithmetic_checks.json": {
+      "bytes": 2983,
+      "sha256": "92b5b61ef361d7941955d9b0f4a78776457be1515a1f33ffc9b9dad25f2456f0"
+    },
+    "integer_tilt_checkdata.json": {
+      "bytes": 10296,
+      "sha256": "4faa7202641dba364e8bacf2a3f5713078eccee1123bd08d5ee3a22dfe4cdf0d"
+    },
+    "prime_checkdata.json": {
+      "bytes": 2606,
+      "sha256": "814df7c986285a9e38b9c4e1d9503c846ee30872975281f487a82d8eb6313d08"
+    }
+  }
+}

@@ -1,0 +1,276 @@
+% New fragment: exact one-leaf defect evolution and a degree-sensitive bound.
+% No claim that its growth exponent equals the friend-tree exponent.
+\section{The signed one-leaf defect equation}
+\label{dg:section}
+
+Let $T$ be a finite real tree with one inert stub at a designated core
+root. For any real vertex $a$, write $T^a$ for the tree obtained by
+attaching one new leaf $u$ at $a$, and put
+\[
+ (\nabla f)(T,a)=f(T^a)-f(T).
+\]
+The full degree $d_a$ includes the inert stub when $a$ is the root.
+Only real neighbours occur in sums explicitly marked ``real''.
+For a marked-tree function $g$, let $\mathcal L^\bullet g$ evolve the
+base tree by the inert dynamics while retaining the existing mark $a$:
+\[
+ (\mathcal L^\bullet g)(T,a)
+ =\sum_{v\in T}\frac1{d_v}
+       \sum_{w\sim v,\ w\text{ real}}
+       \{g(T^w,a)-g(T,a)\}.
+\]
+Define the signed operator
+\begin{align}
+ (\mathcal Dg)(T,a)
+ ={}&(\mathcal L^\bullet g)(T,a)+g(T^a,a)
+       +\frac{g(T^a,u)}{d_a+1}\notag\\
+ &\quad-\frac1{d_a(d_a+1)}
+         \sum_{w\sim a,\ w\text{ real}}g(T^a,w).
+ \label{dg:operator}
+\end{align}
+
+\begin{proposition}[Exact gradient intertwining]
+\label{dg:intertwining}
+For every function for which the finite generator expressions are defined,
+\[
+ \boxed{\nabla\mathcal L_\infty f=\mathcal D\nabla f.}
+\]
+Consequently $g_t=\nabla P_t^\infty C$ satisfies the localized backward
+equation
+\begin{equation}\label{dg:evolution}
+ \partial_tg_t=\mathcal Dg_t,
+ \qquad g_0(T,a)=\mathbf1_{\{d_a=1\}}.
+\end{equation}
+The equation extends pointwise by population localization and the
+finite-time sensitivity bound.
+\end{proposition}
+\begin{proof}
+Lift each birth of $T$ to the same birth in $T^a$, keeping the new leaf
+$u$ distinguished. Births at existing vertices commute with the
+addition of $u$, which produces the term $\mathcal L^\bullet\nabla f$.
+The new vertex $u$ has a rate-one clock and always sends its birth to
+$a$; this gives $(\nabla f)(T^a,a)$. At the old vertex $a$, the
+probability assigned to each old real neighbour changes from $1/d_a$
+to $1/(d_a+1)$, a difference of $-1/[d_a(d_a+1)]$. The new neighbour
+$u$ receives probability $1/(d_a+1)$. These are exactly the remaining
+terms in~\eqref{dg:operator}. Selection of the inert stub is a null
+transition and contributes no gradient. The initial condition follows
+because a leaf addition creates a new core precisely when its target
+was a real leaf.
+\end{proof}
+
+This is a signed equation. Its negative term records the diversion of
+births away from old neighbours when the marked vertex gains a leaf.
+Replacing that term by an absolute-value bound loses cancellation;
+there is no assertion that $\mathcal D$ generates a positive semigroup
+on arbitrary marked-tree functions.
+
+If the mark $a$ is a core, write $d=d_a$, and let $c$ count its core
+neighbours and any inert stub. Formula~\eqref{dg:evolution} gives the
+exact initial slope
+\begin{equation}\label{dg:initial-slope}
+ g_0(T,a)=0,\qquad
+ \left.\partial_tg_t(T,a)\right|_{t=0}
+       =\frac{c}{d(d+1)}.
+\end{equation}
+This is positive, but it does not prove positivity at later times.
+For the inert newborn root the slope is $1/6$.
+
+For every $s>\mu$, the canonical resolvent is finite at each finite
+state by the finite-seed embedding argument. Its finite-state generator
+equation and the intertwining imply the exact pointwise defect equation
+\begin{equation}\label{dg:resolvent-equation}
+ \boxed{(s-\mathcal D)(\nabla V_s)(T,a)
+             =\mathbf1_{\{d_a=1\}}.}
+\end{equation}
+This equation alone supplies neither a uniform bound on $\nabla V_s$
+nor a finite-dimensional characteristic equation for $\mu$.
+
+\subsection{The exact paired waiting-event kernel before the first defect}
+
+Suppose a pair has the same $k$-vertex core tree and differs by one leaf
+at core $i$. Let $\boldsymbol\ell$ be the smaller leaf vector and
+$\ell=\sum_j\ell_j$. Until the next core-clock ring, couple every old
+Yule family and let $Z$ be the independent extra family started with
+one leaf. Write $\boldsymbol M$ for the old families at the ring and
+$z\ge1$ for the extra-family size. For a specified next ringing core,
+the exact discounted joint weight is
+\begin{equation}\label{dg:paired-burst}
+ \boxed{
+ R^{\rm pair}_{k,s}(\boldsymbol\ell;\boldsymbol M,z)
+ =\left[\prod_{j:\ell_j>0}
+           \binom{M_j-1}{\ell_j-1}\right]
+ B\left(s+k+\ell+1,\,|\boldsymbol M|+z-\ell\right).
+ }
+\end{equation}
+The support requires $M_j\ge\ell_j$ at positive coordinates and
+$M_j=0$ at zero coordinates. This follows by multiplying the common
+Yule probabilities with $\Pr(Z(t)=z)=e^{-t}(1-e^{-t})^{z-1}$ and
+integrating against $e^{-(s+k)t}dt$. It is the usual burst law with
+one extra family kept separate, so its total mass is $1/(s+k)$ for
+each specified source. At rational $s$ every entry is rational.
+
+At a ring of a source other than $i$, the outcomes match and the
+copies still differ by $z$ leaves at $i$. At source $i$, write
+$L=M_i$, $D=L+c$, with $c$ core-or-stub neighbours. An exact coupling
+has the following outcomes:
+\begin{center}
+\begin{tabular}{ll}
+Outcome & Probability \\
+\hline
+Common promotion & $L/D$ \\
+Common specified core/stub choice & $1/(D+z)$ \\
+Promotion / specified core-or-stub mismatch
+  & $z/[D(D+z)]$ \\
+\end{tabular}
+\end{center}
+There are $c$ outcomes of each of the last two kinds. Their probabilities
+sum to one. The last line is precisely the creation of a new defect;
+its total probability is $cz/[D(D+z)]$. Real-neighbour choices create
+one leaf there; stub choices are null. Thus~\eqref{dg:paired-burst}
+and this table eliminate all leaf-clock waiting events while preserving
+the exact defect-creation probability.
+
+For example, the difference in the discounted core-count reward at the
+first core ring is
+\begin{equation}\label{dg:first-ring}
+ Q_sC(y^+)-Q_sC(y)
+ =c\{M_{L,c}(s+k)-M_{L+1,c}(s+k)\}\ge0,
+\end{equation}
+where
+\[
+ M_{L,c}(a)=\int_0^\infty e^{-at}
+               \mathbb E\frac1{Y_L(t)+c}\,dt.
+\]
+Indeed, the only difference in conditional expected core-count gain
+comes from the promotion probabilities at $i$. The Yule coupling
+$Y_{L+1}=Y_L+Z$ proves the sign. The same formula holds for
+$\mathcal T_sC$ because its immediate reward $k/(s+k)$ is unchanged.
+For $L=0$ the formula uses $M_{0,c}(a)=1/(ac)$. The earlier harmonic
+moment recurrences express these one-ring quantities as rational
+polynomials plus a rational-polynomial multiple of $\psi_1(a+1)$.
+This finite-packet statement does not eliminate the evolving core.
+
+\subsection{A high-degree bound uniform over the whole component}
+
+\begin{proposition}[Degree-sensitive finite-time increment]
+\label{dg:degree-bound}
+Suppose the marked vertex $a$ is a core and has initial full degree
+$d\ge2$. Then, uniformly over the entire finite initial component,
+\begin{equation}\label{dg:degree-sensitivity}
+ \boxed{
+ |P_t^\infty C(T^a)-P_t^\infty C(T)|
+ \le\frac{e^{2t}}d\bigl(2t+1-e^{-t}\bigr)
+ \qquad(t\ge0).
+ }
+\end{equation}
+It may be combined with the earlier bound $e^{2t}$ by taking the
+minimum of the two right-hand sides.
+\end{proposition}
+\begin{proof}
+Couple the two processes until the first discrepancy in a core-clock
+outcome. Before that time they have the same core tree, the same leaf
+counts away from $a$, and $Z(t)$ extra leaves at $a$ in the larger copy.
+The extra leaves form a Yule family started with one leaf. Common leaf
+births and common core outcomes preserve this description. Rooted leaves
+are exchangeable, so common promotions may be matched even if the
+physical leaf labels chosen in the two copies differ.
+
+If the smaller copy currently has degree $D$ at $a$ and has $c$
+core-or-stub neighbours there, its promotion probability is $(D-c)/D$,
+whereas the larger copy has promotion probability $(D+Z-c)/(D+Z)$.
+All other core-clock sources have identical outcome probabilities.
+At the source $a$, match every common promotion and every common
+core-neighbour choice. The total unmatched outcome rate is exactly
+\[
+ r(t)=\frac{cZ(t)}{D(D+Z(t))}\le\frac{Z(t)}d,
+\]
+because the original full degree is nondecreasing. An unmatched outcome
+is a promotion in the larger copy paired with a core-neighbour choice
+(or null stub choice) in the smaller copy.
+
+Let $\tau$ be this first unmatched time. Before $\tau$ the core counts
+agree. At $\tau$ there are at most $Z(\tau)+2$ unmatched real vertices
+in total, attached to the common connected tree. Starting the usual
+common-clock coupling at that time bounds the conditional future
+core-count difference in absolute value by
+\[
+ (Z(\tau)+2)e^{2(t-\tau)}.
+\]
+A pure Yule process $\overline Z$ can extend the pre-$\tau$ extra-leaf
+family. Its moments are
+\[
+ \mathbb E\overline Z(u)=e^u,
+ \qquad \mathbb E\overline Z(u)^2=2e^{2u}-e^u.
+\]
+The compensator of the first unmatched event therefore gives
+\begin{align*}
+ |P_t^\infty C(T^a)-P_t^\infty C(T)|
+ &\le\frac1d\int_0^t
+ e^{2(t-u)}\mathbb E[\overline Z(u)(\overline Z(u)+2)]\,du\\
+ &=\frac{e^{2t}}d\int_0^t(2+e^{-u})\,du,
+\end{align*}
+which is~\eqref{dg:degree-sensitivity}. All estimates survive the usual
+finite-population localization.
+\end{proof}
+
+For example, when $s>2$ this implies the explicit degree-decaying
+resolvent estimate
+\begin{equation}\label{dg:degree-resolvent}
+ |V_s(T^a)-V_s(T)|
+ \le\frac1d\left\{
+       \frac2{(s-2)^2}+\frac1{s-2}-\frac1{s-1}\right\}.
+\end{equation}
+The new feature is uniform decay in the initial degree. The exponential
+rate in the finite-time bound is still two; it does not establish the
+bound near the desired exponent.
+
+\subsection{The precise implication of the proposed sensitivity target}
+
+Define
+\[
+ D(t)=\sup_y[P_t^\infty C(y^+)-P_t^\infty C(y)]_+,
+\]
+where $y^+$ adds a leaf at the inert root, which is a core. The preceding
+finite-time estimate makes $D(t)$ finite; it is measurable as a
+supremum over a countable state set.
+
+\begin{proposition}[Sensitivity integrability implies uniform growth]
+\label{dg:criterion}
+If
+\begin{equation}\label{dg:target}
+ \int_0^\infty e^{-st}D(t)\,dt<\infty
+ \qquad\text{for every rational }s>\mu,
+\end{equation}
+then $\lambda=\mu$, and the earlier complete lower and uniform upper
+searches give effective two-sided computation of $\mu$.
+\end{proposition}
+\begin{proof}
+A newborn retained component in its actual exterior has conditional
+internal generator $\mathcal L_\infty+q(u)\Delta_{\rm root}$, where
+$0\le q(u)\le1/2$. For fixed $t$, apply the time-dependent Dynkin
+formula to $P_{t-u}^\infty C(Y_u)$. Finite-population localization is
+justified by Yule domination and the uniform finite-time increment
+bound. This gives
+\[
+ \mathbb E_x C_{\rm tag}(t)
+ =F_\infty(t)+\mathbb E_x\int_0^tq(u)
+       \Delta_{\rm root}P_{t-u}^\infty C(Y_u)\,du.
+\]
+No independence between the exterior and the retained component is
+used. Taking an upper bound and then the supremum over $x$ gives
+\[
+ G(t)\le F_\infty(t)+\frac12\int_0^tD(u)\,du.
+\]
+For every rational $s>\mu$, condition~\eqref{dg:target} bounds the last
+integral by $e^{st}\int_0^\infty e^{-su}D(u)du$. The inert newborn mean
+has exponent $\mu$, so $\lambda\le s$. Letting $s\downarrow\mu$ proves
+$\lambda\le\mu$, and the reverse inequality was already proved.
+\end{proof}
+
+Condition~\eqref{dg:target} is a sufficient target that is stronger
+than boundedness of the positive canonical resolvent increment: it
+moves both the supremum and the positive part inside the time integral.
+Neither its converse nor its validity for all $s>\mu$ is asserted.
+The signed defect equation and the degree-sensitive estimate isolate
+useful structure, but do not close that remaining uniform estimate.

@@ -1,0 +1,291 @@
+% New global-coefficient diagnostics and exact matching-prefix completions.
+% This fragment does not assert that the true means form a Bernstein sequence.
+\section{Positive moment tests for the actual mean sequence, and their limit}
+\label{caw:section}
+
+Let $a_n=\mathbb E C_n$ for the original free friend tree started from
+an edge, and define its edge-start increments by
+\[
+ c_m=a_{m+3}-a_{m+2},\qquad m\ge0.
+\]
+Thus $c_0=1$, $c_1=1/3$, $c_2=1/4$, and $c_3=77/360$.
+The exact original-model enumeration through population fourteen supplies
+$c_0,\ldots,c_{11}$ as rational numbers.  These coefficients satisfy
+stronger finite positivity tests than alternating forward differences.
+The resulting construction is useful, but it must not be mistaken for
+an arithmetic theorem about the growth exponent.
+
+\subsection{An exact positive rational Pad\'e construction}
+
+For $r\ge1$ and moments $m_0,\ldots,m_{2r-1}$, set
+\[
+ G=(m_{i+j})_{0\le i,j<r},\qquad
+ B=(m_{i+j+1})_{0\le i,j<r},\qquad J=G^{-1}B.
+\]
+All positive definiteness statements below concern real symmetric matrices.
+
+\begin{proposition}[Finite positive moment realization]
+\label{caw:quadrature}
+Suppose $G$, $B$, and $G-B$ are positive definite.  Then there are
+distinct $0<x_1<\cdots<x_r<1$ and positive weights $w_i$ such that
+\[
+ m_k=\sum_{i=1}^r w_i x_i^k\qquad(0\le k\le2r-1).
+\]
+If the moments are rational, the rational function
+\begin{equation}\label{caw:pade}
+ S_r(z)=e_0^\mathsf TG(I-zJ)^{-1}e_0
+       =\sum_{i=1}^r\frac{w_i}{1-x_i z}
+\end{equation}
+has rational coefficients and matches those $2r$ Taylor coefficients.
+Its denominator has degree $r$ and all its poles lie strictly above one.
+\end{proposition}
+\begin{proof}
+Use the inner product $\langle u,v\rangle_G=u^\mathsf TGv$.
+The operator $J$ is self-adjoint for this inner product, and
+$0<J<I$ follows from $B>0$ and $G-B>0$.  Also
+$Je_j=e_{j+1}$ for $j<r-1$, directly from the Hankel entries.
+Consequently $e_0$ is cyclic.  A finite-dimensional self-adjoint
+operator with a cyclic vector has simple eigenvalues; all lie in
+$(0,1)$, and the squared $G$-norms of the spectral projections of
+$e_0$ are strictly positive.  These are the $x_i,w_i$.
+
+For $k\le2r-2$, write $k=i+j$ with $i,j<r$.  Self-adjointness gives
+\[
+ \langle e_0,J^ke_0\rangle_G
+ =\langle J^ie_0,J^je_0\rangle_G
+ =G_{ij}=m_k.
+\]
+For $k=2r-1$, use
+$\langle J^{r-1}e_0,J J^{r-1}e_0\rangle_G=B_{r-1,r-1}$.
+This proves all the moment identities.  Matrix inversion proves
+rationality in \eqref{caw:pade}; cyclicity and positive weights prevent
+pole cancellation.
+\end{proof}
+
+For the actual moments $m_k=c_k$ and $r=6$, all eighteen leading
+principal minors of $G$, $B$, and $G-B$ are strictly positive in exact
+rational arithmetic.  Thus Proposition~\ref{caw:quadrature} applies
+to the entire computed prefix, not merely to its first few differences.
+The companion checker records each exact determinant.
+As a small explicit instance, the first four actual moments give
+\[
+ G=\begin{pmatrix}1&1/3\\1/3&1/4\end{pmatrix},\qquad
+ B=\begin{pmatrix}1/3&1/4\\1/4&77/360\end{pmatrix},
+ \qquad
+ S_2(z)=\frac{300-182z}{300-282z+19z^2}.
+\]
+Here $\det G=5/36$, $\det B=19/2160$, and
+$\det(G-B)=37/2160$.
+
+This is a genuine positive finite approximation to the actual coefficient
+sequence.  It is not an established Stieltjes representation of the
+infinite sequence.  Indeed the finite quadrature continuation has
+geometrically decreasing increments and hence bounded accumulated mean,
+whereas the true mean grows as $n^{\mu+o(1)}$.
+
+\subsection{A statewise Bernstein argument fails inside the actual model}
+
+Write $\mathcal L$ for the continuous-time free-tree generator and
+\[
+ A(T)=\mathcal LC(T)=\sum_{v\text{ core}}\frac{L_v}{D_v}.
+\]
+Here $L_v$ is its number of leaf neighbours, $D_v$ its full degree,
+and $k_v=D_v-L_v$ its number of core neighbours.  A leaf added to
+an old core $v$ increases $A$ by $k_v/[D_v(D_v+1)]$; a leaf
+promotion next to $v$ increases $A$ by $1/2-1/D_v$.
+
+\begin{proposition}[An exact reachable-state counterexample]
+\label{caw:path-counterexample}
+Start the actual discrete friend tree at the path with $k$ core
+vertices and two leaf endpoints, so its population is $n=k+2$.
+For $k\ge2$,
+\[
+ A=1,\qquad \mathcal LA=\frac{k-2}{3}+\frac12.
+\]
+The difference between the second and first expected discrete core
+increments is
+\begin{equation}\label{caw:path-increase}
+ \frac{2k-7}{6(k+2)(k+3)}.
+\end{equation}
+In particular, at the reachable path $P_6$ the first two increments
+are $1/6$ and $43/252$, respectively, and the latter exceeds the
+former by $1/252$.
+\end{proposition}
+\begin{proof}
+Every core has degree two.  The endpoint cores each have one leaf,
+and the other cores have none, so $A=1$.  Each endpoint core receives
+leaves at rate $1+1/2=3/2$ and has $k_v=1$, contributing $1/4$
+to $\mathcal LA$.  Each of the $k-2$ interior cores receives leaves
+at rate one and has $k_v=2$, contributing $1/3$.  Promotions
+contribute zero because their parent degree is two.
+
+At population $n$, the discrete transition operator satisfies
+$P A=A+(\mathcal LA)/n$.  The successive expected core increments
+are therefore $A/n$ and $(A+(\mathcal LA)/n)/(n+1)$.  Their difference
+is $(\mathcal LA-A)/[n(n+1)]$, giving \eqref{caw:path-increase}.
+The path is reachable from the edge by endpoint promotions, each
+with positive probability.
+\end{proof}
+
+Thus discrete concavity is not valid uniformly over reachable initial
+states.  An eventual proof that the \emph{edge-start} increments are
+Hausdorff moments would have to use their particular evolving
+distribution, rather than a statewise assertion valid at every tree.
+
+\subsection{Exact rational-exponent completions of the actual prefix}
+
+There is a stronger limitation than the observation that some unrelated
+positive moment sequences have rational exponents.  The \emph{actual}
+computed friend-tree prefix has positive rational moment completions
+with any prescribed rational exponent in $(0,1)$.
+
+Here is a finite explicit certificate used in the proof.  Put $M=10^{25}$,
+and take the following six integer centres:
+\begin{align*}
+ b_1&=84395331089501441897715,&
+ b_2&=1232981352134718926372621,\\
+ b_3&=3431567346586792138501943,&
+ b_4&=6159951050057916578244184,\\
+ b_5&=8578732676335752070290410,&
+ b_6&=9860233754414318317393693.
+\end{align*}
+Let $x_{2i-1}=b_i/M-10^{-4}$ and $x_{2i}=b_i/M+10^{-4}$.
+These are twelve distinct rational numbers in $(0,1)$.  Form the
+invertible rational Vandermonde matrix
+\[
+ V_{ji}=x_i^j\quad(0\le j\le11,\ 1\le i\le12),
+ \qquad w=V^{-1}(c_0,\ldots,c_{11})^\mathsf T.
+\]
+Exact rational elimination verifies the finite certificate
+\begin{equation}\label{caw:positive-rational-certificate}
+ \frac1{25}<w_i<\frac15\quad(1\le i\le12),\qquad
+ Vw=(c_0,\ldots,c_{11})^\mathsf T.
+\end{equation}
+The numerical quadrature roots suggested these nodes; no numerical
+root approximation is used to decide the inequalities or identities.
+
+\begin{theorem}[Matching the actual prefix with any rational power]
+\label{caw:prefix-completions}
+For every rational $\theta\in(0,1)$ there is an explicitly computable
+sequence of rational numbers $(\widetilde a_n)_{n\ge2}$ such that:
+\begin{enumerate}
+\item $\widetilde a_n=a_n$ for every $2\le n\le14$;
+\item its increments are Hausdorff moments of a positive measure on
+      $[0,1]$, with all alternating differences strictly positive
+      and all finite Hankel moment matrices positive definite;
+\item for some explicit positive rational $\varepsilon$,
+\[
+ \widetilde a_n\sim
+ \frac{\varepsilon\Gamma(2-\theta)}{\theta}n^\theta.
+\]
+\end{enumerate}
+These sequences are comparison constructions, not claimed to satisfy
+the friend-tree transition rules.
+\end{theorem}
+\begin{proof}
+Let $\sigma_\theta$ be the probability measure with density
+$(1-\theta)(1-x)^{-\theta}$ on $(0,1)$.  Its moments are
+\[
+ t_j=(1-\theta)B(j+1,1-\theta)
+     =\frac{j!}{(2-\theta)_j}\in\mathbb Q.
+\]
+Using the fixed matrix above, solve $Vd=(t_0,\ldots,t_{11})^\mathsf T$.
+All entries of $d$ are rational.  Choose a positive rational
+$\varepsilon$ with $w_i-\varepsilon d_i>0$ for every $i$; for example,
+take the minimum of $1/2$ and $w_i/(2d_i)$ over indices with $d_i>0$.
+The positive measure
+\[
+ \nu_\theta=
+ \sum_{i=1}^{12}(w_i-\varepsilon d_i)\delta_{x_i}
+ +\varepsilon\sigma_\theta
+\]
+has moments
+\[
+ \widetilde c_j=
+ \sum_i(w_i-\varepsilon d_i)x_i^j+\varepsilon t_j\in\mathbb Q
+\]
+and agrees with $c_j$ for $0\le j\le11$.  Set
+$\widetilde a_2=0$ and
+$\widetilde a_n=\sum_{j=0}^{n-3}\widetilde c_j$ for $n\ge3$.
+This proves the exact prefix assertion.
+
+For all $j,r\ge0$,
+\[
+ (-1)^r\Delta^r\widetilde c_j
+ =\int_0^1x^j(1-x)^r\,d\nu_\theta(x)>0.
+\]
+Every nonzero polynomial has positive squared integral because the
+beta part has positive density on the whole open interval; this
+gives all Hankel positivity assertions.  Finally,
+$t_j\sim\Gamma(2-\theta)j^{\theta-1}$.  Its partial sums are
+asymptotic to $\Gamma(2-\theta)n^\theta/\theta$, while the finite
+atomic part has a bounded sum since each $x_i<1$.  This proves (3).
+\end{proof}
+
+For the rational candidate $\theta=13/23$ inside the current certified
+interval, the concrete choice $\varepsilon=1/1000$ works.  Exact
+arithmetic verifies
+\[
+ \frac1{100}<w_i-\frac{d_i}{1000}<\frac15
+ \qquad(1\le i\le12)
+\]
+and all twelve moment identities.  The companion JSON gives these
+rational atoms and weights in full.  Thus even adding an all-order
+Hausdorff positivity hypothesis to the computed prefix would not
+exclude this rational exponent without using further information
+from the actual dynamics.
+
+\subsection{What a true moment representation would accomplish}
+
+\begin{proposition}[Conditional endpoint characterization]
+\label{caw:endpoint}
+Suppose the actual increments have a Hausdorff representation
+$c_m=\int_0^1x^m\,d\nu(x)$.  If
+$a_n=n^{\mu+o(1)}$ with $0<\mu<1$, then
+\[
+ c_m=m^{\mu-1+o(1)},\qquad
+ \nu([1-\varepsilon,1])=
+ \varepsilon^{\,1-\mu+o(1)}\quad(\varepsilon\downarrow0).
+\]
+Conversely, the displayed endpoint exponent, if in $(0,1)$, determines
+the logarithmic growth exponent of the accumulated moments.
+\end{proposition}
+\begin{proof}
+The moments decrease.  Writing $A_N=\sum_{m<N}c_m=N^{\mu+o(1)}$
+gives $c_N\le A_N/N$.  For any fixed $\beta>1$ and sufficiently
+small $\eta>0$ with $\beta(\mu-\eta)>\mu+\eta$, monotonicity gives
+\[
+ c_N\ge
+ \frac{A_{\lceil N^\beta\rceil}-A_N}{\lceil N^\beta\rceil}
+ \ge \tfrac12N^{\beta(\mu-\eta-1)+o(1)}.
+\]
+Letting $\eta\downarrow0$ and $\beta\downarrow1$ proves the first
+logarithmic asymptotic.
+
+Put $M(u)=\nu([1-u,1])$.  For large $N$,
+$M(1/N)\le e^2c_N$.  For any fixed $\delta\in(0,1)$,
+\[
+ c_N\le M(N^{-1+\delta})+e^{-N^\delta}\nu([0,1]).
+\]
+The polynomial lower bound on $c_N$ and these two inequalities give
+the endpoint exponent, by letting $\delta\downarrow0$.
+The converse follows from the same two moment bounds and elementary
+partial-sum estimates for powers with exponent in $(-1,0)$.
+\end{proof}
+
+This would replace the growing environment by a unique scalar moment
+measure for this observable.  It is a meaningful analytic target.
+The arithmetic question would then concern that measure's actual
+endpoint exponent.  Theorem~\ref{caw:prefix-completions} proves why
+rational moments, positivity, and the presently computed prefix do
+not settle its arithmetic nature.  No all-order Hausdorff representation
+for the actual edge-start sequence is proved here, and no irrationality
+or transcendence assertion is made.
+
+\paragraph{Exact verification.}
+The program \texttt{check\_critical\_moment\_witnesses.py} checks the
+finite principal minors, the rational Vandermonde certificate, the
+$13/23$ completion, and the reachable path counterexample.  Its
+input means come from the separately verified original-model enumeration.
+The all-order comparison-sequence and endpoint statements follow from
+the proofs, rather than extrapolating finite sign tests.

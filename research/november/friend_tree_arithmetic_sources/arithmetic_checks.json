@@ -1,0 +1,150 @@
+{
+  "status": "all exact assertions passed",
+  "full_generator_recomputed_through_derivative": 8,
+  "full_generator_derivatives": [
+    "1/2",
+    "-1",
+    "7/3",
+    "-767/144",
+    "52673/4320",
+    "-1603691/57600",
+    "4608541543/72576000",
+    "-1653965961821/11430720000",
+    "3167626116913423/9601804800000"
+  ],
+  "factorial_coefficients_two_independent_methods": [
+    "1/2",
+    "1/4",
+    "17/24",
+    "28/9",
+    "4703/270",
+    "6713309/57600",
+    "65472131743/72576000",
+    "361725280052431/45722880000",
+    "743610841696120003/9601804800000"
+  ],
+  "hankel_3_by_3": "-61/207360",
+  "shifted_hankel_2_by_2": "-17/144",
+  "prime_specializations": [
+    {
+      "prime": 11,
+      "residual": "5576010057183554736399491412768714113480926/7263313991662602024266020998343369262223651",
+      "valuation": -2,
+      "scaled_residue": 2
+    },
+    {
+      "prime": 13,
+      "residual": "12508662237978083258542977948283274476152201889456241738207/16400038411065234021876526918451797217677498655304140716032",
+      "valuation": -2,
+      "scaled_residue": 3
+    }
+  ],
+  "singular_star_leading_pole_checks": [
+    {
+      "prime": 23,
+      "checks": [
+        {
+          "k": 1,
+          "residue": 11,
+          "states": 3
+        },
+        {
+          "k": 2,
+          "residue": 1,
+          "states": 6
+        },
+        {
+          "k": 3,
+          "residue": 10,
+          "states": 10
+        },
+        {
+          "k": 4,
+          "residue": 2,
+          "states": 16
+        },
+        {
+          "k": 5,
+          "residue": 9,
+          "states": 24
+        },
+        {
+          "k": 6,
+          "residue": 3,
+          "states": 36
+        }
+      ]
+    },
+    {
+      "prime": 29,
+      "checks": [
+        {
+          "k": 1,
+          "residue": 14,
+          "states": 3
+        },
+        {
+          "k": 2,
+          "residue": 1,
+          "states": 6
+        },
+        {
+          "k": 3,
+          "residue": 13,
+          "states": 10
+        },
+        {
+          "k": 4,
+          "residue": 2,
+          "states": 16
+        },
+        {
+          "k": 5,
+          "residue": 12,
+          "states": 24
+        },
+        {
+          "k": 6,
+          "residue": 3,
+          "states": 36
+        }
+      ]
+    },
+    {
+      "prime": 31,
+      "checks": [
+        {
+          "k": 1,
+          "residue": 15,
+          "states": 3
+        },
+        {
+          "k": 2,
+          "residue": 1,
+          "states": 6
+        },
+        {
+          "k": 3,
+          "residue": 14,
+          "states": 10
+        },
+        {
+          "k": 4,
+          "residue": 2,
+          "states": 16
+        },
+        {
+          "k": 5,
+          "residue": 13,
+          "states": 24
+        },
+        {
+          "k": 6,
+          "residue": 3,
+          "states": 36
+        }
+      ]
+    }
+  ],
+  "scope": "Finite checks support but do not replace the proofs in the note. Orders 9 through 12 use published derivative inputs."
+}

@@ -1,0 +1,240 @@
+% Actual newborn-kernel discrete exactness and the arithmetic transfer target.
+% A self-contained fragment using standard theorem environments.
+\section{A local discrete-exactness theorem for the actual newborn row}
+\label{det:section}
+
+The preceding denominator calculation concerns the weights before summing
+an infinite leaf burst.  An arithmetic construction must first remove
+identities that sum those weights exactly.  This is a precise point of
+contact with the exact-amplitude reduction in EIT, although the operator
+here is a difference operator and the resulting periods are Mellin periods.
+The following argument is elementary; it is also a special instance of
+the general hypergeometric summation-reduction setting\cite{AP}.
+
+Start with the actual inert newborn: one root core, one real leaf, and
+one inert parent stub.  At discount $s>0$, put
+\[
+ a=1+s,\qquad A=a+1=s+2,\qquad b_J=B(A,J+1),\quad J\ge0.
+\]
+Here $b_J$ is the discounted weight that $J$ leaf births occur before
+the first root-core ring.  At that ring the null and promotion weights
+are, respectively,
+\begin{equation}\label{det:newborn-weights}
+ \nu_J=\frac{b_J}{J+2},\qquad
+ \pi_J=\frac{J+1}{J+2}b_J.
+\end{equation}
+These are entries of the original eliminated kernel, not of an independent
+branching approximation.
+
+Since $b_{J+1}/b_J=(J+1)/(J+A+1)$, define the rational difference operator
+\begin{equation}\label{det:delta}
+ (\delta_A R)(z)=R(z)-\frac{z+1}{z+A+1}R(z+1),
+ \qquad R\in\mathbb C(z).
+\end{equation}
+Whenever $r=\delta_A R$, finite summation gives the exact identity
+\begin{equation}\label{det:finite-telescope}
+ \sum_{J=0}^{M-1}b_Jr(J)=b_0R(0)-b_MR(M),
+\end{equation}
+provided the displayed values are defined.  A rational solution $R$ is
+a rational telescoping certificate for the amplitude $r$.
+
+\begin{theorem}[Uniform local nonvanishing modulo rational telescopes]
+\label{det:nonexact}
+For every real $A>1$,
+\[
+ 1\in\delta_A\mathbb C(z),\qquad
+ \frac1{z+2}\notin\delta_A\mathbb C(z).
+\]
+In particular, the second conclusion holds at every rational candidate
+$s>0$ for the friend-tree exponent.  More precisely,
+\begin{equation}\label{det:two-dimensional-quotient}
+ \operatorname{span}_{\mathbb C}\left\{1,\frac1{z+2}\right\}
+ \cap\delta_A\mathbb C(z)
+ =\operatorname{span}_{\mathbb C}\{1\}.
+\end{equation}
+Thus the null and promotion amplitudes of the actual newborn row have
+opposite, nonzero classes modulo rational telescopes, while their sum
+has zero class.
+\end{theorem}
+\begin{proof}
+For the constant amplitude, the certificate is
+\[
+ R_0(z)=\frac{z+A}{A-1},\qquad \delta_A R_0=1.
+\]
+Suppose instead that a rational $R$ satisfies
+$\delta_A R=1/(z+2)$.  If $R$ has a finite pole, consider the finite
+set of its poles in one orbit modulo integer translation and select
+the leftmost member $\zeta$ of that orbit.  Here leftmost means smallest
+real part; all points in an orbit have the same imaginary part.
+At $z=\zeta-1$ the unshifted $R(z)$ is regular, whereas $R(z+1)$
+has a pole.  To avoid an impermissible pole in the identity, either
+$\zeta-1=-2$, the sole pole of the right-hand side, or the multiplier
+has a zero at $\zeta-1=-1$.  Its possible pole at $-A-1$ cannot cancel
+a pole of $R(z+1)$; it only increases its order.  Hence
+$\zeta=-1$ or $\zeta=0$.
+
+Every pole orbit must therefore be the real integer orbit, with leftmost
+pole at least $-1$.  Choose its rightmost pole $\eta\ge-1$.
+At $z=\eta$ the term $R(z+1)$ is regular, and its multiplier has no
+pole because $-A-1<-2$.  The right-hand side is also regular there.
+The pole of $R(z)$ cannot cancel, a contradiction.  Therefore $R$
+has no finite poles and is a polynomial.  For polynomial $R$, the only
+possible finite pole of $\delta_A R$ is $-A-1$, which differs from
+$-2$ because $A>1$.  This is again impossible.
+
+Finally, subtract the explicit certificate for the constant term from
+any putative certificate for $u+v/(z+2)$, with $v\ne0$, and divide by
+$v$.  The result would contradict the statement just proved.  This gives
+\eqref{det:two-dimensional-quotient} and the assertion about the two
+amplitudes in \eqref{det:newborn-weights}.
+\end{proof}
+
+The boundary term for $R_0$ tends to zero since $b_M=O(M^{-A})$
+and $A>1$.  Consequently
+\begin{equation}\label{det:row-resummation}
+ \sum_{J\ge0}b_J=\frac1{A-1}=\frac1{s+1},\qquad
+ \sum_{J\ge M}b_J=\frac{M+A}{A-1}b_M.
+\end{equation}
+The exponentially large primitive denominators of the individual
+weights therefore cancel completely in the full row mass.
+
+For the surviving amplitude, the exact scalar evaluation is
+\begin{align}
+ \sum_{J\ge0}\nu_J
+ &=1-a\psi_1(a+1),\label{det:trigamma}\\
+ \sum_{J\ge0}\pi_J
+ &=\frac1a-1+a\psi_1(a+1),\nonumber
+\end{align}
+where $\psi_1(u)=\sum_{j\ge0}(j+u)^{-2}$.
+One direct derivation is to let $x=e^{-t}$ and use
+\[
+ \mathbb E\frac1{Y_1(t)+1}
+ =\frac{x}{(1-x)^2}[-\log x-(1-x)].
+\]
+The desired null mass is the integral of this expression against
+$x^{a-1}dx$.  If $h(x)=x/(1-x)$, then the expression divided by $x$
+is the derivative of $(-\log x)h(x)$.  Integration by parts gives
+$1-a\int_0^1x^a(-\log x)/(1-x)\,dx$, which is
+\eqref{det:trigamma}.  The endpoint at one contributes exactly one;
+the endpoint at zero vanishes.
+
+\paragraph{What this nonvanishing does and does not prove.}
+The theorem proves that the indicated rational amplitude has no rational
+telescoping certificate.  It does not prove irrationality of its evaluated
+sum.  Nor does a nonzero local class automatically survive after composing
+infinitely many rows and taking the critical growth limit.  The two actual
+amplitudes above already show why: each is nonzero in the quotient, but
+their sum is exact.  Thus one must identify the class retained by the
+\emph{critical observable}, and then prove an arithmetic statement for
+its evaluation.  Formal nonvanishing, numerical nonvanishing, and
+irrationality are three different assertions.
+
+\section{An exact scalar Mellin series for the original free tree}
+\label{det:yule-section}
+
+There is also a useful exact reorganization that leaves all nontrivial
+tree dependence in one rational sequence.  This section concerns the
+original free tree, with no inert stub.  Start it from an edge, let
+$C_n$ count its cores at population $n$, and put $a_n=\mathbb E C_n$.
+Every $a_n$ is rational: there are finitely many discrete histories to
+population $n$, and every attachment probability is rational.
+
+The total continuous-time birth rate at population $n$ is exactly $n$.
+The holding time is independent of the selected source and subsequent
+attachment choice, so the Yule population process is independent of
+the embedded sequence of discrete trees.  Thus, writing $z=1-e^{-t}$,
+\begin{equation}\label{det:yule-mixture}
+ F(t):=\mathbb E C(t)
+ =(1-z)^2\sum_{n\ge2}(n-1)a_nz^{n-2}.
+\end{equation}
+Indeed the Yule process started from two has
+$\Pr(N(t)=n)=(n-1)e^{-2t}(1-e^{-t})^{n-2}$.
+Tonelli's theorem, including the value $+\infty$, now gives for $s>0$
+\begin{equation}\label{det:scalar-mellin}
+ \boxed{\int_0^\infty e^{-st}F(t)\,dt
+  =\sum_{n\ge2}(n-1)a_n B(s+2,n-1).}
+\end{equation}
+Consequently the previously established mean growth exponent satisfies
+\begin{equation}\label{det:scalar-abscissa}
+ \mu=\inf\left\{s>0:
+       \sum_{n\ge2}(n-1)a_n B(s+2,n-1)<\infty\right\}.
+\end{equation}
+This follows from $F(t)=\exp(\mu t+o(t))$ and does not decide
+convergence at $s=\mu$.
+
+Formula \eqref{det:scalar-mellin} is an exact resummation, not a new
+finite characteristic equation.  It separates the universal Yule
+holding-time factors from the topology-dependent $a_n$.  For rational
+$s$, each summand is rational, but rationality of the terms does not
+determine the arithmetic nature of the abscissa of convergence.
+No holonomic recurrence, finite closed equation, or arithmetic control
+of the full sequence $(a_n)$ is assumed here.
+
+\section{The precise remaining arithmetic transfer statement}
+\label{det:target-section}
+
+The analytic work supplies a computable real number $\mu$ and an exact
+generation pressure $r_\infty(s)$ with unique critical point
+$r_\infty(\mu)=1$.  To prove irrationality, a signed critical witness
+must still be constructed.  The following elementary criterion specifies
+the required quantitative output without assuming that it already exists.
+
+\begin{proposition}[Candidate-specific integer separation criterion]
+\label{det:criterion}
+Fix a rational interval $I$ known to contain $\mu$.
+Suppose that, for every rational $a=p/q\in I$ in lowest terms, one can
+construct rational numbers $u_m(a)$ and positive integers $D_m(a)$
+from finitely many exact kernel operations, such that the hypothetical
+criticality relation $r_\infty(a)=1$ implies the following properties:
+\begin{enumerate}
+ \item $D_m(a)u_m(a)\in\mathbb Z$ for every $m$;
+ \item $u_m(a)\ne0$ for infinitely many $m$;
+ \item $|u_m(a)|\le\varepsilon_m(a)$, with
+       $D_m(a)\varepsilon_m(a)\to0$.
+\end{enumerate}
+Then $\mu$ is irrational.
+\end{proposition}
+\begin{proof}
+If $\mu=a\in\mathbb Q$, choose a sufficiently large index among
+those in (2).  Then the integer $D_m(a)u_m(a)$ has absolute value
+strictly between zero and one, by (1) and (3), a contradiction.
+\end{proof}
+
+Here the essential missing assertion is that \emph{criticality forces
+the smallness of a genuinely nonzero signed witness after denominator
+clearing}.  The integer-separation argument is standard; the proposition
+is a specification for the missing model-specific theorem, not an
+irrationality proof or a newly established family of such witnesses.
+
+Another useful sufficient target uses integer polynomials.  If a
+construction provides $P_m\in\mathbb Z[X]$, degrees $d_m\ge1$, and
+\[
+ 0<|P_m(\mu)|\le\eta_m,\qquad
+ \eta_m^{1/d_m}\longrightarrow0,
+\]
+then $\mu$ is irrational, since a rational value $p/q$ would imply
+$q^{d_m}|P_m(p/q)|\ge1$.  The smallness here is that of the
+\emph{cleared numerator}.  An arbitrarily narrow certified interval
+for $\mu$, or a small uncleared rational function, does not provide it.
+
+\paragraph{A concrete EIT extension worth attempting.}
+For this model the appropriate order is: remove rational telescopes
+in the leaf-burst index; construct a reduction that preserves the
+off-diagonal genealogical information; isolate a signed class detected
+by $r_\infty(s)-1$; prove that its specialized value cannot vanish
+at a rational critical parameter; and control its primitive denominators
+against the truncation error.  Theorem~\ref{det:nonexact} completes only
+the first local nonvanishing step.  The finite-generator factorization
+and the primitive-denominator theorem remove two sources of avoidable
+arithmetic inflation.  The remaining construction must operate on the
+critical genealogy, not merely on a conservative row sum or a
+population-graded determinant.
+
+Existing EIT results for finite compact polynomial-phase exponential
+integrals cannot simply be applied to this infinite Mellin structure.
+One needs either a proved finite reduction into their hypotheses or a
+separate arithmetic specialization theorem with an explicit remainder
+estimate.  The one-row formula \eqref{det:trigamma} and the unbounded
+joint-moment hierarchy in the preceding note make this scope issue
+concrete.  No claim of irrationality or transcendence of $\mu$ is made
+in this continuation.

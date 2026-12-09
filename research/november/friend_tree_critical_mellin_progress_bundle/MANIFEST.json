@@ -1,0 +1,102 @@
+[
+  {
+    "file": "proofs/friend_tree_critical_mellin_progress.pdf",
+    "bytes": 429093,
+    "sha256": "bf00da9821012cfea96f9d361cc50e733e287f9b196601cbd1cd6fdf9e46c6f7"
+  },
+  {
+    "file": "source/friend_tree_critical_mellin_progress.tex",
+    "bytes": 63760,
+    "sha256": "19b654f174327375c2ed81dbd6f3a43ba924090793ea4e24620f74d33417b155"
+  },
+  {
+    "file": "code/tmp/exact_free_tree_means_14.json",
+    "bytes": 6633,
+    "sha256": "8c4f28f60936c15869ab72a28566506f36339e388f268cbcd3293a3aff8024ae"
+  },
+  {
+    "file": "reports/accelerated_mellin_checks.json",
+    "bytes": 3409,
+    "sha256": "993e547052b6a166a6e8fb6338f595c73ab62e7f1f4b0c68b9aeda8cc9008a69"
+  },
+  {
+    "file": "reports/critical_moment_witness_checks.json",
+    "bytes": 3737,
+    "sha256": "15bd7e3402a1c33db8d742cf2da8f4be462af5f3f30e36a73c90f5546241b3e5"
+  },
+  {
+    "file": "reports/rational_hausdorff_completion_13_23.json",
+    "bytes": 8399,
+    "sha256": "3986703c65821c9ee5339a77c2b22ff07976bc187d1379b35041631b9b5842fe"
+  },
+  {
+    "file": "audits/root_audit.txt",
+    "bytes": 2853,
+    "sha256": "ddba0c8d71a80a92b4342602aa0d5bf7045a5417ab8e06c6fb0904387fb01de4"
+  },
+  {
+    "file": "audits/critical_generation_audit.txt",
+    "bytes": 5256,
+    "sha256": "b8b14d94afa744ac8b34d7a317694e1a213e6edc71fe9f6e936b2a6e5f5e4abf"
+  },
+  {
+    "file": "audits/accelerated_mellin_audit.txt",
+    "bytes": 3717,
+    "sha256": "05615442f8fb643998016e7d480b744d8b1844063799956c49d6efd0cbbf502a"
+  },
+  {
+    "file": "audits/visual_first_half.txt",
+    "bytes": 1336,
+    "sha256": "12b9dc23d3520d817a29a0c86600404eec02c370e0e34d0e56948d9cee5160b0"
+  },
+  {
+    "file": "audits/visual_second_half.txt",
+    "bytes": 1002,
+    "sha256": "851cc93d4df6b8f93d835014710de9aca40fbb589ca90b05ef4e26adeb001a95"
+  },
+  {
+    "file": "audits/bundle_reproduction.json",
+    "bytes": 494,
+    "sha256": "388a38dc7926c1ba0efaf7c5236fb9be02d8cb4eca09336c78d24588f90b3a71"
+  },
+  {
+    "file": "prior_work/friend_tree_arithmetic_transfer_bundle.zip",
+    "bytes": 3081218,
+    "sha256": "51e65f1de67485df3507fbb5045c05631a8c8981fc0696f3d1d83b8372713968"
+  },
+  {
+    "file": "source/fragments/critical_generation_continuation.tex",
+    "bytes": 18391,
+    "sha256": "9e032894963c4625ff953737e63c4ad3e22afe7d80734b00bdf5f5349f8f9ca0"
+  },
+  {
+    "file": "source/fragments/accelerated_mellin_continuation.tex",
+    "bytes": 20179,
+    "sha256": "8633dd335a782552fa46cbe84ac2fae49893cf7a014e21a4b74ab91d17ec1300"
+  },
+  {
+    "file": "source/fragments/critical_arithmetic_witness_continuation.tex",
+    "bytes": 11888,
+    "sha256": "ef34be420f1fc9318f0cce39bf063faf24d1ad001f3cf7db94f218ea86950f93"
+  },
+  {
+    "file": "code/exact_free_tree_means.py",
+    "bytes": 4989,
+    "sha256": "a7b90a3bab8f0907ea05fbe37e94cc319aec0ee8ec0aeae140930f3965d0f0fa"
+  },
+  {
+    "file": "code/core_clock_kernel.py",
+    "bytes": 19165,
+    "sha256": "ecb25b9104a5ccccd3f4ea5068e54fe695d85068f0212f5ba664b22224269058"
+  },
+  {
+    "file": "code/check_accelerated_mellin.py",
+    "bytes": 10078,
+    "sha256": "f5b707f2ad911f09c3baaa1b1df5dc9a92114c17881adbe0bc582491af439a20"
+  },
+  {
+    "file": "code/check_critical_moment_witnesses.py",
+    "bytes": 7495,
+    "sha256": "88e584bb16298ff1794f2c9b96d599e6e2e502b678fd929ad6e9f8dd6c220aa0"
+  }
+]

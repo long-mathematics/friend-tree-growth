@@ -1,0 +1,434 @@
+BRANCHING / SPECTRAL LITERATURE RESEARCH
+Date: 2026-11-23
+Agent: /root/branching_spectral_literature
+Scope: Original inert friend tree versus exactly solvable modified VAN models.
+Status: Temporary research notes. New deductions below are not claims appearing in the cited papers.
+
+EXECUTIVE FINDINGS
+==================
+
+1. The genuinely applicable new result is for the MODIFIED VAN(omega), DAN, and PAN models of Hartle--Krapivsky--Redner--Zhang (2026). Their leaf-only core redirection makes core individuals independent CMJ reproducers. We can rigorously identify their scalar root as the almost-sure core exponent, without their scaling ansatz. For every finite omega >= 0:
+    m_omega(s) = (s+omega)(1-F(s)) / [s(s+omega-omega F(s))],
+    F(s) = integral_0^1 x^s exp(x-1) dx.
+There is exactly one alpha_omega in (0,1) with m_omega(alpha_omega)=1. For any finite nontrivial tree seed, C_n/n^{alpha_omega} converges almost surely to a finite strictly positive random variable. The exponent is effectively computable for computable omega, and irrational for algebraic omega. Detailed proofs below. These statements do NOT identify or classify the original IR/friend-tree mu.
+
+2. For the ACTUAL inert friend-tree kernel, the current staged weights have an additional effective moderate-growth property. It yields exponential decay of the core-killed waiting semigroup and an honest bounded holomorphic family Q_s on the natural weighted supremum space B_F for Re(s)>-1. If the current critical eigenfunction can be selected in B_F, the escape defect vanishes. The missing part is precisely a uniform normalized-resolvent B_F bound, not another waiting-event integration.
+
+3. Full growing-state Harris/Perron rank-one ergodicity is impossible in the strongest usual normalized form: its conservative h-transform has strictly increasing population, so cannot possess an invariant probability. Therefore non-conservative Harris theorems cannot simply finish the current full-state construction. A recurrent exact environment quotient, a boundary formulation, or a different spectral statement is needed.
+
+4. Swart's countable-matrix first-return criterion is a useful exact scalar-root template, but requires an irreducible recurrent kernel. The current population-increasing full-state graph does not meet those hypotheses. Nummelin's general-state renewal theory likewise assumes recurrence and minorization; it does not manufacture recurrence.
+
+5. Keller--Liverani supplies effective spectral approximation only after suitable strong/weak norm bounds and an isolated spectral part are proved. Entrywise convergence of population cutoffs is insufficient.
+
+PART I. RIGOROUS CMJ ROOT FOR THE MODIFIED MODELS
+=================================================
+
+Primary model source:
+H. Hartle, P. L. Krapivsky, S. Redner, Y. Zhang,
+"Anomalous scaling in redirection networks", arXiv:2604.01540v1,
+2 April 2026.
+https://arxiv.org/html/2604.01540v1
+https://arxiv.org/abs/2604.01540
+Model definitions are in Section II; the VAN equation appears in Section III.3, Eq. (25).
+Search/open refs: turn167341319view0.
+The paper explicitly distinguishes these models from IR because core-to-core redirection is forbidden.
+
+A. Exact continuous-time embedding
+---------------------------------
+
+Fix finite omega >= 0. Give every leaf and every core with at least one leaf weight 1, and every core with no leaves weight omega. Continuous time uses those weights as independent clock rates. At each proper event, its embedded graph transition is exactly VAN(omega). PAN is omega=0 and DAN is omega=1.
+
+A core individual is described by its current number L of leaf neighbours. Its own leaf-count process has transitions
+    ell -> ell+1 at rate ell, ell >= 1;
+    ell -> ell-1 at rate 1, ell >= 1;
+    0 -> 1 at rate omega.
+Every downward transition creates one new core individual with initial leaf count 1. The parent loses the promoted leaf; the new core has one newly attached leaf. Other core degrees have no influence on these rates.
+
+Thus each newborn core has an independent copy of the same life process L, starting at 1. The offspring times are its downward jump times. This is a genuine single-type CMJ reproduction point process. Its individuals may have infinite lives and infinitely many children, but reproduction is locally finite.
+
+The independence assertion is exact. Future increments of a promoted leaf's clock are independent of the past, and the newborn leaf has fresh independent clocks. Equivalently, one can construct all core life processes in advance with independent upward drivers and rate-one proposed core clocks, rejecting proposed core-clock events at L=0. Once core-to-core redirection is restored, this construction fails; the original IR model is outside this CMJ reduction.
+
+Nonexplosion of the whole modified graph is immediate since its total proper-birth rate is
+    N + (omega-1) C_0 <= max(1,omega) N,
+where C_0 counts zero-leaf cores.
+
+B. Exact hitting transform
+--------------------------
+
+Let T_0 be the first hit of zero by the birth-death chain started at ell>=1, before any restart from 0. For s>0 set
+    h_ell(s) = 1/(ell-1)! integral_0^1 x^s (1-x)^{ell-1} exp(x-1) dx,
+    h_0(s)=1.
+Then
+    (s+ell+1) h_ell = ell h_{ell+1} + h_{ell-1}, ell>=1.
+For ell>=2, this identity follows by integrating the derivative of
+    x^{s+1}(1-x)^{ell-1} exp(x-1).
+For ell=1 the boundary contribution equals 1, supplying h_0=1.
+Also 0<=h_ell<=1/ell!, hence h_ell tends to 0 as ell tends to infinity.
+
+The bounded solution of this discounted backward equation is the hitting transform:
+    h_ell(s) = E_ell[exp(-s T_0); T_0<infinity].
+One rigorous justification is optional stopping at T_0, time t, and the first hit of a large level; boundedness and h_ell->0 remove the high-level boundary, and exp(-st) removes the time boundary.
+
+In particular,
+    F(s)=h_1(s)=integral_0^1 x^s exp(x-1) dx.
+
+C. Eliminate zero-state waiting exactly
+---------------------------------------
+
+Let xi be the reproduction point process of an ordinary L=1 core. Its mean Laplace transform is
+    m_omega(s)
+      = E integral_0^infinity exp(-st) xi(dt)
+      = E_1 integral_0^infinity exp(-st) 1_{L_t>0} dt.
+
+Before T_0, the expected discounted positive-state occupation equals
+    [1-F(s)]/s.
+After T_0, a new excursion from 1 begins following an independent Exp(omega) hold at 0, whose transform is omega/(s+omega). For omega=0, that hold is infinite and its discounted transform is zero. The renewal identity is
+    m_omega(s) = [1-F(s)]/s
+                 + F(s) omega/(s+omega) m_omega(s).
+Therefore
+    m_omega(s) = (s+omega)(1-F(s))
+                 / [s(s+omega-omega F(s))].
+All denominators above are strictly positive for real s>0.
+
+The Malthusian equation m_omega(s)=1 is equivalent to
+    F(s) = (1-s)(s+omega) / [omega+(1-omega)s].
+For omega=0 this is F(s)=1-s; for omega=1 it is F(s)=1-s^2. The denominator is positive when 0<s<1 and finite omega>=0.
+
+D. Existence, uniqueness, and effectivity
+----------------------------------------
+
+The function m_omega(s) is a strictly decreasing continuous Laplace transform on (0,infinity). The proposed rate-one core clock dominates the reproduction process, so
+    m_omega(s) <= 1/s.
+There is strict inequality at s=1: with positive probability the first core ring occurs before an upward event, reaches 0, and spends a positive amount of time there (all finite omega). Thus m_omega(1)<1.
+
+Since F(0)=1-exp(-1), the exact formula shows m_omega(s)->infinity as s downarrow0. For omega=0, m_0(s) is asymptotic to exp(-1)/s. For omega>0, it is asymptotic to 1/s. Hence there is a unique alpha_omega in (0,1) with m_omega(alpha_omega)=1.
+
+The first child arrives at an Exp(1) age: before that clock rings, L cannot reach 0, since only upward moves occur. Thus, by retaining the first term in the derivative of the reproduction transform,
+    -m_omega'(s) >= E[T_1 exp(-s T_1)] = 1/(1+s)^2.
+Consequently -m_omega'(s)>=1/4 throughout (0,1). This supplies a concrete quantitative root-separation estimate.
+
+For computable finite omega, F and m_omega are effectively computable. One convenient series is
+    F(s) = exp(-1) sum_{j>=0} 1/[j! (s+j+1)].
+On 0<=s<=1 the tail after j=J is bounded by
+    exp(-1)/(J+2) sum_{j>=J+1} 1/j!
+    <= 2 / [(J+2)(J+1)!], J>=0,
+a deliberately coarse elementary bound. Together with rational enclosures for exp(-1), this gives certified values. Monotone root bracketing, or the derivative lower bound when an interval contains 1, makes the exact alpha effectively computable.
+
+E. Check the CMJ hypotheses; this is the rigorous exponent bridge
+---------------------------------------------------------------
+
+Primary theorem sources:
+1. A. Rudas, B. Toth, B. Valko, "Random Trees and General Branching Processes",
+   Random Structures & Algorithms 31(2),186--202 (2007).
+   https://arxiv.org/pdf/math/0503728
+   Section 5 sets up general CMJ; Section 7, Theorems B and C, PDF p.16,
+   gives Nerman's a.s. limit and the Jagers--Nerman xlogx nondegeneracy criterion.
+   Refs: turn167341319view1, turn760559523view1, turn849700048view3.
+2. A. Iksanov, K. Kolesko, M. Meiners,
+   "Asymptotic fluctuations in supercritical Crump--Mode--Jagers processes",
+   arXiv:2109.00867v3, 11 March 2024.
+   https://arxiv.org/pdf/2109.00867
+   Section 2.2, assumptions A1--A3, Remark2.1, Eq.(2.13), PDF pp.6--8,
+   explicitly records the LLN and sufficient conditions for its a.s. upgrade.
+   Refs: turn692806968view1, turn849700048view0, turn849700048view1.
+3. P. Olofsson, "The x log x condition for general branching processes",
+   J. Appl. Prob.35(3),537--544 (1998), Theorem2.1, p.539.
+   https://www.stat.rice.edu/~olofsson/xlogx.pdf
+   DOI10.1239/jap/1032265202.
+   Refs: turn692806968view0, turn749068209view3.
+
+Verification:
+- All ordinary individuals have independent, identically distributed reproduction point processes.
+- Their point processes are nonlattice. In fact the first birth time is Exp(1).
+- The positive Malthusian parameter alpha exists as proved above.
+- beta=-m_omega'(alpha) lies strictly between 0 and infinity:
+      beta <= integral_0^infinity t exp(-alpha t) dt = 1/alpha^2.
+- For every theta>0, the discounted offspring count is dominated by the corresponding integral against a rate-one Poisson process Pi:
+      xi_hat(theta) <= integral exp(-theta t) Pi(dt).
+  Consequently
+      E[xi_hat(theta)^2] <= 1/theta^2 + 1/(2theta).
+  In particular all needed xlogx and stronger second-moment conditions hold, including a theta<alpha/2 in Iksanov--Kolesko--Meiners Remark2.1.
+- The count characteristic phi(t)=1_{t>=0} is bounded, vanishes at negative ages, and has every needed exponentially weighted summability/regularity property.
+- Every ordinary core has a first child a.s.; hence the genealogical branching process has no extinction. The first-child line has i.i.d. Exp(1) successive ages, so it is nonexplosive.
+
+Nerman's theorem therefore yields, for a population starting with one ordinary core,
+    exp(-alpha t) C_ord(t) -> W / (alpha beta)
+almost surely and in L1, where W>0 almost surely and E W=1. This is an application of established branching theory to the exact modified-model life process, not a scaling ansatz.
+
+For an arbitrary finite tree seed, initial cores can have leaf counts different from 1. We do not need to assert a delayed-CMJ amplitude theorem:
+- At least one initial core has a leaf. Its first core clock creates an ordinary core after finite time almost surely. This ordinary descendant population gives liminf log C(t)/t >= alpha.
+- For every sigma>alpha, the ordinary mean renewal equation gives
+      E C_ord(t) <= exp(sigma t)/(1-m_omega(sigma)).
+  Indeed, after exponential discount the renewal measure has total mass m_omega(sigma)<1, and the renewal series is bounded by the geometric series.
+- Each exceptional initial core has reproduction intensity at most 1. Convolving the preceding bound with its birth measure, and adding the finitely many initial cores, gives
+      E C(t) <= A_sigma exp(sigma t)
+  for an explicit finite A_sigma depending on the seed.
+- Markov's inequality and Borel--Cantelli at integer times, followed by monotonicity, imply limsup log C(t)/t <= sigma. Let sigma decrease to alpha.
+
+Thus, for any finite nontrivial seed,
+    log C(t)/t -> alpha almost surely.
+A two-vertex initial seed first becomes a three-vertex seed after one event, so the same result applies.
+
+F. Exact graph-size clock conversion
+------------------------------------
+
+Let L(t) be the total number of leaves and C_0(t) the number of zero-leaf cores. A core-producing downward event removes one parental leaf but simultaneously creates one child leaf; total L is unchanged. Leaf-ring events add one leaf at rate L. Zero-core activations add one leaf at rate omega C_0. Therefore
+    L(t) jumps upward by 1 at total rate L(t)+omega C_0(t).
+
+Choose sigma with alpha<sigma<1. The mean bound above implies
+    integral_0^infinity exp(-u) E C_0(u) du < infinity.
+The semimartingale identity is
+    exp(-t)L(t) =
+       L(0) + omega integral_0^t exp(-u) C_0(u) du + M_t,
+where
+    E <M>_infinity
+       = integral_0^infinity exp(-2u)
+           [E L(u)+omega E C_0(u)] du < infinity.
+To see the last inequality, solve the mean leaf equation:
+    E L(t)
+      = exp(t)[L(0)+omega integral_0^t exp(-u) E C_0(u) du]
+      <= B exp(t).
+Hence M_t converges a.s. and in L2, while the nonnegative drift converges a.s. and in L1. The limit
+    exp(-t)L(t) -> V
+is finite. A pathwise Yule lower coupling, starting from L(0)>=1 and ignoring all immigration, gives V>0 almost surely.
+
+Since C(t)=exp(alpha t+o(t)) and alpha<1,
+    exp(-t)N(t) -> V>0.
+Let tau_n be the time of population n. Then tau_n/log n ->1, and therefore
+    log C_n/log n -> alpha
+almost surely.
+
+UPGRADE TO FULL AMPLITUDE FOR EVERY FINITE SEED (suggested by /root, independently cold-checked):
+Starting an ordinary L=1 core, stop at the first hit of leaf count ell or the first core birth. The event E that level ell is reached first has probability
+    product_{j=1}^{ell-1} j/(j+1)=1/ell>0.
+On E, the population has exactly one core, leaf count ell, and no descendants. The future has exactly the law started at ell, by the strong Markov property. The almost-sure property that exp(-alpha t)C(t) has a finite strictly positive limit is invariant under finite shifts of time. Since that property holds for the ordinary process and hence conditionally on E, it holds with probability1 under initial leaf count ell. This argument proves existence and positivity of the amplitude; it does not claim an explicit amplitude law.
+An initial zero-leaf core, when omega>0, waits Exp(omega) and then becomes an ordinary core; it therefore also has a finite positive amplitude. When omega=0 it remains inert and its scaled amplitude is zero.
+The finitely many initial cores generate independent families, because pre-existing core edges do not enter any VAN transition rate. Their amplitude limits sum. At least one initial core is active for any tree with at least3 vertices. The two-vertex seed reaches a single core with2 leaves after one finite waiting time. Thus for EVERY finite nontrivial seed,
+    exp(-alpha t) C(t) -> A_seed in (0,infinity) a.s.,
+and, combining this with the leaf limit,
+    C_n/n^alpha -> A_seed V^{-alpha} in (0,infinity) a.s.
+No discrete-time L1 convergence or expected-amplitude assertion is needed or made here.
+
+G. Arithmetic lemma and irrationality of the modified-model exponents
+--------------------------------------------------------------------
+
+The following argument was derived by /root and independently cold-checked here.
+For rational r>-1 put lambda=r+1=p/q>0 in lowest terms and
+    f_lambda(z)=sum_{n>=0} z^n/(lambda+1)_n
+               =sum_{n>=0} a_n z^n/n!,
+    a_n=q^n n! / product_{j=1}^n(p+qj).
+Then 0<a_n<=1. For a prime ell not dividing q and any k>=1, the arithmetic progression p+q,p+2q,...,p+nq contains at most floor(n/ell^k)+1 multiples of ell^k. It follows that the reduced denominator of a_n has ell-adic valuation at most floor(log_ell(p+qn)). Primes dividing q contribute no denominator. Therefore lcm(1,...,p+qN) clears every a_n with n<=N. Its growth is exponential in N. These bounds prove the arithmetic coefficient conditions for an E-function.
+The series is entire, with every coefficient nonzero. It satisfies
+    z f_lambda'(z)=(z-lambda)f_lambda(z)+lambda.
+Hence it is an E-function, and being entire and nonpolynomial it is transcendental over C(z).
+The vector (1,f_lambda) satisfies a homogeneous linear system with matrix
+    [[0,0],[lambda/z,1-lambda/z]],
+whose only finite pole is0. The Siegel--Shidlovskii theorem at z=-1 therefore gives that f_lambda(-1) is transcendental. This exact form of the theorem is stated as Theorem1.1, printed p370, in:
+    F. Beukers, "A refined version of the Siegel-Shidlovskii theorem",
+    Annals of Mathematics163(2006),369--379.
+    https://annals.math.princeton.edu/wp-content/uploads/annals-v163-n1-p08.pdf
+    Web ref turn369912031view0.
+The integral representation gives F(r)=f_lambda(-1)/lambda. Thus F(r) is transcendental for EVERY rational r>-1.
+
+For every algebraic finite omega>=0, alpha_omega is consequently irrational: rational alpha in(0,1) would make
+    (1-alpha)(alpha+omega)/[omega+(1-omega)alpha]
+algebraic, contradicting the transcendence of F(alpha).
+
+This applies to genuine graph exponents, thanks to the CMJ bridge just proved. It does not prove alpha_omega transcendental, since the rational-parameter E-function proof does not automatically cover irrational algebraic r. It does not prove anything arithmetic about original friend-tree mu without an additional exact reduction.
+
+PART II. NEW ACTUAL-KERNEL LEMMAS FROM THE EXISTING WEIGHTS
+==========================================================
+
+Inputs are the local working note
+    rft-derivation/critical_generation_continuation.tex.
+They are not asserted here as independently verified published theorems.
+Notation: N(y)=n, C(y)=k>=1, F(y)=w(n)k. Before the first core ring T_core, cores stay fixed and each leaf runs a rate-one Yule lineage. Core clocks have constant total rate k, independent of the leaf drivers. Core rings include possible null stub rings.
+
+A. Effective moderate growth of staged weights
+----------------------------------------------
+
+Let a_n=1/(j(n)+1) be the stage exponent at index n. The sequence a_n is nonincreasing and tends to 0. The weight construction gives
+    w(n)>=floor(n^{a_n})>=n^{a_n}/2.
+For m>=n and any new proposal at u in [n,m],
+    u^{a_u}
+      = (u/n)^{a_u} n^{a_u}
+      <= (m/n)^{a_n} n^{a_n}
+      <= 2(m/n)^{a_n} w(n).
+The running maximum also includes w(n). Hence
+    w(m)/w(n) <= 2(m/n)^{a_n}.
+
+For every rational epsilon>0, find an effective stage cutoff n_epsilon after which a_n<=epsilon. Finite earlier indices can be absorbed into an explicit constant, e.g.
+    K_epsilon=2 w(n_epsilon),
+giving for all m>=n>=2:
+    w(m)/w(n) <= K_epsilon (m/n)^epsilon.
+
+This is stronger than w(n)=n^{o(1)} and follows from the actual stage construction, not from arbitrary subpower growth.
+
+B. Exponential bound on the core-killed waiting semigroup
+--------------------------------------------------------
+
+Set
+    S_t f(y)=E_y[f(Y_t);T_core>t].
+On {T_core>t}, k=C(y) is fixed and L_t is a rate-one Yule process started at n-k. Thus
+    E[N_t] = k+(n-k)exp(t) <= n exp(t).
+For 0<epsilon<=1, concavity yields
+    E[(N_t/n)^epsilon] <= exp(epsilon t).
+The core-clock survival factor is exp(-kt), independent of leaf evolution. Therefore
+    S_t F(y)
+      = exp(-kt) k E[w(N_t)]
+      <= K_epsilon exp(-(k-epsilon)t) F(y).
+In particular the B_F operator norm of S_t is at most
+    K_epsilon exp(-(1-epsilon)t).
+
+Suppose the critical eigenfunction from the current note can be selected so that
+    0<h(y)<=A F(y)
+uniformly in y. Then
+    E_y[exp(-mu t)h(Y_t);T_core>t]
+      <= A K_epsilon F(y)exp(-(mu+k-epsilon)t) ->0.
+Consequently the existing exact stopping identity implies
+    Q_mu h=h
+and the Doob process rings a core clock almost surely from every state.
+THIS IS CONDITIONAL ON THE B_F BOUND. The current pointwise diagonal compactness does not provide it.
+
+A weaker sufficient condition isolates the user's one-boundary-leaf target. Fix a finite core skeleton with k cores (including the retained stub data). If there are constants A and p, allowed to depend on this skeleton, with 0<=p<k+mu such that h(y)<=A N(y)^p for all its leaf decorations, then standard Yule moment bounds give
+    E_y[exp(-mu t)h(Y_t);T_core>t]
+       <= const_y exp(-(mu+k-p)t) ->0.
+In particular p=1 suffices for every k>=1, since mu>0. Thus a bound on the effect of adding one leaf that is uniform over leaf counts, even with a constant depending on the fixed skeleton, would close core-ring recurrence. A global B_F estimate is not necessary for this step.
+
+C. Bounded holomorphic actual waiting kernel on B_F
+-------------------------------------------------
+
+Let B_F be the Banach space with norm sup_y |f(y)|/F(y).
+Define
+    Q_s f(y)=E_y[exp(-s T_core) f(Y_{T_core})].
+At the first core ring, N increases by at most 1 and C by at most 1. Since n>=2 and k>=1, N_post<=3 N_pre/2 and C_post<=2k. The preceding Yule estimate gives, for a=Re(s) and epsilon in (0,1] satisfying a+1>epsilon,
+    |Q_s|F(y)
+       <= 2 K_epsilon (3/2)^epsilon F(y)
+             * k/(a+k-epsilon).
+The supremum over k>=1 is finite. Thus Q_s is bounded on B_F for every Re(s)>-1. On every compact subset of that half-plane, choose a fixed epsilon below 1+inf Re(s); the same integral estimate with powers of t proves operator-norm holomorphy.
+
+This produces an honest analytic infinite-state kernel near mu. It does not show that 1 is an isolated eigenvalue of Q_mu, that Q_s is compact, or that a Fredholm determinant exists.
+
+D. Every subcritical resolvent belongs to B_F, but the normalized family may not be bounded
+-----------------------------------------------------------------------------------------
+
+For rational s>mu, choose rational epsilon>0 with s-epsilon>mu and epsilon<=1. Along any proper-birth path from population n_0 to n,
+    product_j (s-epsilon+lambda_j)/(s+lambda_j)
+       <= exp[-epsilon sum_{j=n_0}^{n-1}1/(s+j)]
+       <= [(s+n_0)/(s+n)]^epsilon.
+Combine this with the moderate-weight estimate and
+    1/(s+lambda_n)<=1/(s-epsilon+lambda_n)
+to obtain
+    W_s(y)
+      <= K_epsilon (1+s/2)^epsilon w(N(y)) V_{s-epsilon}(y).
+The previous uniform certificate V_{s-epsilon}<=a_{s-epsilon}C yields
+    ||W_s||_{B_F}
+      <= K_epsilon (1+s/2)^epsilon a_{s-epsilon}.
+This is finite and effective for each fixed rational s>mu. Membership for arbitrary real s>mu follows by comparison with a smaller rational discount still above mu; the same observation gives effective bounds for computable real s with a certified positive gap.
+
+The missing normalization estimate is
+    sup_{s downarrow mu}
+       ||W_s||_{B_F}/W_s(y_0) < infinity
+along a chosen sequence, or another construction giving h in B_F.
+The displayed fixed-s estimate does not imply it, since its constants may diverge faster than W_s(y_0).
+
+PART III. PRECISE SPECTRAL LITERATURE AND APPLICABILITY
+=====================================================
+
+A. Non-conservative Harris
+-------------------------
+
+V. Bansaye, B. Cloez, P. Gabriel, A. Marguet,
+"A non-conservative Harris ergodic theorem", arXiv1903.03946v3, 7 June 2022.
+https://arxiv.org/pdf/1903.03946
+https://londmathsoc.onlinelibrary.wiley.com/doi/10.1112/jlms.12639
+Refs: turn305093037view3, turn265072448view4.
+Theorem2.1, PDF pp6--7, assumes a two-function Lyapunov condition, lower growth, local minorization, and comparison of iterated growth on a small set. It produces left/right eigenelements with finite pairing and exponential rank-one convergence.
+
+NEW OBSTRUCTION FOR OUR FULL STATE:
+The critical h-transform in the current note has proper jump rates
+    b^h(y,z)=b(y,z)h(z)/h(y),
+    total=lambda(y)+mu.
+Every jump increases N by 1, every holding rate is positive, and the process is nonexplosive. Therefore N_t->infinity almost surely from every state. An invariant probability pi would satisfy, for every M,
+    pi(N<=M)=integral P_y^h(N_t<=M)pi(dy) ->0,
+by dominated convergence, so pi(N<=M)=0 for all M, an impossibility.
+
+A normalized left eigenmeasure gamma with gamma(h)=1 and the theorem's usual invariance relations would induce the invariant probability h gamma for the Doob process. Therefore the full-state process cannot satisfy the hypotheses yielding that conclusion. This does not contradict the existence of the pointwise positive h already constructed. It shows why an actual recurrent quotient/boundary space is necessary before invoking a Harris spectral gap.
+
+B. Countable first-return roots and strong R-positivity
+------------------------------------------------------
+
+J. M. Swart, "Necessary and sufficient conditions for a nonnegative matrix to be strongly R-positive", arXiv1709.09459v2, 27 November 2019.
+https://arxiv.org/pdf/1709.09459
+Refs: turn878146599view2, turn303667405view1.
+Theorem1 (p2): an irreducible R-recurrent nonnegative matrix has a unique normalized recurrent Doob transform at its convergence parameter.
+Proposition12 and Lemma13 (p8): the first-return excursion transform equals1 at the critical parameter precisely in the recurrent case; a strictly larger convergence domain characterizes strong R-positivity.
+Theorem4 (p3): lowering finitely many entries strictly lowers rho(A) exactly in the strongly R-positive regime, under its stated support hypotheses.
+
+Important distinction: Swart's rho(A) is the convergence parameter from diagonal return paths, not automatically the operator spectral radius in a chosen Banach space. The original proper-birth full-state graph is acyclic. Core-event kernels only add null loops, and retained-state tag shifts still preserve growing total population. Thus these graphs are not the irreducible recurrent kernel required here.
+
+A valid potential route:
+1. Construct an exact reduced environment or boundary kernel with actual recurrent returns.
+2. Prove strong R-positivity, for example by a certified finite-region pressure gap.
+3. Use the scalar first-return excursion equation F_return(mu)=1.
+4. Control excursion tails effectively to obtain a convergent root computation.
+No step permits artificially adding reset edges or deleting the retained original stub without an exact factorization proof.
+
+C. General-state Markov renewal
+------------------------------
+
+E. Nummelin, "Uniform and ratio limit theorems for Markov renewal and semi-regenerative processes on a general state space",
+Ann. Inst. H. Poincare B14(2),119--143 (1978).
+https://numdam.org/item/AIHPB_1978__14_2_119_0.pdf
+Refs: turn878146599view1, turn303667405view2.
+Section3 introduces a semi-Markov minorization/splitting construction.
+Theorem5.1 (journal p133) assumes phi-recurrence, a minorization condition and spread-out/regularity hypotheses. It proves a uniform renewal limit. Splitting creates a recurrent atom only after recurrence of the underlying chain is known.
+This can turn a verified general-state regenerative environment into a scalar renewal problem. It cannot be used to deduce core recurrence from conservativity of the current full-state process.
+
+D. Finite-type Markov renewal characteristic equation
+-----------------------------------------------------
+
+K. Kolesko, M. Meiners, I. Tomic,
+"Asymptotic expansions of solutions to Markov renewal equations and their application to general branching processes",
+arXiv2503.05468v1, 7 March 2025.
+https://arxiv.org/html/2503.05468v1
+Journal version online2026, JMAA564(1),article130839,
+https://doi.org/10.1016/j.jmaa.2026.130839
+The issue date1December2026 is after this task date; do not describe that future issue date as already elapsed.
+Refs: turn305093037view1, turn110497663view2, turn110497663view3.
+
+Equation(2.7) is det(I_p-Lmu(lambda))=0 for a finite matrix of renewal measures. Proposition2.2 gives the Malthusian Perron root under transform-domain/positivity assumptions. Theorems2.3 and2.5 derive exponential expansions under additional transform separation and forcing regularity conditions. The CMJ application explicitly assumes independent reproduction families.
+
+This gives an exact root if an exact finite-type renewal closure is established. A finite profile approximation alone does not meet that premise. The modified VAN model supplies a valid one-type closure; the actual IR process currently does not.
+
+E. Spectral approximation
+-------------------------
+
+G. Keller and C. Liverani, "Stability of the spectrum for transfer operators",
+Ann. Scuola Norm. Sup. Pisa Cl. Sci.(4)28(1),141--152 (1999).
+https://www.numdam.org/item/ASNSP_1999_4_28_1_141_0.pdf
+Refs: turn878146599view0, turn303667405view0.
+Theorem1 (journal pp144--145) and Corollary1 give quantitative resolvent and isolated-eigenvalue stability from two-norm Lasota--Yorke estimates, weak-operator perturbation control, and the stated spectral hypothesis. The introduction explains how a compact strong-unit-ball embedding typically bounds the essential spectral radius.
+
+Potential use: prove a strong norm controlling dependence on distant environment and a weaker norm in which truncation error is explicit; prove a uniform Lasota--Yorke inequality and an isolated Perron root. This is a serious locality theorem to establish. It is not a consequence of pointwise convergence of finite environment rows.
+
+F. Degree-based preferential attachment template
+-------------------------------------------------
+
+Rudas--Toth--Valko (above), Section3 and Section5:
+For attachment weights depending only on an individual's own degree, independent reproduction gives
+    E xi_hat(lambda)
+       = sum_{n>=1} product_{i=0}^{n-1} w(i)/(lambda+w(i)),
+and the exact exponent is selected by E xi_hat(lambda)=1.
+This formula illustrates why an exact scalar characteristic series is natural. It does not apply to actual friend-tree attachment rates sum_{u~v}1/deg(u), which depend on neighbouring evolving degrees.
+
+RECOMMENDED MATHEMATICAL PRIORITIES
+===================================
+
+- Present the modified VAN root/irrationality result as a concrete rigorous nearby theorem, with the CMJ bridge explicitly proved.
+- For actual friend-tree mu, the immediate target should be a uniform weighted critical normalization:
+      h in B_{w(N)C}, or sup_j ||W_{s_j}||_F/W_{s_j}(y_0)<infinity.
+  The waiting-elimination recurrence then follows from the new exponential semigroup bound.
+- A full spectral root theorem still requires isolation/recurrence on an appropriate reduced environment; the full-state Harris approach is obstructed.
+- Arithmetic nonvanishing for the modified explicit F(s) does not automatically transfer through the interacting kernel. State this remaining arithmetic transfer premise explicitly.
+

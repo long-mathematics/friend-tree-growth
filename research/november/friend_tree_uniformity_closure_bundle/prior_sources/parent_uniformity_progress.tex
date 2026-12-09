@@ -1,0 +1,515 @@
+% New proved progress.  This fragment does not prove lambda=mu.
+% Uses the controlled-moment theorem in controlled_moments_progress.tex.
+\section{Inverse likelihood moments and the bounded-parent survival gap}
+\label{pup:section}
+
+Write $\lambda$ for the uniform newborn mean exponent and $\mu$ for
+the original finite-seed mean exponent.  We use the following consequence
+of the bounded-increment finite-window supersolutions: for every
+$\alpha>\lambda$, every fixed $r>1$, and every finite initial retained
+component, its core count under any predictable boundary input
+$0\le q(t)\le1/2$ satisfies
+\begin{equation}\label{pup:controlled-second}
+ \mathbb E C(t)^r\le K_{r,\alpha}e^{r\alpha t}.
+\end{equation}
+The constant is uniform in the input and, for a newborn initial component,
+independent of the exterior.  The controlled-moment theorem proves this
+without assuming $\lambda=\mu$.
+
+\subsection{An effective inverse-degree moment for persistent input}
+
+Suppose a retained root starts at full degree at least two and receives
+incoming leaves at predictable intensity at least $\rho\in(0,1]$.
+Put $I=\int_0^\infty D_t^{-1}\,dt$.  The earlier occupation estimate
+gives, conditionally after every stopping time at which $D\ge H$,
+\[
+ \mathbb E\!\left[\exp\left(p\int_0^\infty D_t^{-1}\,dt\right)\right]
+ \le(1-pA_{H,\rho})^{-1},\qquad
+ A_{H,\rho}=\frac{\log((1+3/\rho)H)+1}{(\rho/3)H},
+\]
+when $pA_{H,\rho}<1$.
+
+\begin{proposition}[A larger explicit moment range]\label{pup:sharp-range}
+For every $0<p<2\rho$ there is an effectively computable finite
+$B_{\rho,p}$ such that, uniformly over finite internal environments,
+initial degrees at least two, and all permitted additional inputs,
+\begin{equation}\label{pup:root-moment}
+ \mathbb E e^{pI}\le B_{\rho,p}.
+\end{equation}
+For rational $\rho,p$, the finite part of the bound is obtained by
+rational recursion.
+\end{proposition}
+\begin{proof}
+Lower-couple the degree and leaf count with $(d,x)$ started at $(2,0)$,
+having births $(d,x)\mapsto(d+1,x+1)$ at rate $x+\rho$ and deaths
+$(d,x)\mapsto(d,x-1)$ at rate one when $x>0$.  The comparison uses a
+death at every root-clock ring, whereas actual leaf losses occur at
+most once at such a ring.  Its degree never exceeds the actual degree.
+
+Choose $H\ge3$ with $pA_{H,\rho}<1$, and stop the comparison at degree
+$H$.  If $S_H$ is this time, define
+\[
+ f_{d,x}=\mathbb E_{d,x}
+       \exp\left(p\int_0^{S_H}\frac{dt}{d_t}\right).
+\]
+The time $S_H$ is dominated by a sum of $H-d$ independent
+rate-$\rho$ exponentials, while $1/d_t\le1/2$.  Hence these expectations
+are finite because $p/2<\rho$.  The first-jump identity gives
+\begin{equation}\label{pup:moment-recursion}
+ \left(x+\rho+\mathbf1_{\{x>0\}}-\frac pd\right)f_{d,x}
+ =(x+\rho)f_{d+1,x+1}
+    +\mathbf1_{\{x>0\}}f_{d,x-1},\qquad f_{H,x}=1.
+\end{equation}
+All denominators are positive: at $x=0$ use $p/d\le p/2<\rho$.
+Compute $d$ in decreasing order and $x=0,\ldots,d-2$ in increasing
+order.  All required states are in this finite triangular set.
+
+At $S_H$ the actual degree is at least $H$.  Conditional occupation
+control after that time therefore gives
+\[
+ B_{\rho,p}=\frac{f_{2,0}}{1-pA_{H,\rho}}.
+\]
+The comparison before $S_H$ bounds the actual inverse degree integral
+from above.  For rational input, every $f_{d,x}$ is rational; a certified
+rational upper bound on $A_{H,\rho}$ supplies a fully rational upper
+bound on $B_{\rho,p}$.
+\end{proof}
+
+\begin{proposition}[Sharpness of the inverse-degree moment threshold]
+\label{pup:sharp-obstruction}
+For constant incoming intensity $\rho$, there is a finite inert retained
+component with root degree two for which
+\[
+ \mathbb E\exp\left(p\int_0^\infty D_t^{-1}dt\right)=\infty
+ \qquad\text{for every }p\ge2\rho.
+\]
+The same divergence holds from the newborn retained state.  Thus the
+range $p<2\rho$ in Proposition~\ref{pup:sharp-range} is sharp for
+uniform control from degree at least two.
+\end{proposition}
+\begin{proof}
+Take a root $u$ with its inert parent stub, no leaves, and one core child
+$v$ carrying one leaf.  The full degree of $u$ is two.  The earlier
+permanent no-return construction, applied to $v$, has an event $E$ of
+probability at least $1/6$ on which $v$ never sends an arrival to $u$.
+It uses only $v$'s own clock, its leaf-birth Poisson measure, and reserved
+choice marks: lower-couple its leaf count with births at rate $x$,
+deaths at rate one, and kill when a death mark is at most $1/x$.
+The survival probability from $x=1$ is at least $1/6$.  All additional
+arrivals from $u$ only help this comparison, so $E$ is independent of
+the external rate-$\rho$ immigration stream at $u$.
+
+Let $T$ be the first point of that immigration stream.  On $E$, the
+root has no possible degree-increasing event before $T$: its own clock
+adds leaves only at $v$ or selects the inert stub.  Hence $D_u=2$ on
+$[0,T)$ and $I\ge T/2$.  Since $T\sim\operatorname{Exp}(\rho)$
+is independent of $E$,
+\[
+ \mathbb E e^{pI}\ge\Pr(E)\,\mathbb E e^{pT/2}=\infty
+ \quad(p\ge2\rho).
+\]
+From the newborn state there is positive probability that the first
+relevant event is promotion of its sole leaf, before any leaf birth or
+external immigration.  This gives exactly the displayed component,
+with root degree still two.  The strong Markov property proves the
+same divergence from the newborn state.
+\end{proof}
+
+\subsection{The fixed-parent mean has a strict interpolation bound}
+
+Let $F_d(t)$ be the newborn retained mean when the parent has permanently
+fixed degree $d\ge2$ and supplies arrivals at rate $1/d$.  Put
+$I_d(t)=\int_0^t D_u(r)^{-1}\,dr$ for its retained root.
+
+\begin{theorem}[Fixed-parent interpolation]\label{pup:frozen-gap}
+For every $d\ge2$ and every $0<\theta<2/(d+2)$,
+\begin{equation}\label{pup:frozen-exponent}
+ \limsup_{t\to\infty}\frac{\log F_d(t)}t
+ \le\theta\mu+(1-\theta)\lambda.
+\end{equation}
+The same pointwise exponent bound holds from every fixed finite
+retained starting component.  In particular, if $\mu<\lambda$, every
+fixed-degree parent reference model has mean exponent strictly below
+$\lambda$.
+\end{theorem}
+\begin{proof}
+Complete the retained component to a genuine finite tree with an
+auxiliary parent $p$ of degree $d$, and make each of its other $d-1$
+neighbours a core with one leaf.  Consider the reference full-tree law
+under which $p$ never gains a leaf but retains its rate-one clock.
+Split that clock into $d$ independent rate-$1/d$ streams.  The $d$
+neighbour components are now independent frozen-parent components.
+
+Let $I_i(t)$ be the inverse-degree occupation of neighbour $i$.  The
+exact likelihood of no parent degree gain under the actual finite-tree
+law is $\exp(-\sum_i I_i(t))$.  Consequently,
+\[
+ \mathbb E\bigl[C_d(t)e^{-I_d(t)}\bigr]
+   \prod_{i\ne u}\mathbb E e^{-I_i(t)}
+ \le \mathbb E C_{T_d}(t),
+\]
+where the right side is the total core mean in this fixed genuine
+finite seed.  It has upper exponent at most $\mu$ by finite-seed
+reachability from the original edge.
+
+Each neighbour starts at degree at least two.  Jensen's inequality
+and the occupation mean bound give
+\[
+ \mathbb E e^{-I_i(t)}\ge e^{-A_{2,1/d}}.
+\]
+It follows that the weighted retained mean
+$R_d(t):=\mathbb E[C_d(t)e^{-I_d(t)}]$ has upper exponent at most $\mu$.
+
+Choose $r>1$ sufficiently large that
+\[
+ p=\frac{r\theta}{(r-1)(1-\theta)}<\frac2d.
+\]
+Such an $r$ exists precisely because $\theta<2/(d+2)$.
+Proposition~\ref{pup:sharp-range} bounds
+$\mathbb E e^{pI_d(t)}$ uniformly in $t$.  Three-factor H\"older gives
+\[
+ F_d(t)\le
+ R_d(t)^\theta
+ \bigl(\mathbb E C_d(t)^r\bigr)^{(1-\theta)/r}
+ \bigl(\mathbb E e^{pI_d(t)}\bigr)^{(1-\theta)(1-1/r)}.
+\]
+Apply Theorem~\ref{cm:all-moments} at moment $r$ for every $\alpha>\lambda$, take
+upper exponential rates, and then let $\alpha\downarrow\lambda$.
+The argument for any fixed finite retained initial component is the
+same; its finite-seed comparison constants may depend on that component.
+\end{proof}
+
+\paragraph{Scope.}
+The theorem is stronger than equivalence of sample-path exponents
+under a positive limiting likelihood.  It controls the mean through
+an actual positive inverse-likelihood moment.  It still does not assert
+that a fixed-parent mean has exponent $\mu$, nor provide a prefactor
+uniform over arbitrary old retained components.
+
+\subsection{Uniform control while the actual parent remains bounded}
+
+Fix $M\ge2$ and, for a newborn tag whose parent starts at degree
+$d\le M$, let $\tau_M=\inf\{t:D_p(t)=M+1\}$.  Define
+\[
+ L_M(t)=\sup_{x:\,D_p(0)\le M}
+       \mathbb E_x[C_{\rm tag}(t)\mathbf1_{\{t<\tau_M\}}].
+\]
+The supremum is over the actual finite exteriors, with the same permitted
+inert stubs as in the earlier profile construction.
+
+\begin{lemma}[A stopped inverse-likelihood moment]\label{pup:stopped-I}
+Under the reference law replacing parent degree gains by
+$h(t)=(1+t)^{-2}$, stopped at $\tau_M$, put
+\[
+ I_M=\int_0^{\tau_M}\lambda_p(t)\,dt,
+ \qquad B_M=3M^2(1+3M).
+\]
+Then, for $aB_M<1$,
+\begin{equation}\label{pup:stopped-moment}
+ \mathbb E e^{aI_M}\le(1-aB_M)^{-1}.
+\end{equation}
+The expected remaining occupation is at most $B_M$ conditionally after
+every stopping time before $\tau_M$.
+\end{lemma}
+\begin{proof}
+Before stopping there are at most $M$ neighbour labels of $p$ in total.
+Each real neighbour, from its time of birth, receives immigration at
+rate at least $1/M$, by the permanent-slot construction.  The reciprocal
+population bound gives a conditional expected remaining contribution
+of at most
+\[
+ \int_0^\infty(1+3M)e^{-t/(3M)}dt=3M(1+3M)
+\]
+to the integral of its reciprocal degree.  The estimate is valid
+also for a neighbour initially of degree one and for stopped integrals.
+Summing over at most $M$ present or future neighbour labels gives $B_M$.
+The same estimate restarts conditionally from any stopping time; the
+number of remaining possible neighbour labels is still at most $M$.
+Iterated ordered-time integration gives
+$\mathbb E I_M^r\le r!B_M^r$, and summation proves
+\eqref{pup:stopped-moment}.
+\end{proof}
+
+\begin{theorem}[The bounded-parent survival gap]\label{pup:low-survival}
+If $\mu<\lambda$, then for every fixed integer $M\ge2$ there is
+$\gamma_M<\lambda$ such that
+\begin{equation}\label{pup:low-survival-bound}
+ \limsup_{t\to\infty}\frac1t\log L_M(t)\le\gamma_M.
+\end{equation}
+Thus an exponent gap cannot be supported by newborn histories whose
+parent remains below a fixed degree threshold throughout observation.
+\end{theorem}
+\begin{proof}
+Fix $\varepsilon\in(0,1)$ and split the event $t<\tau_M$ according
+to whether a parent degree gain occurs after time $\varepsilon t$.
+The uniform stabilization estimate has
+\begin{gather*}
+ \Pr\{\text{such a late gain before or at }\tau_M\}
+ \le Q_M(\varepsilon t),\\
+ Q_M(r)=O_M(\operatorname{poly}(r)e^{-\kappa_M r}),
+ \qquad \kappa_M=1/(3M).
+\end{gather*}
+By \eqref{pup:controlled-second}, the contribution of these histories
+has upper exponent at most $\alpha-\kappa_M\varepsilon/2$ for every
+$\alpha>\lambda$.
+
+Let $A_t$ be the other event: $t<\tau_M$ and all parent degree gains
+through time $t$ occur by $\varepsilon t$.  The polynomial likelihood
+reduction bounds the actual expectation on $A_t$ by a fixed polynomial
+in $t$ times the reference expectation, uniformly in the initial
+exterior.  Only the finitely many starting degrees $d=2,\ldots,M$
+need be considered.
+
+Realize each reference marginal by modifying a fixed genuine finite
+star completion of the newborn tag.  Let $Z_t$ be its actual-to-reference
+likelihood, and let $N(r)$ be its full reference real population, stopped
+at $\tau_M$.  Before stopping,
+\[
+ \lambda_p(r)\ge1/D_u(r)\ge1/N(r),\qquad h(r)\le1.
+\]
+There are at most $M$ parent degree gains.  Hence on $A_t$,
+\[
+ Z_t^{-1}
+ =\exp\!\left(\int_0^t(\lambda_p-h)dr\right)
+       \prod_{\sigma_j\le t}\frac{h(\sigma_j)}{\lambda_p(\sigma_j-)}
+ \le e^{I_M}N(\varepsilon t)^M.
+\]
+Choose $a>0$ with $2aB_M<1$.  By Cauchy--Schwarz and
+Lemma~\ref{pup:stopped-I},
+\begin{equation}\label{pup:prefix-inverse}
+ \mathbb E_{\rm ref}[Z_t^{-a}\mathbf1_{A_t}]
+ \le K_{a,M}e^{aM\varepsilon t}.
+\end{equation}
+Indeed, the reference total birth rate is at most $N+1$; a shifted Yule
+domination gives $\mathbb E N(r)^v\le K_{M,v}e^{vr}$ for every fixed
+$v>0$.
+
+Put $\theta=a/(a+2)$, so $a=2\theta/(1-\theta)$.  Three-factor
+H\"older now gives
+\begin{align*}
+ \mathbb E_{\rm ref}[C(t)\mathbf1_{A_t}]
+ &\le
+ \bigl(\mathbb E_{\rm ref}[Z_tC(t)\mathbf1_{A_t}]\bigr)^\theta
+ \bigl(\mathbb E_{\rm ref}C(t)^2\bigr)^{(1-\theta)/2}\\
+ &\qquad\times
+ \bigl(\mathbb E_{\rm ref}[Z_t^{-a}\mathbf1_{A_t}]\bigr)^{(1-\theta)/2}.
+\end{align*}
+The first expectation is at most the total core mean from the fixed
+genuine star completion, and therefore has upper exponent $\mu$.
+The second has upper exponent $2\alpha$ by the controlled-moment
+bound; stopping only decreases its core count.  Formula
+\eqref{pup:prefix-inverse} bounds the third.  After the polynomial
+forward likelihood factor, the good contribution consequently has
+upper exponent
+\[
+ \theta\mu+(1-\theta)\alpha+\theta M\varepsilon.
+\]
+Take $a=1/(4B_M)$, so $\theta=1/(8B_M+1)$, and write
+$g=\lambda-\mu>0$.  Choose $\varepsilon=g/(4M)$ and then
+$\alpha=\lambda+\delta$ with
+\[
+ 0<\delta<
+ \min\left\{\frac{\theta g}{4(1-\theta)},
+              \frac{\kappa_M\varepsilon}{4}\right\}.
+\]
+Both displayed contribution exponents are strictly less than $\lambda$:
+the good one is below $\lambda-\theta g/2$, and the bad one below
+$\lambda-\kappa_M\varepsilon/4$.  The finite maximum over $d$ changes
+only constants.  This proves \eqref{pup:low-survival-bound}.
+\end{proof}
+
+\begin{corollary}[A bounded retained root is also subcritical]
+\label{pup:root-stay}
+Under $\mu<\lambda$, for every fixed integer $H\ge2$,
+\[
+ \limsup_{t\to\infty}\frac1t\log\sup_x
+ \mathbb E_x[C_{\rm tag}(t)\mathbf1_{\{D_u(t)\le H\}}]<\lambda.
+\]
+\end{corollary}
+\begin{proof}
+Partition the tagged core genealogy into the root and the descendant
+components of its future children. On $D_u(t)\le H$, each child's
+parent has stayed at degree at most $H$ since its birth, because degree
+is nondecreasing. Conditional on the child's birth, its weighted
+remaining mean is therefore at most $L_H$ at the remaining horizon.
+The root produces children at intensity at most one. The compensator
+formula and positivity give
+\[
+ \sup_x\mathbb E_x[C_{\rm tag}(t)\mathbf1_{\{D_u(t)\le H\}}]
+ \le1+\int_0^tL_H(v)\,dv.
+\]
+Theorem~\ref{pup:low-survival} bounds the right side with an exponent
+strictly below $\lambda$.
+\end{proof}
+
+\subsection{Removing arrivals after a high-degree crossing}
+
+For an initially low-degree parent, define the hybrid process to agree
+with the actual process up to $\tau_M$, and thereafter delete all
+parent-to-tag arrivals.  Outward tag selections and all other exterior
+transitions may continue; the retained component after $\tau_M$ follows
+the inert law.  For an initially high parent, delete its incoming
+channel from time zero.  Let $B_M^0(t)$ be the supremum of the hybrid
+retained means over all newborn environments.
+
+\begin{theorem}[A subcritical crossing truncation]\label{pup:hybrid}
+Suppose $g=\lambda-\mu>0$.  If $M\ge2$ is fixed and
+$\delta=1/(M+1)<g$, then
+\begin{equation}\label{pup:hybrid-gap}
+ \limsup_{t\to\infty}\frac1t\log B_M^0(t)<\lambda.
+\end{equation}
+\end{theorem}
+\begin{proof}
+An initially high parent gives the inert newborn mean, with exponent
+$\mu$.  For an initially low parent, histories that have not crossed by
+$t$ are covered by Theorem~\ref{pup:low-survival}.  Choose
+$\gamma<\lambda$ and $K<\infty$ such that $L_M(r)\le Ke^{\gamma r}$.
+
+Split the crossing histories at $\tau_M=\varepsilon t$, where
+$\varepsilon>0$ will be small.  The expected core count carried by
+crossings in $dr$ is at most $M L_M(r)\,dr$: the pre-crossing parent
+degree-gain intensity is at most $M$, and the crossing leaf is added
+outside the retained component.  After the crossing the conditional
+mean is at most $C(\tau_M)H(t-\tau_M)$.  Thus the late-crossing part
+is at most
+\[
+ M\int_{\varepsilon t}^t L_M(r)H(t-r)\,dr.
+\]
+For every $\alpha>\lambda$, $H(v)\le K_\alpha e^{\alpha v}$.
+The last display has upper exponent at most
+$\alpha-(\alpha-\gamma)\varepsilon$, which is below $\lambda$ when
+$\alpha$ is sufficiently close to $\lambda$.
+
+For early crossings, use the same finite reference completion and
+polynomial forward likelihood reduction as before.  Change parent
+degree gains to $h(t)$ only until $\tau_M$; thereafter restore all
+genuine transition rates except the deleted parent-to-tag channel.
+The retained-and-crossing-time marginal is autonomous: it is the
+previous reference law before crossing, then inert evolution.
+Its full reference population has birth rate at most $N+1$.
+
+Relative to the fixed genuine finite-tree law, the reference-path
+likelihood includes an additional survival factor for the deleted
+channel after crossing.  Since the parent's degree is then at least
+$M+1$, its missing intensity is at most $\delta$.  On
+$\tau_M\le\varepsilon t$, the inverse likelihood therefore obeys
+\[
+ Z_t^{-1}\le e^{I_M+\delta t}N(\varepsilon t)^M.
+\]
+With the same $a>0$ and $\theta=a/(a+2)$ as in the preceding proof,
+\[
+ \mathbb E_{\rm ref}
+ [Z_t^{-a};\tau_M\le\varepsilon t]
+ \le K e^{a(\delta+M\varepsilon)t}.
+\]
+Here the density is for the actual law restricted to having no arrivals
+in the deleted channel after crossing; its weighted core expectation
+is consequently bounded by the unrestricted genuine finite-tree core
+mean.  The same three-factor H\"older argument shows that the early
+crossing contribution has upper exponent at most
+\[
+ \theta\mu+(1-\theta)\alpha+
+       \theta(\delta+M\varepsilon).
+\]
+Choose $\varepsilon>0$ with $\delta+M\varepsilon<g$, and then
+$\alpha>\lambda$ sufficiently close to $\lambda$ for this exponent
+and the late-crossing exponent both to be below $\lambda$.
+All forward likelihood factors are polynomial in $t$ and there are
+only finitely many starting parent degrees.  This proves the claim.
+\end{proof}
+
+\subsection{The exact cost of restoring the deleted channel}
+
+Write $A_M(t)=B_M^0(t)$ and $\widehat A_M(s)=\int_0^\infty
+e^{-st}A_M(t)\,dt$.  The following inequality does not assume a gap.
+
+\begin{proposition}[Boundary-return renewal inequality]
+\label{pup:return-renewal}
+For every $M\ge2$, with $\delta=1/(M+1)$,
+\begin{equation}\label{pup:return-time}
+ \boxed{G(t)\le A_M(t)+\delta\int_0^tA_M(u)H(t-u)\,du.}
+\end{equation}
+If $s>0$, $\widehat A_M(s)<\infty$, and
+\begin{equation}\label{pup:return-contraction}
+ q_M(s):=\frac{\widehat A_M(s)}{s(M+1)}<1,
+\end{equation}
+then $\widehat G(s)<\infty$ and
+\begin{equation}\label{pup:return-resolvent}
+ \widehat G(s)\le
+ \frac{(1+1/(s(M+1)))\widehat A_M(s)}{1-q_M(s)}.
+\end{equation}
+In particular $\lambda\le s$.
+\end{proposition}
+\begin{proof}
+For each actual newborn environment, couple the actual and hybrid
+processes through the first reserved candidate for a deleted arrival.
+Activate an independent rate-$\delta$ candidate process at $\tau_M$;
+an initially high parent uses $\tau_M=0$.  Its candidate is accepted
+with conditional probability $(M+1)/D_p\le1$.  The hybrid process
+ignores these candidates.  The other transition channels can be driven
+by common Poisson measures, so the histories agree until the first
+candidate, even though acceptance may depend on both the retained and
+exterior states.
+
+Conditionally at $\tau_M$, the first reserved waiting time is an
+independent rate-$\delta$ exponential.  If its time is $S\le t$, the
+candidate changes the retained core count by zero: it adds at most one
+leaf at the already-core root.  Starting from the resulting old state,
+the future-child decomposition bounds the conditional future mean by
+$C(S)H(t-S)$.  Thus the first-candidate contribution is at most
+\[
+ \delta\int_0^t
+ \mathbb E_{\rm hyb}
+ [C(u)\mathbf1_{\{\tau_M\le u\}}e^{-\delta(u-\tau_M)}]
+ H(t-u)\,du.
+\]
+The no-candidate contribution is at most the full hybrid mean at $t$.
+Dropping the indicator and exponential in the display and taking
+suprema proves \eqref{pup:return-time}.
+
+To avoid any subtraction of infinite transforms, put
+$X_T=\int_0^Te^{-st}G(t)dt$.  Tonelli's theorem and
+$H(v)=1+\int_0^vG(r)dr$ give
+\[
+ X_T\le(1+\delta/s)\widehat A_M(s)
+             +(\delta/s)\widehat A_M(s)X_T.
+\]
+Under \eqref{pup:return-contraction} this bounds $X_T$ uniformly in
+$T$.  Monotone convergence proves \eqref{pup:return-resolvent}.
+Since $G$ is nondecreasing, $G(t)\le s\widehat G(s)e^{st}$, which gives
+$\lambda\le s$.
+\end{proof}
+
+\begin{corollary}[A necessary linear resolvent growth under a gap]
+\label{pup:linear-obstruction}
+If $\mu<\lambda$, then for every sufficiently large integer $M$,
+\begin{equation}\label{pup:critical-linear}
+ \boxed{\lambda(M+1)\le\widehat A_M(\lambda)<\infty.}
+\end{equation}
+Consequently, any proof that
+\[
+ \liminf_{M\to\infty}
+ \frac{\widehat A_M(\lambda)}{M+1}<\lambda
+\]
+under the hypothetical gap would rule it out.  In particular an
+$o(M)$ upper bound for the critical hybrid resolvents would imply
+$\lambda=\mu$.
+\end{corollary}
+\begin{proof}
+For large $M$, Theorem~\ref{pup:hybrid} places the hybrid growth exponent
+strictly below $\lambda$, giving the finiteness and continuity of
+$\widehat A_M(s)$ in a neighbourhood of $\lambda$.  If
+$q_M(\lambda)<1$, continuity would give $q_M(s)<1$ for some $s<\lambda$.
+Proposition~\ref{pup:return-renewal} would then imply $\lambda\le s$,
+a contradiction.  Hence $q_M(\lambda)\ge1$.
+\end{proof}
+
+\paragraph{The remaining boundary return.}
+The hybrid theorem includes old components at high-degree crossings,
+provided the later incoming channel is deleted.  Restoring that channel
+now has the explicit scalar cost \eqref{pup:return-contraction}.
+The factor $1/(M+1)$ alone does not prove contraction: under a hypothetical
+gap the hybrid resolvent must grow at least linearly in $M$.
+Controlling that growth, or directly controlling one boundary arrival on
+an old component, remains necessary.  No equality $\lambda=\mu$ is
+inferred from the results in this section.

@@ -1,0 +1,646 @@
+{
+  "checks": [
+    {
+      "name": "top_taylor_coefficient_n_0",
+      "passed": true
+    },
+    {
+      "name": "minimal_formal_polynomial_denominator_n_0",
+      "passed": true
+    },
+    {
+      "name": "vandermonde_coefficient_n_0_k_0",
+      "passed": true
+    },
+    {
+      "name": "vandermonde_coefficient_n_0_k_1",
+      "passed": true
+    },
+    {
+      "name": "vandermonde_coefficient_n_0_k_2",
+      "passed": true
+    },
+    {
+      "name": "vandermonde_coefficient_n_0_k_3",
+      "passed": true
+    },
+    {
+      "name": "vandermonde_coefficient_n_0_k_4",
+      "passed": true
+    },
+    {
+      "name": "vandermonde_coefficient_n_0_k_5",
+      "passed": true
+    },
+    {
+      "name": "vandermonde_coefficient_n_0_k_6",
+      "passed": true
+    },
+    {
+      "name": "normalized_kummer_remainder_n_0_r_0",
+      "passed": true
+    },
+    {
+      "name": "normalized_kummer_remainder_n_0_r_1",
+      "passed": true
+    },
+    {
+      "name": "normalized_kummer_remainder_n_0_r_2",
+      "passed": true
+    },
+    {
+      "name": "normalized_kummer_remainder_n_0_r_3",
+      "passed": true
+    },
+    {
+      "name": "normalized_kummer_remainder_n_0_r_4",
+      "passed": true
+    },
+    {
+      "name": "normalized_kummer_remainder_n_0_r_5",
+      "passed": true
+    },
+    {
+      "name": "top_taylor_coefficient_n_1",
+      "passed": true
+    },
+    {
+      "name": "minimal_formal_polynomial_denominator_n_1",
+      "passed": true
+    },
+    {
+      "name": "vandermonde_coefficient_n_1_k_1",
+      "passed": true
+    },
+    {
+      "name": "vandermonde_coefficient_n_1_k_2",
+      "passed": true
+    },
+    {
+      "name": "vandermonde_coefficient_n_1_k_3",
+      "passed": true
+    },
+    {
+      "name": "vandermonde_coefficient_n_1_k_4",
+      "passed": true
+    },
+    {
+      "name": "vandermonde_coefficient_n_1_k_5",
+      "passed": true
+    },
+    {
+      "name": "vandermonde_coefficient_n_1_k_6",
+      "passed": true
+    },
+    {
+      "name": "vandermonde_coefficient_n_1_k_7",
+      "passed": true
+    },
+    {
+      "name": "vandermonde_coefficient_n_1_k_8",
+      "passed": true
+    },
+    {
+      "name": "normalized_kummer_remainder_n_1_r_0",
+      "passed": true
+    },
+    {
+      "name": "normalized_kummer_remainder_n_1_r_1",
+      "passed": true
+    },
+    {
+      "name": "normalized_kummer_remainder_n_1_r_2",
+      "passed": true
+    },
+    {
+      "name": "normalized_kummer_remainder_n_1_r_3",
+      "passed": true
+    },
+    {
+      "name": "normalized_kummer_remainder_n_1_r_4",
+      "passed": true
+    },
+    {
+      "name": "normalized_kummer_remainder_n_1_r_5",
+      "passed": true
+    },
+    {
+      "name": "top_taylor_coefficient_n_2",
+      "passed": true
+    },
+    {
+      "name": "minimal_formal_polynomial_denominator_n_2",
+      "passed": true
+    },
+    {
+      "name": "vandermonde_coefficient_n_2_k_2",
+      "passed": true
+    },
+    {
+      "name": "vandermonde_coefficient_n_2_k_3",
+      "passed": true
+    },
+    {
+      "name": "vandermonde_coefficient_n_2_k_4",
+      "passed": true
+    },
+    {
+      "name": "vandermonde_coefficient_n_2_k_5",
+      "passed": true
+    },
+    {
+      "name": "vandermonde_coefficient_n_2_k_6",
+      "passed": true
+    },
+    {
+      "name": "vandermonde_coefficient_n_2_k_7",
+      "passed": true
+    },
+    {
+      "name": "vandermonde_coefficient_n_2_k_8",
+      "passed": true
+    },
+    {
+      "name": "vandermonde_coefficient_n_2_k_9",
+      "passed": true
+    },
+    {
+      "name": "vandermonde_coefficient_n_2_k_10",
+      "passed": true
+    },
+    {
+      "name": "normalized_kummer_remainder_n_2_r_0",
+      "passed": true
+    },
+    {
+      "name": "normalized_kummer_remainder_n_2_r_1",
+      "passed": true
+    },
+    {
+      "name": "normalized_kummer_remainder_n_2_r_2",
+      "passed": true
+    },
+    {
+      "name": "normalized_kummer_remainder_n_2_r_3",
+      "passed": true
+    },
+    {
+      "name": "normalized_kummer_remainder_n_2_r_4",
+      "passed": true
+    },
+    {
+      "name": "normalized_kummer_remainder_n_2_r_5",
+      "passed": true
+    },
+    {
+      "name": "top_taylor_coefficient_n_3",
+      "passed": true
+    },
+    {
+      "name": "minimal_formal_polynomial_denominator_n_3",
+      "passed": true
+    },
+    {
+      "name": "vandermonde_coefficient_n_3_k_3",
+      "passed": true
+    },
+    {
+      "name": "vandermonde_coefficient_n_3_k_4",
+      "passed": true
+    },
+    {
+      "name": "vandermonde_coefficient_n_3_k_5",
+      "passed": true
+    },
+    {
+      "name": "vandermonde_coefficient_n_3_k_6",
+      "passed": true
+    },
+    {
+      "name": "vandermonde_coefficient_n_3_k_7",
+      "passed": true
+    },
+    {
+      "name": "vandermonde_coefficient_n_3_k_8",
+      "passed": true
+    },
+    {
+      "name": "vandermonde_coefficient_n_3_k_9",
+      "passed": true
+    },
+    {
+      "name": "vandermonde_coefficient_n_3_k_10",
+      "passed": true
+    },
+    {
+      "name": "vandermonde_coefficient_n_3_k_11",
+      "passed": true
+    },
+    {
+      "name": "vandermonde_coefficient_n_3_k_12",
+      "passed": true
+    },
+    {
+      "name": "normalized_kummer_remainder_n_3_r_0",
+      "passed": true
+    },
+    {
+      "name": "normalized_kummer_remainder_n_3_r_1",
+      "passed": true
+    },
+    {
+      "name": "normalized_kummer_remainder_n_3_r_2",
+      "passed": true
+    },
+    {
+      "name": "normalized_kummer_remainder_n_3_r_3",
+      "passed": true
+    },
+    {
+      "name": "normalized_kummer_remainder_n_3_r_4",
+      "passed": true
+    },
+    {
+      "name": "normalized_kummer_remainder_n_3_r_5",
+      "passed": true
+    },
+    {
+      "name": "top_taylor_coefficient_n_4",
+      "passed": true
+    },
+    {
+      "name": "minimal_formal_polynomial_denominator_n_4",
+      "passed": true
+    },
+    {
+      "name": "vandermonde_coefficient_n_4_k_4",
+      "passed": true
+    },
+    {
+      "name": "vandermonde_coefficient_n_4_k_5",
+      "passed": true
+    },
+    {
+      "name": "vandermonde_coefficient_n_4_k_6",
+      "passed": true
+    },
+    {
+      "name": "vandermonde_coefficient_n_4_k_7",
+      "passed": true
+    },
+    {
+      "name": "vandermonde_coefficient_n_4_k_8",
+      "passed": true
+    },
+    {
+      "name": "vandermonde_coefficient_n_4_k_9",
+      "passed": true
+    },
+    {
+      "name": "vandermonde_coefficient_n_4_k_10",
+      "passed": true
+    },
+    {
+      "name": "vandermonde_coefficient_n_4_k_11",
+      "passed": true
+    },
+    {
+      "name": "vandermonde_coefficient_n_4_k_12",
+      "passed": true
+    },
+    {
+      "name": "vandermonde_coefficient_n_4_k_13",
+      "passed": true
+    },
+    {
+      "name": "vandermonde_coefficient_n_4_k_14",
+      "passed": true
+    },
+    {
+      "name": "normalized_kummer_remainder_n_4_r_0",
+      "passed": true
+    },
+    {
+      "name": "normalized_kummer_remainder_n_4_r_1",
+      "passed": true
+    },
+    {
+      "name": "normalized_kummer_remainder_n_4_r_2",
+      "passed": true
+    },
+    {
+      "name": "normalized_kummer_remainder_n_4_r_3",
+      "passed": true
+    },
+    {
+      "name": "normalized_kummer_remainder_n_4_r_4",
+      "passed": true
+    },
+    {
+      "name": "normalized_kummer_remainder_n_4_r_5",
+      "passed": true
+    },
+    {
+      "name": "top_taylor_coefficient_n_5",
+      "passed": true
+    },
+    {
+      "name": "minimal_formal_polynomial_denominator_n_5",
+      "passed": true
+    },
+    {
+      "name": "vandermonde_coefficient_n_5_k_5",
+      "passed": true
+    },
+    {
+      "name": "vandermonde_coefficient_n_5_k_6",
+      "passed": true
+    },
+    {
+      "name": "vandermonde_coefficient_n_5_k_7",
+      "passed": true
+    },
+    {
+      "name": "vandermonde_coefficient_n_5_k_8",
+      "passed": true
+    },
+    {
+      "name": "vandermonde_coefficient_n_5_k_9",
+      "passed": true
+    },
+    {
+      "name": "vandermonde_coefficient_n_5_k_10",
+      "passed": true
+    },
+    {
+      "name": "vandermonde_coefficient_n_5_k_11",
+      "passed": true
+    },
+    {
+      "name": "vandermonde_coefficient_n_5_k_12",
+      "passed": true
+    },
+    {
+      "name": "vandermonde_coefficient_n_5_k_13",
+      "passed": true
+    },
+    {
+      "name": "vandermonde_coefficient_n_5_k_14",
+      "passed": true
+    },
+    {
+      "name": "vandermonde_coefficient_n_5_k_15",
+      "passed": true
+    },
+    {
+      "name": "vandermonde_coefficient_n_5_k_16",
+      "passed": true
+    },
+    {
+      "name": "normalized_kummer_remainder_n_5_r_0",
+      "passed": true
+    },
+    {
+      "name": "normalized_kummer_remainder_n_5_r_1",
+      "passed": true
+    },
+    {
+      "name": "normalized_kummer_remainder_n_5_r_2",
+      "passed": true
+    },
+    {
+      "name": "normalized_kummer_remainder_n_5_r_3",
+      "passed": true
+    },
+    {
+      "name": "normalized_kummer_remainder_n_5_r_4",
+      "passed": true
+    },
+    {
+      "name": "normalized_kummer_remainder_n_5_r_5",
+      "passed": true
+    },
+    {
+      "name": "top_taylor_coefficient_n_6",
+      "passed": true
+    },
+    {
+      "name": "minimal_formal_polynomial_denominator_n_6",
+      "passed": true
+    },
+    {
+      "name": "vandermonde_coefficient_n_6_k_6",
+      "passed": true
+    },
+    {
+      "name": "vandermonde_coefficient_n_6_k_7",
+      "passed": true
+    },
+    {
+      "name": "vandermonde_coefficient_n_6_k_8",
+      "passed": true
+    },
+    {
+      "name": "vandermonde_coefficient_n_6_k_9",
+      "passed": true
+    },
+    {
+      "name": "vandermonde_coefficient_n_6_k_10",
+      "passed": true
+    },
+    {
+      "name": "vandermonde_coefficient_n_6_k_11",
+      "passed": true
+    },
+    {
+      "name": "vandermonde_coefficient_n_6_k_12",
+      "passed": true
+    },
+    {
+      "name": "vandermonde_coefficient_n_6_k_13",
+      "passed": true
+    },
+    {
+      "name": "vandermonde_coefficient_n_6_k_14",
+      "passed": true
+    },
+    {
+      "name": "vandermonde_coefficient_n_6_k_15",
+      "passed": true
+    },
+    {
+      "name": "vandermonde_coefficient_n_6_k_16",
+      "passed": true
+    },
+    {
+      "name": "vandermonde_coefficient_n_6_k_17",
+      "passed": true
+    },
+    {
+      "name": "vandermonde_coefficient_n_6_k_18",
+      "passed": true
+    },
+    {
+      "name": "normalized_kummer_remainder_n_6_r_0",
+      "passed": true
+    },
+    {
+      "name": "normalized_kummer_remainder_n_6_r_1",
+      "passed": true
+    },
+    {
+      "name": "normalized_kummer_remainder_n_6_r_2",
+      "passed": true
+    },
+    {
+      "name": "normalized_kummer_remainder_n_6_r_3",
+      "passed": true
+    },
+    {
+      "name": "normalized_kummer_remainder_n_6_r_4",
+      "passed": true
+    },
+    {
+      "name": "normalized_kummer_remainder_n_6_r_5",
+      "passed": true
+    },
+    {
+      "name": "top_taylor_coefficient_n_7",
+      "passed": true
+    },
+    {
+      "name": "minimal_formal_polynomial_denominator_n_7",
+      "passed": true
+    },
+    {
+      "name": "vandermonde_coefficient_n_7_k_7",
+      "passed": true
+    },
+    {
+      "name": "vandermonde_coefficient_n_7_k_8",
+      "passed": true
+    },
+    {
+      "name": "vandermonde_coefficient_n_7_k_9",
+      "passed": true
+    },
+    {
+      "name": "vandermonde_coefficient_n_7_k_10",
+      "passed": true
+    },
+    {
+      "name": "vandermonde_coefficient_n_7_k_11",
+      "passed": true
+    },
+    {
+      "name": "vandermonde_coefficient_n_7_k_12",
+      "passed": true
+    },
+    {
+      "name": "vandermonde_coefficient_n_7_k_13",
+      "passed": true
+    },
+    {
+      "name": "vandermonde_coefficient_n_7_k_14",
+      "passed": true
+    },
+    {
+      "name": "vandermonde_coefficient_n_7_k_15",
+      "passed": true
+    },
+    {
+      "name": "vandermonde_coefficient_n_7_k_16",
+      "passed": true
+    },
+    {
+      "name": "vandermonde_coefficient_n_7_k_17",
+      "passed": true
+    },
+    {
+      "name": "vandermonde_coefficient_n_7_k_18",
+      "passed": true
+    },
+    {
+      "name": "vandermonde_coefficient_n_7_k_19",
+      "passed": true
+    },
+    {
+      "name": "vandermonde_coefficient_n_7_k_20",
+      "passed": true
+    },
+    {
+      "name": "normalized_kummer_remainder_n_7_r_0",
+      "passed": true
+    },
+    {
+      "name": "normalized_kummer_remainder_n_7_r_1",
+      "passed": true
+    },
+    {
+      "name": "normalized_kummer_remainder_n_7_r_2",
+      "passed": true
+    },
+    {
+      "name": "normalized_kummer_remainder_n_7_r_3",
+      "passed": true
+    },
+    {
+      "name": "normalized_kummer_remainder_n_7_r_4",
+      "passed": true
+    },
+    {
+      "name": "normalized_kummer_remainder_n_7_r_5",
+      "passed": true
+    }
+  ],
+  "checks_passed": 148,
+  "dependencies": {
+    "python": "3.12.14",
+    "sympy": "1.14.0"
+  },
+  "formal_denominators": [
+    {
+      "minimal_monic_denominator": "1",
+      "n": 0
+    },
+    {
+      "minimal_monic_denominator": "b",
+      "n": 1
+    },
+    {
+      "minimal_monic_denominator": "b**2 + b",
+      "n": 2
+    },
+    {
+      "minimal_monic_denominator": "b**3 + 3*b**2 + 2*b",
+      "n": 3
+    },
+    {
+      "minimal_monic_denominator": "b**4 + 6*b**3 + 11*b**2 + 6*b",
+      "n": 4
+    },
+    {
+      "minimal_monic_denominator": "b**5 + 10*b**4 + 35*b**3 + 50*b**2 + 24*b",
+      "n": 5
+    },
+    {
+      "minimal_monic_denominator": "b**6 + 15*b**5 + 85*b**4 + 225*b**3 + 274*b**2 + 120*b",
+      "n": 6
+    },
+    {
+      "minimal_monic_denominator": "b**7 + 21*b**6 + 175*b**5 + 735*b**4 + 1624*b**3 + 1764*b**2 + 720*b",
+      "n": 7
+    }
+  ],
+  "max_n": 7,
+  "schema_version": 1,
+  "scope": [
+    "All checked equalities and denominator computations are exact in Q(b).",
+    "The default n=0,...,7 run reproduces the original 148-check audit.",
+    "Finite coefficient checks do not replace the Vandermonde proof for all n.",
+    "Minimal formal polynomial denominators need not be minimal after algebraic specialization.",
+    "Functional independence, asymptotics and the ideal-norm denominator bound require the mathematical proofs in the note.",
+    "No arithmetic classification of J(a) at an algebraic irrational a, or of the original friend-tree exponent, is inferred."
+  ],
+  "status": "PASS"
+}

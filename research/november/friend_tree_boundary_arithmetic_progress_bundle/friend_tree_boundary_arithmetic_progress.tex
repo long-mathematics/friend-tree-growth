@@ -1,0 +1,1504 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype,booktabs}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black,citecolor=blue!50!black]{hyperref}
+\hypersetup{pdftitle={Friend-tree growth: controlled moments, boundary returns, and arithmetic witnesses},pdfauthor={Research note prepared for Christopher D. Long}}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\title{Friend-tree growth:\\controlled moments, boundary returns,\\and arithmetic witnesses}
+\author{Research note prepared for Christopher D. Long}
+\date{November 23, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+This continuation addresses effective computation and arithmetic classification
+of the random friend-tree mean exponent. It proves that every fixed moment,
+under any predictable boundary arrival policy bounded by one half, has
+normalized uniform growth exponent $\lambda$. Under a hypothetical gap
+$\mu<\lambda$, histories with a bounded-degree parent, and a process which
+deletes arrivals after a sufficiently high parent-degree crossing, are
+strictly subcritical. Restoring the deleted channel gives an explicit
+renewal inequality; a gap would force its critical truncated resolvent to
+grow at least linearly in the cutoff. We also derive an exact signed
+one-leaf gradient equation and its paired waiting-event kernel. On the
+arithmetic side, an improved permanent comparison proves that the existing
+fixed-normalization pressure residuals are bounded below by $7/43$ at
+$\mu$. Their algebraic lower roots have an explicit inverse-complexity
+speed barrier. None of these results yet proves $\lambda=\mu$, effective
+two-sided computation of $\mu$, irrationality, or transcendence.
+\end{abstract}
+\newpage
+\tableofcontents
+\newpage
+
+\section{Definitions, established inputs, and the exact remaining goals}
+
+The original model attaches a new vertex to a uniformly chosen neighbour
+of a uniformly chosen existing vertex~\cite{KR}. In continuous time each
+real vertex has a rate-one clock. A core is a vertex of full degree at
+least two, and $C$ counts cores. At a core with $L$ leaves and $c$ core
+neighbours, $D=L+c$; its leaf-gain rate is
+$L+\sum_{v\sim u,\ v\ {
+m core}}D_v^{-1}$ and its promotion rate is
+$L/D$. A promotion converts one leaf into a core child carrying one leaf.
+
+An inert edge contributes one to degree, sends no arrivals, and makes an
+outward selection a null event. A retained component has one inert
+parent edge at its root. Its generator and semigroup are
+$\mathcal L_\infty,P_t^\infty$; $y^+$ adds one root leaf. The inert
+newborn state $x_\infty$ has one root core, one real leaf, and this stub.
+All finite states and their descendants are retained exactly; a finite
+cutoff is accompanied by an explicit error when used for computation.
+
+The original mean exponent $\mu$ exists. The pinned certificate and
+our preceding correction give
+\[
+ \frac{113}{200}\le\mu\le\lambda\le
+ \beta:=\frac{2832242711}{5000000000}=0.5664485422.
+\]
+The original certificate is from Can Uzay's repository~\cite{Uzay}; the
+new upper endpoint and the distinction between $\lambda$ and $\mu$ are
+proved in~\cite{Continuation}. No new numerical endpoint is asserted here.
+
+For a newborn tag in finite environment $x$, count its own core and
+future core descendants, and define
+\[
+ F_x(t)=\mathbb E_x C_{\rm tag}(t),\quad
+ G(t)=\sup_xF_x(t),\quad H(t)=1+\int_0^tG(u)du.
+\]
+The supremum includes permitted finite inert boundary profiles. The
+established inputs from~\cite{Exactness,Continuation} are:
+\begin{enumerate}
+\item The inert newborn mean $F_\infty(t)$ has exponent $\mu$.
+Every fixed genuine finite seed has upper mean exponent at most $\mu$,
+by positive-probability reachability from the original edge.
+\item $H(t+u)\le H(t)H(u)$ and an old retained component with $c$
+initial cores has future mean at most $cH(t)$. Moreover,
+\[
+ \lambda=\lim_{t\to\infty}\frac{\log G(t)}t
+ =\lim_{t\to\infty}\frac{\log H(t)}t
+ =\inf_{T>0}\frac{\log H(T)}T.
+\]
+Each fixed rational-time $H(T)$ is effectively computable.
+\item For every rational $s>\lambda$, a terminating finite-window
+search produces a nonnegative $U$ with
+$(s-\mathcal L_\infty)U\ge C$, two-sided linear comparison with $C$,
+and uniformly bounded increments under every ordinary vertex addition.
+Existence of a finite nonnegative supersolution with bounded positive
+root increment is equivalent to $s>\lambda$.
+\item The canonical resolvent
+$V_s(y)=\int_0^\infty e^{-st}P_t^\infty C(y)dt$ is finite at every
+fixed finite state when $s>\mu$, and solves
+$(s-\mathcal L_\infty)V_s=C$ pointwise. Uniform boundary control is
+not supplied by this pointwise statement.
+\item For generation transforms
+\[
+ A_m^\infty(s)=\mathbb E_{x_\infty}
+       \sum_{|v|=m}e^{-s\tau_v},
+ \qquad r(s)=\lim_m A_m^\infty(s)^{1/m},
+\]
+the exact pointed pressure is continuous and strictly decreasing, with
+$r(\mu)=1$. The lower tests
+$A_m^\infty(s)>12(s+3)$ are complete for $s<\mu$.
+Every fixed $A_m^\infty(s)$ has effectively computable finite rational
+history approximations. The constant is improved below.
+\item If an external parent starts at degree at most $M$, its probability
+of a state change after $T$ but before or at first crossing above $M$
+is bounded uniformly by a computable function
+$Q_M(T)=O_M(\operatorname{poly}(T)e^{-T/(3M)})$.
+Replacing its degree-gain rate by $(1+t)^{-2}$ before crossing gives
+an autonomous reference marginal $(Y,D)$ with a polynomial forward
+likelihood bound. The full formulas are in~\cite{Exactness,Continuation}.
+\end{enumerate}
+
+The original target of effective computability asks for a terminating
+algorithm which, given rational $\varepsilon>0$, returns rational
+$a\le\mu\le b$ with $b-a<\varepsilon$. The existing lower search is
+complete below $\mu$, and the upper search is complete above $\lambda$.
+Proving $\lambda=\mu$ would join them. Arithmetic classification is an
+additional problem: arbitrary-precision enclosures alone do not prove
+irrationality or transcendence.
+
+% New continuation: predictable inputs and matching moment growth.
+% Labels have prefix cm:.
+\section{Predictable boundary inputs preserve the uniform moment exponents}
+\label{cm:section}
+
+Let $\mathcal Q$ be the class of nonanticipating input policies which add
+a leaf at the retained root at predictable intensity $q_t\in[0,1/2]$.
+Apart from these additions, the component follows the inert generator.
+The root starts in the newborn state $x_\infty$, with two real vertices.
+The policies may use the observed component history and additional
+randomness. An actual exterior supplies a policy in this class.
+
+The finite-window construction from the preceding note implies that,
+for every $\alpha>\lambda$, there is a function $U$ and finite positive
+constants $m,A,J$ such that
+\begin{equation}\label{cm:window-input}
+ mC\le U\le AC,\qquad
+ (\alpha-\mathcal L_\infty)U\ge C,\qquad
+ |U(y')-U(y)|\le J
+\end{equation}
+for every ordinary leaf addition $y\to y'$. In particular, one may use
+$U_{\alpha,T}$ from that construction, with
+$m=(1-e^{-\alpha T})/[\alpha(1-q)]$ and its already stated $A,J$.
+The letter $q$ in this last expression is the fixed time-window
+contraction parameter, not the input policy $q_t$.
+
+\begin{theorem}[All controlled moments have the same normalized rate]
+\label{cm:all-moments}
+For every real $p\ge1$ and every $a>\lambda$, there is a finite constant
+$K_{p,a}$, independent of the input policy, such that
+\begin{equation}\label{cm:bound}
+ \sup_{q\in\mathcal Q}\mathbb E_q C(t)^p
+ \le K_{p,a}e^{pa t}\qquad(t\ge0).
+\end{equation}
+Consequently,
+\begin{equation}\label{cm:exponent}
+ \boxed{\lim_{t\to\infty}\frac1t
+ \log\sup_{q\in\mathcal Q}\mathbb E_q C(t)^p=p\lambda.}
+\end{equation}
+For computable parameters and certified positive slack, the constants
+are effective once a finite-window certificate at any
+$\alpha\in(\lambda,a)$ has been supplied. More generally, the same
+moment upper bound holds from any fixed finite initial component, with
+constants depending on that component.
+\end{theorem}
+\begin{proof}
+Choose $\lambda<\alpha<a$. The established lower bound on $\mu$ gives
+$\alpha>\lambda\ge\mu\ge0.565>1/2$. Set
+\[
+ W=U+\frac{J}{2\alpha}.
+\]
+For every admissible policy, its conditional generator satisfies
+\begin{equation}\label{cm:linear-drift}
+ (\mathcal L_\infty+q_t\Delta_{\rm root})W
+ \le\alpha U-C+J/2\le\alpha W.
+\end{equation}
+The jumps of $W$ have absolute size at most $J$, and $W\ge mC\ge m$.
+
+Let $N_t$ be the real vertex count and put $Y_t=N_t+1/2$. Its birth
+intensity is at most $Y_t$. For each integer $r\ge1$, the rising
+factorial $y^{\overline r}=y(y+1)\cdots(y+r-1)$ satisfies
+\[
+ y\bigl[(y+1)^{\overline r}-y^{\overline r}\bigr]
+ =r y^{\overline r}.
+\]
+It follows by localization that
+\begin{equation}\label{cm:population}
+ \mathbb E Y_t^r\le
+ \mathbb E Y_t^{\overline r}
+ \le Y_0^{\overline r}e^{rt}.
+\end{equation}
+
+First take an even integer $p=2r\ge2$. Taylor's formula and
+$|\Delta W|\le J$ give, at every transition,
+\[
+ (W+\Delta W)^p-W^p-pW^{p-1}\Delta W
+ \le\frac{p(p-1)}2J^2(W+J)^{p-2}.
+\]
+Since $W\ge m$, set
+$K_p=\tfrac12p(p-1)J^2(1+J/m)^{p-2}$. Summing over transitions and
+using \eqref{cm:linear-drift} yields
+\[
+ (\mathcal L_\infty+q_t\Delta_{\rm root})W^p
+ \le p\alpha W^p+K_p W^{p-2}Y.
+\]
+For $p>2$, Young's inequality, or maximization in $W$, gives for every
+$\eta>0$ a finite explicit $B_{p,\eta}$ with
+\[
+ K_p W^{p-2}Y\le\eta W^p+B_{p,\eta}Y^{p/2}.
+\]
+For example, one may take
+\[
+ B_{p,\eta}=\frac2p K_p
+ \left(\frac{(p-2)K_p}{p\eta}\right)^{(p-2)/2}.
+\]
+For $p=2$, the corresponding remainder is simply $J^2Y$.
+Choose $\eta=p(a-\alpha)$ when $p>2$; in the $p=2$ case increase
+the drift coefficient $2\alpha$ harmlessly to $2a$. Thus
+\[
+ \frac d{dt}\mathbb E W_t^p
+ \le pa\mathbb E W_t^p+B\,Y_0^{\overline {p/2}}e^{pt/2},
+\]
+with $B=B_{p,\eta}$ for $p>2$ and $B=J^2$ for $p=2$.
+Because $a>1/2$, integration gives
+\begin{equation}\label{cm:explicit-even}
+ \mathbb E W_t^p
+ \le e^{pa t}\left[
+ W_0^p+\frac{B\,Y_0^{\overline {p/2}}}{p(a-1/2)}\right].
+\end{equation}
+Divide by $m^p$. All localization limits are justified by
+$W\le AC+J/(2\alpha)\le AN+J/(2\alpha)$ and the finite-horizon
+population moments. These estimates hold uniformly for every policy.
+
+For a general real $p\ge1$, choose an even integer $k\ge p$ and use
+$\mathbb E C^p\le(\mathbb E C^k)^{p/k}$. This proves
+\eqref{cm:bound}. Conversely the controlled class contains every admissible
+newborn process, including inert exterior profiles. Jensen's inequality gives
+\[
+ \sup_{q\in\mathcal Q}\mathbb E_q C(t)^p
+ \ge \left(\sup_x\mathbb E_x C_{\rm tag}(t)\right)^p=G(t)^p.
+\]
+The established limit $t^{-1}\log G(t)\to\lambda$, followed by
+$a\downarrow\lambda$ in the upper bound, proves
+\eqref{cm:exponent}.
+\end{proof}
+
+This is a uniform statement about boundary input and all fixed moments;
+it does not identify $\lambda$ with $\mu$. Its use below is to control
+the reference laws in likelihood comparisons without silently assuming
+that those reference laws are themselves original finite-tree processes.
+The inequality $2\lambda>1$ is useful here: even though total leaf
+population grows on the rate-one scale, bounded jumps of the potential
+put its quadratic fluctuations below the core growth scale.
+
+% New proved progress.  This fragment does not prove lambda=mu.
+% Uses the controlled-moment theorem in controlled_moments_progress.tex.
+\section{Inverse likelihood moments and the bounded-parent survival gap}
+\label{pup:section}
+
+Write $\lambda$ for the uniform newborn mean exponent and $\mu$ for
+the original finite-seed mean exponent.  We use the following consequence
+of the bounded-increment finite-window supersolutions: for every
+$\alpha>\lambda$, every fixed $r>1$, and every finite initial retained
+component, its core count under any predictable boundary input
+$0\le q(t)\le1/2$ satisfies
+\begin{equation}\label{pup:controlled-second}
+ \mathbb E C(t)^r\le K_{r,\alpha}e^{r\alpha t}.
+\end{equation}
+The constant is uniform in the input and, for a newborn initial component,
+independent of the exterior.  The controlled-moment theorem proves this
+without assuming $\lambda=\mu$.
+
+\subsection{An effective inverse-degree moment for persistent input}
+
+Suppose a retained root starts at full degree at least two and receives
+incoming leaves at predictable intensity at least $\rho\in(0,1]$.
+Put $I=\int_0^\infty D_t^{-1}\,dt$.  The earlier occupation estimate
+gives, conditionally after every stopping time at which $D\ge H$,
+\[
+ \mathbb E\!\left[\exp\left(p\int_0^\infty D_t^{-1}\,dt\right)\right]
+ \le(1-pA_{H,\rho})^{-1},\qquad
+ A_{H,\rho}=\frac{\log((1+3/\rho)H)+1}{(\rho/3)H},
+\]
+when $pA_{H,\rho}<1$.
+
+\begin{proposition}[A larger explicit moment range]\label{pup:sharp-range}
+For every $0<p<2\rho$ there is an effectively computable finite
+$B_{\rho,p}$ such that, uniformly over finite internal environments,
+initial degrees at least two, and all permitted additional inputs,
+\begin{equation}\label{pup:root-moment}
+ \mathbb E e^{pI}\le B_{\rho,p}.
+\end{equation}
+For rational $\rho,p$, the finite part of the bound is obtained by
+rational recursion.
+\end{proposition}
+\begin{proof}
+Lower-couple the degree and leaf count with $(d,x)$ started at $(2,0)$,
+having births $(d,x)\mapsto(d+1,x+1)$ at rate $x+\rho$ and deaths
+$(d,x)\mapsto(d,x-1)$ at rate one when $x>0$.  The comparison uses a
+death at every root-clock ring, whereas actual leaf losses occur at
+most once at such a ring.  Its degree never exceeds the actual degree.
+
+Choose $H\ge3$ with $pA_{H,\rho}<1$, and stop the comparison at degree
+$H$.  If $S_H$ is this time, define
+\[
+ f_{d,x}=\mathbb E_{d,x}
+       \exp\left(p\int_0^{S_H}\frac{dt}{d_t}\right).
+\]
+The time $S_H$ is dominated by a sum of $H-d$ independent
+rate-$\rho$ exponentials, while $1/d_t\le1/2$.  Hence these expectations
+are finite because $p/2<\rho$.  The first-jump identity gives
+\begin{equation}\label{pup:moment-recursion}
+ \left(x+\rho+\mathbf1_{\{x>0\}}-\frac pd\right)f_{d,x}
+ =(x+\rho)f_{d+1,x+1}
+    +\mathbf1_{\{x>0\}}f_{d,x-1},\qquad f_{H,x}=1.
+\end{equation}
+All denominators are positive: at $x=0$ use $p/d\le p/2<\rho$.
+Compute $d$ in decreasing order and $x=0,\ldots,d-2$ in increasing
+order.  All required states are in this finite triangular set.
+
+At $S_H$ the actual degree is at least $H$.  Conditional occupation
+control after that time therefore gives
+\[
+ B_{\rho,p}=\frac{f_{2,0}}{1-pA_{H,\rho}}.
+\]
+The comparison before $S_H$ bounds the actual inverse degree integral
+from above.  For rational input, every $f_{d,x}$ is rational; a certified
+rational upper bound on $A_{H,\rho}$ supplies a fully rational upper
+bound on $B_{\rho,p}$.
+\end{proof}
+
+\begin{proposition}[Sharpness of the inverse-degree moment threshold]
+\label{pup:sharp-obstruction}
+For constant incoming intensity $\rho$, there is a finite inert retained
+component with root degree two for which
+\[
+ \mathbb E\exp\left(p\int_0^\infty D_t^{-1}dt\right)=\infty
+ \qquad\text{for every }p\ge2\rho.
+\]
+The same divergence holds from the newborn retained state.  Thus the
+range $p<2\rho$ in Proposition~\ref{pup:sharp-range} is sharp for
+uniform control from degree at least two.
+\end{proposition}
+\begin{proof}
+Take a root $u$ with its inert parent stub, no leaves, and one core child
+$v$ carrying one leaf.  The full degree of $u$ is two.  The earlier
+permanent no-return construction, applied to $v$, has an event $E$ of
+probability at least $1/6$ on which $v$ never sends an arrival to $u$.
+It uses only $v$'s own clock, its leaf-birth Poisson measure, and reserved
+choice marks: lower-couple its leaf count with births at rate $x$,
+deaths at rate one, and kill when a death mark is at most $1/x$.
+The survival probability from $x=1$ is at least $1/6$.  All additional
+arrivals from $u$ only help this comparison, so $E$ is independent of
+the external rate-$\rho$ immigration stream at $u$.
+
+Let $T$ be the first point of that immigration stream.  On $E$, the
+root has no possible degree-increasing event before $T$: its own clock
+adds leaves only at $v$ or selects the inert stub.  Hence $D_u=2$ on
+$[0,T)$ and $I\ge T/2$.  Since $T\sim\operatorname{Exp}(\rho)$
+is independent of $E$,
+\[
+ \mathbb E e^{pI}\ge\Pr(E)\,\mathbb E e^{pT/2}=\infty
+ \quad(p\ge2\rho).
+\]
+From the newborn state there is positive probability that the first
+relevant event is promotion of its sole leaf, before any leaf birth or
+external immigration.  This gives exactly the displayed component,
+with root degree still two.  The strong Markov property proves the
+same divergence from the newborn state.
+\end{proof}
+
+\subsection{The fixed-parent mean has a strict interpolation bound}
+
+Let $F_d(t)$ be the newborn retained mean when the parent has permanently
+fixed degree $d\ge2$ and supplies arrivals at rate $1/d$.  Put
+$I_d(t)=\int_0^t D_u(r)^{-1}\,dr$ for its retained root.
+
+\begin{theorem}[Fixed-parent interpolation]\label{pup:frozen-gap}
+For every $d\ge2$ and every $0<\theta<2/(d+2)$,
+\begin{equation}\label{pup:frozen-exponent}
+ \limsup_{t\to\infty}\frac{\log F_d(t)}t
+ \le\theta\mu+(1-\theta)\lambda.
+\end{equation}
+The same pointwise exponent bound holds from every fixed finite
+retained starting component.  In particular, if $\mu<\lambda$, every
+fixed-degree parent reference model has mean exponent strictly below
+$\lambda$.
+\end{theorem}
+\begin{proof}
+Complete the retained component to a genuine finite tree with an
+auxiliary parent $p$ of degree $d$, and make each of its other $d-1$
+neighbours a core with one leaf.  Consider the reference full-tree law
+under which $p$ never gains a leaf but retains its rate-one clock.
+Split that clock into $d$ independent rate-$1/d$ streams.  The $d$
+neighbour components are now independent frozen-parent components.
+
+Let $I_i(t)$ be the inverse-degree occupation of neighbour $i$.  The
+exact likelihood of no parent degree gain under the actual finite-tree
+law is $\exp(-\sum_i I_i(t))$.  Consequently,
+\[
+ \mathbb E\bigl[C_d(t)e^{-I_d(t)}\bigr]
+   \prod_{i\ne u}\mathbb E e^{-I_i(t)}
+ \le \mathbb E C_{T_d}(t),
+\]
+where the right side is the total core mean in this fixed genuine
+finite seed.  It has upper exponent at most $\mu$ by finite-seed
+reachability from the original edge.
+
+Each neighbour starts at degree at least two.  Jensen's inequality
+and the occupation mean bound give
+\[
+ \mathbb E e^{-I_i(t)}\ge e^{-A_{2,1/d}}.
+\]
+It follows that the weighted retained mean
+$R_d(t):=\mathbb E[C_d(t)e^{-I_d(t)}]$ has upper exponent at most $\mu$.
+
+Choose $r>1$ sufficiently large that
+\[
+ p=\frac{r\theta}{(r-1)(1-\theta)}<\frac2d.
+\]
+Such an $r$ exists precisely because $\theta<2/(d+2)$.
+Proposition~\ref{pup:sharp-range} bounds
+$\mathbb E e^{pI_d(t)}$ uniformly in $t$.  Three-factor H\"older gives
+\[
+ F_d(t)\le
+ R_d(t)^\theta
+ \bigl(\mathbb E C_d(t)^r\bigr)^{(1-\theta)/r}
+ \bigl(\mathbb E e^{pI_d(t)}\bigr)^{(1-\theta)(1-1/r)}.
+\]
+Apply Theorem~\ref{cm:all-moments} at moment $r$ for every $\alpha>\lambda$, take
+upper exponential rates, and then let $\alpha\downarrow\lambda$.
+The argument for any fixed finite retained initial component is the
+same; its finite-seed comparison constants may depend on that component.
+\end{proof}
+
+\paragraph{Scope.}
+The theorem is stronger than equivalence of sample-path exponents
+under a positive limiting likelihood.  It controls the mean through
+an actual positive inverse-likelihood moment.  It still does not assert
+that a fixed-parent mean has exponent $\mu$, nor provide a prefactor
+uniform over arbitrary old retained components.
+
+\subsection{Uniform control while the actual parent remains bounded}
+
+Fix $M\ge2$ and, for a newborn tag whose parent starts at degree
+$d\le M$, let $\tau_M=\inf\{t:D_p(t)=M+1\}$.  Define
+\[
+ L_M(t)=\sup_{x:\,D_p(0)\le M}
+       \mathbb E_x[C_{\rm tag}(t)\mathbf1_{\{t<\tau_M\}}].
+\]
+The supremum is over the actual finite exteriors, with the same permitted
+inert stubs as in the earlier profile construction.
+
+\begin{lemma}[A stopped inverse-likelihood moment]\label{pup:stopped-I}
+Under the reference law replacing parent degree gains by
+$h(t)=(1+t)^{-2}$, stopped at $\tau_M$, put
+\[
+ I_M=\int_0^{\tau_M}\lambda_p(t)\,dt,
+ \qquad B_M=3M^2(1+3M).
+\]
+Then, for $aB_M<1$,
+\begin{equation}\label{pup:stopped-moment}
+ \mathbb E e^{aI_M}\le(1-aB_M)^{-1}.
+\end{equation}
+The expected remaining occupation is at most $B_M$ conditionally after
+every stopping time before $\tau_M$.
+\end{lemma}
+\begin{proof}
+Before stopping there are at most $M$ neighbour labels of $p$ in total.
+Each real neighbour, from its time of birth, receives immigration at
+rate at least $1/M$, by the permanent-slot construction.  The reciprocal
+population bound gives a conditional expected remaining contribution
+of at most
+\[
+ \int_0^\infty(1+3M)e^{-t/(3M)}dt=3M(1+3M)
+\]
+to the integral of its reciprocal degree.  The estimate is valid
+also for a neighbour initially of degree one and for stopped integrals.
+Summing over at most $M$ present or future neighbour labels gives $B_M$.
+The same estimate restarts conditionally from any stopping time; the
+number of remaining possible neighbour labels is still at most $M$.
+Iterated ordered-time integration gives
+$\mathbb E I_M^r\le r!B_M^r$, and summation proves
+\eqref{pup:stopped-moment}.
+\end{proof}
+
+\begin{theorem}[The bounded-parent survival gap]\label{pup:low-survival}
+If $\mu<\lambda$, then for every fixed integer $M\ge2$ there is
+$\gamma_M<\lambda$ such that
+\begin{equation}\label{pup:low-survival-bound}
+ \limsup_{t\to\infty}\frac1t\log L_M(t)\le\gamma_M.
+\end{equation}
+Thus an exponent gap cannot be supported by newborn histories whose
+parent remains below a fixed degree threshold throughout observation.
+\end{theorem}
+\begin{proof}
+Fix $\varepsilon\in(0,1)$ and split the event $t<\tau_M$ according
+to whether a parent degree gain occurs after time $\varepsilon t$.
+The uniform stabilization estimate has
+\begin{gather*}
+ \Pr\{\text{such a late gain before or at }\tau_M\}
+ \le Q_M(\varepsilon t),\\
+ Q_M(r)=O_M(\operatorname{poly}(r)e^{-\kappa_M r}),
+ \qquad \kappa_M=1/(3M).
+\end{gather*}
+By \eqref{pup:controlled-second}, the contribution of these histories
+has upper exponent at most $\alpha-\kappa_M\varepsilon/2$ for every
+$\alpha>\lambda$.
+
+Let $A_t$ be the other event: $t<\tau_M$ and all parent degree gains
+through time $t$ occur by $\varepsilon t$.  The polynomial likelihood
+reduction bounds the actual expectation on $A_t$ by a fixed polynomial
+in $t$ times the reference expectation, uniformly in the initial
+exterior.  Only the finitely many starting degrees $d=2,\ldots,M$
+need be considered.
+
+Realize each reference marginal by modifying a fixed genuine finite
+star completion of the newborn tag.  Let $Z_t$ be its actual-to-reference
+likelihood, and let $N(r)$ be its full reference real population, stopped
+at $\tau_M$.  Before stopping,
+\[
+ \lambda_p(r)\ge1/D_u(r)\ge1/N(r),\qquad h(r)\le1.
+\]
+There are at most $M$ parent degree gains.  Hence on $A_t$,
+\[
+ Z_t^{-1}
+ =\exp\!\left(\int_0^t(\lambda_p-h)dr\right)
+       \prod_{\sigma_j\le t}\frac{h(\sigma_j)}{\lambda_p(\sigma_j-)}
+ \le e^{I_M}N(\varepsilon t)^M.
+\]
+Choose $a>0$ with $2aB_M<1$.  By Cauchy--Schwarz and
+Lemma~\ref{pup:stopped-I},
+\begin{equation}\label{pup:prefix-inverse}
+ \mathbb E_{\rm ref}[Z_t^{-a}\mathbf1_{A_t}]
+ \le K_{a,M}e^{aM\varepsilon t}.
+\end{equation}
+Indeed, the reference total birth rate is at most $N+1$; a shifted Yule
+domination gives $\mathbb E N(r)^v\le K_{M,v}e^{vr}$ for every fixed
+$v>0$.
+
+Put $\theta=a/(a+2)$, so $a=2\theta/(1-\theta)$.  Three-factor
+H\"older now gives
+\begin{align*}
+ \mathbb E_{\rm ref}[C(t)\mathbf1_{A_t}]
+ &\le
+ \bigl(\mathbb E_{\rm ref}[Z_tC(t)\mathbf1_{A_t}]\bigr)^\theta
+ \bigl(\mathbb E_{\rm ref}C(t)^2\bigr)^{(1-\theta)/2}\\
+ &\qquad\times
+ \bigl(\mathbb E_{\rm ref}[Z_t^{-a}\mathbf1_{A_t}]\bigr)^{(1-\theta)/2}.
+\end{align*}
+The first expectation is at most the total core mean from the fixed
+genuine star completion, and therefore has upper exponent $\mu$.
+The second has upper exponent $2\alpha$ by the controlled-moment
+bound; stopping only decreases its core count.  Formula
+\eqref{pup:prefix-inverse} bounds the third.  After the polynomial
+forward likelihood factor, the good contribution consequently has
+upper exponent
+\[
+ \theta\mu+(1-\theta)\alpha+\theta M\varepsilon.
+\]
+Take $a=1/(4B_M)$, so $\theta=1/(8B_M+1)$, and write
+$g=\lambda-\mu>0$.  Choose $\varepsilon=g/(4M)$ and then
+$\alpha=\lambda+\delta$ with
+\[
+ 0<\delta<
+ \min\left\{\frac{\theta g}{4(1-\theta)},
+              \frac{\kappa_M\varepsilon}{4}\right\}.
+\]
+Both displayed contribution exponents are strictly less than $\lambda$:
+the good one is below $\lambda-\theta g/2$, and the bad one below
+$\lambda-\kappa_M\varepsilon/4$.  The finite maximum over $d$ changes
+only constants.  This proves \eqref{pup:low-survival-bound}.
+\end{proof}
+
+\begin{corollary}[A bounded retained root is also subcritical]
+\label{pup:root-stay}
+Under $\mu<\lambda$, for every fixed integer $H\ge2$,
+\[
+ \limsup_{t\to\infty}\frac1t\log\sup_x
+ \mathbb E_x[C_{\rm tag}(t)\mathbf1_{\{D_u(t)\le H\}}]<\lambda.
+\]
+\end{corollary}
+\begin{proof}
+Partition the tagged core genealogy into the root and the descendant
+components of its future children. On $D_u(t)\le H$, each child's
+parent has stayed at degree at most $H$ since its birth, because degree
+is nondecreasing. Conditional on the child's birth, its weighted
+remaining mean is therefore at most $L_H$ at the remaining horizon.
+The root produces children at intensity at most one. The compensator
+formula and positivity give
+\[
+ \sup_x\mathbb E_x[C_{\rm tag}(t)\mathbf1_{\{D_u(t)\le H\}}]
+ \le1+\int_0^tL_H(v)\,dv.
+\]
+Theorem~\ref{pup:low-survival} bounds the right side with an exponent
+strictly below $\lambda$.
+\end{proof}
+
+\subsection{Removing arrivals after a high-degree crossing}
+
+For an initially low-degree parent, define the hybrid process to agree
+with the actual process up to $\tau_M$, and thereafter delete all
+parent-to-tag arrivals.  Outward tag selections and all other exterior
+transitions may continue; the retained component after $\tau_M$ follows
+the inert law.  For an initially high parent, delete its incoming
+channel from time zero.  Let $B_M^0(t)$ be the supremum of the hybrid
+retained means over all newborn environments.
+
+\begin{theorem}[A subcritical crossing truncation]\label{pup:hybrid}
+Suppose $g=\lambda-\mu>0$.  If $M\ge2$ is fixed and
+$\delta=1/(M+1)<g$, then
+\begin{equation}\label{pup:hybrid-gap}
+ \limsup_{t\to\infty}\frac1t\log B_M^0(t)<\lambda.
+\end{equation}
+\end{theorem}
+\begin{proof}
+An initially high parent gives the inert newborn mean, with exponent
+$\mu$.  For an initially low parent, histories that have not crossed by
+$t$ are covered by Theorem~\ref{pup:low-survival}.  Choose
+$\gamma<\lambda$ and $K<\infty$ such that $L_M(r)\le Ke^{\gamma r}$.
+
+Split the crossing histories at $\tau_M=\varepsilon t$, where
+$\varepsilon>0$ will be small.  The expected core count carried by
+crossings in $dr$ is at most $M L_M(r)\,dr$: the pre-crossing parent
+degree-gain intensity is at most $M$, and the crossing leaf is added
+outside the retained component.  After the crossing the conditional
+mean is at most $C(\tau_M)H(t-\tau_M)$.  Thus the late-crossing part
+is at most
+\[
+ M\int_{\varepsilon t}^t L_M(r)H(t-r)\,dr.
+\]
+For every $\alpha>\lambda$, $H(v)\le K_\alpha e^{\alpha v}$.
+The last display has upper exponent at most
+$\alpha-(\alpha-\gamma)\varepsilon$, which is below $\lambda$ when
+$\alpha$ is sufficiently close to $\lambda$.
+
+For early crossings, use the same finite reference completion and
+polynomial forward likelihood reduction as before.  Change parent
+degree gains to $h(t)$ only until $\tau_M$; thereafter restore all
+genuine transition rates except the deleted parent-to-tag channel.
+The retained-and-crossing-time marginal is autonomous: it is the
+previous reference law before crossing, then inert evolution.
+Its full reference population has birth rate at most $N+1$.
+
+Relative to the fixed genuine finite-tree law, the reference-path
+likelihood includes an additional survival factor for the deleted
+channel after crossing.  Since the parent's degree is then at least
+$M+1$, its missing intensity is at most $\delta$.  On
+$\tau_M\le\varepsilon t$, the inverse likelihood therefore obeys
+\[
+ Z_t^{-1}\le e^{I_M+\delta t}N(\varepsilon t)^M.
+\]
+With the same $a>0$ and $\theta=a/(a+2)$ as in the preceding proof,
+\[
+ \mathbb E_{\rm ref}
+ [Z_t^{-a};\tau_M\le\varepsilon t]
+ \le K e^{a(\delta+M\varepsilon)t}.
+\]
+Here the density is for the actual law restricted to having no arrivals
+in the deleted channel after crossing; its weighted core expectation
+is consequently bounded by the unrestricted genuine finite-tree core
+mean.  The same three-factor H\"older argument shows that the early
+crossing contribution has upper exponent at most
+\[
+ \theta\mu+(1-\theta)\alpha+
+       \theta(\delta+M\varepsilon).
+\]
+Choose $\varepsilon>0$ with $\delta+M\varepsilon<g$, and then
+$\alpha>\lambda$ sufficiently close to $\lambda$ for this exponent
+and the late-crossing exponent both to be below $\lambda$.
+All forward likelihood factors are polynomial in $t$ and there are
+only finitely many starting parent degrees.  This proves the claim.
+\end{proof}
+
+\subsection{The exact cost of restoring the deleted channel}
+
+Write $A_M(t)=B_M^0(t)$ and $\widehat A_M(s)=\int_0^\infty
+e^{-st}A_M(t)\,dt$.  The following inequality does not assume a gap.
+
+\begin{proposition}[Boundary-return renewal inequality]
+\label{pup:return-renewal}
+For every $M\ge2$, with $\delta=1/(M+1)$,
+\begin{equation}\label{pup:return-time}
+ \boxed{G(t)\le A_M(t)+\delta\int_0^tA_M(u)H(t-u)\,du.}
+\end{equation}
+If $s>0$, $\widehat A_M(s)<\infty$, and
+\begin{equation}\label{pup:return-contraction}
+ q_M(s):=\frac{\widehat A_M(s)}{s(M+1)}<1,
+\end{equation}
+then $\widehat G(s)<\infty$ and
+\begin{equation}\label{pup:return-resolvent}
+ \widehat G(s)\le
+ \frac{(1+1/(s(M+1)))\widehat A_M(s)}{1-q_M(s)}.
+\end{equation}
+In particular $\lambda\le s$.
+\end{proposition}
+\begin{proof}
+For each actual newborn environment, couple the actual and hybrid
+processes through the first reserved candidate for a deleted arrival.
+Activate an independent rate-$\delta$ candidate process at $\tau_M$;
+an initially high parent uses $\tau_M=0$.  Its candidate is accepted
+with conditional probability $(M+1)/D_p\le1$.  The hybrid process
+ignores these candidates.  The other transition channels can be driven
+by common Poisson measures, so the histories agree until the first
+candidate, even though acceptance may depend on both the retained and
+exterior states.
+
+Conditionally at $\tau_M$, the first reserved waiting time is an
+independent rate-$\delta$ exponential.  If its time is $S\le t$, the
+candidate changes the retained core count by zero: it adds at most one
+leaf at the already-core root.  Starting from the resulting old state,
+the future-child decomposition bounds the conditional future mean by
+$C(S)H(t-S)$.  Thus the first-candidate contribution is at most
+\[
+ \delta\int_0^t
+ \mathbb E_{\rm hyb}
+ [C(u)\mathbf1_{\{\tau_M\le u\}}e^{-\delta(u-\tau_M)}]
+ H(t-u)\,du.
+\]
+The no-candidate contribution is at most the full hybrid mean at $t$.
+Dropping the indicator and exponential in the display and taking
+suprema proves \eqref{pup:return-time}.
+
+To avoid any subtraction of infinite transforms, put
+$X_T=\int_0^Te^{-st}G(t)dt$.  Tonelli's theorem and
+$H(v)=1+\int_0^vG(r)dr$ give
+\[
+ X_T\le(1+\delta/s)\widehat A_M(s)
+             +(\delta/s)\widehat A_M(s)X_T.
+\]
+Under \eqref{pup:return-contraction} this bounds $X_T$ uniformly in
+$T$.  Monotone convergence proves \eqref{pup:return-resolvent}.
+Since $G$ is nondecreasing, $G(t)\le s\widehat G(s)e^{st}$, which gives
+$\lambda\le s$.
+\end{proof}
+
+\begin{corollary}[A necessary linear resolvent growth under a gap]
+\label{pup:linear-obstruction}
+If $\mu<\lambda$, then for every sufficiently large integer $M$,
+\begin{equation}\label{pup:critical-linear}
+ \boxed{\lambda(M+1)\le\widehat A_M(\lambda)<\infty.}
+\end{equation}
+Consequently, any proof that
+\[
+ \liminf_{M\to\infty}
+ \frac{\widehat A_M(\lambda)}{M+1}<\lambda
+\]
+under the hypothetical gap would rule it out.  In particular an
+$o(M)$ upper bound for the critical hybrid resolvents would imply
+$\lambda=\mu$.
+\end{corollary}
+\begin{proof}
+For large $M$, Theorem~\ref{pup:hybrid} places the hybrid growth exponent
+strictly below $\lambda$, giving the finiteness and continuity of
+$\widehat A_M(s)$ in a neighbourhood of $\lambda$.  If
+$q_M(\lambda)<1$, continuity would give $q_M(s)<1$ for some $s<\lambda$.
+Proposition~\ref{pup:return-renewal} would then imply $\lambda\le s$,
+a contradiction.  Hence $q_M(\lambda)\ge1$.
+\end{proof}
+
+\paragraph{The remaining boundary return.}
+The hybrid theorem includes old components at high-degree crossings,
+provided the later incoming channel is deleted.  Restoring that channel
+now has the explicit scalar cost \eqref{pup:return-contraction}.
+The factor $1/(M+1)$ alone does not prove contraction: under a hypothetical
+gap the hybrid resolvent must grow at least linearly in $M$.
+Controlling that growth, or directly controlling one boundary arrival on
+an old component, remains necessary.  No equality $\lambda=\mu$ is
+inferred from the results in this section.
+
+% New fragment: exact one-leaf defect evolution and a degree-sensitive bound.
+% No claim that its growth exponent equals the friend-tree exponent.
+\section{The signed one-leaf defect equation}
+\label{dg:section}
+
+Let $T$ be a finite real tree with one inert stub at a designated core
+root. For any real vertex $a$, write $T^a$ for the tree obtained by
+attaching one new leaf $u$ at $a$, and put
+\[
+ (\nabla f)(T,a)=f(T^a)-f(T).
+\]
+The full degree $d_a$ includes the inert stub when $a$ is the root.
+Only real neighbours occur in sums explicitly marked ``real''.
+For a marked-tree function $g$, let $\mathcal L^\bullet g$ evolve the
+base tree by the inert dynamics while retaining the existing mark $a$:
+\[
+ (\mathcal L^\bullet g)(T,a)
+ =\sum_{v\in T}\frac1{d_v}
+       \sum_{w\sim v,\ w\text{ real}}
+       \{g(T^w,a)-g(T,a)\}.
+\]
+Define the signed operator
+\begin{align}
+ (\mathcal Dg)(T,a)
+ ={}&(\mathcal L^\bullet g)(T,a)+g(T^a,a)
+       +\frac{g(T^a,u)}{d_a+1}\notag\\
+ &\quad-\frac1{d_a(d_a+1)}
+         \sum_{w\sim a,\ w\text{ real}}g(T^a,w).
+ \label{dg:operator}
+\end{align}
+
+\begin{proposition}[Exact gradient intertwining]
+\label{dg:intertwining}
+For every function for which the finite generator expressions are defined,
+\[
+ \boxed{\nabla\mathcal L_\infty f=\mathcal D\nabla f.}
+\]
+Consequently $g_t=\nabla P_t^\infty C$ satisfies the localized backward
+equation
+\begin{equation}\label{dg:evolution}
+ \partial_tg_t=\mathcal Dg_t,
+ \qquad g_0(T,a)=\mathbf1_{\{d_a=1\}}.
+\end{equation}
+The equation extends pointwise by population localization and the
+finite-time sensitivity bound.
+\end{proposition}
+\begin{proof}
+Lift each birth of $T$ to the same birth in $T^a$, keeping the new leaf
+$u$ distinguished. Births at existing vertices commute with the
+addition of $u$, which produces the term $\mathcal L^\bullet\nabla f$.
+The new vertex $u$ has a rate-one clock and always sends its birth to
+$a$; this gives $(\nabla f)(T^a,a)$. At the old vertex $a$, the
+probability assigned to each old real neighbour changes from $1/d_a$
+to $1/(d_a+1)$, a difference of $-1/[d_a(d_a+1)]$. The new neighbour
+$u$ receives probability $1/(d_a+1)$. These are exactly the remaining
+terms in~\eqref{dg:operator}. Selection of the inert stub is a null
+transition and contributes no gradient. The initial condition follows
+because a leaf addition creates a new core precisely when its target
+was a real leaf.
+\end{proof}
+
+This is a signed equation. Its negative term records the diversion of
+births away from old neighbours when the marked vertex gains a leaf.
+Replacing that term by an absolute-value bound loses cancellation;
+there is no assertion that $\mathcal D$ generates a positive semigroup
+on arbitrary marked-tree functions.
+
+If the mark $a$ is a core, write $d=d_a$, and let $c$ count its core
+neighbours and any inert stub. Formula~\eqref{dg:evolution} gives the
+exact initial slope
+\begin{equation}\label{dg:initial-slope}
+ g_0(T,a)=0,\qquad
+ \left.\partial_tg_t(T,a)\right|_{t=0}
+       =\frac{c}{d(d+1)}.
+\end{equation}
+This is positive, but it does not prove positivity at later times.
+For the inert newborn root the slope is $1/6$.
+
+For every $s>\mu$, the canonical resolvent is finite at each finite
+state by the finite-seed embedding argument. Its finite-state generator
+equation and the intertwining imply the exact pointwise defect equation
+\begin{equation}\label{dg:resolvent-equation}
+ \boxed{(s-\mathcal D)(\nabla V_s)(T,a)
+             =\mathbf1_{\{d_a=1\}}.}
+\end{equation}
+This equation alone supplies neither a uniform bound on $\nabla V_s$
+nor a finite-dimensional characteristic equation for $\mu$.
+
+\subsection{The exact paired waiting-event kernel before the first defect}
+
+Suppose a pair has the same $k$-vertex core tree and differs by one leaf
+at core $i$. Let $\boldsymbol\ell$ be the smaller leaf vector and
+$\ell=\sum_j\ell_j$. Until the next core-clock ring, couple every old
+Yule family and let $Z$ be the independent extra family started with
+one leaf. Write $\boldsymbol M$ for the old families at the ring and
+$z\ge1$ for the extra-family size. For a specified next ringing core,
+the exact discounted joint weight is
+\begin{equation}\label{dg:paired-burst}
+ \boxed{
+ R^{\rm pair}_{k,s}(\boldsymbol\ell;\boldsymbol M,z)
+ =\left[\prod_{j:\ell_j>0}
+           \binom{M_j-1}{\ell_j-1}\right]
+ B\left(s+k+\ell+1,\,|\boldsymbol M|+z-\ell\right).
+ }
+\end{equation}
+The support requires $M_j\ge\ell_j$ at positive coordinates and
+$M_j=0$ at zero coordinates. This follows by multiplying the common
+Yule probabilities with $\Pr(Z(t)=z)=e^{-t}(1-e^{-t})^{z-1}$ and
+integrating against $e^{-(s+k)t}dt$. It is the usual burst law with
+one extra family kept separate, so its total mass is $1/(s+k)$ for
+each specified source. At rational $s$ every entry is rational.
+
+At a ring of a source other than $i$, the outcomes match and the
+copies still differ by $z$ leaves at $i$. At source $i$, write
+$L=M_i$, $D=L+c$, with $c$ core-or-stub neighbours. An exact coupling
+has the following outcomes:
+\begin{center}
+\begin{tabular}{ll}
+Outcome & Probability \\
+\hline
+Common promotion & $L/D$ \\
+Common specified core/stub choice & $1/(D+z)$ \\
+Promotion / specified core-or-stub mismatch
+  & $z/[D(D+z)]$ \\
+\end{tabular}
+\end{center}
+There are $c$ outcomes of each of the last two kinds. Their probabilities
+sum to one. The last line is precisely the creation of a new defect;
+its total probability is $cz/[D(D+z)]$. Real-neighbour choices create
+one leaf there; stub choices are null. Thus~\eqref{dg:paired-burst}
+and this table eliminate all leaf-clock waiting events while preserving
+the exact defect-creation probability.
+
+For example, the difference in the discounted core-count reward at the
+first core ring is
+\begin{equation}\label{dg:first-ring}
+ Q_sC(y^+)-Q_sC(y)
+ =c\{M_{L,c}(s+k)-M_{L+1,c}(s+k)\}\ge0,
+\end{equation}
+where
+\[
+ M_{L,c}(a)=\int_0^\infty e^{-at}
+               \mathbb E\frac1{Y_L(t)+c}\,dt.
+\]
+Indeed, the only difference in conditional expected core-count gain
+comes from the promotion probabilities at $i$. The Yule coupling
+$Y_{L+1}=Y_L+Z$ proves the sign. The same formula holds for
+$\mathcal T_sC$ because its immediate reward $k/(s+k)$ is unchanged.
+For $L=0$ the formula uses $M_{0,c}(a)=1/(ac)$. The earlier harmonic
+moment recurrences express these one-ring quantities as rational
+polynomials plus a rational-polynomial multiple of $\psi_1(a+1)$.
+This finite-packet statement does not eliminate the evolving core.
+
+\subsection{A high-degree bound uniform over the whole component}
+
+\begin{proposition}[Degree-sensitive finite-time increment]
+\label{dg:degree-bound}
+Suppose the marked vertex $a$ is a core and has initial full degree
+$d\ge2$. Then, uniformly over the entire finite initial component,
+\begin{equation}\label{dg:degree-sensitivity}
+ \boxed{
+ |P_t^\infty C(T^a)-P_t^\infty C(T)|
+ \le\frac{e^{2t}}d\bigl(2t+1-e^{-t}\bigr)
+ \qquad(t\ge0).
+ }
+\end{equation}
+It may be combined with the earlier bound $e^{2t}$ by taking the
+minimum of the two right-hand sides.
+\end{proposition}
+\begin{proof}
+Couple the two processes until the first discrepancy in a core-clock
+outcome. Before that time they have the same core tree, the same leaf
+counts away from $a$, and $Z(t)$ extra leaves at $a$ in the larger copy.
+The extra leaves form a Yule family started with one leaf. Common leaf
+births and common core outcomes preserve this description. Rooted leaves
+are exchangeable, so common promotions may be matched even if the
+physical leaf labels chosen in the two copies differ.
+
+If the smaller copy currently has degree $D$ at $a$ and has $c$
+core-or-stub neighbours there, its promotion probability is $(D-c)/D$,
+whereas the larger copy has promotion probability $(D+Z-c)/(D+Z)$.
+All other core-clock sources have identical outcome probabilities.
+At the source $a$, match every common promotion and every common
+core-neighbour choice. The total unmatched outcome rate is exactly
+\[
+ r(t)=\frac{cZ(t)}{D(D+Z(t))}\le\frac{Z(t)}d,
+\]
+because the original full degree is nondecreasing. An unmatched outcome
+is a promotion in the larger copy paired with a core-neighbour choice
+(or null stub choice) in the smaller copy.
+
+Let $\tau$ be this first unmatched time. Before $\tau$ the core counts
+agree. At $\tau$ there are at most $Z(\tau)+2$ unmatched real vertices
+in total, attached to the common connected tree. Starting the usual
+common-clock coupling at that time bounds the conditional future
+core-count difference in absolute value by
+\[
+ (Z(\tau)+2)e^{2(t-\tau)}.
+\]
+A pure Yule process $\overline Z$ can extend the pre-$\tau$ extra-leaf
+family. Its moments are
+\[
+ \mathbb E\overline Z(u)=e^u,
+ \qquad \mathbb E\overline Z(u)^2=2e^{2u}-e^u.
+\]
+The compensator of the first unmatched event therefore gives
+\begin{align*}
+ |P_t^\infty C(T^a)-P_t^\infty C(T)|
+ &\le\frac1d\int_0^t
+ e^{2(t-u)}\mathbb E[\overline Z(u)(\overline Z(u)+2)]\,du\\
+ &=\frac{e^{2t}}d\int_0^t(2+e^{-u})\,du,
+\end{align*}
+which is~\eqref{dg:degree-sensitivity}. All estimates survive the usual
+finite-population localization.
+\end{proof}
+
+For example, when $s>2$ this implies the explicit degree-decaying
+resolvent estimate
+\begin{equation}\label{dg:degree-resolvent}
+ |V_s(T^a)-V_s(T)|
+ \le\frac1d\left\{
+       \frac2{(s-2)^2}+\frac1{s-2}-\frac1{s-1}\right\}.
+\end{equation}
+The new feature is uniform decay in the initial degree. The exponential
+rate in the finite-time bound is still two; it does not establish the
+bound near the desired exponent.
+
+\subsection{The precise implication of the proposed sensitivity target}
+
+Define
+\[
+ D(t)=\sup_y[P_t^\infty C(y^+)-P_t^\infty C(y)]_+,
+\]
+where $y^+$ adds a leaf at the inert root, which is a core. The preceding
+finite-time estimate makes $D(t)$ finite; it is measurable as a
+supremum over a countable state set.
+
+\begin{proposition}[Sensitivity integrability implies uniform growth]
+\label{dg:criterion}
+If
+\begin{equation}\label{dg:target}
+ \int_0^\infty e^{-st}D(t)\,dt<\infty
+ \qquad\text{for every rational }s>\mu,
+\end{equation}
+then $\lambda=\mu$, and the earlier complete lower and uniform upper
+searches give effective two-sided computation of $\mu$.
+\end{proposition}
+\begin{proof}
+A newborn retained component in its actual exterior has conditional
+internal generator $\mathcal L_\infty+q(u)\Delta_{\rm root}$, where
+$0\le q(u)\le1/2$. For fixed $t$, apply the time-dependent Dynkin
+formula to $P_{t-u}^\infty C(Y_u)$. Finite-population localization is
+justified by Yule domination and the uniform finite-time increment
+bound. This gives
+\[
+ \mathbb E_x C_{\rm tag}(t)
+ =F_\infty(t)+\mathbb E_x\int_0^tq(u)
+       \Delta_{\rm root}P_{t-u}^\infty C(Y_u)\,du.
+\]
+No independence between the exterior and the retained component is
+used. Taking an upper bound and then the supremum over $x$ gives
+\[
+ G(t)\le F_\infty(t)+\frac12\int_0^tD(u)\,du.
+\]
+For every rational $s>\mu$, condition~\eqref{dg:target} bounds the last
+integral by $e^{st}\int_0^\infty e^{-su}D(u)du$. The inert newborn mean
+has exponent $\mu$, so $\lambda\le s$. Letting $s\downarrow\mu$ proves
+$\lambda\le\mu$, and the reverse inequality was already proved.
+\end{proof}
+
+Condition~\eqref{dg:target} is a sufficient target that is stronger
+than boundedness of the positive canonical resolvent increment: it
+moves both the supremum and the positive part inside the time integral.
+Neither its converse nor its validity for all $s>\mu$ is asserted.
+The signed defect equation and the degree-sensitive estimate isolate
+useful structure, but do not close that remaining uniform estimate.
+
+% Arithmetic continuation, November 23, 2026.
+% Fragment: uses amsmath, amssymb, amsthm, proposition/theorem/corollary/proof.
+% All labels have prefix ap:. No new external theorem is used.
+
+\section{A sharper permanent comparison and a critical-residual obstruction}
+\label{ap:minorization-section}
+
+The killed exterior process in the permanent boundary comparison has,
+at state $x\ge1$, a birth rate $x$ and a death-clock rate one. At a
+death-clock ring it is killed with probability $1/x$; otherwise its
+state decreases by one. Let $S(x)$ be its probability of never being
+killed. The preceding boundary lemma proves $S(x)\ge h(x)$, where
+\[
+ h(1)=\frac16,\qquad h(x)=1-\frac4{3x}\quad(x\ge2).
+\]
+The same lemma gives a strict improvement after exposing two jumps.
+
+\begin{proposition}[Improved permanent survival and minorization]
+\label{ap:minorization}
+The permanent survival probability satisfies $S(1)\ge43/216$. Hence,
+uniformly over all newborn environments $x$, all $m\ge1$, and $s>0$,
+\begin{equation}\label{ap:better-minorization}
+ A_m(s;x)\ge\gamma_s^* A_m^\infty(s),\qquad
+ \gamma_s^*=\frac{43}{432(s+3)}.
+\end{equation}
+At the true pointed exponent,
+\begin{equation}\label{ap:better-critical}
+ A_m^\infty(\mu)\le\frac{432(\mu+3)}{43}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+From state one, the first jump is a birth to state two with probability
+$1/2$; the other outcome is killing. From state two, the next jump is a
+birth to state three with probability $2/3$, a surviving death to state
+one with probability $1/6$, or killing with probability $1/6$.
+The strong Markov property and $S\ge h$ therefore give
+\[
+ S(1)\ge\frac12\left(\frac23h(3)+\frac16h(1)\right)
+ =\frac12\left(\frac23\frac59+\frac16\frac16\right)
+ =\frac{43}{216}.
+\]
+The discounted preparation factor in the permanent comparison is
+$1/[2(s+3)]$. Its proof otherwise remains unchanged, giving
+\eqref{ap:better-minorization}. Applying that comparison to successive
+tagged generations makes $\gamma_s^*A_m^\infty(s)$ supermultiplicative.
+Its exponential rate is the already established $r_\infty(s)$.
+Fekete's lemma gives $\gamma_s^*A_m^\infty(s)\le r_\infty(s)^m$.
+Set $s=\mu$ and use $r_\infty(\mu)=1$.
+\end{proof}
+
+\begin{corollary}[The existing scalar residual never becomes small]
+\label{ap:uniform-residual-gap}
+For every $m\ge1$,
+\begin{equation}\label{ap:residual-gap}
+ \boxed{1-\frac{A_m^\infty(\mu)}{12(\mu+3)}\ge\frac7{43}.}
+\end{equation}
+The inequality is strict when $A_m^\infty$ is replaced by any finite
+positive history truncation.
+\end{corollary}
+\begin{proof}
+The ratio of the old minorization constant to the improved one is
+$[12(s+3)]^{-1}/\gamma_s^*=36/43$. Apply
+\eqref{ap:better-critical}. A finite population cutoff omits strictly
+positive descendant mass, as proved explicitly below.
+\end{proof}
+
+This is a statement about the actual friend-tree model. It rules out
+using the old residuals as small nonzero arithmetic quantities, even
+if the growth theorem and every kernel evaluation become effective.
+Their $m$th-root normalization still converges to one at the critical
+point; the unnormalized residual has the fixed gap \eqref{ap:residual-gap}.
+The improved constant also strengthens the complete scalar lower tests:
+$s<\mu$ if and only if
+$A_m^\infty(s)>432(s+3)/43$ for some $m$.
+
+\paragraph{The obstruction persists for every fixed finite improvement.}
+Let $P$ be the substochastic embedded jump kernel of the killed exterior
+chain and set $\kappa_r=(P^rh)(1)$. These are computable rational lower
+bounds on $S(1)$. Since $Ph\ge h$, they are nondecreasing. They are
+strictly increasing for $r\ge3$: with positive probability the first
+$r$ jumps are births, reaching $r+1\ge4$, where $Ph-h>0$ by the strict
+generator inequality for the original $h$. Hence every finite
+$\kappa_r$ is strictly smaller than some later $\kappa_R$.
+For the normalization $\gamma_{s,r}=\kappa_r/[2(s+3)]$, the comparison
+using $\kappa_R$ proves
+\[
+ 1-\gamma_{\mu,r}A_m^\infty(\mu)
+ \ge1-\frac{\kappa_r}{\kappa_R}>0
+ \qquad\text{for every }m.
+\]
+Thus replacing the original constant by another fixed finite-step
+survival certificate cannot make these critical residuals vanish.
+This conclusion does not rule out a genuinely different witness family,
+or a simultaneous limit in the comparison itself with proved arithmetic
+control.
+
+\section{Strict algebraic lower roots and a quantitative arithmetic bridge}
+\label{ap:section}
+
+This section extracts a concrete arithmetic test from the exact pointed
+pressure. It does not identify the uniform exponent with the pointed
+exponent, and it does not prove irrationality. Its new feature is that
+nonvanishing at the actual exponent is automatic for the proposed
+polynomial witnesses: it follows from the strictly positive omitted
+history mass.
+
+Write $x_\infty$ for the newborn inert state, with $n=2$ real vertices,
+and let $A_m^\infty(s)$ be its discounted generation-$m$ reward. The
+previous exact pressure theorem gives
+\begin{equation}\label{ap:input}
+ A_m^\infty(\mu)\le 12(\mu+3),\qquad
+ s<\mu\ \Longleftrightarrow\
+ A_m^\infty(s)>12(s+3)\text{ for some }m.
+\end{equation}
+Fix once and for all rational $0<a<\mu\le b<1$; for example,
+$a=1/2$ and $b=2832242711/5000000000$ are available.
+
+A finite positive history truncation $A_j(s)$ means a finite sum of
+complete discounted histories contributing to some $A_{m_j}^\infty(s)$,
+with nonnegative multiplicities. The histories use at most $R_j$ core
+rings and at most $N_j$ actual births. All outward choices of the inert
+root are retained as null events, and are counted among the core rings.
+The index $j$ may enumerate all such truncations; no convergence rate
+for that enumeration is assumed. Put
+\[
+ f_j(s)=\frac{A_j(s)}{12(s+3)}.
+\]
+Each $f_j$ is a rational function over $\mathbb Q$, positive and strictly
+decreasing on $(0,\infty)$ when its history sum is nonempty, and tends
+to zero as $s\to\infty$.
+
+\begin{proposition}[Strict algebraic lower approximants]
+\label{ap:strict-roots}
+Retain the indices with $f_j(a)>1$. Each retained function has a unique
+root $\alpha_j\in(a,b)$ of $f_j(\alpha_j)=1$, and
+\begin{equation}\label{ap:strictness}
+ \boxed{\alpha_j\in\overline{\mathbb Q},\qquad \alpha_j<\mu.}
+\end{equation}
+The running maxima of the retained roots increase to $\mu$. They are
+computable real algebraic numbers, even though no computable convergence
+modulus is asserted here.
+\end{proposition}
+\begin{proof}
+All transition rates are rational; discounting a waiting time at real
+population $v$ introduces only a factor $(s+v)^{-1}$. Thus $f_j$ is
+rational over $\mathbb Q$. Strict decrease follows term by term, including
+the additional positive factor $(s+3)^{-1}$.
+
+Every finite population cutoff omits strictly positive generation-$m_j$
+reward for every $s>0$: the initial leaf can undergo an arbitrarily long
+finite Yule burst before the first core ring, and a prescribed finite
+sequence of subsequent promotions can create a descendant of generation
+$m_j$. Each such finite history has positive probability and positive
+discount. In particular,
+\[
+ A_j(\mu)<A_{m_j}^\infty(\mu)\le12(\mu+3),
+ \qquad f_j(\mu)<1.
+\]
+Together with $f_j(a)>1$, continuity and strict monotonicity give exactly
+one root in $(a,\mu)$. Clearing the positive denominator proves its
+algebraicity; rational root isolation computes it.
+
+For every $s\in(a,\mu)$, \eqref{ap:input} supplies an $m$ with a strict
+margin. Finite positive histories exhaust $A_m^\infty(s)$, so some
+truncation has $f_j(s)>1$. Its root is larger than $s$. Hence the supremum
+of the retained roots is $\mu$, which proves the assertion about running
+maxima.
+\end{proof}
+
+The finite sums in this proposition need not use identical $m,N,R$.
+After taking a running maximum, retain one of its witnessing indices
+and use that index's arithmetic complexity in the statements below.
+
+\subsection{A waiting-time derivative bound}
+
+Define the explicit rational constant
+\begin{equation}\label{ap:derivative-constant}
+ L_j=\frac1{a+3}
+      +\sum_{v=n}^{n+N_j-1}\frac1{a+v}
+      +\frac{R_j}{a+n}.
+\end{equation}
+The middle sum is empty if $N_j=0$.
+
+\begin{lemma}\label{ap:derivative}
+For $s\ge a$,
+\[
+ 0<-f_j'(s)\le L_j f_j(s).
+\]
+Consequently, for every retained index,
+\begin{equation}\label{ap:critical-residual}
+ \boxed{0<1-f_j(\mu)\le L_j(\mu-\alpha_j).}
+\end{equation}
+\end{lemma}
+\begin{proof}
+A fully expanded history has discount dependence equal to a positive
+constant times a product of $(s+v)^{-1}$, one factor for each event
+waiting time. Each actual birth increases the real population by one.
+There are therefore at most $N_j$ birth factors, at distinct populations
+$n,n+1,\ldots,n+N_j-1$. Every additional repeated-population event is
+an inert outward choice, and there are at most $R_j$ such null events.
+Its logarithmic derivative, together with $(s+3)^{-1}$, is bounded by
+\eqref{ap:derivative-constant}. Exact leaf-burst elimination sums histories
+with the same discount factors and does not change this bound.
+Summing the positive terms proves the differential inequality.
+On $[\alpha_j,\mu]$, one has $f_j(s)\le f_j(\alpha_j)=1$; integrate
+$-f_j'$ over that interval and use Proposition~\ref{ap:strict-roots}.
+\end{proof}
+
+This derivative estimate grows only as $O(R_j+\log(N_j+1))$ for fixed
+initial state and fixed $a$. It avoids an unnecessary coefficient-height
+factor in converting a root error to a critical residual.
+
+Combining the lemma with the actual-model gap
+\eqref{ap:residual-gap} gives the unconditional lower bound
+\begin{equation}\label{ap:root-speed-obstruction}
+ \boxed{\mu-\alpha_j>\frac7{43L_j}.}
+\end{equation}
+Thus these particular lower roots cannot approach the critical exponent
+faster than their inverse waiting-time complexity. In particular, with
+$a=1/2$, $n=2$, and the common-denominator degree
+$d_j=R_j(N_j+1)+1$ used below, one has
+\[
+ L_j\le\frac27+\frac25(N_j+R_j)\le\frac25d_j,
+ \qquad
+ \mu-\alpha_j>\frac{35}{86d_j}.
+\]
+Here $R_j\ge1$ because a retained generation is positive. The degree in
+this statement is the specified common-denominator degree; no assertion
+replaces it by the smaller degree after possible cancellation.
+
+\subsection{A fully explicit algebraic exclusion certificate}
+
+Let $\Lambda_B=\operatorname{lcm}(1,\ldots,B)$ and use the safe inert
+history denominator already established in the preceding arithmetic note:
+\[
+ D_j(X)=\left[\Lambda_{n+N_j}
+                  \prod_{v=n}^{n+N_j}(X+v)\right]^{R_j},
+ \qquad A_j(X)=\frac{B_j(X)}{D_j(X)},
+\]
+where $B_j\in\mathbb Z[X]$ has nonnegative coefficients and degree at
+most $\deg D_j$. Then put
+\begin{equation}\label{ap:polynomial}
+ P_j(X)=12(X+3)D_j(X)-B_j(X),\quad
+ d_j=\deg P_j,\quad H_j=\max(1,H(P_j)).
+\end{equation}
+Here $d_j=R_j(N_j+1)+1$, and $H_j\le49D_j(1)$; the sharper actual
+height may be used. All these quantities are obtained by finite exact
+calculations. Most importantly,
+\begin{equation}\label{ap:nonvanishing}
+ \boxed{P_j(\mu)>0.}
+\end{equation}
+This conclusion is unconditional and does not need a spectral gap,
+a nonvanishing conjecture, or an arithmetic hypothesis on $\mu$.
+
+For an algebraic number $\xi$, write
+$\mathfrak M(\xi)$ for the Mahler measure of its primitive minimal
+polynomial with positive leading coefficient.
+
+\begin{theorem}[Finite degree--height exclusion]
+\label{ap:exclusion}
+Suppose a rational upper certificate $b_j$ is available with
+$\mu\le b_j\le b$. Let $E\ge1$ be an integer and $M_0\ge1$ a rational
+number. Define the positive rational number
+\begin{equation}\label{ap:separation}
+ \delta_j(E,M_0)=
+ \frac{M_0^{-d_j}}
+ {12(b+3)D_j(b)\bigl[(d_j+1)H_j\bigr]^{E-1}}.
+\end{equation}
+If the exactly decidable inequality
+\begin{equation}\label{ap:test}
+ \boxed{L_j(b_j-\alpha_j)<\delta_j(E,M_0)}
+\end{equation}
+holds, then $\mu$ is not algebraic of degree at most $E$ and Mahler
+measure at most $M_0$.
+\end{theorem}
+\begin{proof}
+Suppose instead that $\mu$ has degree $e\le E$ and Mahler measure at
+most $M_0$. Since $P_j(\mu)\ne0$, the nonzero integer resultant of
+$P_j$ with the primitive minimal polynomial of $\mu$ gives
+\[
+ |P_j(\mu)|\ge
+ \mathfrak M(\mu)^{-d_j}
+ \bigl[(d_j+1)H_j\bigr]^{-(e-1)}.
+\]
+Indeed, bound each other conjugate factor by
+$(d_j+1)H_j\max(1,|\mu_i|)^{d_j}$ and use the defining product for the
+Mahler measure. Since $0<\mu<b<1$, the omitted real factor in that
+product is one. Dividing by the positive denominator
+$12(\mu+3)D_j(\mu)$ and using its monotonicity gives
+\[
+ 1-f_j(\mu)\ge\delta_j(E,M_0).
+\]
+But Lemma~\ref{ap:derivative} bounds the same quantity above by
+$L_j(\mu-\alpha_j)\le L_j(b_j-\alpha_j)$, a contradiction.
+\end{proof}
+
+For rationality one may sharpen the certificate by using numerical
+denominators at a proposed rational candidate $q=p/d\in[a,b]$ in lowest
+terms. Let $Q_j(q)$ be the actual reduced denominator of $1-f_j(q)$.
+If $1-f_j(q)=0$, then $q\ne\mu$ already follows from
+\eqref{ap:nonvanishing}. Otherwise the hypothesis $q=\mu$ forces
+\begin{equation}\label{ap:rational-gap}
+ \mu-\alpha_j\ge\frac1{L_jQ_j(q)}.
+\end{equation}
+A safe, generally much larger replacement is
+\[
+ Q_j(q)\le
+ 12(p+3d)\Lambda_{d(n+N_j)+p}^{2R_j}.
+\]
+Thus an available upper gap $b_j-\alpha_j$ can be tested against the
+actual reduced denominator rather than a worst-case bound. The exact
+arithmetic exclusion is useful only if the inequality is actually
+verified; mere convergence of the brackets does not imply it.
+
+\begin{corollary}[A sufficient route to transcendence]
+\label{ap:superheight}
+If retained indices and certified upper bounds can be constructed so that
+\[
+ \frac{-\log\bigl(L_j(b_j-\alpha_j)\bigr)}
+ {d_j+\log H_j+\log D_j(b)}\longrightarrow\infty,
+\]
+then $\mu$ is transcendental.
+\end{corollary}
+\begin{proof}
+For each fixed $E,M_0$, the negative logarithm of
+\eqref{ap:separation} is
+$O_{E,M_0}(d_j+\log H_j+\log D_j(b))$.
+The stated limit eventually verifies \eqref{ap:test}. Every algebraic
+number has finite degree and finite Mahler measure.
+\end{proof}
+
+\subsection{Why effective computability does not close this test}
+
+Even after an effective convergence theorem supplies arbitrarily narrow
+brackets, their widths must still be compared with the complexity of
+the \emph{witnessing} polynomial, not with an independently chosen
+precision index. No convergence result currently proves
+\eqref{ap:test} for arbitrarily large degree and height bounds.
+For a fixed witnessing index, refining its upper certificate only makes
+$b_j-\alpha_j$ decrease to the positive number $\mu-\alpha_j$; it cannot
+force this arithmetic test by numerical precision alone.
+
+There is an additional loss intrinsic to the complete scalar lower
+certificates. It is present even in the one-type soluble model
+\[
+ A_m(s)=(q/s)^m,\qquad 0<q<1,
+\]
+whose exact growth exponent is the rational number $q$. Let $\alpha_m$
+solve
+\[
+ \frac{(q/\alpha_m)^m}{12(\alpha_m+3)}=1.
+\]
+Taking logarithms and expanding at $\alpha_m=q$ gives
+\begin{equation}\label{ap:one-type-rate}
+ q-\alpha_m
+ =\frac{q\log(12(q+3))}{m}+O(m^{-2}).
+\end{equation}
+To justify the expansion, first use the equation to obtain
+$\alpha_m\to q$ and $q-\alpha_m=O(1/m)$, then expand both logarithms.
+Thus even an exact spectral formula and a zero-error evaluation of all
+$A_m$ can leave these particular strict lower roots converging only at
+order $1/m$. Their universal preparation constant creates this loss.
+
+The result is a precise arithmetic bridge, not an arithmetic solution.
+It removes nonvanishing as an extra hypothesis for the scalar certificate
+polynomials and identifies an exact finite inequality which would exclude
+bounded algebraic complexity. A proof of irrationality or transcendence
+still requires a better approximant construction, denominator cancellation,
+or a specialization theorem which actually verifies the required scale.
+For the fixed old normalization used in this section,
+Corollary~\ref{ap:uniform-residual-gap} is stronger: it proves
+$L_j(b_j-\alpha_j)>7/43$ for every such witness and upper certificate.
+Thus the sufficient super-height convergence hypothesis above cannot hold
+for these old normalized witnesses. The criterion remains a useful template
+for a different witness family whose critical residual is proved to tend
+to zero. Merely improving the accuracy with which the same fixed-normalization
+lower roots are computed cannot supply that family.
+
+\section{Verification and the two remaining mathematical tasks}
+
+The new signed generator identity was checked in exact rational arithmetic
+on $1086$ instances, for $C,\mathcal L_\infty C$, and
+$\mathcal L_\infty^2C$, with $204$ initial core-slope checks. The paired
+burst calculation passed $424$ marginal identities, $48$ finite prefix
+mass identities, and $120$ coupling probability rows. These checks are
+implemented in \texttt{check\_defect\_progress.py} and use the unchanged
+exact core-clock kernel module. They validate bookkeeping; the all-state
+identities are the proofs in Section~\ref{dg:section}.
+
+The standard-library script \texttt{check\_arithmetic\_progress.py}
+computes the rational survival improvements $\kappa_0,\ldots,\kappa_{12}$,
+checks the constants $43/216$, $7/43$, and $35/86$, and verifies the
+generator and derivative identities used in
+Sections~\ref{ap:minorization-section}--\ref{ap:section}. Its report
+separates exact finite checks from the symbolic all-state proof.
+No simulation or numerical fitting is used for the new theorems.
+
+The controlled-moment proof and the parent likelihood proofs received
+separate analytic audits. The code checks do not constitute a formal
+proof-assistant verification. All older numerical certificates remain
+unchanged and are cited as inputs.
+
+\paragraph{Analytic task.}
+Under a hypothetical gap, the hybrid cutoff has subcritical growth but
+its critical resolvent must satisfy
+\[
+ \widehat A_M(\lambda)\ge\lambda(M+1)
+\]
+for every sufficiently large $M$. An upper estimate violating this,
+or a bounded positive canonical boundary increment for every $s>\mu$,
+would close the uniformity gap. No such estimate is proved here.
+
+\paragraph{Arithmetic task.}
+The fixed-normalization pressure residuals have a proved positive gap
+at $\mu$, even after every fixed finite improvement of the permanent
+comparison. A useful arithmetic witness must therefore use a genuinely
+different normalization or an exact critical relation whose residual
+does vanish. Adjacent-generation quotients or determinants would require
+their own convergence, nonvanishing, and height estimates. None is
+inferred from the existing Fekete limit. The finite exponential-period
+specialization results in our earlier EIT note~\cite{Arithmetic} apply
+only after a finite applicable representation has actually been proved.
+
+\begin{thebibliography}{9}
+\bibitem{KR} P. L. Krapivsky and S. Redner,
+\emph{Emergent Network Modularity}, J. Stat. Mech. (2017), 073405.
+\href{https://arxiv.org/abs/1706.01514}{arXiv:1706.01514}.
+\bibitem{Uzay} Can Uzay,
+\emph{The random friend tree exponent is not 17/30},
+\href{https://github.com/uzay-eth/friend-tree-exponent}{friend-tree-exponent repository},
+revision \texttt{ba2ec2e1935e0858e6bae2b40a9ee07c9b5665aa}.
+\bibitem{Exactness} \emph{The friend-tree exponent: exact pressure and the
+remaining computability theorem}, preceding research note prepared for
+Christopher D. Long, November 22, 2026. Included in the bundle as
+\texttt{friend\_tree\_exactness\_and\_computability.pdf}.
+\bibitem{Continuation} \emph{Friend-tree resolvents: constructive completeness
+at the uniform growth threshold}, preceding research note prepared for
+Christopher D. Long, November 22, 2026. Included in the bundle as
+\texttt{friend\_tree\_uniform\_threshold\_continuation.pdf}.
+\bibitem{Supersolution} \emph{Resolvent supersolutions with uniform boundary
+control for the random friend tree}, preceding research note prepared for
+Christopher D. Long, November 22, 2026. Included in the bundle as
+\texttt{friend\_tree\_resolvent\_supersolution.pdf}.
+\bibitem{Arithmetic} \emph{The friend-tree exponent: EIT arithmetic},
+preceding research note in this project. Included in the bundle as
+\texttt{friend\_tree\_eit\_arithmetic.pdf}.
+\end{thebibliography}
+\end{document}

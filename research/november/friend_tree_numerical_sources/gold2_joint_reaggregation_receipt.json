@@ -1,0 +1,204 @@
+{
+  "status": "PASS",
+  "scope": "New exact aggregation and analytic comparability proof, conditional on the published Gold2 local verifier outputs. No full local-row replay is claimed.",
+  "source_commit": "56f2d807ba63d19e9cb0e56d7678ae50843d3f6a",
+  "source_receipt": "gold2_original_receipt.json",
+  "new_higher_constants": {
+    "lower": "2781",
+    "upper": "3985/2"
+  },
+  "maximizers_child_parent": {
+    "lower": [
+      [
+        7,
+        7
+      ]
+    ],
+    "upper": [
+      [
+        5,
+        5
+      ]
+    ]
+  },
+  "per_child_degree_maxima": {
+    "lower": {
+      "2": "1276",
+      "3": "1643",
+      "4": "6281/3",
+      "5": "10601/4",
+      "6": "2739",
+      "7": "2781",
+      "8": "1632",
+      "9": "1836",
+      "10": "2040"
+    },
+    "upper": {
+      "2": "1129",
+      "3": "1371",
+      "4": "4964/3",
+      "5": "3985/2",
+      "6": "1773",
+      "7": "1661",
+      "8": "932",
+      "9": "2097/2",
+      "10": "1165"
+    }
+  },
+  "unlabelled_core_tree_counts": {
+    "1": 1,
+    "2": 1,
+    "3": 1,
+    "4": 2,
+    "5": 3,
+    "6": 6,
+    "7": 11,
+    "8": 23,
+    "9": 47,
+    "10": 106,
+    "11": 235,
+    "12": 551
+  },
+  "total_unlabelled_shapes": 987,
+  "exact_tree_side_allocation_checks": 1974,
+  "extremal_examples": [
+    {
+      "side": "lower",
+      "base_vertices": 2,
+      "core_vertices": 14,
+      "counts": {
+        "h3": 42,
+        "p4": 36,
+        "s3": 70,
+        "p5": 0,
+        "b5": 0,
+        "s4": 0
+      },
+      "weighted_cap": 30924
+    },
+    {
+      "side": "lower",
+      "base_vertices": 3,
+      "core_vertices": 20,
+      "counts": {
+        "h3": 63,
+        "p4": 72,
+        "s3": 105,
+        "p5": 0,
+        "b5": 0,
+        "s4": 0
+      },
+      "weighted_cap": 47610
+    },
+    {
+      "side": "lower",
+      "base_vertices": 10,
+      "core_vertices": 62,
+      "counts": {
+        "h3": 210,
+        "p4": 324,
+        "s3": 350,
+        "p5": 0,
+        "b5": 0,
+        "s4": 0
+      },
+      "weighted_cap": 164412
+    },
+    {
+      "side": "lower",
+      "base_vertices": 50,
+      "core_vertices": 302,
+      "counts": {
+        "h3": 1050,
+        "p4": 1764,
+        "s3": 1750,
+        "p5": 0,
+        "b5": 0,
+        "s4": 0
+      },
+      "weighted_cap": 831852
+    },
+    {
+      "side": "upper",
+      "base_vertices": 6,
+      "core_vertices": 26,
+      "counts": {
+        "h3": 60,
+        "p4": 80,
+        "s3": 60,
+        "p5": 160,
+        "b5": 240,
+        "s4": 30
+      },
+      "weighted_cap": 41740
+    },
+    {
+      "side": "upper",
+      "base_vertices": 10,
+      "core_vertices": 42,
+      "counts": {
+        "h3": 100,
+        "p4": 144,
+        "s3": 100,
+        "p5": 320,
+        "b5": 432,
+        "s4": 50
+      },
+      "weighted_cap": 73620
+    },
+    {
+      "side": "upper",
+      "base_vertices": 22,
+      "core_vertices": 90,
+      "counts": {
+        "h3": 220,
+        "p4": 336,
+        "s3": 220,
+        "p5": 800,
+        "b5": 1008,
+        "s4": 110
+      },
+      "weighted_cap": 169260
+    },
+    {
+      "side": "upper",
+      "base_vertices": 82,
+      "core_vertices": 330,
+      "counts": {
+        "h3": 820,
+        "p4": 1296,
+        "s3": 820,
+        "p5": 3200,
+        "b5": 3888,
+        "s4": 410
+      },
+      "weighted_cap": 647460
+    }
+  ],
+  "analytic_lower_comparability_branches": {
+    "c0": "1808498665518",
+    "c1": "1357806491545",
+    "c2": "1632520688270",
+    "c3": "236225801146198/125",
+    "c_ge_4": "374105112764"
+  },
+  "new_comparability": {
+    "lower": "151897828745",
+    "upper": "158369484035"
+  },
+  "new_error_per_core": {
+    "lower": "3628",
+    "upper": "9629/2"
+  },
+  "certified_interval_exact": [
+    "214826690138359329/379744571862500000",
+    "895954594322810301/1583694840350000000"
+  ],
+  "certified_interval_outward_20_places": [
+    "0.56571365611552429698",
+    "0.56573689040042738876"
+  ],
+  "certified_width_exact": "1117847021405913556930437/48111961528764883172150000000",
+  "certified_width_decimal": "0.0000232342849030917616215783260598128474225463372720071153719398",
+  "width_reduction_percent": "1.13215438165086069243715186089395979848398698863418829341218"
+}

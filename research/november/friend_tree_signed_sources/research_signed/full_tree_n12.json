@@ -1,0 +1,3453 @@
+{
+  "status": "COMPUTED",
+  "model": "Original free friend tree grown from an edge, with no inert stub.",
+  "arithmetic": "Python standard-library integers and fractions.Fraction; no floating-point decisions.",
+  "configuration": {
+    "initial_population": 2,
+    "max_population": 12,
+    "canonicalization": "minimum nested rooted tuple over all roots; target multiplicities retained"
+  },
+  "identities": {
+    "h_T(w)": "sum(1/d_T(u), u adjacent to w)",
+    "attachment_probability": "h_T(w)/n",
+    "Lambda(T)": "sum(h_T(w), w a leaf); Lambda(edge)=2",
+    "K(T)": "sum(ell_T(w)/d_T(w)^2, w a nonleaf)",
+    "J(T)": "sum(h_T(w)*(d_T(w)-ell_T(w))/(d_T(w)*(d_T(w)+1)), w a nonleaf)",
+    "core_recurrence": "n*(a_(n+1)-a_n)=b_n for n>=2",
+    "Lambda_drift": "n*E[Lambda(T_(n+1))-Lambda(T_n) | T_n=T]=Lambda(T)/2-K(T)+J(T) for n>=3"
+  },
+  "checks": {},
+  "total_checks": 0,
+  "per_state_drift_audits": 0,
+  "coefficients": [
+    {
+      "population": 2,
+      "unlabelled_tree_states": 1,
+      "a_n_expected_cores": "0",
+      "b_n_expected_Lambda": "2",
+      "expected_K": "0",
+      "expected_J": "0"
+    },
+    {
+      "population": 3,
+      "unlabelled_tree_states": 1,
+      "a_n_expected_cores": "1",
+      "b_n_expected_Lambda": "1",
+      "expected_K": "1/2",
+      "expected_J": "0"
+    },
+    {
+      "population": 4,
+      "unlabelled_tree_states": 2,
+      "a_n_expected_cores": "4/3",
+      "b_n_expected_Lambda": "1",
+      "expected_K": "7/18",
+      "expected_J": "1/6"
+    },
+    {
+      "population": 5,
+      "unlabelled_tree_states": 3,
+      "a_n_expected_cores": "19/12",
+      "b_n_expected_Lambda": "77/72",
+      "expected_K": "157/432",
+      "expected_J": "215/864"
+    },
+    {
+      "population": 6,
+      "unlabelled_tree_states": 6,
+      "a_n_expected_cores": "647/360",
+      "b_n_expected_Lambda": "1661/1440",
+      "expected_K": "10369/28800",
+      "expected_J": "39463/129600"
+    },
+    {
+      "population": 7,
+      "unlabelled_tree_states": 11,
+      "a_n_expected_cores": "17189/8640",
+      "b_n_expected_Lambda": "77159/62208",
+      "expected_K": "6813653/18662400",
+      "expected_J": "6494759/18662400"
+    },
+    {
+      "population": 8,
+      "unlabelled_tree_states": 23,
+      "a_n_expected_cores": "4717423/2177280",
+      "b_n_expected_Lambda": "7220369/5443200",
+      "expected_K": "3420728989/9144576000",
+      "expected_J": "4221620371/10973491200"
+    },
+    {
+      "population": 9,
+      "unlabelled_tree_states": 47,
+      "a_n_expected_cores": "101568829/43545600",
+      "b_n_expected_Lambda": "88460706263/62705664000",
+      "expected_K": "10140370707017/26336378880000",
+      "expected_J": "10983792837589/26336378880000"
+    },
+    {
+      "population": 10,
+      "unlabelled_tree_states": 106,
+      "a_n_expected_cores": "200684675729/80621568000",
+      "b_n_expected_Lambda": "25271545722853/16930529280000",
+      "expected_K": "44815649950129/112870195200000",
+      "expected_J": "793524396628309/1777705574400000"
+    },
+    {
+      "population": 11,
+      "unlabelled_tree_states": 235,
+      "a_n_expected_cores": "446709364753753/169305292800000",
+      "b_n_expected_Lambda": "111798228277436839/71108222976000000",
+      "expected_K": "1019515245500343503/2488787804160000000",
+      "expected_J": "21209643364778840039/44798180474880000000"
+    },
+    {
+      "population": 12,
+      "unlabelled_tree_states": 551,
+      "a_n_expected_cores": "2175595493439775699/782190452736000000",
+      "b_n_expected_Lambda": "40641826640790127777/24638999261184000000",
+      "expected_K": "4617222732132494170143593/10927888952320327680000000",
+      "expected_J": "9084357644595677734639297/18213148253867212800000000"
+    }
+  ],
+  "nonclosure_witness": {
+    "trees": [
+      {
+        "leaf_allocation": [
+          3,
+          1
+        ],
+        "canonical_tree_code": "(()()()(()))",
+        "population": 6,
+        "core_count": 2,
+        "Lambda": "5/4",
+        "conditional_expected_core_increment": "5/24"
+      },
+      {
+        "leaf_allocation": [
+          2,
+          2
+        ],
+        "canonical_tree_code": "(()()(()()))",
+        "population": 6,
+        "core_count": 2,
+        "Lambda": "4/3",
+        "conditional_expected_core_increment": "2/9"
+      }
+    ],
+    "conclusion": "Population and core count alone do not determine the next core-growth drift. This does not prove the absence of every scalar recurrence for the averaged sequence."
+  },
+  "final_population_distribution": [
+    {
+      "canonical_tree_code": "(()()()()()()()()()()())",
+      "probability": "2/11",
+      "core_count": 1,
+      "Lambda": "1"
+    },
+    {
+      "canonical_tree_code": "(()()()()()()()()()(()))",
+      "probability": "67967/540672",
+      "core_count": 2,
+      "Lambda": "7/5"
+    },
+    {
+      "canonical_tree_code": "(()()()()()()()()(()()))",
+      "probability": "325343635451/5587074662400",
+      "core_count": 2,
+      "Lambda": "14/9"
+    },
+    {
+      "canonical_tree_code": "(()()()()()()()()((())))",
+      "probability": "14623/540672",
+      "core_count": 3,
+      "Lambda": "25/18"
+    },
+    {
+      "canonical_tree_code": "(()()()()()()()(())(()))",
+      "probability": "1789021/48660480",
+      "core_count": 3,
+      "Lambda": "16/9"
+    },
+    {
+      "canonical_tree_code": "(()()()()()()()(()()()))",
+      "probability": "16152346716613/417168241459200",
+      "core_count": 2,
+      "Lambda": "13/8"
+    },
+    {
+      "canonical_tree_code": "(()()()()()()()(()(())))",
+      "probability": "496592213963/27935373312000",
+      "core_count": 3,
+      "Lambda": "41/24"
+    },
+    {
+      "canonical_tree_code": "(()()()()()()()((()())))",
+      "probability": "61879/4730880",
+      "core_count": 3,
+      "Lambda": "37/24"
+    },
+    {
+      "canonical_tree_code": "(()()()()()()()(((()))))",
+      "probability": "27613/6307840",
+      "core_count": 4,
+      "Lambda": "11/8"
+    },
+    {
+      "canonical_tree_code": "(()()()()()()(())(()()))",
+      "probability": "2949004426999/89393194598400",
+      "core_count": 3,
+      "Lambda": "23/12"
+    },
+    {
+      "canonical_tree_code": "(()()()()()()(())((())))",
+      "probability": "245249/16220160",
+      "core_count": 4,
+      "Lambda": "7/4"
+    },
+    {
+      "canonical_tree_code": "(()()()()()()(()()()()))",
+      "probability": "7145460765577271/228138882048000000",
+      "core_count": 2,
+      "Lambda": "58/35"
+    },
+    {
+      "canonical_tree_code": "(()()()()()()(()()(())))",
+      "probability": "35261450695939/2317601341440000",
+      "core_count": 3,
+      "Lambda": "13/7"
+    },
+    {
+      "canonical_tree_code": "(()()()()()()(()(()())))",
+      "probability": "195479946433/24443451648000",
+      "core_count": 3,
+      "Lambda": "13/7"
+    },
+    {
+      "canonical_tree_code": "(()()()()()()(()((()))))",
+      "probability": "10186237879/3259126886400",
+      "core_count": 4,
+      "Lambda": "71/42"
+    },
+    {
+      "canonical_tree_code": "(()()()()()()((())(())))",
+      "probability": "21875026373/13967686656000",
+      "core_count": 4,
+      "Lambda": "13/7"
+    },
+    {
+      "canonical_tree_code": "(()()()()()()((()()())))",
+      "probability": "123973/14192640",
+      "core_count": 3,
+      "Lambda": "45/28"
+    },
+    {
+      "canonical_tree_code": "(()()()()()()((()(()))))",
+      "probability": "33311/9461760",
+      "core_count": 4,
+      "Lambda": "71/42"
+    },
+    {
+      "canonical_tree_code": "(()()()()()()(((()()))))",
+      "probability": "25349/14192640",
+      "core_count": 4,
+      "Lambda": "32/21"
+    },
+    {
+      "canonical_tree_code": "(()()()()()()((((())))))",
+      "probability": "101627/170311680",
+      "core_count": 5,
+      "Lambda": "19/14"
+    },
+    {
+      "canonical_tree_code": "(()()()()()(())(())(()))",
+      "probability": "4029008527/715309056000",
+      "core_count": 4,
+      "Lambda": "17/8"
+    },
+    {
+      "canonical_tree_code": "(()()()()()(())(()()()))",
+      "probability": "206859578933687/9733925634048000",
+      "core_count": 3,
+      "Lambda": "55/28"
+    },
+    {
+      "canonical_tree_code": "(()()()()()(())(()(())))",
+      "probability": "1724872976107/177770557440000",
+      "core_count": 4,
+      "Lambda": "43/21"
+    },
+    {
+      "canonical_tree_code": "(()()()()()(())((()())))",
+      "probability": "834943/119218176",
+      "core_count": 4,
+      "Lambda": "79/42"
+    },
+    {
+      "canonical_tree_code": "(()()()()()(())(((()))))",
+      "probability": "349241/149022720",
+      "core_count": 5,
+      "Lambda": "12/7"
+    },
+    {
+      "canonical_tree_code": "(()()()()()(()())(()()))",
+      "probability": "16964546509571/2281388820480000",
+      "core_count": 3,
+      "Lambda": "43/21"
+    },
+    {
+      "canonical_tree_code": "(()()()()()(()())((())))",
+      "probability": "4369913501777/651825377280000",
+      "core_count": 4,
+      "Lambda": "79/42"
+    },
+    {
+      "canonical_tree_code": "(()()()()()(()()()()()))",
+      "probability": "3274806212329/223482986496000",
+      "core_count": 2,
+      "Lambda": "5/3"
+    },
+    {
+      "canonical_tree_code": "(()()()()()(()()()(())))",
+      "probability": "83468389338017/5587074662400000",
+      "core_count": 3,
+      "Lambda": "29/15"
+    },
+    {
+      "canonical_tree_code": "(()()()()()(()()(()())))",
+      "probability": "341549016379/47297986560000",
+      "core_count": 3,
+      "Lambda": "2"
+    },
+    {
+      "canonical_tree_code": "(()()()()()(()()((()))))",
+      "probability": "347548669/116397388800",
+      "core_count": 4,
+      "Lambda": "11/6"
+    },
+    {
+      "canonical_tree_code": "(()()()()()(()(())(())))",
+      "probability": "9703847633399/4469659729920000",
+      "core_count": 4,
+      "Lambda": "25/12"
+    },
+    {
+      "canonical_tree_code": "(()()()()()(()(()()())))",
+      "probability": "4264480859/798153523200",
+      "core_count": 3,
+      "Lambda": "23/12"
+    },
+    {
+      "canonical_tree_code": "(()()()()()(()(()(()))))",
+      "probability": "10837867861/4655895552000",
+      "core_count": 4,
+      "Lambda": "2"
+    },
+    {
+      "canonical_tree_code": "(()()()()()(()((()()))))",
+      "probability": "36657703/25866086400",
+      "core_count": 4,
+      "Lambda": "11/6"
+    },
+    {
+      "canonical_tree_code": "(()()()()()(()(((())))))",
+      "probability": "147015409/310393036800",
+      "core_count": 5,
+      "Lambda": "5/3"
+    },
+    {
+      "canonical_tree_code": "(()()()()()((()))((())))",
+      "probability": "160613/106444800",
+      "core_count": 5,
+      "Lambda": "12/7"
+    },
+    {
+      "canonical_tree_code": "(()()()()()((())(()())))",
+      "probability": "75048457/47029248000",
+      "core_count": 4,
+      "Lambda": "2"
+    },
+    {
+      "canonical_tree_code": "(()()()()()((())((()))))",
+      "probability": "472689139/775982592000",
+      "core_count": 5,
+      "Lambda": "11/6"
+    },
+    {
+      "canonical_tree_code": "(()()()()()((()()()())))",
+      "probability": "5879/811008",
+      "core_count": 3,
+      "Lambda": "49/30"
+    },
+    {
+      "canonical_tree_code": "(()()()()()((()()(()))))",
+      "probability": "369277/113541120",
+      "core_count": 4,
+      "Lambda": "11/6"
+    },
+    {
+      "canonical_tree_code": "(()()()()()((()(()()))))",
+      "probability": "665/442368",
+      "core_count": 4,
+      "Lambda": "11/6"
+    },
+    {
+      "canonical_tree_code": "(()()()()()((()((())))))",
+      "probability": "6119/10644480",
+      "core_count": 5,
+      "Lambda": "5/3"
+    },
+    {
+      "canonical_tree_code": "(()()()()()(((())(()))))",
+      "probability": "137/483840",
+      "core_count": 5,
+      "Lambda": "11/6"
+    },
+    {
+      "canonical_tree_code": "(()()()()()(((()()()))))",
+      "probability": "31561/28385280",
+      "core_count": 4,
+      "Lambda": "19/12"
+    },
+    {
+      "canonical_tree_code": "(()()()()()(((()(())))))",
+      "probability": "4231/9461760",
+      "core_count": 5,
+      "Lambda": "5/3"
+    },
+    {
+      "canonical_tree_code": "(()()()()()((((()())))))",
+      "probability": "583/2580480",
+      "core_count": 5,
+      "Lambda": "3/2"
+    },
+    {
+      "canonical_tree_code": "(()()()()()(((((()))))))",
+      "probability": "12847/170311680",
+      "core_count": 6,
+      "Lambda": "4/3"
+    },
+    {
+      "canonical_tree_code": "(()()()()(())(())(()()))",
+      "probability": "2762073838129/391095226368000",
+      "core_count": 4,
+      "Lambda": "47/21"
+    },
+    {
+      "canonical_tree_code": "(()()()()(())(())((())))",
+      "probability": "158119133/49674240000",
+      "core_count": 5,
+      "Lambda": "29/14"
+    },
+    {
+      "canonical_tree_code": "(()()()()(())(()()()()))",
+      "probability": "265184534441713/15963070464000000",
+      "core_count": 3,
+      "Lambda": "59/30"
+    },
+    {
+      "canonical_tree_code": "(()()()()(())(()()(())))",
+      "probability": "5130744464917/638522818560000",
+      "core_count": 4,
+      "Lambda": "13/6"
+    },
+    {
+      "canonical_tree_code": "(()()()()(())(()(()())))",
+      "probability": "234456046049/55870746624000",
+      "core_count": 4,
+      "Lambda": "13/6"
+    },
+    {
+      "canonical_tree_code": "(()()()()(())(()((()))))",
+      "probability": "395909831/241864704000",
+      "core_count": 5,
+      "Lambda": "2"
+    },
+    {
+      "canonical_tree_code": "(()()()()(())((())(())))",
+      "probability": "22861776793/27935373312000",
+      "core_count": 5,
+      "Lambda": "13/6"
+    },
+    {
+      "canonical_tree_code": "(()()()()(())((()()())))",
+      "probability": "140727/31539200",
+      "core_count": 4,
+      "Lambda": "23/12"
+    },
+    {
+      "canonical_tree_code": "(()()()()(())((()(()))))",
+      "probability": "574151/319334400",
+      "core_count": 5,
+      "Lambda": "2"
+    },
+    {
+      "canonical_tree_code": "(()()()()(())(((()()))))",
+      "probability": "258803/283852800",
+      "core_count": 5,
+      "Lambda": "11/6"
+    },
+    {
+      "canonical_tree_code": "(()()()()(())((((())))))",
+      "probability": "389063/1277337600",
+      "core_count": 6,
+      "Lambda": "5/3"
+    },
+    {
+      "canonical_tree_code": "(()()()()(()())(()()()))",
+      "probability": "432606769740557/44696597299200000",
+      "core_count": 3,
+      "Lambda": "25/12"
+    },
+    {
+      "canonical_tree_code": "(()()()()(()())(()(())))",
+      "probability": "6130228134809/1396768665600000",
+      "core_count": 4,
+      "Lambda": "13/6"
+    },
+    {
+      "canonical_tree_code": "(()()()()(()())((()())))",
+      "probability": "355179577/114960384000",
+      "core_count": 4,
+      "Lambda": "2"
+    },
+    {
+      "canonical_tree_code": "(()()()()(()())(((()))))",
+      "probability": "203696201/197074944000",
+      "core_count": 5,
+      "Lambda": "11/6"
+    },
+    {
+      "canonical_tree_code": "(()()()()(()()())((())))",
+      "probability": "3182040647449/744943288320000",
+      "core_count": 4,
+      "Lambda": "23/12"
+    },
+    {
+      "canonical_tree_code": "(()()()()(()()()(()())))",
+      "probability": "5393315008429/698384332800000",
+      "core_count": 3,
+      "Lambda": "31/15"
+    },
+    {
+      "canonical_tree_code": "(()()()()(()()()((()))))",
+      "probability": "3430195313903/1034643456000000",
+      "core_count": 4,
+      "Lambda": "19/10"
+    },
+    {
+      "canonical_tree_code": "(()()()()(()()(())(())))",
+      "probability": "817321590427/282175488000000",
+      "core_count": 4,
+      "Lambda": "11/5"
+    },
+    {
+      "canonical_tree_code": "(()()()()(()()(()()())))",
+      "probability": "393049206049/74494328832000",
+      "core_count": 3,
+      "Lambda": "41/20"
+    },
+    {
+      "canonical_tree_code": "(()()()()(()()(()(()))))",
+      "probability": "5234870413217/2234829864960000",
+      "core_count": 4,
+      "Lambda": "32/15"
+    },
+    {
+      "canonical_tree_code": "(()()()()(()()((()()))))",
+      "probability": "263077511/172440576000",
+      "core_count": 4,
+      "Lambda": "59/30"
+    },
+    {
+      "canonical_tree_code": "(()()()()(()()(((())))))",
+      "probability": "241245443/472979865600",
+      "core_count": 5,
+      "Lambda": "9/5"
+    },
+    {
+      "canonical_tree_code": "(()()()()(()(()))((())))",
+      "probability": "25736370097/13302558720000",
+      "core_count": 5,
+      "Lambda": "2"
+    },
+    {
+      "canonical_tree_code": "(()()()()(()(())(()())))",
+      "probability": "10249102343657/4469659729920000",
+      "core_count": 4,
+      "Lambda": "133/60"
+    },
+    {
+      "canonical_tree_code": "(()()()()(()(())((()))))",
+      "probability": "19534023401/20692869120000",
+      "core_count": 5,
+      "Lambda": "41/20"
+    },
+    {
+      "canonical_tree_code": "(()()()()(()(()()()())))",
+      "probability": "6578909573/2793537331200",
+      "core_count": 3,
+      "Lambda": "29/15"
+    },
+    {
+      "canonical_tree_code": "(()()()()(()(()()(()))))",
+      "probability": "11303494021/5079158784000",
+      "core_count": 4,
+      "Lambda": "32/15"
+    },
+    {
+      "canonical_tree_code": "(()()()()(()(()(()()))))",
+      "probability": "473278417/423263232000",
+      "core_count": 4,
+      "Lambda": "32/15"
+    },
+    {
+      "canonical_tree_code": "(()()()()(()(()((())))))",
+      "probability": "501832669/1163973888000",
+      "core_count": 5,
+      "Lambda": "59/30"
+    },
+    {
+      "canonical_tree_code": "(()()()()(()((())(()))))",
+      "probability": "2969388701/13967686656000",
+      "core_count": 5,
+      "Lambda": "32/15"
+    },
+    {
+      "canonical_tree_code": "(()()()()(()((()()()))))",
+      "probability": "69544103/68976230400",
+      "core_count": 4,
+      "Lambda": "113/60"
+    },
+    {
+      "canonical_tree_code": "(()()()()(()((()(())))))",
+      "probability": "43727/107775360",
+      "core_count": 5,
+      "Lambda": "59/30"
+    },
+    {
+      "canonical_tree_code": "(()()()()(()(((()())))))",
+      "probability": "14155147/68976230400",
+      "core_count": 5,
+      "Lambda": "9/5"
+    },
+    {
+      "canonical_tree_code": "(()()()()(()((((()))))))",
+      "probability": "7090403/103464345600",
+      "core_count": 6,
+      "Lambda": "49/30"
+    },
+    {
+      "canonical_tree_code": "(()()()()((()))((()())))",
+      "probability": "5784253/4257792000",
+      "core_count": 5,
+      "Lambda": "11/6"
+    },
+    {
+      "canonical_tree_code": "(()()()()((()))(((()))))",
+      "probability": "967513/2128896000",
+      "core_count": 6,
+      "Lambda": "5/3"
+    },
+    {
+      "canonical_tree_code": "(()()()()((())(())(())))",
+      "probability": "141182023/1226244096000",
+      "core_count": 5,
+      "Lambda": "23/10"
+    },
+    {
+      "canonical_tree_code": "(()()()()((())(()()())))",
+      "probability": "435282851/362797056000",
+      "core_count": 4,
+      "Lambda": "41/20"
+    },
+    {
+      "canonical_tree_code": "(()()()()((())(()(()))))",
+      "probability": "896596159/1745960832000",
+      "core_count": 5,
+      "Lambda": "32/15"
+    },
+    {
+      "canonical_tree_code": "(()()()()((())((()()))))",
+      "probability": "157881953/517321728000",
+      "core_count": 5,
+      "Lambda": "59/30"
+    },
+    {
+      "canonical_tree_code": "(()()()()((())(((())))))",
+      "probability": "79170649/775982592000",
+      "core_count": 6,
+      "Lambda": "9/5"
+    },
+    {
+      "canonical_tree_code": "(()()()()((()())(()())))",
+      "probability": "22116371/48498912000",
+      "core_count": 4,
+      "Lambda": "32/15"
+    },
+    {
+      "canonical_tree_code": "(()()()()((()())((()))))",
+      "probability": "134226383/387991296000",
+      "core_count": 5,
+      "Lambda": "59/30"
+    },
+    {
+      "canonical_tree_code": "(()()()()((()()()(()))))",
+      "probability": "596129/170311680",
+      "core_count": 4,
+      "Lambda": "19/10"
+    },
+    {
+      "canonical_tree_code": "(()()()()((()()(()()))))",
+      "probability": "160129/102187008",
+      "core_count": 4,
+      "Lambda": "59/30"
+    },
+    {
+      "canonical_tree_code": "(()()()()((()()((())))))",
+      "probability": "217967/340623360",
+      "core_count": 5,
+      "Lambda": "9/5"
+    },
+    {
+      "canonical_tree_code": "(()()()()((()(())(()))))",
+      "probability": "119213/255467520",
+      "core_count": 5,
+      "Lambda": "41/20"
+    },
+    {
+      "canonical_tree_code": "(()()()()((()(()()()))))",
+      "probability": "1888639/1839366144",
+      "core_count": 4,
+      "Lambda": "113/60"
+    },
+    {
+      "canonical_tree_code": "(()()()()((()(()(())))))",
+      "probability": "144797/328458240",
+      "core_count": 5,
+      "Lambda": "59/30"
+    },
+    {
+      "canonical_tree_code": "(()()()()((()((()())))))",
+      "probability": "11129/42577920",
+      "core_count": 5,
+      "Lambda": "9/5"
+    },
+    {
+      "canonical_tree_code": "(()()()()((()(((()))))))",
+      "probability": "22307/255467520",
+      "core_count": 6,
+      "Lambda": "49/30"
+    },
+    {
+      "canonical_tree_code": "(()()()()(((()))((()))))",
+      "probability": "6787307/103464345600",
+      "core_count": 6,
+      "Lambda": "9/5"
+    },
+    {
+      "canonical_tree_code": "(()()()()(((())(()()))))",
+      "probability": "223409/766402560",
+      "core_count": 5,
+      "Lambda": "59/30"
+    },
+    {
+      "canonical_tree_code": "(()()()()(((())((())))))",
+      "probability": "353/3193344",
+      "core_count": 6,
+      "Lambda": "9/5"
+    },
+    {
+      "canonical_tree_code": "(()()()()(((()()()()))))",
+      "probability": "775/1622016",
+      "core_count": 4,
+      "Lambda": "8/5"
+    },
+    {
+      "canonical_tree_code": "(()()()()(((()()(())))))",
+      "probability": "48581/113541120",
+      "core_count": 5,
+      "Lambda": "9/5"
+    },
+    {
+      "canonical_tree_code": "(()()()()(((()(()())))))",
+      "probability": "43151/218972160",
+      "core_count": 5,
+      "Lambda": "9/5"
+    },
+    {
+      "canonical_tree_code": "(()()()()(((()((()))))))",
+      "probability": "481/6386688",
+      "core_count": 6,
+      "Lambda": "49/30"
+    },
+    {
+      "canonical_tree_code": "(()()()()((((())(())))))",
+      "probability": "1781/47900160",
+      "core_count": 6,
+      "Lambda": "9/5"
+    },
+    {
+      "canonical_tree_code": "(()()()()((((()()())))))",
+      "probability": "12347/85155840",
+      "core_count": 5,
+      "Lambda": "31/20"
+    },
+    {
+      "canonical_tree_code": "(()()()()((((()(()))))))",
+      "probability": "2977/51093504",
+      "core_count": 6,
+      "Lambda": "49/30"
+    },
+    {
+      "canonical_tree_code": "(()()()()(((((()()))))))",
+      "probability": "2503/85155840",
+      "core_count": 6,
+      "Lambda": "22/15"
+    },
+    {
+      "canonical_tree_code": "(()()()()((((((())))))))",
+      "probability": "557/56770560",
+      "core_count": 7,
+      "Lambda": "13/10"
+    },
+    {
+      "canonical_tree_code": "(()()()(())(())(())(()))",
+      "probability": "258266251/586776960000",
+      "core_count": 5,
+      "Lambda": "17/7"
+    },
+    {
+      "canonical_tree_code": "(()()()(())(())(()()()))",
+      "probability": "93209372837753/22348298649600000",
+      "core_count": 4,
+      "Lambda": "9/4"
+    },
+    {
+      "canonical_tree_code": "(()()()(())(())(()(())))",
+      "probability": "9426093023/4988459520000",
+      "core_count": 5,
+      "Lambda": "7/3"
+    },
+    {
+      "canonical_tree_code": "(()()()(())(())((()())))",
+      "probability": "128743/96768000",
+      "core_count": 5,
+      "Lambda": "13/6"
+    },
+    {
+      "canonical_tree_code": "(()()()(())(())(((()))))",
+      "probability": "6822971/15328051200",
+      "core_count": 6,
+      "Lambda": "2"
+    },
+    {
+      "canonical_tree_code": "(()()()(())(()())(()()))",
+      "probability": "2331307433827/798153523200000",
+      "core_count": 4,
+      "Lambda": "7/3"
+    },
+    {
+      "canonical_tree_code": "(()()()(())(()())((())))",
+      "probability": "8000940977/3103930368000",
+      "core_count": 5,
+      "Lambda": "13/6"
+    },
+    {
+      "canonical_tree_code": "(()()()(())(()()()(())))",
+      "probability": "2242277567929/591224832000000",
+      "core_count": 4,
+      "Lambda": "11/5"
+    },
+    {
+      "canonical_tree_code": "(()()()(())(()()(()())))",
+      "probability": "16302214020811/4469659729920000",
+      "core_count": 4,
+      "Lambda": "34/15"
+    },
+    {
+      "canonical_tree_code": "(()()()(())(()()((()))))",
+      "probability": "747947914597/496628858880000",
+      "core_count": 5,
+      "Lambda": "21/10"
+    },
+    {
+      "canonical_tree_code": "(()()()(())(()(())(())))",
+      "probability": "54357896969/49662885888000",
+      "core_count": 5,
+      "Lambda": "47/20"
+    },
+    {
+      "canonical_tree_code": "(()()()(())(()(()()())))",
+      "probability": "3323915047/1241572147200",
+      "core_count": 4,
+      "Lambda": "131/60"
+    },
+    {
+      "canonical_tree_code": "(()()()(())(()(()(()))))",
+      "probability": "650481762193/558707466240000",
+      "core_count": 5,
+      "Lambda": "34/15"
+    },
+    {
+      "canonical_tree_code": "(()()()(())(()((()()))))",
+      "probability": "761441/1077753600",
+      "core_count": 5,
+      "Lambda": "21/10"
+    },
+    {
+      "canonical_tree_code": "(()()()(())(()(((())))))",
+      "probability": "32571533/137952460800",
+      "core_count": 6,
+      "Lambda": "29/15"
+    },
+    {
+      "canonical_tree_code": "(()()()(())((()))((())))",
+      "probability": "2417593/4257792000",
+      "core_count": 6,
+      "Lambda": "2"
+    },
+    {
+      "canonical_tree_code": "(()()()(())((())(()())))",
+      "probability": "36933155447/46558955520000",
+      "core_count": 5,
+      "Lambda": "34/15"
+    },
+    {
+      "canonical_tree_code": "(()()()(())((())((()))))",
+      "probability": "9391611139/31039303680000",
+      "core_count": 6,
+      "Lambda": "21/10"
+    },
+    {
+      "canonical_tree_code": "(()()()(())((()()(()))))",
+      "probability": "668477/425779200",
+      "core_count": 5,
+      "Lambda": "21/10"
+    },
+    {
+      "canonical_tree_code": "(()()()(())((()(()()))))",
+      "probability": "555901/766402560",
+      "core_count": 5,
+      "Lambda": "21/10"
+    },
+    {
+      "canonical_tree_code": "(()()()(())((()((())))))",
+      "probability": "88567/319334400",
+      "core_count": 6,
+      "Lambda": "29/15"
+    },
+    {
+      "canonical_tree_code": "(()()()(())(((())(()))))",
+      "probability": "261827/1916006400",
+      "core_count": 6,
+      "Lambda": "21/10"
+    },
+    {
+      "canonical_tree_code": "(()()()(())(((()()()))))",
+      "probability": "16909/31539200",
+      "core_count": 5,
+      "Lambda": "37/20"
+    },
+    {
+      "canonical_tree_code": "(()()()(())(((()(())))))",
+      "probability": "137693/638668800",
+      "core_count": 6,
+      "Lambda": "29/15"
+    },
+    {
+      "canonical_tree_code": "(()()()(())((((()())))))",
+      "probability": "30913/283852800",
+      "core_count": 6,
+      "Lambda": "53/30"
+    },
+    {
+      "canonical_tree_code": "(()()()(())(((((()))))))",
+      "probability": "11611/319334400",
+      "core_count": 7,
+      "Lambda": "8/5"
+    },
+    {
+      "canonical_tree_code": "(()()()(()())(()()(())))",
+      "probability": "415177281322739/111741493248000000",
+      "core_count": 4,
+      "Lambda": "34/15"
+    },
+    {
+      "canonical_tree_code": "(()()()(()())(()(()())))",
+      "probability": "5250144773/2728063800000",
+      "core_count": 4,
+      "Lambda": "34/15"
+    },
+    {
+      "canonical_tree_code": "(()()()(()())(()((()))))",
+      "probability": "23237611909/31039303680000",
+      "core_count": 5,
+      "Lambda": "21/10"
+    },
+    {
+      "canonical_tree_code": "(()()()(()())((())(())))",
+      "probability": "43426741439/116397388800000",
+      "core_count": 5,
+      "Lambda": "34/15"
+    },
+    {
+      "canonical_tree_code": "(()()()(()())((()()())))",
+      "probability": "151184003/76640256000",
+      "core_count": 4,
+      "Lambda": "121/60"
+    },
+    {
+      "canonical_tree_code": "(()()()(()())((()(()))))",
+      "probability": "182695519/229920768000",
+      "core_count": 5,
+      "Lambda": "21/10"
+    },
+    {
+      "canonical_tree_code": "(()()()(()())(((()()))))",
+      "probability": "30861151/76640256000",
+      "core_count": 5,
+      "Lambda": "29/15"
+    },
+    {
+      "canonical_tree_code": "(()()()(()())((((())))))",
+      "probability": "494819/3678732288",
+      "core_count": 6,
+      "Lambda": "53/30"
+    },
+    {
+      "canonical_tree_code": "(()()()(()()())(()()()))",
+      "probability": "119182216481483/37247164416000000",
+      "core_count": 3,
+      "Lambda": "21/10"
+    },
+    {
+      "canonical_tree_code": "(()()()(()()())(()(())))",
+      "probability": "321367805311811/111741493248000000",
+      "core_count": 4,
+      "Lambda": "131/60"
+    },
+    {
+      "canonical_tree_code": "(()()()(()()())((()())))",
+      "probability": "350964211/179159040000",
+      "core_count": 4,
+      "Lambda": "121/60"
+    },
+    {
+      "canonical_tree_code": "(()()()(()()())(((()))))",
+      "probability": "985967527/1504935936000",
+      "core_count": 5,
+      "Lambda": "37/20"
+    },
+    {
+      "canonical_tree_code": "(()()()(()()(()))((())))",
+      "probability": "1978111927931/1241572147200000",
+      "core_count": 5,
+      "Lambda": "21/10"
+    },
+    {
+      "canonical_tree_code": "(()()()(()()(())(()())))",
+      "probability": "379498512154903/111741493248000000",
+      "core_count": 4,
+      "Lambda": "139/60"
+    },
+    {
+      "canonical_tree_code": "(()()()(()()(())((()))))",
+      "probability": "1004731190489/689762304000000",
+      "core_count": 5,
+      "Lambda": "43/20"
+    },
+    {
+      "canonical_tree_code": "(()()()(()()(()()(()))))",
+      "probability": "300405867287/119190926131200",
+      "core_count": 4,
+      "Lambda": "9/4"
+    },
+    {
+      "canonical_tree_code": "(()()()(()()(()(()()))))",
+      "probability": "655465547/507915878400",
+      "core_count": 4,
+      "Lambda": "9/4"
+    },
+    {
+      "canonical_tree_code": "(()()()(()()(()((())))))",
+      "probability": "275996461/551809843200",
+      "core_count": 5,
+      "Lambda": "25/12"
+    },
+    {
+      "canonical_tree_code": "(()()()(()()((())(()))))",
+      "probability": "92421971/372471644160",
+      "core_count": 5,
+      "Lambda": "9/4"
+    },
+    {
+      "canonical_tree_code": "(()()()(()()((()()()))))",
+      "probability": "115620259/91968307200",
+      "core_count": 4,
+      "Lambda": "2"
+    },
+    {
+      "canonical_tree_code": "(()()()(()()((()(())))))",
+      "probability": "846397/1672151040",
+      "core_count": 5,
+      "Lambda": "25/12"
+    },
+    {
+      "canonical_tree_code": "(()()()(()()(((()())))))",
+      "probability": "3367193/13138329600",
+      "core_count": 5,
+      "Lambda": "23/12"
+    },
+    {
+      "canonical_tree_code": "(()()()(()()((((()))))))",
+      "probability": "4293971/50164531200",
+      "core_count": 6,
+      "Lambda": "7/4"
+    },
+    {
+      "canonical_tree_code": "(()()()(()(()))(()(())))",
+      "probability": "8349154889/12933043200000",
+      "core_count": 5,
+      "Lambda": "34/15"
+    },
+    {
+      "canonical_tree_code": "(()()()(()(()))((()())))",
+      "probability": "3026101027/3448811520000",
+      "core_count": 5,
+      "Lambda": "21/10"
+    },
+    {
+      "canonical_tree_code": "(()()()(()(()))(((()))))",
+      "probability": "2024033383/6897623040000",
+      "core_count": 6,
+      "Lambda": "29/15"
+    },
+    {
+      "canonical_tree_code": "(()()()(()(())(())(())))",
+      "probability": "1155671143997/4138573824000000",
+      "core_count": 5,
+      "Lambda": "49/20"
+    },
+    {
+      "canonical_tree_code": "(()()()(()(())(()()())))",
+      "probability": "3163342363/3310859059200",
+      "core_count": 4,
+      "Lambda": "9/4"
+    },
+    {
+      "canonical_tree_code": "(()()()(()(())(()(()))))",
+      "probability": "14563543/17244057600",
+      "core_count": 5,
+      "Lambda": "7/3"
+    },
+    {
+      "canonical_tree_code": "(()()()(()(())((()()))))",
+      "probability": "6300401/11496038400",
+      "core_count": 5,
+      "Lambda": "13/6"
+    },
+    {
+      "canonical_tree_code": "(()()()(()(())(((())))))",
+      "probability": "16855241/91968307200",
+      "core_count": 6,
+      "Lambda": "2"
+    },
+    {
+      "canonical_tree_code": "(()()()(()(()()))((())))",
+      "probability": "2556234251/3103930368000",
+      "core_count": 5,
+      "Lambda": "21/10"
+    },
+    {
+      "canonical_tree_code": "(()()()(()(()())(()())))",
+      "probability": "30790262849/44696597299200",
+      "core_count": 4,
+      "Lambda": "7/3"
+    },
+    {
+      "canonical_tree_code": "(()()()(()(()())((()))))",
+      "probability": "4224753311/7449432883200",
+      "core_count": 5,
+      "Lambda": "13/6"
+    },
+    {
+      "canonical_tree_code": "(()()()(()(()()(()()))))",
+      "probability": "28259037563/22348298649600",
+      "core_count": 4,
+      "Lambda": "9/4"
+    },
+    {
+      "canonical_tree_code": "(()()()(()(()()((())))))",
+      "probability": "644762969/1241572147200",
+      "core_count": 5,
+      "Lambda": "25/12"
+    },
+    {
+      "canonical_tree_code": "(()()()(()(()(())(()))))",
+      "probability": "467896063/1241572147200",
+      "core_count": 5,
+      "Lambda": "7/3"
+    },
+    {
+      "canonical_tree_code": "(()()()(()(()(()()()))))",
+      "probability": "65324747/145118822400",
+      "core_count": 4,
+      "Lambda": "13/6"
+    },
+    {
+      "canonical_tree_code": "(()()()(()(()(()(())))))",
+      "probability": "32923997/84652646400",
+      "core_count": 5,
+      "Lambda": "9/4"
+    },
+    {
+      "canonical_tree_code": "(()()()(()(()((()())))))",
+      "probability": "96499187/413857382400",
+      "core_count": 5,
+      "Lambda": "25/12"
+    },
+    {
+      "canonical_tree_code": "(()()()(()(()(((()))))))",
+      "probability": "1381799/17736744960",
+      "core_count": 6,
+      "Lambda": "23/12"
+    },
+    {
+      "canonical_tree_code": "(()()()(()((())))((())))",
+      "probability": "441903389/1379524608000",
+      "core_count": 6,
+      "Lambda": "29/15"
+    },
+    {
+      "canonical_tree_code": "(()()()(()((()))((()))))",
+      "probability": "48184153/413857382400",
+      "core_count": 6,
+      "Lambda": "2"
+    },
+    {
+      "canonical_tree_code": "(()()()(()((())(()()))))",
+      "probability": "80545757/310393036800",
+      "core_count": 5,
+      "Lambda": "9/4"
+    },
+    {
+      "canonical_tree_code": "(()()()(()((())((())))))",
+      "probability": "61879/627056640",
+      "core_count": 6,
+      "Lambda": "25/12"
+    },
+    {
+      "canonical_tree_code": "(()()()(()((()()(())))))",
+      "probability": "21156733/45984153600",
+      "core_count": 5,
+      "Lambda": "25/12"
+    },
+    {
+      "canonical_tree_code": "(()()()(()((()(()())))))",
+      "probability": "13859/65318400",
+      "core_count": 5,
+      "Lambda": "25/12"
+    },
+    {
+      "canonical_tree_code": "(()()()(()((()((()))))))",
+      "probability": "279721/3448811520",
+      "core_count": 6,
+      "Lambda": "23/12"
+    },
+    {
+      "canonical_tree_code": "(()()()(()(((())(())))))",
+      "probability": "125437/3135283200",
+      "core_count": 6,
+      "Lambda": "25/12"
+    },
+    {
+      "canonical_tree_code": "(()()()(()(((()()())))))",
+      "probability": "7192573/45984153600",
+      "core_count": 5,
+      "Lambda": "11/6"
+    },
+    {
+      "canonical_tree_code": "(()()()(()(((()(()))))))",
+      "probability": "1807/28740096",
+      "core_count": 6,
+      "Lambda": "23/12"
+    },
+    {
+      "canonical_tree_code": "(()()()(()((((()()))))))",
+      "probability": "132667/4180377600",
+      "core_count": 6,
+      "Lambda": "7/4"
+    },
+    {
+      "canonical_tree_code": "(()()()(()(((((())))))))",
+      "probability": "730753/68976230400",
+      "core_count": 7,
+      "Lambda": "19/12"
+    },
+    {
+      "canonical_tree_code": "(()()()((()))((())(())))",
+      "probability": "247898533/1551965184000",
+      "core_count": 6,
+      "Lambda": "21/10"
+    },
+    {
+      "canonical_tree_code": "(()()()((()))((()()())))",
+      "probability": "179021/212889600",
+      "core_count": 5,
+      "Lambda": "37/20"
+    },
+    {
+      "canonical_tree_code": "(()()()((()))((()(()))))",
+      "probability": "360541/1064448000",
+      "core_count": 6,
+      "Lambda": "29/15"
+    },
+    {
+      "canonical_tree_code": "(()()()((()))(((()()))))",
+      "probability": "26099/152064000",
+      "core_count": 6,
+      "Lambda": "53/30"
+    },
+    {
+      "canonical_tree_code": "(()()()((()))((((())))))",
+      "probability": "366151/6386688000",
+      "core_count": 7,
+      "Lambda": "8/5"
+    },
+    {
+      "canonical_tree_code": "(()()()((())(())(()())))",
+      "probability": "310630279/1489886576640",
+      "core_count": 5,
+      "Lambda": "29/12"
+    },
+    {
+      "canonical_tree_code": "(()()()((())(())((()))))",
+      "probability": "70294531/827714764800",
+      "core_count": 6,
+      "Lambda": "9/4"
+    },
+    {
+      "canonical_tree_code": "(()()()((())(()()(()))))",
+      "probability": "3128348579/5587074662400",
+      "core_count": 5,
+      "Lambda": "9/4"
+    },
+    {
+      "canonical_tree_code": "(()()()((())(()(()()))))",
+      "probability": "514407331/1862358220800",
+      "core_count": 5,
+      "Lambda": "9/4"
+    },
+    {
+      "canonical_tree_code": "(()()()((())(()((())))))",
+      "probability": "99271763/931179110400",
+      "core_count": 6,
+      "Lambda": "25/12"
+    },
+    {
+      "canonical_tree_code": "(()()()((())((())(()))))",
+      "probability": "147326647/2793537331200",
+      "core_count": 6,
+      "Lambda": "9/4"
+    },
+    {
+      "canonical_tree_code": "(()()()((())((()()()))))",
+      "probability": "16835417/68976230400",
+      "core_count": 5,
+      "Lambda": "2"
+    },
+    {
+      "canonical_tree_code": "(()()()((())((()(())))))",
+      "probability": "423589/4311014400",
+      "core_count": 6,
+      "Lambda": "25/12"
+    },
+    {
+      "canonical_tree_code": "(()()()((())(((()())))))",
+      "probability": "686129/13795246080",
+      "core_count": 6,
+      "Lambda": "23/12"
+    },
+    {
+      "canonical_tree_code": "(()()()((())((((()))))))",
+      "probability": "245519/14780620800",
+      "core_count": 7,
+      "Lambda": "7/4"
+    },
+    {
+      "canonical_tree_code": "(()()()((()()))((()())))",
+      "probability": "7019/23654400",
+      "core_count": 5,
+      "Lambda": "29/15"
+    },
+    {
+      "canonical_tree_code": "(()()()((()()))(((()))))",
+      "probability": "56333/283852800",
+      "core_count": 6,
+      "Lambda": "53/30"
+    },
+    {
+      "canonical_tree_code": "(()()()((()())(()()())))",
+      "probability": "67819781/174596083200",
+      "core_count": 4,
+      "Lambda": "13/6"
+    },
+    {
+      "canonical_tree_code": "(()()()((()())(()(()))))",
+      "probability": "102742897/310393036800",
+      "core_count": 5,
+      "Lambda": "9/4"
+    },
+    {
+      "canonical_tree_code": "(()()()((()())((()()))))",
+      "probability": "4043423/20692869120",
+      "core_count": 5,
+      "Lambda": "25/12"
+    },
+    {
+      "canonical_tree_code": "(()()()((()())(((())))))",
+      "probability": "368713/5643509760",
+      "core_count": 6,
+      "Lambda": "23/12"
+    },
+    {
+      "canonical_tree_code": "(()()()((()()())((()))))",
+      "probability": "17125369/116397388800",
+      "core_count": 5,
+      "Lambda": "2"
+    },
+    {
+      "canonical_tree_code": "(()()()((()()(())(()))))",
+      "probability": "3141773/4257792000",
+      "core_count": 5,
+      "Lambda": "43/20"
+    },
+    {
+      "canonical_tree_code": "(()()()((()()(()(())))))",
+      "probability": "76439873/137952460800",
+      "core_count": 5,
+      "Lambda": "25/12"
+    },
+    {
+      "canonical_tree_code": "(()()()((()()((()())))))",
+      "probability": "25241/70963200",
+      "core_count": 5,
+      "Lambda": "23/12"
+    },
+    {
+      "canonical_tree_code": "(()()()((()()(((()))))))",
+      "probability": "202483/1703116800",
+      "core_count": 6,
+      "Lambda": "7/4"
+    },
+    {
+      "canonical_tree_code": "(()()()((()(()))((()))))",
+      "probability": "29179411/232794777600",
+      "core_count": 6,
+      "Lambda": "25/12"
+    },
+    {
+      "canonical_tree_code": "(()()()((()(())(()()))))",
+      "probability": "149233519/275904921600",
+      "core_count": 5,
+      "Lambda": "13/6"
+    },
+    {
+      "canonical_tree_code": "(()()()((()(())((())))))",
+      "probability": "141179/638668800",
+      "core_count": 6,
+      "Lambda": "2"
+    },
+    {
+      "canonical_tree_code": "(()()()((()(()()(())))))",
+      "probability": "65103817/137952460800",
+      "core_count": 5,
+      "Lambda": "25/12"
+    },
+    {
+      "canonical_tree_code": "(()()()((()(()(()())))))",
+      "probability": "5369839/22992076800",
+      "core_count": 5,
+      "Lambda": "25/12"
+    },
+    {
+      "canonical_tree_code": "(()()()((()(()((()))))))",
+      "probability": "517261/5748019200",
+      "core_count": 6,
+      "Lambda": "23/12"
+    },
+    {
+      "canonical_tree_code": "(()()()((()((())(())))))",
+      "probability": "192083/4311014400",
+      "core_count": 6,
+      "Lambda": "25/12"
+    },
+    {
+      "canonical_tree_code": "(()()()((()((()()())))))",
+      "probability": "547/5322240",
+      "core_count": 5,
+      "Lambda": "11/6"
+    },
+    {
+      "canonical_tree_code": "(()()()((()((()(()))))))",
+      "probability": "8801/106444800",
+      "core_count": 6,
+      "Lambda": "23/12"
+    },
+    {
+      "canonical_tree_code": "(()()()((()(((()()))))))",
+      "probability": "139/3326400",
+      "core_count": 6,
+      "Lambda": "7/4"
+    },
+    {
+      "canonical_tree_code": "(()()()((()((((())))))))",
+      "probability": "1273/91238400",
+      "core_count": 7,
+      "Lambda": "19/12"
+    },
+    {
+      "canonical_tree_code": "(()()()(((())))(((()))))",
+      "probability": "9419/283852800",
+      "core_count": 7,
+      "Lambda": "8/5"
+    },
+    {
+      "canonical_tree_code": "(()()()(((()))((()()))))",
+      "probability": "5101249/68976230400",
+      "core_count": 6,
+      "Lambda": "23/12"
+    },
+    {
+      "canonical_tree_code": "(()()()(((()))(((())))))",
+      "probability": "2558401/103464345600",
+      "core_count": 7,
+      "Lambda": "7/4"
+    },
+    {
+      "canonical_tree_code": "(()()()(((())(())(()))))",
+      "probability": "90953/3406233600",
+      "core_count": 6,
+      "Lambda": "9/4"
+    },
+    {
+      "canonical_tree_code": "(()()()(((())(()(())))))",
+      "probability": "1793933/17244057600",
+      "core_count": 6,
+      "Lambda": "25/12"
+    },
+    {
+      "canonical_tree_code": "(()()()(((())((()())))))",
+      "probability": "3917/63866880",
+      "core_count": 6,
+      "Lambda": "23/12"
+    },
+    {
+      "canonical_tree_code": "(()()()(((())(((()))))))",
+      "probability": "1571/76640256",
+      "core_count": 7,
+      "Lambda": "7/4"
+    },
+    {
+      "canonical_tree_code": "(()()()(((()())(()()))))",
+      "probability": "23977/261273600",
+      "core_count": 5,
+      "Lambda": "25/12"
+    },
+    {
+      "canonical_tree_code": "(()()()(((()())((())))))",
+      "probability": "72593/1045094400",
+      "core_count": 6,
+      "Lambda": "23/12"
+    },
+    {
+      "canonical_tree_code": "(()()()(((()()(()())))))",
+      "probability": "9269/38707200",
+      "core_count": 5,
+      "Lambda": "23/12"
+    },
+    {
+      "canonical_tree_code": "(()()()(((()()((()))))))",
+      "probability": "499459/5109350400",
+      "core_count": 6,
+      "Lambda": "7/4"
+    },
+    {
+      "canonical_tree_code": "(()()()(((()(())(())))))",
+      "probability": "45593/638668800",
+      "core_count": 6,
+      "Lambda": "2"
+    },
+    {
+      "canonical_tree_code": "(()()()(((()(()(()))))))",
+      "probability": "771637/11496038400",
+      "core_count": 6,
+      "Lambda": "23/12"
+    },
+    {
+      "canonical_tree_code": "(()()()(((()((()()))))))",
+      "probability": "1693/42577920",
+      "core_count": 6,
+      "Lambda": "7/4"
+    },
+    {
+      "canonical_tree_code": "(()()()(((()(((())))))))",
+      "probability": "377/28385280",
+      "core_count": 7,
+      "Lambda": "19/12"
+    },
+    {
+      "canonical_tree_code": "(()()()((((()))((())))))",
+      "probability": "1259/95800320",
+      "core_count": 7,
+      "Lambda": "7/4"
+    },
+    {
+      "canonical_tree_code": "(()()()((((())(()())))))",
+      "probability": "5167/116121600",
+      "core_count": 6,
+      "Lambda": "23/12"
+    },
+    {
+      "canonical_tree_code": "(()()()((((())((()))))))",
+      "probability": "101/5987520",
+      "core_count": 7,
+      "Lambda": "7/4"
+    },
+    {
+      "canonical_tree_code": "(()()()((((()()(()))))))",
+      "probability": "110497/1703116800",
+      "core_count": 6,
+      "Lambda": "7/4"
+    },
+    {
+      "canonical_tree_code": "(()()()((((()(()()))))))",
+      "probability": "228751/7664025600",
+      "core_count": 6,
+      "Lambda": "7/4"
+    },
+    {
+      "canonical_tree_code": "(()()()((((()((())))))))",
+      "probability": "607/53222400",
+      "core_count": 7,
+      "Lambda": "19/12"
+    },
+    {
+      "canonical_tree_code": "(()()()(((((())(()))))))",
+      "probability": "2699/479001600",
+      "core_count": 7,
+      "Lambda": "7/4"
+    },
+    {
+      "canonical_tree_code": "(()()()(((((()()()))))))",
+      "probability": "1867/170311680",
+      "core_count": 6,
+      "Lambda": "3/2"
+    },
+    {
+      "canonical_tree_code": "(()()()(((((()(())))))))",
+      "probability": "11251/1277337600",
+      "core_count": 7,
+      "Lambda": "19/12"
+    },
+    {
+      "canonical_tree_code": "(()()()((((((()())))))))",
+      "probability": "1891/425779200",
+      "core_count": 7,
+      "Lambda": "17/12"
+    },
+    {
+      "canonical_tree_code": "(()()()(((((((()))))))))",
+      "probability": "541/364953600",
+      "core_count": 8,
+      "Lambda": "5/4"
+    },
+    {
+      "canonical_tree_code": "(()()(())(())(())(()()))",
+      "probability": "1015460659/1642291200000",
+      "core_count": 5,
+      "Lambda": "5/2"
+    },
+    {
+      "canonical_tree_code": "(()()(())(())(())((())))",
+      "probability": "173979191/638668800000",
+      "core_count": 6,
+      "Lambda": "7/3"
+    },
+    {
+      "canonical_tree_code": "(()()(())(())(()()(())))",
+      "probability": "25922025334837/18623582208000000",
+      "core_count": 5,
+      "Lambda": "12/5"
+    },
+    {
+      "canonical_tree_code": "(()()(())(())(()(()())))",
+      "probability": "1005138467143/1396768665600000",
+      "core_count": 5,
+      "Lambda": "12/5"
+    },
+    {
+      "canonical_tree_code": "(()()(())(())(()((()))))",
+      "probability": "620956643/2217093120000",
+      "core_count": 6,
+      "Lambda": "67/30"
+    },
+    {
+      "canonical_tree_code": "(()()(())(())((())(())))",
+      "probability": "5418379409/38799129600000",
+      "core_count": 6,
+      "Lambda": "12/5"
+    },
+    {
+      "canonical_tree_code": "(()()(())(())((()(()))))",
+      "probability": "253147/851558400",
+      "core_count": 6,
+      "Lambda": "67/30"
+    },
+    {
+      "canonical_tree_code": "(()()(())(())(((()()))))",
+      "probability": "641617/4257792000",
+      "core_count": 6,
+      "Lambda": "31/15"
+    },
+    {
+      "canonical_tree_code": "(()()(())(())((((())))))",
+      "probability": "1285997/25546752000",
+      "core_count": 7,
+      "Lambda": "19/10"
+    },
+    {
+      "canonical_tree_code": "(()()(())(()())(()(())))",
+      "probability": "5320080729967/3491921664000000",
+      "core_count": 5,
+      "Lambda": "12/5"
+    },
+    {
+      "canonical_tree_code": "(()()(())(()())((()())))",
+      "probability": "2683690543/2586608640000",
+      "core_count": 5,
+      "Lambda": "67/30"
+    },
+    {
+      "canonical_tree_code": "(()()(())(()())(((()))))",
+      "probability": "84159167/242494560000",
+      "core_count": 6,
+      "Lambda": "31/15"
+    },
+    {
+      "canonical_tree_code": "(()()(())(()()(()(()))))",
+      "probability": "28543233379/25540912742400",
+      "core_count": 5,
+      "Lambda": "7/3"
+    },
+    {
+      "canonical_tree_code": "(()()(())(()()((()()))))",
+      "probability": "267078689/367873228800",
+      "core_count": 5,
+      "Lambda": "13/6"
+    },
+    {
+      "canonical_tree_code": "(()()(())(()()(((())))))",
+      "probability": "8370713/34488115200",
+      "core_count": 6,
+      "Lambda": "2"
+    },
+    {
+      "canonical_tree_code": "(()()(())(()(()))((())))",
+      "probability": "16880417087/25866086400000",
+      "core_count": 6,
+      "Lambda": "67/30"
+    },
+    {
+      "canonical_tree_code": "(()()(())(()(())(()())))",
+      "probability": "48800184991/44696597299200",
+      "core_count": 5,
+      "Lambda": "29/12"
+    },
+    {
+      "canonical_tree_code": "(()()(())(()(())((()))))",
+      "probability": "212326703/472979865600",
+      "core_count": 6,
+      "Lambda": "9/4"
+    },
+    {
+      "canonical_tree_code": "(()()(())(()(()()(()))))",
+      "probability": "977376181/1862358220800",
+      "core_count": 5,
+      "Lambda": "7/3"
+    },
+    {
+      "canonical_tree_code": "(()()(())(()(()(()()))))",
+      "probability": "73447757/139676866560",
+      "core_count": 5,
+      "Lambda": "7/3"
+    },
+    {
+      "canonical_tree_code": "(()()(())(()(()((())))))",
+      "probability": "100677481/496628858880",
+      "core_count": 6,
+      "Lambda": "13/6"
+    },
+    {
+      "canonical_tree_code": "(()()(())(()((())(()))))",
+      "probability": "23288273/232794777600",
+      "core_count": 6,
+      "Lambda": "7/3"
+    },
+    {
+      "canonical_tree_code": "(()()(())(()((()(())))))",
+      "probability": "6549077/34488115200",
+      "core_count": 6,
+      "Lambda": "13/6"
+    },
+    {
+      "canonical_tree_code": "(()()(())(()(((()())))))",
+      "probability": "13248197/137952460800",
+      "core_count": 6,
+      "Lambda": "2"
+    },
+    {
+      "canonical_tree_code": "(()()(())(()((((()))))))",
+      "probability": "118499/3695155200",
+      "core_count": 7,
+      "Lambda": "11/6"
+    },
+    {
+      "canonical_tree_code": "(()()(())((()))((()())))",
+      "probability": "43683/98560000",
+      "core_count": 6,
+      "Lambda": "31/15"
+    },
+    {
+      "canonical_tree_code": "(()()(())((()))(((()))))",
+      "probability": "18936671/127733760000",
+      "core_count": 7,
+      "Lambda": "19/10"
+    },
+    {
+      "canonical_tree_code": "(()()(())((())(())(())))",
+      "probability": "45194123/827714764800",
+      "core_count": 6,
+      "Lambda": "5/2"
+    },
+    {
+      "canonical_tree_code": "(()()(())((())(()(()))))",
+      "probability": "445986529/1862358220800",
+      "core_count": 6,
+      "Lambda": "7/3"
+    },
+    {
+      "canonical_tree_code": "(()()(())((())((()()))))",
+      "probability": "668341/4702924800",
+      "core_count": 6,
+      "Lambda": "13/6"
+    },
+    {
+      "canonical_tree_code": "(()()(())((())(((())))))",
+      "probability": "58982491/1241572147200",
+      "core_count": 7,
+      "Lambda": "2"
+    },
+    {
+      "canonical_tree_code": "(()()(())((()())(()())))",
+      "probability": "6177379/29099347200",
+      "core_count": 5,
+      "Lambda": "7/3"
+    },
+    {
+      "canonical_tree_code": "(()()(())((()())((()))))",
+      "probability": "14276441/88683724800",
+      "core_count": 6,
+      "Lambda": "13/6"
+    },
+    {
+      "canonical_tree_code": "(()()(())((()()(()()))))",
+      "probability": "14358767/20437401600",
+      "core_count": 5,
+      "Lambda": "13/6"
+    },
+    {
+      "canonical_tree_code": "(()()(())((()()((())))))",
+      "probability": "122149/425779200",
+      "core_count": 6,
+      "Lambda": "2"
+    },
+    {
+      "canonical_tree_code": "(()()(())((()(())(()))))",
+      "probability": "2138399/10218700800",
+      "core_count": 6,
+      "Lambda": "9/4"
+    },
+    {
+      "canonical_tree_code": "(()()(())((()(()(())))))",
+      "probability": "1135319/5748019200",
+      "core_count": 6,
+      "Lambda": "13/6"
+    },
+    {
+      "canonical_tree_code": "(()()(())((()((()())))))",
+      "probability": "99709/851558400",
+      "core_count": 6,
+      "Lambda": "2"
+    },
+    {
+      "canonical_tree_code": "(()()(())((()(((()))))))",
+      "probability": "49963/1277337600",
+      "core_count": 7,
+      "Lambda": "11/6"
+    },
+    {
+      "canonical_tree_code": "(()()(())(((()))((()))))",
+      "probability": "526177/17244057600",
+      "core_count": 7,
+      "Lambda": "2"
+    },
+    {
+      "canonical_tree_code": "(()()(())(((())(()()))))",
+      "probability": "250361/1916006400",
+      "core_count": 6,
+      "Lambda": "13/6"
+    },
+    {
+      "canonical_tree_code": "(()()(())(((())((())))))",
+      "probability": "6329/127733760",
+      "core_count": 7,
+      "Lambda": "2"
+    },
+    {
+      "canonical_tree_code": "(()()(())(((()()(())))))",
+      "probability": "27187/283852800",
+      "core_count": 6,
+      "Lambda": "2"
+    },
+    {
+      "canonical_tree_code": "(()()(())(((()(()())))))",
+      "probability": "676009/7664025600",
+      "core_count": 6,
+      "Lambda": "2"
+    },
+    {
+      "canonical_tree_code": "(()()(())(((()((()))))))",
+      "probability": "21529/638668800",
+      "core_count": 7,
+      "Lambda": "11/6"
+    },
+    {
+      "canonical_tree_code": "(()()(())((((())(())))))",
+      "probability": "63781/3832012800",
+      "core_count": 7,
+      "Lambda": "2"
+    },
+    {
+      "canonical_tree_code": "(()()(())((((()(()))))))",
+      "probability": "33301/1277337600",
+      "core_count": 7,
+      "Lambda": "11/6"
+    },
+    {
+      "canonical_tree_code": "(()()(())(((((()()))))))",
+      "probability": "22397/1703116800",
+      "core_count": 7,
+      "Lambda": "5/3"
+    },
+    {
+      "canonical_tree_code": "(()()(())((((((())))))))",
+      "probability": "89/20275200",
+      "core_count": 8,
+      "Lambda": "3/2"
+    },
+    {
+      "canonical_tree_code": "(()()(()())(()())(()()))",
+      "probability": "68960014913/172440576000000",
+      "core_count": 4,
+      "Lambda": "12/5"
+    },
+    {
+      "canonical_tree_code": "(()()(()())(()())((())))",
+      "probability": "1597494782651/3103930368000000",
+      "core_count": 5,
+      "Lambda": "67/30"
+    },
+    {
+      "canonical_tree_code": "(()()(()())(()()(()())))",
+      "probability": "311425819333/357572778393600",
+      "core_count": 4,
+      "Lambda": "7/3"
+    },
+    {
+      "canonical_tree_code": "(()()(()())(()()((()))))",
+      "probability": "42772402499/59595463065600",
+      "core_count": 5,
+      "Lambda": "13/6"
+    },
+    {
+      "canonical_tree_code": "(()()(()())(()(())(())))",
+      "probability": "4235693881/8126654054400",
+      "core_count": 5,
+      "Lambda": "29/12"
+    },
+    {
+      "canonical_tree_code": "(()()(()())(()(()(()))))",
+      "probability": "291805637/532102348800",
+      "core_count": 5,
+      "Lambda": "7/3"
+    },
+    {
+      "canonical_tree_code": "(()()(()())(()((()()))))",
+      "probability": "548165449/1655429529600",
+      "core_count": 5,
+      "Lambda": "13/6"
+    },
+    {
+      "canonical_tree_code": "(()()(()())(()(((())))))",
+      "probability": "24978259/225740390400",
+      "core_count": 6,
+      "Lambda": "2"
+    },
+    {
+      "canonical_tree_code": "(()()(()())((()))((())))",
+      "probability": "2849915507/12933043200000",
+      "core_count": 6,
+      "Lambda": "31/15"
+    },
+    {
+      "canonical_tree_code": "(()()(()())((())(()())))",
+      "probability": "919532351/2483144294400",
+      "core_count": 5,
+      "Lambda": "7/3"
+    },
+    {
+      "canonical_tree_code": "(()()(()())((())((()))))",
+      "probability": "58384589/413857382400",
+      "core_count": 6,
+      "Lambda": "13/6"
+    },
+    {
+      "canonical_tree_code": "(()()(()())((()(()()))))",
+      "probability": "29828893/91968307200",
+      "core_count": 5,
+      "Lambda": "13/6"
+    },
+    {
+      "canonical_tree_code": "(()()(()())((()((())))))",
+      "probability": "23759/191600640",
+      "core_count": 6,
+      "Lambda": "2"
+    },
+    {
+      "canonical_tree_code": "(()()(()())(((())(()))))",
+      "probability": "702721/11496038400",
+      "core_count": 6,
+      "Lambda": "13/6"
+    },
+    {
+      "canonical_tree_code": "(()()(()())(((()(())))))",
+      "probability": "295157/3065610240",
+      "core_count": 6,
+      "Lambda": "2"
+    },
+    {
+      "canonical_tree_code": "(()()(()())((((()())))))",
+      "probability": "20701/425779200",
+      "core_count": 6,
+      "Lambda": "11/6"
+    },
+    {
+      "canonical_tree_code": "(()()(()())(((((()))))))",
+      "probability": "497597/30656102400",
+      "core_count": 7,
+      "Lambda": "5/3"
+    },
+    {
+      "canonical_tree_code": "(()()(()()((())))((())))",
+      "probability": "2185193/14780620800",
+      "core_count": 6,
+      "Lambda": "2"
+    },
+    {
+      "canonical_tree_code": "(()()(()(()))(()(()())))",
+      "probability": "6380406751/11174149324800",
+      "core_count": 5,
+      "Lambda": "7/3"
+    },
+    {
+      "canonical_tree_code": "(()()(()(()))(()((()))))",
+      "probability": "30525283/137952460800",
+      "core_count": 6,
+      "Lambda": "13/6"
+    },
+    {
+      "canonical_tree_code": "(()()(()(()))((())(())))",
+      "probability": "68190179/620786073600",
+      "core_count": 6,
+      "Lambda": "7/3"
+    },
+    {
+      "canonical_tree_code": "(()()(()(()))((()(()))))",
+      "probability": "10258267/45984153600",
+      "core_count": 6,
+      "Lambda": "13/6"
+    },
+    {
+      "canonical_tree_code": "(()()(()(()))(((()()))))",
+      "probability": "3116033/27590492160",
+      "core_count": 6,
+      "Lambda": "2"
+    },
+    {
+      "canonical_tree_code": "(()()(()(()))((((())))))",
+      "probability": "31221203/827714764800",
+      "core_count": 7,
+      "Lambda": "11/6"
+    },
+    {
+      "canonical_tree_code": "(()()(()(())(()))((())))",
+      "probability": "79041043/367873228800",
+      "core_count": 6,
+      "Lambda": "9/4"
+    },
+    {
+      "canonical_tree_code": "(()()(()(())(())(()())))",
+      "probability": "917334761171/3103930368000000",
+      "core_count": 5,
+      "Lambda": "38/15"
+    },
+    {
+      "canonical_tree_code": "(()()(()(())(())((()))))",
+      "probability": "11880232759/47029248000000",
+      "core_count": 6,
+      "Lambda": "71/30"
+    },
+    {
+      "canonical_tree_code": "(()()(()(())(()(()()))))",
+      "probability": "8288577947/14898865766400",
+      "core_count": 5,
+      "Lambda": "29/12"
+    },
+    {
+      "canonical_tree_code": "(()()(()(())(()((())))))",
+      "probability": "535847057/2483144294400",
+      "core_count": 6,
+      "Lambda": "9/4"
+    },
+    {
+      "canonical_tree_code": "(()()(()(())((())(()))))",
+      "probability": "53232811/496628858880",
+      "core_count": 6,
+      "Lambda": "29/12"
+    },
+    {
+      "canonical_tree_code": "(()()(()(())((()(())))))",
+      "probability": "455323/2090188800",
+      "core_count": 6,
+      "Lambda": "9/4"
+    },
+    {
+      "canonical_tree_code": "(()()(()(())(((()())))))",
+      "probability": "4349717/39414988800",
+      "core_count": 6,
+      "Lambda": "25/12"
+    },
+    {
+      "canonical_tree_code": "(()()(()(())((((()))))))",
+      "probability": "43339/1175731200",
+      "core_count": 7,
+      "Lambda": "23/12"
+    },
+    {
+      "canonical_tree_code": "(()()(()(()()))((()())))",
+      "probability": "2037985/5518098432",
+      "core_count": 5,
+      "Lambda": "13/6"
+    },
+    {
+      "canonical_tree_code": "(()()(()(()()))(((()))))",
+      "probability": "102190279/827714764800",
+      "core_count": 6,
+      "Lambda": "2"
+    },
+    {
+      "canonical_tree_code": "(()()(()(()())(()(()))))",
+      "probability": "25905745/85136375808",
+      "core_count": 5,
+      "Lambda": "29/12"
+    },
+    {
+      "canonical_tree_code": "(()()(()(()())((()()))))",
+      "probability": "10212949/51732172800",
+      "core_count": 5,
+      "Lambda": "9/4"
+    },
+    {
+      "canonical_tree_code": "(()()(()(()())(((())))))",
+      "probability": "46842341/709469798400",
+      "core_count": 6,
+      "Lambda": "25/12"
+    },
+    {
+      "canonical_tree_code": "(()()(()(()(())))((())))",
+      "probability": "209693369/931179110400",
+      "core_count": 6,
+      "Lambda": "13/6"
+    },
+    {
+      "canonical_tree_code": "(()()(()(()(()))((()))))",
+      "probability": "1863128429/7449432883200",
+      "core_count": 6,
+      "Lambda": "9/4"
+    },
+    {
+      "canonical_tree_code": "(()()(()(()(())((())))))",
+      "probability": "850164563/3724716441600",
+      "core_count": 6,
+      "Lambda": "9/4"
+    },
+    {
+      "canonical_tree_code": "(()()(()(()(()(()())))))",
+      "probability": "183120653/1396768665600",
+      "core_count": 5,
+      "Lambda": "7/3"
+    },
+    {
+      "canonical_tree_code": "(()()(()(()(()((()))))))",
+      "probability": "13443803/133025587200",
+      "core_count": 6,
+      "Lambda": "13/6"
+    },
+    {
+      "canonical_tree_code": "(()()(()(()((())(())))))",
+      "probability": "139498741/2793537331200",
+      "core_count": 6,
+      "Lambda": "7/3"
+    },
+    {
+      "canonical_tree_code": "(()()(()(()((()(()))))))",
+      "probability": "202537/2155507200",
+      "core_count": 6,
+      "Lambda": "13/6"
+    },
+    {
+      "canonical_tree_code": "(()()(()(()(((()()))))))",
+      "probability": "43691/919683072",
+      "core_count": 6,
+      "Lambda": "2"
+    },
+    {
+      "canonical_tree_code": "(()()(()(()((((())))))))",
+      "probability": "547091/34488115200",
+      "core_count": 7,
+      "Lambda": "11/6"
+    },
+    {
+      "canonical_tree_code": "(()()(()((())))((()())))",
+      "probability": "1644971/11496038400",
+      "core_count": 6,
+      "Lambda": "2"
+    },
+    {
+      "canonical_tree_code": "(()()(()((())))(((()))))",
+      "probability": "6598597/137952460800",
+      "core_count": 7,
+      "Lambda": "11/6"
+    },
+    {
+      "canonical_tree_code": "(()()(()((()))((()()))))",
+      "probability": "22312289/137952460800",
+      "core_count": 6,
+      "Lambda": "25/12"
+    },
+    {
+      "canonical_tree_code": "(()()(()((()))(((())))))",
+      "probability": "399743/7390310400",
+      "core_count": 7,
+      "Lambda": "23/12"
+    },
+    {
+      "canonical_tree_code": "(()()(()((())(())(()))))",
+      "probability": "82378789/2979773153280",
+      "core_count": 6,
+      "Lambda": "5/2"
+    },
+    {
+      "canonical_tree_code": "(()()(()((())(()(())))))",
+      "probability": "164792171/1396768665600",
+      "core_count": 6,
+      "Lambda": "7/3"
+    },
+    {
+      "canonical_tree_code": "(()()(()((())((()())))))",
+      "probability": "22939/328458240",
+      "core_count": 6,
+      "Lambda": "13/6"
+    },
+    {
+      "canonical_tree_code": "(()()(()((())(((()))))))",
+      "probability": "241531/10346434560",
+      "core_count": 7,
+      "Lambda": "2"
+    },
+    {
+      "canonical_tree_code": "(()()(()((()())))((())))",
+      "probability": "781399/5748019200",
+      "core_count": 6,
+      "Lambda": "2"
+    },
+    {
+      "canonical_tree_code": "(()()(()((()())(()()))))",
+      "probability": "6071269/58198694400",
+      "core_count": 5,
+      "Lambda": "7/3"
+    },
+    {
+      "canonical_tree_code": "(()()(()((()())((())))))",
+      "probability": "3067129/38799129600",
+      "core_count": 6,
+      "Lambda": "13/6"
+    },
+    {
+      "canonical_tree_code": "(()()(()((()()((()))))))",
+      "probability": "3044683/22992076800",
+      "core_count": 6,
+      "Lambda": "2"
+    },
+    {
+      "canonical_tree_code": "(()()(()((()(())(())))))",
+      "probability": "98753/1021870080",
+      "core_count": 6,
+      "Lambda": "9/4"
+    },
+    {
+      "canonical_tree_code": "(()()(()((()(()(()))))))",
+      "probability": "224351/2463436800",
+      "core_count": 6,
+      "Lambda": "13/6"
+    },
+    {
+      "canonical_tree_code": "(()()(()((()((()()))))))",
+      "probability": "206827/3832012800",
+      "core_count": 6,
+      "Lambda": "2"
+    },
+    {
+      "canonical_tree_code": "(()()(()((()(((())))))))",
+      "probability": "51817/2874009600",
+      "core_count": 7,
+      "Lambda": "11/6"
+    },
+    {
+      "canonical_tree_code": "(()()(()(((()))))((())))",
+      "probability": "12533153/275904921600",
+      "core_count": 7,
+      "Lambda": "11/6"
+    },
+    {
+      "canonical_tree_code": "(()()(()(((()))((())))))",
+      "probability": "516407/34488115200",
+      "core_count": 7,
+      "Lambda": "2"
+    },
+    {
+      "canonical_tree_code": "(()()(()(((())(()())))))",
+      "probability": "1039817/17244057600",
+      "core_count": 6,
+      "Lambda": "13/6"
+    },
+    {
+      "canonical_tree_code": "(()()(()(((())((()))))))",
+      "probability": "7885/344881152",
+      "core_count": 7,
+      "Lambda": "2"
+    },
+    {
+      "canonical_tree_code": "(()()(()(((()(()()))))))",
+      "probability": "11113/547430400",
+      "core_count": 6,
+      "Lambda": "2"
+    },
+    {
+      "canonical_tree_code": "(()()(()(((()((())))))))",
+      "probability": "44591/2874009600",
+      "core_count": 7,
+      "Lambda": "11/6"
+    },
+    {
+      "canonical_tree_code": "(()()(()((((())(()))))))",
+      "probability": "8809/1149603840",
+      "core_count": 7,
+      "Lambda": "2"
+    },
+    {
+      "canonical_tree_code": "(()()(()((((()(())))))))",
+      "probability": "11489/958003200",
+      "core_count": 7,
+      "Lambda": "11/6"
+    },
+    {
+      "canonical_tree_code": "(()()(()(((((()())))))))",
+      "probability": "9271/1532805120",
+      "core_count": 7,
+      "Lambda": "5/3"
+    },
+    {
+      "canonical_tree_code": "(()()(()((((((()))))))))",
+      "probability": "23209/11496038400",
+      "core_count": 8,
+      "Lambda": "3/2"
+    },
+    {
+      "canonical_tree_code": "(()()((()))((()))((())))",
+      "probability": "136697/4354560000",
+      "core_count": 7,
+      "Lambda": "19/10"
+    },
+    {
+      "canonical_tree_code": "(()()((()))((())(()())))",
+      "probability": "3779495/24831442944",
+      "core_count": 6,
+      "Lambda": "13/6"
+    },
+    {
+      "canonical_tree_code": "(()()((()))((())((()))))",
+      "probability": "2399567/41385738240",
+      "core_count": 7,
+      "Lambda": "2"
+    },
+    {
+      "canonical_tree_code": "(()()((()))((()((())))))",
+      "probability": "97003/1916006400",
+      "core_count": 7,
+      "Lambda": "11/6"
+    },
+    {
+      "canonical_tree_code": "(()()((()))(((())(()))))",
+      "probability": "286927/11496038400",
+      "core_count": 7,
+      "Lambda": "2"
+    },
+    {
+      "canonical_tree_code": "(()()((()))(((()(())))))",
+      "probability": "150607/3832012800",
+      "core_count": 7,
+      "Lambda": "11/6"
+    },
+    {
+      "canonical_tree_code": "(()()((()))((((()())))))",
+      "probability": "101399/5109350400",
+      "core_count": 7,
+      "Lambda": "5/3"
+    },
+    {
+      "canonical_tree_code": "(()()((()))(((((()))))))",
+      "probability": "403/60825600",
+      "core_count": 8,
+      "Lambda": "3/2"
+    },
+    {
+      "canonical_tree_code": "(()()((())(()))((()())))",
+      "probability": "4906063/68976230400",
+      "core_count": 6,
+      "Lambda": "13/6"
+    },
+    {
+      "canonical_tree_code": "(()()((())(()))(((()))))",
+      "probability": "3280171/137952460800",
+      "core_count": 7,
+      "Lambda": "2"
+    },
+    {
+      "canonical_tree_code": "(()()((())(())(())(())))",
+      "probability": "1337369677/110854656000000",
+      "core_count": 6,
+      "Lambda": "8/3"
+    },
+    {
+      "canonical_tree_code": "(()()((())(())(()(()))))",
+      "probability": "681404117/7449432883200",
+      "core_count": 6,
+      "Lambda": "5/2"
+    },
+    {
+      "canonical_tree_code": "(()()((())(())((()()))))",
+      "probability": "115823/1970749440",
+      "core_count": 6,
+      "Lambda": "7/3"
+    },
+    {
+      "canonical_tree_code": "(()()((())(())(((())))))",
+      "probability": "16270231/827714764800",
+      "core_count": 7,
+      "Lambda": "13/6"
+    },
+    {
+      "canonical_tree_code": "(()()((())(()())(()())))",
+      "probability": "15849739/315319910400",
+      "core_count": 5,
+      "Lambda": "5/2"
+    },
+    {
+      "canonical_tree_code": "(()()((())(()())((()))))",
+      "probability": "302087/4926873600",
+      "core_count": 6,
+      "Lambda": "7/3"
+    },
+    {
+      "canonical_tree_code": "(()()((())(()(())(()))))",
+      "probability": "412069309/3724716441600",
+      "core_count": 6,
+      "Lambda": "29/12"
+    },
+    {
+      "canonical_tree_code": "(()()((())(()(()(())))))",
+      "probability": "104483669/931179110400",
+      "core_count": 6,
+      "Lambda": "7/3"
+    },
+    {
+      "canonical_tree_code": "(()()((())(()((()())))))",
+      "probability": "96841/1437004800",
+      "core_count": 6,
+      "Lambda": "13/6"
+    },
+    {
+      "canonical_tree_code": "(()()((())(()(((()))))))",
+      "probability": "8629/383201280",
+      "core_count": 7,
+      "Lambda": "2"
+    },
+    {
+      "canonical_tree_code": "(()()((())((()))((()))))",
+      "probability": "2749253/110361968640",
+      "core_count": 7,
+      "Lambda": "13/6"
+    },
+    {
+      "canonical_tree_code": "(()()((())((())(()()))))",
+      "probability": "52081/1385683200",
+      "core_count": 6,
+      "Lambda": "7/3"
+    },
+    {
+      "canonical_tree_code": "(()()((())((())((())))))",
+      "probability": "1479733/51732172800",
+      "core_count": 7,
+      "Lambda": "13/6"
+    },
+    {
+      "canonical_tree_code": "(()()((())((()((()))))))",
+      "probability": "33127/1437004800",
+      "core_count": 7,
+      "Lambda": "2"
+    },
+    {
+      "canonical_tree_code": "(()()((())(((())(())))))",
+      "probability": "98003/8622028800",
+      "core_count": 7,
+      "Lambda": "13/6"
+    },
+    {
+      "canonical_tree_code": "(()()((())(((()(()))))))",
+      "probability": "51413/2874009600",
+      "core_count": 7,
+      "Lambda": "2"
+    },
+    {
+      "canonical_tree_code": "(()()((())((((()()))))))",
+      "probability": "11537/1277337600",
+      "core_count": 7,
+      "Lambda": "11/6"
+    },
+    {
+      "canonical_tree_code": "(()()((())(((((())))))))",
+      "probability": "619/205286400",
+      "core_count": 8,
+      "Lambda": "5/3"
+    },
+    {
+      "canonical_tree_code": "(()()((()()))((()(()))))",
+      "probability": "121931/851558400",
+      "core_count": 6,
+      "Lambda": "2"
+    },
+    {
+      "canonical_tree_code": "(()()((()()))(((()()))))",
+      "probability": "5143/70963200",
+      "core_count": 6,
+      "Lambda": "11/6"
+    },
+    {
+      "canonical_tree_code": "(()()((()()))((((())))))",
+      "probability": "1963/81100800",
+      "core_count": 7,
+      "Lambda": "5/3"
+    },
+    {
+      "canonical_tree_code": "(()()((()())(()((())))))",
+      "probability": "156251/3879912960",
+      "core_count": 6,
+      "Lambda": "13/6"
+    },
+    {
+      "canonical_tree_code": "(()()((()())((())(()))))",
+      "probability": "2320903/116397388800",
+      "core_count": 6,
+      "Lambda": "7/3"
+    },
+    {
+      "canonical_tree_code": "(()()((()())((()(())))))",
+      "probability": "159287/4311014400",
+      "core_count": 6,
+      "Lambda": "13/6"
+    },
+    {
+      "canonical_tree_code": "(()()((()())(((()())))))",
+      "probability": "7681/410572800",
+      "core_count": 6,
+      "Lambda": "2"
+    },
+    {
+      "canonical_tree_code": "(()()((()())((((()))))))",
+      "probability": "53873/8622028800",
+      "core_count": 7,
+      "Lambda": "11/6"
+    },
+    {
+      "canonical_tree_code": "(()()((()(())))(((()))))",
+      "probability": "15283/319334400",
+      "core_count": 7,
+      "Lambda": "11/6"
+    },
+    {
+      "canonical_tree_code": "(()()((()(()))(()(()))))",
+      "probability": "2813053/39907676160",
+      "core_count": 6,
+      "Lambda": "7/3"
+    },
+    {
+      "canonical_tree_code": "(()()((()(()))((()()))))",
+      "probability": "281/3379200",
+      "core_count": 6,
+      "Lambda": "13/6"
+    },
+    {
+      "canonical_tree_code": "(()()((()(()))(((())))))",
+      "probability": "136981/4926873600",
+      "core_count": 7,
+      "Lambda": "2"
+    },
+    {
+      "canonical_tree_code": "(()()((()(())(())(()))))",
+      "probability": "120433/1419264000",
+      "core_count": 6,
+      "Lambda": "71/30"
+    },
+    {
+      "canonical_tree_code": "(()()((()(())(()(())))))",
+      "probability": "7135129/29561241600",
+      "core_count": 6,
+      "Lambda": "9/4"
+    },
+    {
+      "canonical_tree_code": "(()()((()(())((()())))))",
+      "probability": "1051/13516800",
+      "core_count": 6,
+      "Lambda": "25/12"
+    },
+    {
+      "canonical_tree_code": "(()()((()(())(((()))))))",
+      "probability": "41/788480",
+      "core_count": 7,
+      "Lambda": "23/12"
+    },
+    {
+      "canonical_tree_code": "(()()((()(()(())(())))))",
+      "probability": "27273703/275904921600",
+      "core_count": 6,
+      "Lambda": "9/4"
+    },
+    {
+      "canonical_tree_code": "(()()((()(()(()(()))))))",
+      "probability": "3472537/34488115200",
+      "core_count": 6,
+      "Lambda": "13/6"
+    },
+    {
+      "canonical_tree_code": "(()()((()(()((()()))))))",
+      "probability": "115579/3832012800",
+      "core_count": 6,
+      "Lambda": "2"
+    },
+    {
+      "canonical_tree_code": "(()()((()(()(((())))))))",
+      "probability": "231689/11496038400",
+      "core_count": 7,
+      "Lambda": "11/6"
+    },
+    {
+      "canonical_tree_code": "(()()((()((())))((()))))",
+      "probability": "3157291/103464345600",
+      "core_count": 7,
+      "Lambda": "2"
+    },
+    {
+      "canonical_tree_code": "(()()((()((()))((())))))",
+      "probability": "84451/2554675200",
+      "core_count": 7,
+      "Lambda": "23/12"
+    },
+    {
+      "canonical_tree_code": "(()()((()((())((()))))))",
+      "probability": "73637/2874009600",
+      "core_count": 7,
+      "Lambda": "2"
+    },
+    {
+      "canonical_tree_code": "(()()((()((()((())))))))",
+      "probability": "61/2956800",
+      "core_count": 7,
+      "Lambda": "11/6"
+    },
+    {
+      "canonical_tree_code": "(()()((()(((())(()))))))",
+      "probability": "1219/119750400",
+      "core_count": 7,
+      "Lambda": "2"
+    },
+    {
+      "canonical_tree_code": "(()()((()(((()(())))))))",
+      "probability": "10207/638668800",
+      "core_count": 7,
+      "Lambda": "11/6"
+    },
+    {
+      "canonical_tree_code": "(()()((()((((()())))))))",
+      "probability": "1717/212889600",
+      "core_count": 7,
+      "Lambda": "5/3"
+    },
+    {
+      "canonical_tree_code": "(()()((()(((((()))))))))",
+      "probability": "3439/1277337600",
+      "core_count": 8,
+      "Lambda": "3/2"
+    },
+    {
+      "canonical_tree_code": "(()()(((())))(((()()))))",
+      "probability": "8251/340623360",
+      "core_count": 7,
+      "Lambda": "5/3"
+    },
+    {
+      "canonical_tree_code": "(()()(((())))((((())))))",
+      "probability": "6889/851558400",
+      "core_count": 8,
+      "Lambda": "3/2"
+    },
+    {
+      "canonical_tree_code": "(()()(((()))((())(()))))",
+      "probability": "1172789/77598259200",
+      "core_count": 7,
+      "Lambda": "13/6"
+    },
+    {
+      "canonical_tree_code": "(()()(((()))((()(())))))",
+      "probability": "137/4898880",
+      "core_count": 7,
+      "Lambda": "2"
+    },
+    {
+      "canonical_tree_code": "(()()(((()))(((()())))))",
+      "probability": "14797/1045094400",
+      "core_count": 7,
+      "Lambda": "11/6"
+    },
+    {
+      "canonical_tree_code": "(()()(((()))((((()))))))",
+      "probability": "353/74649600",
+      "core_count": 8,
+      "Lambda": "5/3"
+    },
+    {
+      "canonical_tree_code": "(()()(((())(())((())))))",
+      "probability": "122027/5109350400",
+      "core_count": 7,
+      "Lambda": "13/6"
+    },
+    {
+      "canonical_tree_code": "(()()(((())(()((()))))))",
+      "probability": "46471/1724405760",
+      "core_count": 7,
+      "Lambda": "2"
+    },
+    {
+      "canonical_tree_code": "(()()(((())((())(())))))",
+      "probability": "172661/12933043200",
+      "core_count": 7,
+      "Lambda": "13/6"
+    },
+    {
+      "canonical_tree_code": "(()()(((())((()(()))))))",
+      "probability": "7883/319334400",
+      "core_count": 7,
+      "Lambda": "2"
+    },
+    {
+      "canonical_tree_code": "(()()(((())(((()()))))))",
+      "probability": "3989/319334400",
+      "core_count": 7,
+      "Lambda": "11/6"
+    },
+    {
+      "canonical_tree_code": "(()()(((())((((())))))))",
+      "probability": "7993/1916006400",
+      "core_count": 8,
+      "Lambda": "5/3"
+    },
+    {
+      "canonical_tree_code": "(()()(((()()))((()()))))",
+      "probability": "11729/479001600",
+      "core_count": 6,
+      "Lambda": "2"
+    },
+    {
+      "canonical_tree_code": "(()()(((()()))(((())))))",
+      "probability": "8963/547430400",
+      "core_count": 7,
+      "Lambda": "11/6"
+    },
+    {
+      "canonical_tree_code": "(()()(((()(()))((())))))",
+      "probability": "60289/1916006400",
+      "core_count": 7,
+      "Lambda": "2"
+    },
+    {
+      "canonical_tree_code": "(()()(((()(())((()))))))",
+      "probability": "28801/638668800",
+      "core_count": 7,
+      "Lambda": "23/12"
+    },
+    {
+      "canonical_tree_code": "(()()(((()(()((())))))))",
+      "probability": "105209/5748019200",
+      "core_count": 7,
+      "Lambda": "11/6"
+    },
+    {
+      "canonical_tree_code": "(()()(((()((())(()))))))",
+      "probability": "39079/4311014400",
+      "core_count": 7,
+      "Lambda": "2"
+    },
+    {
+      "canonical_tree_code": "(()()(((()((()(())))))))",
+      "probability": "1789/106444800",
+      "core_count": 7,
+      "Lambda": "11/6"
+    },
+    {
+      "canonical_tree_code": "(()()(((()(((()())))))))",
+      "probability": "113/26611200",
+      "core_count": 7,
+      "Lambda": "5/3"
+    },
+    {
+      "canonical_tree_code": "(()()(((()((((()))))))))",
+      "probability": "1811/638668800",
+      "core_count": 8,
+      "Lambda": "3/2"
+    },
+    {
+      "canonical_tree_code": "(()()((((())))(((())))))",
+      "probability": "8581/3135283200",
+      "core_count": 8,
+      "Lambda": "5/3"
+    },
+    {
+      "canonical_tree_code": "(()()((((()))((()())))))",
+      "probability": "169/18247680",
+      "core_count": 7,
+      "Lambda": "11/6"
+    },
+    {
+      "canonical_tree_code": "(()()((((()))(((()))))))",
+      "probability": "113/18247680",
+      "core_count": 8,
+      "Lambda": "5/3"
+    },
+    {
+      "canonical_tree_code": "(()()((((())(())(())))))",
+      "probability": "3713/681246720",
+      "core_count": 7,
+      "Lambda": "13/6"
+    },
+    {
+      "canonical_tree_code": "(()()((((())(()(()))))))",
+      "probability": "33227/1567641600",
+      "core_count": 7,
+      "Lambda": "2"
+    },
+    {
+      "canonical_tree_code": "(()()((((())(((())))))))",
+      "probability": "7999/1916006400",
+      "core_count": 8,
+      "Lambda": "5/3"
+    },
+    {
+      "canonical_tree_code": "(()()((((()(())(()))))))",
+      "probability": "9259/638668800",
+      "core_count": 7,
+      "Lambda": "23/12"
+    },
+    {
+      "canonical_tree_code": "(()()((((()(()(())))))))",
+      "probability": "31309/2299207680",
+      "core_count": 7,
+      "Lambda": "11/6"
+    },
+    {
+      "canonical_tree_code": "(()()((((()(((()))))))))",
+      "probability": "1147/425779200",
+      "core_count": 8,
+      "Lambda": "3/2"
+    },
+    {
+      "canonical_tree_code": "(()()(((((()))((()))))))",
+      "probability": "1283/479001600",
+      "core_count": 8,
+      "Lambda": "5/3"
+    },
+    {
+      "canonical_tree_code": "(()()(((((())((())))))))",
+      "probability": "41/11975040",
+      "core_count": 8,
+      "Lambda": "5/3"
+    },
+    {
+      "canonical_tree_code": "(()()(((((()((()))))))))",
+      "probability": "41/17740800",
+      "core_count": 8,
+      "Lambda": "3/2"
+    },
+    {
+      "canonical_tree_code": "(()()((((((())(())))))))",
+      "probability": "547/479001600",
+      "core_count": 8,
+      "Lambda": "5/3"
+    },
+    {
+      "canonical_tree_code": "(()()((((((()(()))))))))",
+      "probability": "2279/1277337600",
+      "core_count": 8,
+      "Lambda": "3/2"
+    },
+    {
+      "canonical_tree_code": "(()()(((((((()()))))))))",
+      "probability": "383/851558400",
+      "core_count": 8,
+      "Lambda": "4/3"
+    },
+    {
+      "canonical_tree_code": "(()()((((((((())))))))))",
+      "probability": "767/2554675200",
+      "core_count": 9,
+      "Lambda": "7/6"
+    },
+    {
+      "canonical_tree_code": "(()(())(())(())(())(()))",
+      "probability": "7429129/574801920000",
+      "core_count": 6,
+      "Lambda": "8/3"
+    },
+    {
+      "canonical_tree_code": "(()(())(())(())(()(())))",
+      "probability": "32317220623/258660864000000",
+      "core_count": 6,
+      "Lambda": "38/15"
+    },
+    {
+      "canonical_tree_code": "(()(())(())(())(((()))))",
+      "probability": "16787/591360000",
+      "core_count": 7,
+      "Lambda": "11/5"
+    },
+    {
+      "canonical_tree_code": "(()(())(())(()(())(())))",
+      "probability": "93034595/1191909261312",
+      "core_count": 6,
+      "Lambda": "5/2"
+    },
+    {
+      "canonical_tree_code": "(()(())(())(()(()(()))))",
+      "probability": "228420673/1396768665600",
+      "core_count": 6,
+      "Lambda": "29/12"
+    },
+    {
+      "canonical_tree_code": "(()(())(())(()(((())))))",
+      "probability": "13671169/413857382400",
+      "core_count": 7,
+      "Lambda": "25/12"
+    },
+    {
+      "canonical_tree_code": "(()(())(())((()))((())))",
+      "probability": "25818137/479001600000",
+      "core_count": 7,
+      "Lambda": "11/5"
+    },
+    {
+      "canonical_tree_code": "(()(())(())((())((()))))",
+      "probability": "8724383/206928691200",
+      "core_count": 7,
+      "Lambda": "9/4"
+    },
+    {
+      "canonical_tree_code": "(()(())(())((()((())))))",
+      "probability": "1609/43545600",
+      "core_count": 7,
+      "Lambda": "25/12"
+    },
+    {
+      "canonical_tree_code": "(()(())(())(((())(()))))",
+      "probability": "34891/1916006400",
+      "core_count": 7,
+      "Lambda": "9/4"
+    },
+    {
+      "canonical_tree_code": "(()(())(())(((()(())))))",
+      "probability": "73331/2554675200",
+      "core_count": 7,
+      "Lambda": "25/12"
+    },
+    {
+      "canonical_tree_code": "(()(())(())(((((()))))))",
+      "probability": "74189/15328051200",
+      "core_count": 8,
+      "Lambda": "7/4"
+    },
+    {
+      "canonical_tree_code": "(()(())(()(()))(()(())))",
+      "probability": "462905741/2483144294400",
+      "core_count": 6,
+      "Lambda": "29/12"
+    },
+    {
+      "canonical_tree_code": "(()(())(()(()))(((()))))",
+      "probability": "569377/7054387200",
+      "core_count": 7,
+      "Lambda": "25/12"
+    },
+    {
+      "canonical_tree_code": "(()(())(()(()(()(())))))",
+      "probability": "4692937/55870746624",
+      "core_count": 6,
+      "Lambda": "7/3"
+    },
+    {
+      "canonical_tree_code": "(()(())(()(()(((()))))))",
+      "probability": "435079/12933043200",
+      "core_count": 7,
+      "Lambda": "2"
+    },
+    {
+      "canonical_tree_code": "(()(())(()((())))((())))",
+      "probability": "10177/114960384",
+      "core_count": 7,
+      "Lambda": "25/12"
+    },
+    {
+      "canonical_tree_code": "(()(())(()((()))((()))))",
+      "probability": "1178791/22992076800",
+      "core_count": 7,
+      "Lambda": "25/12"
+    },
+    {
+      "canonical_tree_code": "(()(())(()((())((())))))",
+      "probability": "3310817/77598259200",
+      "core_count": 7,
+      "Lambda": "13/6"
+    },
+    {
+      "canonical_tree_code": "(()(())(()((()((()))))))",
+      "probability": "150077/4311014400",
+      "core_count": 7,
+      "Lambda": "2"
+    },
+    {
+      "canonical_tree_code": "(()(())(()(((())(())))))",
+      "probability": "5923/344881152",
+      "core_count": 7,
+      "Lambda": "13/6"
+    },
+    {
+      "canonical_tree_code": "(()(())(()(((()(()))))))",
+      "probability": "25847/958003200",
+      "core_count": 7,
+      "Lambda": "2"
+    },
+    {
+      "canonical_tree_code": "(()(())(()(((((())))))))",
+      "probability": "19597/4311014400",
+      "core_count": 8,
+      "Lambda": "5/3"
+    },
+    {
+      "canonical_tree_code": "(()(())((()))((())(())))",
+      "probability": "27313367/620786073600",
+      "core_count": 7,
+      "Lambda": "9/4"
+    },
+    {
+      "canonical_tree_code": "(()(())((()))((()(()))))",
+      "probability": "827/9289728",
+      "core_count": 7,
+      "Lambda": "25/12"
+    },
+    {
+      "canonical_tree_code": "(()(())((()))((((())))))",
+      "probability": "20989/1393459200",
+      "core_count": 8,
+      "Lambda": "7/4"
+    },
+    {
+      "canonical_tree_code": "(()(())((())(())((()))))",
+      "probability": "3424037/91968307200",
+      "core_count": 7,
+      "Lambda": "7/3"
+    },
+    {
+      "canonical_tree_code": "(()(())((())(()((())))))",
+      "probability": "294439/6466521600",
+      "core_count": 7,
+      "Lambda": "13/6"
+    },
+    {
+      "canonical_tree_code": "(()(())((())((())(()))))",
+      "probability": "21859/969978240",
+      "core_count": 7,
+      "Lambda": "7/3"
+    },
+    {
+      "canonical_tree_code": "(()(())((())((()(())))))",
+      "probability": "36107/862202880",
+      "core_count": 7,
+      "Lambda": "13/6"
+    },
+    {
+      "canonical_tree_code": "(()(())((())((((()))))))",
+      "probability": "91549/12933043200",
+      "core_count": 8,
+      "Lambda": "11/6"
+    },
+    {
+      "canonical_tree_code": "(()(())((()(()))((()))))",
+      "probability": "690253/25866086400",
+      "core_count": 7,
+      "Lambda": "13/6"
+    },
+    {
+      "canonical_tree_code": "(()(())((()(()((()))))))",
+      "probability": "2081/57480192",
+      "core_count": 7,
+      "Lambda": "2"
+    },
+    {
+      "canonical_tree_code": "(()(())((()((())(())))))",
+      "probability": "19321/1077753600",
+      "core_count": 7,
+      "Lambda": "13/6"
+    },
+    {
+      "canonical_tree_code": "(()(())((()((()(()))))))",
+      "probability": "59/3548160",
+      "core_count": 7,
+      "Lambda": "2"
+    },
+    {
+      "canonical_tree_code": "(()(())((()((((())))))))",
+      "probability": "1/178200",
+      "core_count": 8,
+      "Lambda": "5/3"
+    },
+    {
+      "canonical_tree_code": "(()(())(((())))(((()))))",
+      "probability": "673/77414400",
+      "core_count": 8,
+      "Lambda": "7/4"
+    },
+    {
+      "canonical_tree_code": "(()(())(((()))(((())))))",
+      "probability": "272119/25866086400",
+      "core_count": 8,
+      "Lambda": "11/6"
+    },
+    {
+      "canonical_tree_code": "(()(())(((())(())(()))))",
+      "probability": "3053/283852800",
+      "core_count": 7,
+      "Lambda": "7/3"
+    },
+    {
+      "canonical_tree_code": "(()(())(((())(((()))))))",
+      "probability": "247/29937600",
+      "core_count": 8,
+      "Lambda": "11/6"
+    },
+    {
+      "canonical_tree_code": "(()(())(((()(((())))))))",
+      "probability": "2557/479001600",
+      "core_count": 8,
+      "Lambda": "5/3"
+    },
+    {
+      "canonical_tree_code": "(()(())((((()))((())))))",
+      "probability": "7603/1437004800",
+      "core_count": 8,
+      "Lambda": "11/6"
+    },
+    {
+      "canonical_tree_code": "(()(())((((())((()))))))",
+      "probability": "1949/287400960",
+      "core_count": 8,
+      "Lambda": "11/6"
+    },
+    {
+      "canonical_tree_code": "(()(())((((()((())))))))",
+      "probability": "439/95800320",
+      "core_count": 8,
+      "Lambda": "5/3"
+    },
+    {
+      "canonical_tree_code": "(()(())(((((())(()))))))",
+      "probability": "241/106444800",
+      "core_count": 8,
+      "Lambda": "11/6"
+    },
+    {
+      "canonical_tree_code": "(()(())(((((()(())))))))",
+      "probability": "113/63866880",
+      "core_count": 8,
+      "Lambda": "5/3"
+    },
+    {
+      "canonical_tree_code": "(()(())(((((((()))))))))",
+      "probability": "163/273715200",
+      "core_count": 9,
+      "Lambda": "4/3"
+    },
+    {
+      "canonical_tree_code": "(()(()(()((()))))((())))",
+      "probability": "167921/8622028800",
+      "core_count": 7,
+      "Lambda": "2"
+    },
+    {
+      "canonical_tree_code": "(()(()((())))((())(())))",
+      "probability": "331921/17244057600",
+      "core_count": 7,
+      "Lambda": "13/6"
+    },
+    {
+      "canonical_tree_code": "(()(()((())))((((())))))",
+      "probability": "941/153964800",
+      "core_count": 8,
+      "Lambda": "5/3"
+    },
+    {
+      "canonical_tree_code": "(()(()(((()))))(((()))))",
+      "probability": "11611/3448811520",
+      "core_count": 8,
+      "Lambda": "5/3"
+    },
+    {
+      "canonical_tree_code": "(()((()))((()))(((()))))",
+      "probability": "169453/15328051200",
+      "core_count": 8,
+      "Lambda": "7/4"
+    },
+    {
+      "canonical_tree_code": "(()((()))((())(())(())))",
+      "probability": "8880869/827714764800",
+      "core_count": 7,
+      "Lambda": "7/3"
+    },
+    {
+      "canonical_tree_code": "(()((()))((())(((())))))",
+      "probability": "1165/129330432",
+      "core_count": 8,
+      "Lambda": "11/6"
+    },
+    {
+      "canonical_tree_code": "(()((()))((()(((()))))))",
+      "probability": "3301/479001600",
+      "core_count": 8,
+      "Lambda": "5/3"
+    },
+    {
+      "canonical_tree_code": "(()((()))(((()))((()))))",
+      "probability": "24917/4311014400",
+      "core_count": 8,
+      "Lambda": "11/6"
+    },
+    {
+      "canonical_tree_code": "(()((()))(((())((())))))",
+      "probability": "157/17962560",
+      "core_count": 8,
+      "Lambda": "11/6"
+    },
+    {
+      "canonical_tree_code": "(()((()))(((()((()))))))",
+      "probability": "71/23950080",
+      "core_count": 8,
+      "Lambda": "5/3"
+    },
+    {
+      "canonical_tree_code": "(()((()))((((())(())))))",
+      "probability": "263/89812800",
+      "core_count": 8,
+      "Lambda": "11/6"
+    },
+    {
+      "canonical_tree_code": "(()((()))((((((())))))))",
+      "probability": "739/958003200",
+      "core_count": 9,
+      "Lambda": "4/3"
+    },
+    {
+      "canonical_tree_code": "(()((())(()))((())(())))",
+      "probability": "18443/3879912960",
+      "core_count": 7,
+      "Lambda": "7/3"
+    },
+    {
+      "canonical_tree_code": "(()((())(()))((((())))))",
+      "probability": "9787/3233260800",
+      "core_count": 8,
+      "Lambda": "11/6"
+    },
+    {
+      "canonical_tree_code": "(()((())(())(())((()))))",
+      "probability": "255833/49896000000",
+      "core_count": 7,
+      "Lambda": "5/2"
+    },
+    {
+      "canonical_tree_code": "(()((())(())((())(()))))",
+      "probability": "4416767/827714764800",
+      "core_count": 7,
+      "Lambda": "5/2"
+    },
+    {
+      "canonical_tree_code": "(()((())(())((((()))))))",
+      "probability": "4651/2554675200",
+      "core_count": 8,
+      "Lambda": "2"
+    },
+    {
+      "canonical_tree_code": "(()((())((())))(((()))))",
+      "probability": "703/82114560",
+      "core_count": 8,
+      "Lambda": "11/6"
+    },
+    {
+      "canonical_tree_code": "(()((())((()))(((())))))",
+      "probability": "61219/7664025600",
+      "core_count": 8,
+      "Lambda": "2"
+    },
+    {
+      "canonical_tree_code": "(()((())((())(((()))))))",
+      "probability": "49471/11085465600",
+      "core_count": 8,
+      "Lambda": "2"
+    },
+    {
+      "canonical_tree_code": "(()((())((()(((())))))))",
+      "probability": "9773/2874009600",
+      "core_count": 8,
+      "Lambda": "11/6"
+    },
+    {
+      "canonical_tree_code": "(()((())(((()))((())))))",
+      "probability": "37033/12933043200",
+      "core_count": 8,
+      "Lambda": "2"
+    },
+    {
+      "canonical_tree_code": "(()((())(((())((()))))))",
+      "probability": "929/215550720",
+      "core_count": 8,
+      "Lambda": "2"
+    },
+    {
+      "canonical_tree_code": "(()((())((((())(()))))))",
+      "probability": "1039/1437004800",
+      "core_count": 8,
+      "Lambda": "2"
+    },
+    {
+      "canonical_tree_code": "(()((())((((((()))))))))",
+      "probability": "313/821145600",
+      "core_count": 9,
+      "Lambda": "3/2"
+    },
+    {
+      "canonical_tree_code": "(()(((())))(((((()))))))",
+      "probability": "1723/1916006400",
+      "core_count": 9,
+      "Lambda": "4/3"
+    },
+    {
+      "canonical_tree_code": "(()(((()))((()))((()))))",
+      "probability": "689/204374016",
+      "core_count": 8,
+      "Lambda": "2"
+    },
+    {
+      "canonical_tree_code": "(()(((()))((())((())))))",
+      "probability": "391/71850240",
+      "core_count": 8,
+      "Lambda": "2"
+    },
+    {
+      "canonical_tree_code": "(()(((()))(((((())))))))",
+      "probability": "73/63866880",
+      "core_count": 9,
+      "Lambda": "3/2"
+    },
+    {
+      "canonical_tree_code": "(()((((()))))((((())))))",
+      "probability": "907/1916006400",
+      "core_count": 9,
+      "Lambda": "4/3"
+    },
+    {
+      "canonical_tree_code": "(()((((())))((((()))))))",
+      "probability": "4007/2874009600",
+      "core_count": 9,
+      "Lambda": "3/2"
+    },
+    {
+      "canonical_tree_code": "(()((((()))((((())))))))",
+      "probability": "857/958003200",
+      "core_count": 9,
+      "Lambda": "3/2"
+    },
+    {
+      "canonical_tree_code": "(()(((((())))(((()))))))",
+      "probability": "17/16422912",
+      "core_count": 9,
+      "Lambda": "3/2"
+    },
+    {
+      "canonical_tree_code": "(()(((((((((()))))))))))",
+      "probability": "1/19958400",
+      "core_count": 10,
+      "Lambda": "1"
+    }
+  ],
+  "scope": "Exploratory exact finite coefficient calculator and drift audit, not an efficient solver for mu or a closed finite scalar recurrence.",
+  "not_proved_by_this_program": [
+    "No finite recurrence closure, scalar differential equation, or hypergeometric formula for mu is established.",
+    "Finite coefficients and state-wise identities do not establish an asymptotic error bound for recovering mu.",
+    "No irrationality or transcendence assertion follows from these finite computations."
+  ]
+}

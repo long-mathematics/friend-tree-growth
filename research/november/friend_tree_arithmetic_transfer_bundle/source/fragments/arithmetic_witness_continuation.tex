@@ -1,0 +1,308 @@
+% New actual-kernel arithmetic obstruction; prior sources are unchanged.
+% Requires amsmath, amssymb, amsthm and standard theorem environments.
+\section{Why finite-order Fredholm witnesses of the waiting kernel cannot transfer}
+\label{awc:section}
+
+This section concerns the actual eliminated one-core-ring kernel $Q_s$,
+not the tagged-generation operator whose pressure has critical root $\mu$.
+It gives an obstruction to a natural proposed arithmetic witness: a finite
+determinant of $I-Q_s$, or any fixed-order regularization of it.  The
+obstruction uses reachable states of the original inert friend tree and
+exact reduced denominators; it is not a conclusion based only on a crude
+common denominator.
+
+Let $\mathcal S$ be the countable set of finite inert retained states
+reachable from the newborn state.  Write $N(y)$ for the number of real
+vertices, $C(y)$ for the number of cores, and $D_o(y)$ for the full degree
+of the root, including its single inert parent stub.  Let
+$\mathcal S_{\le L}=\{y:N(y)\le L\}$.  This set is finite when states
+are taken up to root-preserving isomorphism.
+
+\subsection{The diagonal and an exponentially large family of reachable states}
+
+Every non-null transition of the original process increases its real
+population.  In one application of $Q_s$, the only way to return to the
+same state is to have no intervening leaf birth and then have the root
+choose its inert stub.  If $y$ has $k$ cores and $\ell$ leaves, then
+$N=k+\ell$, and the discounted weight of this event is
+\begin{equation}\label{awc:diagonal}
+ d_s(y):=Q_s(y,y)=\frac1{D_o(y)(s+N(y))}.
+\end{equation}
+All other positive entries strictly increase $N$.  Thus every finite
+population restriction of $Q_s$ is upper triangular in population order.
+
+For each integer $k\ge2$, construct a rooted core path
+$v_0,v_1,\ldots,v_{k-1}$.  Give the root $v_0$ its inert stub and no
+leaves.  Give $v_{k-1}$ one leaf.  At each of the $k-2$ internal vertices,
+choose independently whether to attach zero or one leaf, and restrict
+to choices with exactly
+\[
+ r_k=\left\lfloor\frac{k-2}{2}\right\rfloor
+\]
+attached leaves.  Denote the resulting family by $\mathcal F_k$.
+Every member has
+\begin{equation}\label{awc:caterpillar-data}
+ N_k=k+1+r_k,\qquad D_o=2,\qquad
+ M_k:=|\mathcal F_k|=\binom{k-2}{r_k}
+ \ge\frac{2^{k-2}}{k-1}.
+\end{equation}
+Different binary choices give different rooted states: the inert root
+orients the path and distinguishes the positions of its decorations.
+
+All these states are genuinely reachable.  Starting at the inert newborn,
+repeatedly promote the endpoint's sole leaf to build the undecorated core
+path.  Then add one leaf at each selected internal core by prescribing
+a ring of an adjacent core and its choice of that target.  Every prescribed
+finite transition sequence has positive probability.  Hence no unreachable
+states have been inserted merely to increase the matrix dimension.
+
+\subsection{An obstruction to every finite Schatten order}
+
+Consider any Hilbert space $\ell^2(\mathcal S,w)$ with strictly positive
+finite coordinate weights $w_y$.  Its canonical orthonormal vectors are
+$e_y=\mathbf1_{\{y\}}/\sqrt{w_y}$.  Whenever the matrix $Q_s$ defines
+a bounded operator there, its diagonal in this orthonormal basis remains
+$\langle e_y,Q_se_y\rangle=d_s(y)$; changing diagonal weights does
+not change these entries.
+
+\begin{theorem}[No finite-order Schatten realization]
+\label{awc:no-schatten}
+Fix $s>0$.  In any diagonal weighted Hilbert-space realization as above,
+$Q_s$ is not in the Schatten class $S_p$ for any finite $p\ge1$.
+In particular, no such realization is trace class or Hilbert--Schmidt,
+and none supports a finite-order regularized Fredholm determinant of
+$I-Q_s$ through a Schatten-class hypothesis.
+\end{theorem}
+\begin{proof}
+For an operator $A\in S_p$ and any orthonormal basis,
+\begin{equation}\label{awc:diagonal-sp}
+ \sum_y|\langle e_y,Ae_y\rangle|^p
+ \le\sum_j\sigma_j(A)^p<\infty.
+\end{equation}
+For completeness, write a singular-value decomposition
+$A=\sum_j\sigma_j u_j\otimes v_j$.  At a fixed coordinate, put
+$b_{yj}=|\langle e_y,u_j\rangle\langle v_j,e_y\rangle|$.
+Cauchy--Schwarz gives $\sum_jb_{yj}\le1$ and
+$\sum_yb_{yj}\le1$.  Convexity, with an additional zero term if
+necessary, gives
+$|\langle e_y,Ae_y\rangle|^p\le\sum_j\sigma_j^p b_{yj}$.
+Summing proves \eqref{awc:diagonal-sp}; this proof covers $p=1$ as well.
+
+For $A=Q_s$, the contribution from the single family $\mathcal F_k$ is
+\[
+ \sum_{y\in\mathcal F_k}d_s(y)^p
+ =\frac{M_k}{[2(s+N_k)]^p}
+ \ge\frac{2^{k-2}}{(k-1)[2(s+N_k)]^p}
+ \longrightarrow\infty.
+\]
+This contradicts \eqref{awc:diagonal-sp} for every finite $p\ge1$.
+The diagonal is independent of the weights, so the conclusion is uniform
+over all such realizations.
+\end{proof}
+
+The conclusion also excludes $S_p$ for $0<p<1$, since
+$S_p\subset S_1$ in that range.  No quasi-norm diagonal inequality
+for $p<1$ is being assumed.
+
+The theorem does not rule out a different operator obtained by a genuine
+renewal reduction, nor an infinite-order regularization.  It excludes
+the direct finite-order Fredholm route for this particular $Q_s$ on
+any diagonally weighted coordinate Hilbert space.
+
+\subsection{All finite-order population determinants vanish at every discount}
+
+Let $Q_{s,L}$ be the restriction of $Q_s$ to
+$\mathcal S_{\le L}$, killing transitions out of that set.  For a
+positive integer $m$, define its usual finite-dimensional regularization
+\[
+ \det_m(I-Q_{s,L})=
+ \det(I-Q_{s,L})
+ \exp\left(\sum_{j=1}^{m-1}\frac{\operatorname{tr}Q_{s,L}^j}{j}\right).
+\]
+The empty sum at $m=1$ gives the ordinary determinant.
+
+\begin{proposition}[The determinant limit has no critical discrimination]
+\label{awc:det-zero}
+For every fixed integer $m\ge1$ and every real $s>0$,
+\[
+ 0<\det_m(I-Q_{s,L})\longrightarrow0\qquad(L\to\infty).
+\]
+Thus vanishing of this limit cannot characterize $\mu$.
+\end{proposition}
+\begin{proof}
+Upper triangularity gives the exact scalar product
+\[
+ \det_m(I-Q_{s,L})
+ =\prod_{y\in\mathcal S_{\le L}}
+ \left[(1-d_s(y))
+       \exp\left(\sum_{j=1}^{m-1}\frac{d_s(y)^j}{j}\right)\right].
+\]
+Every $d_s(y)$ lies strictly between zero and one.  Taking logarithms,
+\[
+ -\log\det_m(I-Q_{s,L})
+ =\sum_{y\in\mathcal S_{\le L}}
+       \sum_{j=m}^{\infty}\frac{d_s(y)^j}{j}
+ \ge\frac1m\sum_{y\in\mathcal S_{\le L}}d_s(y)^m.
+\]
+At $L\ge N_k$, the last sum contains $\mathcal F_k$ and is at least
+$M_k/[2(s+N_k)]^m$, which tends to infinity.  Monotonicity in $L$
+finishes the proof.
+\end{proof}
+
+There is a stronger information-loss observation.  All these finite
+determinants depend only on the null self-loop probabilities
+\eqref{awc:diagonal}.  They contain no off-diagonal promotion information.
+Removing the self-loop factors from the ordinary determinant leaves
+exactly one, at every finite cutoff.  This is an algebraic identity,
+not a small error estimate near criticality.
+
+\subsection{Exact self-loop removal does not supply a compact critical determinant}
+
+Let $D_s$ be the diagonal operator with entries $d_s(y)$.  Since
+$d_s(y)\le1/[2(s+2)]<1$, exact self-loop elimination gives
+\[
+ \widetilde Q_s=(I-D_s)^{-1}(Q_s-D_s),\qquad
+ \widetilde h_s=(I-D_s)^{-1}h_s,
+\]
+and transforms the resolvent equation into
+$V_s=\widetilde h_s+\widetilde Q_sV_s$.
+Every transition of $\widetilde Q_s$ strictly increases real population;
+its finite population restrictions are nilpotent.
+
+\begin{proposition}\label{awc:compact-quasinilpotent}
+If $\widetilde Q_s$ has a compact bounded realization on a diagonal
+weighted $\ell^2(\mathcal S,w)$, then its spectrum is $\{0\}$.
+Consequently, whenever a finite-order regularized Fredholm determinant
+is defined through a Schatten-class realization,
+\[
+ \det_m(I-\widetilde Q_s)=1.
+\]
+\end{proposition}
+\begin{proof}
+Let $P_L$ project onto states with population at most $L$.  These
+finite-rank projections tend strongly to the identity.  Strict population
+increase implies
+$(I-P_L)\widetilde Q_sP_L=0$, while
+$P_L\widetilde Q_sP_L$ is nilpotent.  Compactness gives
+\[
+ \|(I-P_L)\widetilde Q_s(I-P_L)\|\longrightarrow0.
+\]
+For any $z\ne0$, choose $L$ so that this norm is smaller than $|z|$.
+In the decomposition $P_L\ell^2\oplus(I-P_L)\ell^2$, the operator
+$zI-\widetilde Q_s$ is upper block triangular.  Its finite first
+diagonal block is invertible by nilpotence; its second is invertible
+by a Neumann series.  The usual block inverse is bounded, so $z$ is
+in the resolvent set.  The only possible spectral value is zero.
+
+Alternatively, for the determinant assertion, finite compressions of
+an $S_m$ operator converge in $S_m$ norm.  Every compressed
+$\widetilde Q_s$ is nilpotent, with determinant regularization equal
+to one.  Continuity of the regularized determinant gives the stated
+value.  The equivalent spectral product has no nonzero eigenvalues.
+\end{proof}
+
+Thus exact null-loop removal changes the obstruction, but does not
+produce a determinant whose zero is the exponent.  On a space where
+the reduced operator can be compactified, its finite-state acyclic
+structure forces that determinant to be identically one.  A useful
+critical determinant would have to come from a different, nontrivial
+renewal or genealogical reduction and an independently justified
+function-space choice.
+
+The same compactness argument applies to the \emph{raw full-environment}
+tagged-generation kernel $\mathcal K_s$: a tagged child birth strictly
+increases the total real population of the full environment, and there
+are only finitely many isomorphism classes at each bounded population.
+Consequently any compact realization of that raw kernel on a diagonal
+weighted coordinate $\ell^2$ is also quasinilpotent.  Replacing $Q_s$
+by this unquotiented $\mathcal K_s$ therefore does not by itself solve
+the determinant problem.  Finite profile kernels are different: pruning
+and identifying environments can create cycles, so they are not
+principal population compressions and are not covered by this argument.
+
+\subsection{A genuine tiny rational witness with the wrong primitive scale}
+
+The family $\mathcal F_k$ also gives an exact arithmetic illustration.
+It is a block of reachable states of the \emph{actual} kernel.  There
+are no transitions between distinct members of $\mathcal F_k$, since
+they have the same real population.  Its ordinary principal determinant
+is therefore
+\begin{equation}\label{awc:block-witness}
+ \Delta_k(s)
+ =\left(1-\frac1{2(s+N_k)}\right)^{M_k}>0.
+\end{equation}
+For every fixed $s>0$, this tends to zero very rapidly.  Its nonvanishing
+is unconditional, and the expression is rational at every rational $s$.
+
+\begin{proposition}[Exact reduced denominator of the block witness]
+\label{awc:primitive-scale}
+Fix $a=p/q>0$ in lowest terms, and put
+\[
+ g=\gcd(q,2),\qquad
+ B_k=\frac{2(p+qN_k)}g,\qquad A_k=B_k-\frac qg.
+\]
+Then $A_k,B_k$ are coprime positive integers, and
+\[
+ \Delta_k(a)=\frac{A_k^{M_k}}{B_k^{M_k}}
+\]
+is in lowest terms.  In particular, for its exact reduced denominator
+$\mathcal D_k=B_k^{M_k}$,
+\begin{equation}\label{awc:scaled-witness}
+ \mathcal D_k\Delta_k(a)=A_k^{M_k}\longrightarrow\infty.
+\end{equation}
+More quantitatively,
+\begin{equation}\label{awc:log-scale}
+ \frac{-\log\Delta_k(a)}{\log\mathcal D_k}
+ =\frac{-\log(1-[2(a+N_k)]^{-1})}{\log B_k}
+ \sim\frac1{2N_k\log N_k}\longrightarrow0.
+\end{equation}
+\end{proposition}
+\begin{proof}
+The unreduced scalar factor is
+\[
+ \frac{2(p+qN_k)-q}{2(p+qN_k)}.
+\]
+Its numerator--denominator gcd is
+$\gcd(q,2(p+qN_k))=\gcd(q,2p)=\gcd(q,2)=g$.
+This proves the exact reduced expression, which remains reduced when
+raised to the integer power $M_k$.  Since $N_k\to\infty$ and
+$M_k\to\infty$, \eqref{awc:scaled-witness} follows.
+The logarithmic ratio cancels $M_k$ exactly.  Now
+$-\log(1-u)\sim u$ at zero and $B_k\sim(2q/g)N_k$, giving
+\eqref{awc:log-scale}.
+\end{proof}
+
+This witness has both genuine nonvanishing and strong analytic decay,
+yet its \emph{actual reduced denominator} defeats the integer-separation
+argument.  Increasing the number of states makes the value smaller
+and the denominator larger by exactly the same power $M_k$; the
+ratio \eqref{awc:log-scale} shows why that amplification cannot help.
+Moreover its decay holds at every positive parameter, not only under
+the hypothetical relation $r_\infty(a)=1$.
+
+\paragraph{The remaining arithmetic transfer target.}
+The generation pressure or a new renewal operator must retain the
+off-diagonal branching information that population-graded determinants
+discard.  A prospective signed witness must both use criticality and
+admit a primitive denominator estimate strong enough to beat its
+critical residual.  The present results exclude the direct finite-order
+Fredholm construction from $Q_s$ and an exact family of small rational
+determinants; they do not exclude a properly derived generation-level
+witness and do not prove that $\mu$ is rational or irrational.
+
+One must also avoid inferring an adjacent-generation ratio limit merely
+from $A_m(\mu)^{1/m}\to1$ and a uniform upper bound on $A_m(\mu)$.
+For example, a two-type continuous-time branching model whose child
+types alternate, with rates $u=1/2$ and $v=2$, has critical parameter
+$\sqrt{uv}=1$ and, from the first type,
+\[
+ A_{2j}(1)=1,\qquad A_{2j+1}(1)=\frac12.
+\]
+The root limit is one and the coefficients are uniformly bounded,
+but adjacent ratios alternate between $1/2$ and $2$.  This example
+does not model the friend tree; it identifies an additional theorem
+that a generation-difference witness would require.  A model-specific
+ratio limit or spectral asymptotic, a nonvanishing argument for the
+resulting signed residual, and a primitive denominator bound are
+separate obligations.  The new computability theorem alone proves
+none of those stronger asymptotics.

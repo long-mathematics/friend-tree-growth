@@ -1,0 +1,451 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,microtype}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black,citecolor=blue!50!black]{hyperref}
+\usepackage{enumitem}
+\hypersetup{pdftitle={Exact renewal characterizations of the random friend-tree exponent},pdfauthor={Research note prepared for Christopher D. Long}}
+\setlist{itemsep=2pt,topsep=4pt}
+\allowdisplaybreaks
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\K}{\mathcal K}
+\newcommand{\Lgen}{\mathcal L}
+\newcommand{\Nop}{\mathcal N}
+\newcommand{\Dop}{\mathcal D}
+\newcommand{\Pop}{\mathcal P}
+\newcommand{\Bop}{\mathcal B}
+\newcommand{\dd}{\,dt}
+\title{Exact renewal characterizations of the\ random friend-tree exponent}
+\author{Research note prepared for Christopher D. Long}
+\date{November 22, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We derive an explicit positive transfer kernel for core births in the original random friend tree. If $A_m(s)$ is the expected discounted number of core vertices in genealogical generation $m$, then $r(s)=\limsup_m A_m(s)^{1/m}$ is positive, continuous, and strictly decreasing, and the exact exponent is the unique solution of $r(s)=1$. Every coefficient is computable from finite rational tree histories with an explicit truncation error. The scalar roots of $\sum_{m=1}^M A_m(s)=M$ converge to the exponent. Separately, an effective version of the existing planting argument yields a complete hierarchy of rational lower certificates and an exact convergent series with nonnegative rational terms. The outer convergence has no proved effective error rate. These are exact characterizations of the original interacting model; they do not supply a finite special-function equation, a new numerical bracket, or an arithmetic classification of the exponent.
+\end{abstract}
+
+\paragraph{Inputs and status.}
+The model is that of Krapivsky and Redner~\cite{KR}. We use the existence and planting arguments in Can Uzay's repository~\cite{Uzay}, pinned at commit
+\begin{center}\small\texttt{ba2ec2e1935e0858e6bae2b40a9ee07c9b5665aa}.\end{center}
+In particular, its mean exponent theorem and certified bracket are inputs:
+\[
+\E C_n=n^{\mu+o(1)},\qquad
+\frac{113}{200}\le\mu\le\frac{1133}{2000}<\frac{17}{30}.
+\]
+The characterizations below were derived and checked in this discussion. No claim of priority is made. The finite computations accompanying this note check finite identities, not the infinite limiting arguments.
+
+\tableofcontents
+
+\section{Continuous time and the exact core state}
+
+Give every vertex an independent rate-one clock. On a ring at $u$, choose a neighbour uniformly and attach a fresh leaf to that neighbour. A tree with $n$ vertices has total birth rate $n$. Holding times at successive population sizes are independent exponentials of rates $n$, independent of the embedded discrete tree choices.
+
+Start at the deterministic three-vertex path, rooted at its centre $r$, and write $C(t)$ for its number of non-leaves and $F(t)=\E C(t)$. This has the same exponent as the edge initial condition. Indeed, if $F_2$ denotes the edge-start mean, then $F_2(t)\le F(t)$ and $F_2(t+h)\ge(1-e^{-2h})F(t)$ for every $h>0$. The supplied exponent theorem therefore gives
+\begin{equation}\label{eq:Fgrowth}
+F(t)=\exp\{\mu t+o(t)\}.
+\end{equation}
+
+The core induces a tree $K$. At core vertex $i$, let $L_i$ be the number of neighbouring leaves, $c_i$ the number of core neighbours, and $D_i=L_i+c_i$. The pair $(K,(L_i)_{i\in K})$ is an exact state description after forgetting labels of interchangeable leaves. There are two kinds of transitions:
+\begin{align}
+L_i&\longmapsto L_i+1
+&&\text{at rate }g_i=L_i+\sum_{j\sim_K i}\frac1{L_j+c_j},\label{eq:leafrate}\\
+(L_i,c_i)&\longmapsto(L_i-1,c_i+1)
+&&\text{at rate }b_i=\frac{L_i}{L_i+c_i}.
+\label{eq:budrate}
+\end{align}
+In the second transition, a new core child is attached to $i$, with one leaf and one core neighbour. Its initial full degree is two. In particular, each core vertex produces core children at rate at most one.
+
+Let $B=\sum_i b_i$. Then $\Lgen C=B\le C$. Moreover, $B\ge1$: for a one-vertex core, $b_1=1$; otherwise both endpoints of the core tree have at least one leaf and each contributes at least $1/2$.
+
+\section{Coupon-style elimination of events without a discovery}
+
+The transferable coupon idea is to sum all transitions that do not create a new core vertex before recording the next discovery. The hazard is adaptive here, so it must remain part of the state.
+
+For $s\ge0$, discount a birth from a state of population $n$ by its holding-time transform. Its transition weight is its continuous-time rate divided by $n+s$. Split this discounted transition operator into $\Nop_s$ (attachments to existing core vertices) and $\Dop_s$ (promotion of a leaf). The discounted next-discovery kernel is exactly
+\begin{equation}\label{eq:nextdisc}
+\mathcal J_s=\sum_{q\ge0}\Nop_s^q\Dop_s.
+\end{equation}
+Before a promotion, $K$ is fixed and only the vector $(L_i)$ changes. Equations~\eqref{eq:leafrate}--\eqref{eq:budrate} therefore specify every entry using rational arithmetic when $s$ is rational.
+
+\begin{proposition}\label{prop:coupon-tail}
+For an initial state with population $n$ and discovery rate $B_0$, the tail of~\eqref{eq:nextdisc}, after retaining $q=0,\ldots,Q-1$, has row mass at most
+\begin{equation}\label{eq:coupon-tail}
+\prod_{j=0}^{Q-1}\frac{n+j-B_0}{n+j+s}.
+\end{equation}
+Here $B_0\ge1$ and the bound tends to zero.
+\end{proposition}
+\begin{proof}
+Until the next discovery, each $L_i$ can only increase and $c_i$ is fixed. Thus $B$ cannot decrease. The total non-discovery rate at population $n+j$ is $n+j-B$, at most $n+j-B_0$. Multiply the corresponding discounted probabilities for the first $Q$ births without a discovery. The remaining discounted probability of the eventual discovery is at most one. The product tends to zero because $B_0+s>0$.
+\end{proof}
+
+This is the analogue of eliminating geometric self-loops in a coupon collector. It also supplies an exact symmetry reduction: the growing collection of leaf labels is replaced by integer leaf counts on the current core.
+
+\section{A discounted core-child transfer kernel}
+
+For a finite tree $T$ and vertex $w$, write $T+w$ for attachment of a fresh leaf to $w$, and
+\[
+a_w(T)=\sum_{z\sim_T w}\frac1{D_z(T)}.
+\]
+A tagged state $(T,u)$ consists of the entire current tree and a distinguished core vertex. On bounded functions of tagged states, define
+\begin{align}
+(\Pop_s f)(T,u)
+&=\frac1{|T|+s}\sum_{w\in T}a_w(T)f(T+w,u),\label{eq:P}\\
+(\Bop_s f)(T,u)
+&=\frac1{|T|+s}\sum_{\substack{v\sim_T u\\D_v=1}}
+\frac1{D_u(T)}f(T+v,v).
+\label{eq:B}
+\end{align}
+The tag stays fixed under $\Pop_s$; $\Bop_s$ records a child born to that tag and moves the tag to the child. Set
+\begin{equation}\label{eq:Kseries}
+\boxed{\K_s=\sum_{j\ge0}\Pop_s^j\Bop_s,\qquad s>0.}
+\end{equation}
+Thus $\K_s$ sums a tagged parent's discounted offspring, including all intervening evolution of its environment.
+
+Equivalently, if $v$ runs through core children born to $u$ at times $\tau_v$,
+\begin{equation}\label{eq:Kexpect}
+(\K_s f)(T,u)=\E_T\sum_v e^{-s\tau_v}f(T_{\tau_v},v).
+\end{equation}
+No independence between families is asserted or required. The full current state is retained before applying the strong Markov property.
+
+\begin{lemma}\label{lem:Kbound}
+The operator is positive, $\|\K_s\|_{\infty\to\infty}\le1/s$, and its row series is explicitly convergent. Starting from population $n$, omitting children born after the first $J$ subsequent global births produces error at most
+\begin{equation}\label{eq:rowtail}
+\frac{\|f\|_\infty}{s}\prod_{i=n}^{n+J-1}\frac{i}{i+s}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+The tag's child-birth intensity is at most one, so its total expected discounted offspring is at most $\int_0^\infty e^{-st}\,dt=1/s$. At the stopping time at which the population first reaches $n+J$, apply the same bound to the future offspring and multiply by the Laplace transform of that stopping time. The independent exponential holding times give the product in~\eqref{eq:rowtail}.
+\end{proof}
+
+For a discrete history $T_k\to\cdots\to T_n$ starting with $k$ vertices, followed by promotion of a specified leaf $v$ adjacent to the tag $u$, the kernel weight is
+\begin{equation}\label{eq:historyweight}
+\left[\prod_{j=k}^{n-1}\frac{j}{j+s}\,p(T_j,T_{j+1})\right]
+\frac1{(n+s)D_u(T_n)}.
+\end{equation}
+Here $p$ is the original discrete transition probability. For rational $s$, every finite history weight and every fixed matrix entry is rational. An entire row sum or a coefficient below need not itself be rational.
+
+\section{The exact characteristic equation}
+
+Declare the parent of a newly promoted core vertex to be its previous core neighbour. The resulting genealogy is exactly the core tree rooted at the original centre. Let $Z_m(t)$ count vertices of generation $m$ born by time $t$, with $Z_0(t)=1$.
+
+\begin{lemma}\label{lem:generations}
+For $m\ge1$,
+\begin{equation}\label{eq:Zm}
+\E Z_m(t)\le\frac{t^m}{m!},\qquad
+A_m(s):=(\K_s^m\1)(T_3,r)
+=\E\sum_{v:\,\mathrm{gen}(v)=m}e^{-s\tau_v}\le s^{-m}.
+\end{equation}
+Moreover, $A_m(s)\ge(e^{-s}/12)^m$.
+\end{lemma}
+\begin{proof}
+The total intensity of generation-$m$ births is at most $Z_{m-1}(t)$. Integrating inductively proves the first bound. Strong Markov and Tonelli give the identity for $\K_s^m\1$. Integrating the birth-intensity bound against $e^{-st}$ gives $A_m(s)\le s^{-m}$.
+
+For the lower bound, a newly born core has one leaf and one core neighbour. Until its first leaf gain or budding, its budding intensity is $1/2$, while its leaf-gain intensity is at most $3/2$. The chance that a budding occurs first and within one time unit is therefore at least $(1-e^{-2})/4>1/12$. At the initial centre, the corresponding rates are one and two, giving an even larger bound. Follow one such early child at each generation. Conditional probabilities multiply by the strong Markov property, and its birth time at generation $m$ is at most $m$.
+\end{proof}
+
+\begin{theorem}[Exact unique-root equation]\label{thm:root}
+For $s>0$, define
+\begin{equation}\label{eq:r}
+\boxed{r(s)=\limsup_{m\to\infty}A_m(s)^{1/m}.}
+\end{equation}
+Then $r$ is positive, continuous, and strictly decreasing. Its unique crossing of one is the original mean exponent:
+\begin{equation}\label{eq:phase}
+\boxed{r(\mu)=1,\qquad r(s)>1\ (0<s<\mu),\qquad r(s)<1\ (s>\mu).}
+\end{equation}
+\end{theorem}
+\begin{proof}
+Summing discounted core births over their generations gives, as an extended-value identity,
+\begin{equation}\label{eq:Laplace}
+1+\sum_{m\ge1}A_m(s)
+=s\int_0^\infty e^{-st}F(t)\,dt.
+\end{equation}
+This follows pathwise from $C(t)=1+\sum_{v\ne r}\1_{\{\tau_v\le t\}}$ and Tonelli, without a boundary-term argument. By~\eqref{eq:Fgrowth}, the series is finite for $s>\mu$ and infinite for $s<\mu$. Hence $r(s)\le1$ above $\mu$ and $r(s)\ge1$ below $\mu$.
+
+Put $g(s)=\log r(s)=\limsup_m m^{-1}\log A_m(s)$. Each $A_m$ is a Laplace transform of a positive measure, so H\"older gives convexity of $\log A_m$. The convexity inequality survives the limsup. Lemma~\ref{lem:generations} gives finite bounds
+\[
+-s-\log12\le g(s)\le-\log s.
+\]
+Thus $g$ is finite, convex, and continuous on $(0,\infty)$.
+
+For $s>\mu$, interpolate between a point $s_0\in(\mu,s)$ where $g(s_0)\le0$ and a point $s_2>\max\{1,s\}$ where $g(s_2)<0$. Convexity gives $g(s)<0$. For $s<\mu$, if $g(s)\le0$, interpolate to a point $s_2>1$ through some $u\in(s,\mu)$. This would give $g(u)<0$, a contradiction. Continuity gives $g(\mu)=0$.
+
+The function $g$ is nonincreasing by Laplace monotonicity. If it were equal at two distinct arguments, convexity and monotonicity would force it to be constant thereafter. This contradicts $g(s)\le-\log s\to-\infty$. It is therefore strictly decreasing.
+\end{proof}
+
+\begin{remark}[What kind of spectral statement is proved]
+The quantity $r(s)$ is a growth factor seen from the specified seed. We do not identify it with the operator-norm spectral radius, assert an eigenvector, or replace the limsup by a limit. All those statements would require additional arguments. A fixed-population finite compression of $\K_s$ is nilpotent, because every transfer increases the ambient population. Its Perron eigenvalue is zero and its determinant $\det(I-\K)$ is one. Such finite eigenvalues do not approximate~\eqref{eq:r}.
+\end{remark}
+
+\section{Explicit coefficients and certified finite approximations}
+
+Let $p_{m,n}$ be the probability that the arrival producing the $n$-vertex discrete tree promotes a leaf in generation $m$, starting from the centre-rooted $T_3$. Finite tree enumeration computes $p_{m,n}$ exactly. If $\nu_n(T)$ is the rooted-tree distribution, update it by
+\[
+\nu_{n+1}(T+w)\mathrel{+}=\nu_n(T)\frac1n\sum_{z\sim_T w}\frac1{D_z(T)}.
+\]
+When $w$ is a leaf at distance $m$ from the original centre, the same contribution is added to $p_{m,n+1}$. Root-preserving isomorphic trees can be merged, retaining all vertex multiplicities.
+
+Independence of holding times gives the explicit positive series
+\begin{equation}\label{eq:Amseries}
+\boxed{A_m(s)=\sum_{n=4}^{\infty}p_{m,n}\prod_{j=3}^{n-1}\frac{j}{j+s}.}
+\end{equation}
+For example,
+\[
+p_{1,4}=\frac13,\qquad p_{1,5}=\frac5{24},\qquad p_{2,5}=\frac1{24}.
+\]
+Thus the first terms are $A_1(s)=1/(s+3)+5/[2(s+3)(s+4)]+\cdots$ and $A_2(s)=1/[2(s+3)(s+4)]+\cdots$.
+
+\subsection{A direct population-tail bound}
+Write $A_{m,N}(s)$ for~\eqref{eq:Amseries} truncated at $n=N$. For every $T>0$, put $p=e^{-T}$. Then
+\begin{equation}\label{eq:Amtail}
+\begin{split}
+0\le A_m(s)-A_{m,N}(s)
+\le{}&s^{-m}e^{-sT}\sum_{j=0}^{m-1}\frac{(sT)^j}{j!}\\
+&+\frac3p\sum_{a=0}^{3}\binom{N+1}{a}p^a(1-p)^{N+1-a}.
+\end{split}
+\end{equation}
+The first term bounds births after $T$, using intensity at most $t^{m-1}/(m-1)!$. Omitted births before $T$ are bounded by $N(T)\1_{\{N(T)>N\}}$. The Yule law started from three vertices is negative binomial; its size-biased tail is the second term. Choosing $T$ and then $N$ makes the error arbitrarily small.
+
+\subsection{A fully rational recursive approximation}
+There is an alternative that avoids transcendental error calculations. Fix $A>1$. In each row of $\K_s$ starting at population $n$, retain child rewards only through the first $J=N-n$ global births, where
+\[
+N=\lceil A(n+s)\rceil.
+\]
+Call the resulting operator $\K_s^{[A]}$. By~\eqref{eq:rowtail},
+\[
+\|\K_s-\K_s^{[A]}\|\le\frac{A^{-s}}s.
+\]
+Indeed, $\log(1+s/i)\ge s/(i+s)$ gives
+\[
+\prod_{i=n}^{N-1}\frac{i}{i+s}
+\le\left(\frac{n+s}{N+s}\right)^s\le A^{-s}.
+\]
+The telescoping identity for powers and $\|\K_s^{[A]}\|\le1/s$ now imply
+\begin{equation}\label{eq:relativecut}
+\boxed{0\le A_m(s)-((\K_s^{[A]})^m\1)(T_3,r)
+\le m s^{-m}A^{-s}.}
+\end{equation}
+For rational $s=a/d>0$, choose $A=q^d$, $q\ge2$ an integer. Both the finite approximation and its error bound $m(d/a)^m q^{-a}$ are rational. Each fixed-$m$ calculation is finite because the population cutoff is applied only $m$ times. This proves coefficient computability with a prescribed error. It does not give an error rate for the outer limit defining $r$.
+
+\section{A convergent sequence of scalar root equations}
+
+\begin{theorem}\label{thm:scalarroots}
+Let $H_M(s)=\sum_{m=1}^{M}A_m(s)$. For all sufficiently large $M$, the equation
+\begin{equation}\label{eq:scalarroot}
+\boxed{H_M(s_M)=M}
+\end{equation}
+has a unique positive root, and $s_M\to\mu$.
+\end{theorem}
+\begin{proof}
+For $s>\mu$, $H_M(s)$ is bounded above by the convergent full sum, so it is eventually less than $M$. For $0<s<\mu$, choose $0<a<1/e$ and put $t=aM$. Lemma~\ref{lem:generations} and the ratio bound on the exponential series give
+\[
+\sum_{m>M}\E Z_m(aM)\le\frac{(ea)^{M+1}}{1-a}.
+\]
+Every birth by time $aM$ receives discount at least $e^{-saM}$. Consequently,
+\[
+H_M(s)\ge e^{-saM}\left[F(aM)-1-\frac{(ea)^{M+1}}{1-a}\right].
+\]
+By~\eqref{eq:Fgrowth}, this grows exponentially in $M$ and is eventually larger than $M$. Each $H_M$ is continuous and strictly decreasing, with limit zero at infinity. The intermediate value theorem gives a unique root between any fixed $s_-<\mu<s_+$ for all sufficiently large $M$, proving convergence.
+\end{proof}
+
+Neither monotonicity of $s_M$ nor a computable bound on $|s_M-\mu|$ has been established. The coefficient errors in Section~5 must not be confused with this outer approximation error.
+
+\section{A second exact construction: rational lower certificates}
+
+This section makes the planting argument in~\cite{Uzay} effective and combines it with a positive killed-process series. It supplies a genuinely convergent nonnegative rational expansion, although the outer search is expensive.
+
+\subsection{A killed seed and its generating series}
+Fix integers $M\ge2$, $k\ge2$, a rooted $k$-vertex tree $(T,v)$, and a population cutoff $R\ge k$. When the current internal tree is $H$, accept attachment to $w$ at rate
+\[
+q_v(H,w)=\sum_{\substack{u\sim_H w\\u\ne v}}\frac1{d_H(u)}
++\frac{\1_{\{v\sim_H w\}}}{d_H(v)+1}.
+\]
+Kill at root rejection rate $1/(d_H(v)+1)$, independently at rate $1/M$, and on any birth beyond $R$. On a state with $n$ internal vertices the diagonal is $-(n+1/M)$; root rejection is already part of the total clock rate $n$ and must not be subtracted again.
+
+Let $Q_R$ be this finite rational generator and $c(H)$ the number of internal vertices of degree at least two. Define
+\[
+f_R(s)=e_T^{\mathsf T}e^{sQ_R}c.
+\]
+Let $B_n$ be the rectangular matrix of accepted birth rates from size $n$ to size $n+1$, and set
+\[
+\alpha_j(T,v)=e_T^{\mathsf T}B_kB_{k+1}\cdots B_{k+j-1}c_{k+j},
+\qquad\alpha_0=c(T).
+\]
+These are nonnegative rational coefficients, distinct from the genealogical $A_m(s)$.
+
+\begin{proposition}\label{prop:killedpoly}
+Writing $x=e^{-s}$,
+\begin{equation}\label{eq:killedpoly}
+\boxed{f_R(s)=x^{k+1/M}\sum_{j=0}^{R-k}\frac{\alpha_j(T,v)}{j!}(1-x)^j.}
+\end{equation}
+The positive series
+\[
+G_{T,v}(z)=\sum_{j\ge0}\frac{\alpha_j(T,v)}{j!}z^j
+\]
+converges for $|z|<1$, and satisfies
+\[
+f_\infty(s)=e^{-(k+1/M)s}G_{T,v}(1-e^{-s}).
+\]
+For $R\ge k$,
+\begin{equation}\label{eq:killedtail}
+0\le f_\infty(s)-f_R(s)
+\le k x^{1/M-1}\sum_{a=0}^{k}\binom{R+1}{a}x^a(1-x)^{R+1-a}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+For a fixed history of $j$ accepted births, the diagonal holding rates are $k+1/M,k+1+1/M,\ldots,k+j+1/M$. The ordered time integral is $e^{-(k+1/M)s}(1-e^{-s})^j/j!$, proving~\eqref{eq:killedpoly}. Since total accepted rate at population $n$ is at most $n$ and $c(H)\le n$, we have $\alpha_j\le(k)_j(k+j)$, giving convergence inside the unit disc.
+
+The discarded expectation is at most $e^{-s/M}\E[N_k(s)\1_{\{N_k(s)>R\}}]$ for a Yule process with $k$ founders. If $x=e^{-s}$, its size-biased negative-binomial identity is
+\[
+\E[N_k(s)\1_{\{N_k(s)>R\}}]
+=\frac{k}{x}\Pp(\operatorname{Bin}(R+1,x)\le k),
+\]
+which gives~\eqref{eq:killedtail}.
+\end{proof}
+
+\subsection{Explicit planting constants}
+Call a core vertex eligible if $c\le2,L\ge1$, or if it has $c=2,L=0$ and has a neighbour with the same property. As proved in~\cite{Uzay}, at least $C/4$ core vertices are eligible. A short count gives this: isolated bare degree-two vertices number at most $(C-1)/2$; vertices of core degree at least three number at most the core endpoints, all of which are eligible.
+
+Put $\Delta=\log2$. A prescribed rooted $k$-vertex seed can be planted beyond an eligible old core vertex, with that exterior vertex having degree at least $M$, in time
+\[
+h=(k+1)\Delta
+\]
+with probability at least
+\begin{equation}\label{eq:pi}
+\boxed{\pi_{M,k}=
+\frac{M}{(M+2)M!(k+1)^{k-2}\,2^{M+(k+2)(k+3)/2}}.}
+\end{equation}
+For completeness, the elementary probability factors are as follows.
+\begin{enumerate}
+\item In the first interval, obtain a leaf at the site with probability at least $1/16$. If necessary, keep the site and the other neighbour of an adjacent bare degree-two vertex silent, and require that vertex's first ring to choose the site.
+\item In a second interval, keep the site silent and require exactly $M$ rings of a tagged leaf. The probability is at least $2^{-M-2}/M!$, using $\log2\ge1/2$.
+\item In a third interval, require exactly one site ring, choosing a leaf, and silence of the resulting two-vertex branch thereafter. This has probability at least $M/[16(M+2)]$.
+\item Grow the prescribed seed in $k-2$ further intervals. At population $j=2,\ldots,k-1$, prescribe one internal source ring, the required neighbour, silence of the other internal clocks, and silence of the newborn. A lower probability is $2^{-j-2}/(k+1)$. Keep the exterior endpoint silent for these intervals, with additional probability $2^{-(k-2)}$.
+\end{enumerate}
+Multiplication gives~\eqref{eq:pi}. Successful branches at distinct old core sites are disjoint; their expectations can be summed without assuming independent success events.
+
+The planted branch is compared with the killed seed: root choices directed across its extra exterior edge are killed, and the imposed exterior mark condition has probability $e^{-s/M}$. Any internal core vertex of the surviving comparison is an actual core vertex. Consequently,
+\begin{equation}\label{eq:blockamp}
+F(t+h+s)\ge\frac{\pi_{M,k}}4 f_R(s)F(t).
+\end{equation}
+
+\subsection{Rational polynomial-root certificates}
+Choose $s=Mm\log2$ with $m\ge1$ an integer. Then $x=2^{-Mm}$ and $x^{1/M}=2^{-m}$, so~\eqref{eq:killedpoly} is rational. Set
+\[
+b_E=\frac{\pi_{M,k}}4 f_R(Mm\log2),\qquad H_E=k+1+Mm,
+\]
+where $E=(M,k,m,T,v,R)$ denotes the finite experiment. For $b_E>0$, iteration of~\eqref{eq:blockamp} proves
+\begin{equation}\label{eq:lower}
+\boxed{\frac{\log_2 b_E}{H_E}\le\mu.}
+\end{equation}
+Equivalently, the unique positive root of $z^{H_E}=b_E$ is at most $2^\mu$. A rational candidate $a/d$ is certified by the entirely rational comparison
+\begin{equation}\label{eq:cert}
+\boxed{b_E^d\ge2^{aH_E}.}
+\end{equation}
+
+\subsection{Completeness and the convergent rational series}
+The high-degree comparison in~\cite{Uzay} supplies, for fixed $M$, small $\varepsilon$, and sufficiently large fixed $k$, a seed and root (allowed to depend on $s$) with
+\begin{equation}\label{eq:highdegree}
+f_{M,T,v,\infty}(s)\ge\frac{e^{-\eta s}}k
+\bigl[F_2(s)-k-O(e^{-s})\bigr],
+\end{equation}
+where $F_2$ is the edge-start mean and $\eta=b(\varepsilon)\log2+9/M$ with $b(\varepsilon)\to0$. One may take $k\ge6M/\varepsilon$. The proof controls rings at original vertices and chooses an original vertex that has reached degree $M$ early; the extra-edge acceptance loss after that time is at most $e^{-s/M}$ per unit-order ring rate. This is the precise input needed from the existing existence proof.
+
+For fixed $M,k$, the planting probability and preparation time are constants. Along $s=Mm\log2\to\infty$, they have vanishing logarithmic cost. For each fixed $s$, take $R$ large using~\eqref{eq:killedtail}. Then let $M\to\infty$ and $\varepsilon\downarrow0$. Equations~\eqref{eq:lower} and~\eqref{eq:highdegree} prove
+\begin{equation}\label{eq:sup}
+\boxed{\mu=\sup_E\frac{\log_2 b_E}{H_E}.}
+\end{equation}
+Every finite experiment is independent of the unknown value of $\mu$; the existence theorem is used to prove completeness.
+
+Here is a fully specified rational sequence. At stage $j$, enumerate all experiments with $2\le M,k\le j$, $1\le m\le j$, $k\le R\le j$, and all rooted unlabelled $k$-vertex seeds. Let $D_j$ be the largest number $a/2^j$, $0\le a\le2^j$, certified by~\eqref{eq:cert} for at least one of these experiments, with zero included as a fallback. Set
+\[
+L_0=\frac{113}{200},\qquad L_j=\max\{L_{j-1},D_j\}.
+\]
+Each stage is a finite rational calculation. Equation~\eqref{eq:sup} and density of the dyadic grids imply $L_j\uparrow\mu$. Hence
+\begin{equation}\label{eq:rationalseries}
+\boxed{\mu=\frac{113}{200}+\sum_{j\ge1}(L_j-L_{j-1}).}
+\end{equation}
+All summands are nonnegative computable rationals, and their total is at most $3/2000$. This is a constructive exact expansion, but there is no proved effective outer tail bound $\mu-L_j$. It is not a fast digit algorithm.
+
+\section{A value-potential characterization}
+
+The coupon-policy viewpoint also gives an exact countable inequality problem. All finite trees in this section have at least two vertices. With $\Lgen$ the original tree generator,
+\begin{equation}\label{eq:collatz}
+\boxed{\mu=\inf\{s>0:\ \exists\,V(T)<\infty\text{ for each finite }T,
+\ V(T)\ge C(T),\ \Lgen V(T)\le sV(T)\}.}
+\end{equation}
+For the lower direction, localization and the nonnegative supermartingale inequality give $\E_T C(t)\le e^{st}V(T)$, hence $\mu\le s$.
+
+Conversely, every fixed finite tree is reachable from the initial edge with positive probability by a fixed time. This and the Markov property bound its future mean by a constant times a time-shifted $F_2$. For $s>\mu$,
+\[
+W_s(T)=\int_0^\infty e^{-st}\E_T C(t)\,dt
+\]
+is therefore finite for every fixed $T$, and $W_s(T)\ge C(T)/s$. The first-jump recursion gives $\Lgen W_s=sW_s-C$. Thus $V=sW_s$ is admissible in~\eqref{eq:collatz}.
+
+A uniform upper comparison $V(T)\le K C(T)$ is \emph{not} needed. Imposing it would introduce an additional uniform-growth problem. The infimum in~\eqref{eq:collatz} is not asserted to be attained.
+
+\section{Connection to the existing research and remaining problem}
+
+The exact residual-mass identities in the coupon/LRU work~\cite{Residual} distinguish $\E Q$ from $\E(1/Q)$. Their relevant lesson here is to retain the evolving conditional hazard when integrating waiting times. The tree's hazard changes during events without a discovery, so an independent-geometric waiting-time formula does not apply. Equation~\eqref{eq:nextdisc} is the correct state-dependent replacement.
+
+The exponential-race representation used in the Luce/Tsetlin work~\cite{Luce,LRU} supplies the holding-time factors $j/(j+s)$ and motivates identifying an exact entry surface before taking asymptotics. The surface here is a newly born core child. The policy/value-potential idea yields~\eqref{eq:collatz}. The planting construction provides finite lower comparison experiments rather than an unjustified independence assumption.
+
+There remains a substantial distinction between these exact characterizations and a useful small characteristic equation. The next analytical target is a compression of the ambient environment with error control that survives arbitrarily many genealogical generations. Neither a fixed-time approximation nor accurate computation of a fixed $A_m$ proves such control. A successful compression could give certified two-sided exponent bounds, an effective rate for $s_M\to\mu$, or a scalar integral/continued-fraction identity.
+
+No result above determines whether $\mu$ is rational. A convergent rational series and a limit of algebraic roots impose no arithmetic classification. Exponential-integral or $E$-function methods become applicable only after proving a suitable finite analytic identity for this original model. The tractable modified redirection models in~\cite{Modified} have different rules; their scalar equations cannot be substituted here.
+
+\section{Computational checks and accompanying code}
+
+The companion scripts use Python's exact \texttt{Fraction} arithmetic. \texttt{killed\_kernel.py} implements root-preserving canonical trees, accepted-rate aggregation, the coefficients $\alpha_j$, the dyadic finite kernel, its rational tail bound, and the certificate comparison. For an edge rooted at one endpoint, it gives
+\[
+\alpha_0=0,\quad\alpha_1=\frac32,\quad\alpha_2=\frac{61}{12},\quad
+\alpha_3=\frac{787}{36}.
+\]
+The first two nonzero coefficients were also calculated directly from the two possible rooted three-vertex states. For $M=2,m=1,R=8$,
+\[
+f_8(2\log2)=\frac{1230867145173}{4697620480000}
+\approx0.262019281977628.
+\]
+A separately assembled 199-state generator matrix gives the same value by a floating-point matrix exponential, within $2\times10^{-16}$. An additional centre-rooted star seed gives agreement as well. These tiny experiments are checks of the finite polynomial identity; they do not improve the known exponent bounds.
+
+\texttt{genealogy\_kernel.py} computes the rational $p_{m,n}$ and finite partial sums in~\eqref{eq:Amseries}, with checks against small exact core expectations. Run the scripts from their common folder:
+\begin{verbatim}
+python killed_kernel.py
+python genealogy_kernel.py
+\end{verbatim}
+No dependency beyond the Python standard library is needed for the rational calculations. SciPy is optional for the matrix-exponential comparison. All outer limits and completeness claims are established by the mathematical arguments, not inferred from these small numerical examples.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{KR} P. L. Krapivsky and S. Redner,
+\emph{Emergent Network Modularity}, J. Stat. Mech. 073405 (2017).
+\url{https://arxiv.org/abs/1706.01514}.
+\bibitem{Uzay} Can Uzay,
+\emph{The random friend tree exponent is not 17/30: proofs and exact-arithmetic checkers}, repository at commit
+\texttt{ba2ec2e1935e0858e6bae2b40a9ee07c9b5665aa}.
+\url{https://github.com/uzay-eth/friend-tree-exponent}.
+In particular, \texttt{proofs/existence.md}, \texttt{proofs/almost-sure-exponent.md}, and \texttt{proofs/bracket-motifs.md}. The prose is licensed CC BY 4.0. Section~7 adapts the planting and comparison argument, adding explicit rational constants and finite polynomial evaluations.
+\bibitem{Residual} Christopher D. Long,
+\emph{Residual-Mass Transform Order for LRU Caching and the Coupon Collector}, research manuscript (June 2026), Paper VII in
+\url{https://github.com/long-mathematics/nonuniform-random-permutations}.
+\bibitem{Luce} Christopher D. Long,
+\emph{Boundary, Terminal, and Diagonal Limit Laws for Luce Permutations}, research manuscript, May 14, 2026 version.
+\bibitem{LRU} Christopher D. Long,
+\emph{Radial Extremality for LRU Caching and the Fill--Holst Conjecture} (2026).
+\url{https://arxiv.org/abs/2605.26107}.
+\bibitem{Modified} H. Hartle, P. L. Krapivsky, S. Redner, and Y. Zhang,
+\emph{Anomalous scaling in redirection networks} (2026).
+\url{https://arxiv.org/abs/2604.01540}.
+\end{thebibliography}
+\end{document}

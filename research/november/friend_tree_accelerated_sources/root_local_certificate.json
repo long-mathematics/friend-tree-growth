@@ -1,0 +1,69 @@
+{
+  "status": "PASS",
+  "s": "99/175",
+  "global_primal_defect_bound": "8/25",
+  "score_coefficients_p_b": [
+    [
+      0,
+      0,
+      "553777/1000000"
+    ],
+    [
+      0,
+      1,
+      "107119/125000"
+    ],
+    [
+      1,
+      0,
+      "-12753/15625"
+    ],
+    [
+      0,
+      2,
+      "-71377/500000"
+    ],
+    [
+      1,
+      1,
+      "-556/3125"
+    ],
+    [
+      2,
+      0,
+      "25506/15625"
+    ]
+  ],
+  "score_at_newborn": "1804169/2000000",
+  "score_at_newborn_decimal": 0.9020845,
+  "certificate": "Exact nonnegative Bernstein coefficients after subdivision for epsilon times denominator plus/minus the all-tree residual numerator.",
+  "domain": "p,q in[0,1/2], b in[0,1-p], c in[0,1-q]; contains every physical root and child degree/core-degree pair.",
+  "inequalities": [
+    {
+      "degrees": [
+        5,
+        3,
+        4,
+        2
+      ],
+      "accepted_boxes": 1,
+      "splits": 0,
+      "maximum_depth": 0,
+      "minimum_Bernstein_lower": "168011/25000000"
+    },
+    {
+      "degrees": [
+        5,
+        3,
+        4,
+        2
+      ],
+      "accepted_boxes": 9,
+      "splits": 8,
+      "maximum_depth": 6,
+      "minimum_Bernstein_lower": "75363411/89600000000"
+    }
+  ],
+  "seconds": 0.201690186997439,
+  "scope": "Global bounded primal starting score; no new exponent endpoint and no geometric convergence claimed."
+}

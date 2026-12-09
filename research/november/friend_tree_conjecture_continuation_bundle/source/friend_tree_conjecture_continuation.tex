@@ -1,0 +1,1389 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype,booktabs}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black,citecolor=blue!50!black]{hyperref}
+\hypersetup{pdftitle={Friend-tree conjectures: exceptional loci and resolvent returns},pdfauthor={Research note prepared for Christopher D. Long}}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\title{Friend-tree conjectures:\\exceptional loci and resolvent returns}
+\author{Research note prepared for Christopher D. Long}
+\date{November 23, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+This continuation proves an exact exceptional-polynomial classification
+for rational critical roots of polynomial Mellin--exponential kernels,
+with effective computation and a rationality decision for each strictly
+positive rational polynomial kernel.
+An extension to algebraic critical roots needs only the weaker
+specialization statement $J(a)\notin\mathbb Q(a)$, where
+$J(a)=\int_0^1x^ae^{x-1}dx$. Positive rational polynomial kernels,
+even with nonnegative coefficients, can have an algebraic irrational
+critical root; an explicit example lies inside the current friend-tree
+interval. Thus positivity and an exponential factor alone are insufficient
+for transcendence. We also prove functional algebraic independence for
+irrational parameters, an exact Pad\'e remainder formula, and an arithmetic
+denominator-growth obstruction in every algebraic degree. For friend-tree growth, a new proof at
+the resolvent level removes a supremum/integration obstacle and sharpens
+the necessary exit-mass bound under a hypothetical uniformity gap.
+The equality $\lambda=\mu$, effective two-sided computability of the
+original exponent, and its irrationality or transcendence remain unproved.
+\end{abstract}
+\newpage
+\tableofcontents
+\newpage
+
+\section{The precise status and the inputs used here}
+
+The random friend tree attaches each new vertex to a uniformly chosen
+neighbour of a uniformly chosen existing vertex~\cite{KR}. In the
+continuous-time version, each real vertex has a rate-one clock.
+A core is a vertex of full degree at least two, and $C$ counts cores.
+The original mean exponent is denoted by $\mu$. Our previous notes
+distinguish it from the uniform newborn exponent $\lambda$:
+\[
+ 0.5650\le\mu\le\lambda\le0.5664485422.
+\]
+These endpoints and the existence results are inputs from the pinned
+certificate and the preceding notes~\cite{Uzay,Prior,Uniform}; no improved
+numerical endpoint is asserted in this continuation.
+
+A retained component has one inert parent stub at its root. The stub
+contributes to degree and sends no arrivals; selecting it is a null
+event. The inert generator and semigroup are $\mathcal L_\infty$ and
+$P_t^\infty$. The inert newborn consists of a root core, one real leaf,
+and this stub. For a newborn in admissible actual finite environment $x$,
+write
+\[
+ F_x(t)=\mathbb E_x C_{\rm tag}(t),\quad
+ G(t)=\sup_xF_x(t),\quad H(t)=1+\int_0^tG(u)du.
+\]
+The established limits are
+\[
+ \lambda=\lim_{t\to\infty}\frac{\log G(t)}t
+ =\lim_{t\to\infty}\frac{\log H(t)}t
+ =\inf_{T>0}\frac{\log H(T)}T.
+\]
+Each fixed rational-time $H(T)$ is effectively computable. The inert
+newborn mean has exponent $\mu$. An old retained component with $c$
+initial cores has future mean at most $cH(t)$, uniformly over its
+admissible actual exterior. For $s>\mu$, the pointwise inert resolvent
+\[
+ V_s(y)=\int_0^\infty e^{-st}P_t^\infty C(y)dt
+\]
+is finite at every fixed finite state. This statement does not give a
+bound uniform in old states.
+
+The preceding note proves two further inputs used below. If
+$\mu<\lambda$, and $\delta=1/(M+1)<\lambda-\mu$, the hybrid process
+which deletes parent-to-tag arrivals after the parent degree first
+exceeds $M$ has a uniform mean $A_M(t)$ of exponential rate strictly
+less than $\lambda$. Also, for a permanently frozen parent of degree
+two, its newborn mean $F_{{\rm fr},2}$ satisfies
+\[
+ \limsup_{t\to\infty}t^{-1}\log F_{{\rm fr},2}(t)
+ \le\theta\mu+(1-\theta)\lambda,
+ \qquad 0<\theta<1/2.
+\]
+These are results of the previous controlled-moment and parent-likelihood
+arguments; they are not inferred from the new comparison hypotheses.
+
+\paragraph{What is and is not resolved.}
+The positive-kernel transcendence heuristic is disproved by explicit
+examples below. The polynomial Mellin normal form, rational-root
+classification, functional independence, and return criterion are
+proved. The algebraic-parameter specialization and root-monotonicity
+statements are conjectural or sufficient conditions, explicitly marked
+as such. In particular the auxiliary Mellin critical roots below are
+not identified with the original friend-tree exponent.
+
+The existing lower-certificate search is complete for rational $s<\mu$;
+the uniform upper search is complete for rational $s>\lambda$. Thus
+$\lambda=\mu$ would give effective two-sided computation by dovetailing
+the two searches. A new theorem equating these thresholds is still
+needed. Numerical enclosures alone would not settle arithmetic nature.
+
+% Mellin arithmetic continuation, November 23, 2026.
+% Fragment: amsmath, amssymb, amsthm; theorem/proposition/corollary/proof.
+% Labels have prefix mex:. The arithmetic input at rational parameters is
+% the rational Mellin-specialization theorem proved in the companion EIT note.
+
+\section{Exact exceptional loci for a Mellin--exponential packet}
+\label{mex:section}
+
+The following finite reduction distinguishes a genuine arithmetic target
+from a false unrestricted transcendence conjecture. Set
+\[
+ J(s)=\int_0^1x^s e^{x-1}\,dx,\qquad
+ I_p(s)=\int_0^1x^s p(x)e^{x-1}\,dx
+ \quad(s>-1),
+\]
+where $p(x)=\sum_{n=0}^N p_nx^n\in\mathbb Q[x]$. The rational
+Mellin-specialization theorem, reproved independently in
+Proposition~\ref{msa:rational-case} below, gives
+\begin{equation}\label{mex:rational-input}
+ a\in\mathbb Q,\quad a>-1
+ \quad\Longrightarrow\quad J(a)\notin\overline{\mathbb Q}.
+\end{equation}
+The results below use this theorem only for rational $a$.
+All statements about arbitrary algebraic $a$ that require a further
+specialization theorem are explicitly conditional.
+
+\subsection{A denominator-free polynomial normal form}
+
+Write $(u)_{\underline k}=u(u-1)\cdots(u-k+1)$ and
+$(u)_{\overline k}=u(u+1)\cdots(u+k-1)$, with both empty products equal
+to one. Define
+\[
+ C_n(s)=(-1)^n(s+1)_{\overline n},\qquad R_0(s,x)=0,
+\]
+and, for $n\ge1$,
+\begin{equation}\label{mex:monomial-primitive}
+ R_n(s,x)=\sum_{k=0}^{n-1}
+  (-1)^k(s+n)_{\underline k}x^{n-1-k}.
+\end{equation}
+Put
+\begin{align}
+ R_p(s,x)&=\sum_{n=0}^Np_nR_n(s,x),\notag\\
+ C_p(s)&=\sum_{n=0}^Np_n(-1)^n(s+1)_{\overline n},\label{mex:reduced-coefficient}\\
+ B_p(s)&=R_p(s,1)
+ =\sum_{n=1}^Np_n\sum_{k=0}^{n-1}
+       (-1)^k(s+n)_{\underline k}.
+ \label{mex:boundary-coefficient}
+\end{align}
+These are polynomials with rational coefficients. If $p\in\mathbb Z[x]$,
+they have integer coefficients; the reduction introduces no denominators.
+
+\begin{proposition}[Exact one-dimensional reduction]
+\label{mex:normal-form}
+For every real $s>-1$,
+\begin{equation}\label{mex:integral-normal-form}
+ \boxed{I_p(s)=B_p(s)+C_p(s)J(s).}
+\end{equation}
+More precisely, over $\mathbb Q[s,x]$ one has the identity
+\begin{equation}\label{mex:twisted-normal-form}
+ p(x)=x\partial_x R_p(s,x)+(s+1+x)R_p(s,x)+C_p(s).
+\end{equation}
+It is the unique representation of $p$ with a polynomial primitive and
+an $x$-independent remainder. If $p\ne0$ has degree $N$, then
+$C_p\ne0$ and $\deg C_p=N$.
+\end{proposition}
+\begin{proof}
+For the operator
+\[
+ T_sR=x\partial_xR+(s+1+x)R
+\]
+we have $T_sx^{n-1}=x^n+(s+n)x^{n-1}$. Hence the recurrences
+\[
+ R_n=x^{n-1}-(s+n)R_{n-1},\qquad
+ C_n=-(s+n)C_{n-1}
+\]
+give $x^n=T_sR_n+C_n$, beginning with $R_0=0$, $C_0=1$.
+They also give the displayed closed formulas. The degree in $x$ of
+$T_sR$ is $1+\deg_xR$ for every nonzero polynomial $R$, so no
+nonzero $T_sR$ is constant. This proves uniqueness. Finally,
+\[
+ \frac{d}{dx}\{x^{s+1}e^{x-1}R_p(s,x)\}
+ =x^se^{x-1}T_sR_p(s,x).
+\]
+At zero the expression in braces tends to zero for $s>-1$; at one
+it equals $R_p(s,1)$. Integration proves
+\eqref{mex:integral-normal-form}. The highest-degree term in
+$C_p$ is $(-1)^Np_Ns^N$, which proves the final assertion.
+\end{proof}
+
+\subsection{An effectively computable exceptional polynomial}
+
+For $p\ne0$, form the monic greatest common divisor
+\begin{equation}\label{mex:gcd}
+ G_p(s)=\gcd_{\mathbb Q[s]}\bigl(C_p(s),B_p(s)-1\bigr).
+\end{equation}
+If $p=0$, take $G_p=1$; then $I_p(s)=1$ has no solutions.
+The gcd is always a nonzero polynomial and is computed by exact
+rational arithmetic.
+
+\begin{theorem}[Exact rational-root classification]
+\label{mex:rational-classification}
+For every rational $a>-1$,
+\begin{equation}\label{mex:rational-equivalence}
+ I_p(a)=1\quad\Longleftrightarrow\quad G_p(a)=0.
+\end{equation}
+For every real $a>-1$, irrespective of its arithmetic nature,
+$G_p(a)=0$ implies $I_p(a)=1$. Thus $G_p$ exactly describes the
+specializations where the integral is a twisted boundary term equal
+to one, and describes all rational critical roots. In particular,
+all real critical roots outside the real zero set of $G_p$ are irrational.
+\end{theorem}
+\begin{proof}
+The normal form gives
+\[
+ I_p(a)-1=B_p(a)-1+C_p(a)J(a).
+\]
+If $a$ is rational and $C_p(a)\ne0$, an equality $I_p(a)=1$
+would put $J(a)$ in $\mathbb Q$, contrary to
+\eqref{mex:rational-input}. Hence a rational critical root has
+$C_p(a)=B_p(a)-1=0$. This is equivalent to $G_p(a)=0$.
+Conversely, the two coefficient equalities give $I_p(a)=1$
+for every real $a>-1$ directly from the integral identity.
+\end{proof}
+
+For a full algebraic-root classification, the following is a precise,
+weaker target than transcendence of every individual Mellin value:
+\begin{equation}\tag{MS}\label{mex:minimal-conjecture}
+ a\in\overline{\mathbb Q}\cap(-1,\infty)
+ \quad\Longrightarrow\quad J(a)\notin\mathbb Q(a).
+\end{equation}
+Condition \textup{(MS)} is known here when $a$ is rational. Its extension
+to algebraic irrational $a$ is an additional arithmetic conjecture, not
+a consequence of the polynomial reduction or the existing EIT theorem.
+
+\begin{corollary}[Conditional exact algebraic-root classification]
+\label{mex:algebraic-classification}
+Assume \textup{(MS)}. For every algebraic real $a>-1$,
+\[
+ I_p(a)=1\quad\Longleftrightarrow\quad G_p(a)=0.
+\]
+Consequently every real critical root outside the zero set of $G_p$
+is transcendental. If an isolating interval for such a root contains
+no real zero of $G_p$, the arithmetic conclusion follows from a finite
+exact polynomial computation.
+\end{corollary}
+\begin{proof}
+If $C_p(a)\ne0$, then $I_p(a)=1$ forces
+$J(a)=(1-B_p(a))/C_p(a)\in\mathbb Q(a)$, contradicting
+\textup{(MS)}. The rest is identical to the preceding proof.
+\end{proof}
+
+The same formulas work coefficientwise for $p(s,x)\in\mathbb Q[s,x]$;
+the reduced coefficients are still polynomials in $s$. For rational
+functions of $s$, first clear their specified denominators and exclude
+their poles. If the two residual coefficients vanish identically, the
+characteristic residual itself is identically zero and supplies no
+isolating equation. Otherwise their gcd is nonzero and gives the same
+explicit finite witness for an \emph{exact} characteristic equation in
+this packet. A finite approximation to such an equation is insufficient.
+
+\subsection{Effective roots and decidable rationality in the finite class}
+
+\begin{theorem}[A complete algorithm for the positive polynomial class]
+\label{mex:effective-positive-root}
+Let $p\in\mathbb Q[x]$ be strictly positive on $[0,1]$. Then
+$I_p(s)=1$ has exactly one real root $\alpha>-1$, and $\alpha$ is
+effectively computable to arbitrary prescribed accuracy from $p$.
+Its rationality is decidable, unconditionally:
+\[
+ \alpha\in\mathbb Q
+ \quad\Longleftrightarrow\quad
+ G_p\text{ has a rational root in }(-1,\infty).
+\]
+If $G_p$ has any real root in $(-1,\infty)$, that root is $\alpha$;
+real-root isolation gives an exact algebraic representation of it.
+If $G_p$ has no real root there, $\alpha$ is irrational unconditionally
+and transcendental under \textup{(MS)}.
+\end{theorem}
+\begin{proof}
+Differentiation under the integral gives
+$I_p'(s)=\int_0^1x^s\log(x)p(x)e^{x-1}\,dx<0$ for $s>-1$.
+Strict positivity at zero and continuity imply
+$I_p(s)\to+\infty$ as $s\downarrow-1$. If
+$M_p=\sum_{m=0}^N|p_m|$, then $I_p(s)\le M_p/(s+1)$, so
+$I_p(s)\to0$ as $s\to+\infty$. Continuity therefore gives a
+unique root.
+
+Here is an explicit certified evaluation procedure at any rational
+$r>-1$. For $L\ge0$, put
+\[
+ S_L(r)=\sum_{n=0}^L\frac1{n!}
+             \sum_{m=0}^N\frac{p_m}{r+n+m+1}\in\mathbb Q.
+\]
+Termwise integration of the exponential series gives
+\begin{equation}\label{mex:effective-tail}
+ \left|I_p(r)-e^{-1}S_L(r)\right|
+ \le \frac{M_p}{r+1}
+      \frac{L+2}{(L+1)(L+1)!}.
+\end{equation}
+Indeed, bound each inner sum in absolute value by $M_p/(r+1)$,
+use $e^{-1}<1$, and bound the factorial tail by a geometric series
+with first term $1/(L+1)!$ and ratio $1/(L+2)$.
+Rational upper and lower bounds for $e^{-1}$ are obtained by
+reciprocating certified bounds from the exponential series.
+Thus \eqref{mex:effective-tail} gives converging rational enclosures
+for $I_p(r)$.
+
+First test the exact polynomial equality $G_p(r)=0$.
+If it holds, $r=\alpha$. Otherwise the rational-root classification
+proves $I_p(r)\ne1$, so successive certified enclosures eventually
+determine its strict sign relative to one. Searching the rational
+points $-1+2^{-k}$ and positive integers produces a strict bracket,
+unless an exact rational root is found first. Certified bisection
+then gives intervals of any prescribed width containing $\alpha$.
+Every step terminates by the established strict sign or by the exact
+polynomial equality test.
+
+The polynomial $G_p$ is nonzero. Its rational roots are determined
+by a finite exact computation, proving the rationality decision.
+Its real roots and their positions relative to $-1$ are likewise
+effectively determined by real algebraic root isolation. Every
+admissible root is a root of $I_p-1$, so uniqueness identifies it
+with $\alpha$. If there is no admissible real root, there is no
+admissible rational root; the unconditional irrationality and the
+conditional transcendence follow from the preceding theorems.
+\end{proof}
+
+Thus effective computability and a finite rationality decision are
+both established for this entire finite polynomial Mellin class.
+The additional assertion that all its nonexceptional roots are
+transcendental is precisely where \textup{(MS)} is needed.
+This theorem applies to the original friend-tree exponent only if
+an exact reduction to this class is proved; no such reduction has
+been established.
+
+\subsection{A positive rational kernel with an algebraic irrational root}
+
+\begin{proposition}[An explicit counterexample inside the friend-tree bracket]
+\label{mex:positive-counterexample}
+For every rational $c>0$, set
+\[
+ p_c(x)=c(1-x)+2x^2+x^3.
+\]
+This fixed polynomial is strictly positive on $[0,1]$, and the equation
+$I_{p_c}(s)=1$ has the unique real solution
+\begin{equation}\label{mex:explicit-algebraic-root}
+ \boxed{s=\sqrt c-1\qquad(s>-1).}
+\end{equation}
+For $c=49/20$, this is the algebraic irrational number
+\[
+ \alpha=\sqrt{49/20}-1
+ =0.5652475842498528\ldots,
+\]
+which lies strictly between $0.5650$ and $0.5664485422$.
+\end{proposition}
+\begin{proof}
+With $b=\sqrt c>0$, direct differentiation gives
+\begin{equation}\label{mex:explicit-primitive}
+ \frac{d}{dx}\left[
+ x^b e^{x-1}\{b(1-x)+x^2\}\right]
+ =x^{b-1}e^{x-1}\{c(1-x)+2x^2+x^3\}.
+\end{equation}
+The primitive is zero at $x=0$ and one at $x=1$, proving the
+claimed critical identity. Because $p_c>0$,
+\[
+ I_{p_c}'(s)=\int_0^1x^s\log(x)p_c(x)e^{x-1}\,dx<0.
+\]
+Thus the solution is unique. Alternatively, the exact normal form is
+\begin{align*}
+ B_{p_c}(s)-1&=(s+1)^2-c,\\
+ C_{p_c}(s)&=-(s+2)\{(s+1)^2-c\},\\
+ G_{p_c}(s)&=(s+1)^2-c,
+\end{align*}
+and therefore
+\begin{equation}\label{mex:factorization}
+ I_{p_c}(s)-1
+ =\{(s+1)^2-c\}\{1-(s+2)J(s)\}.
+\end{equation}
+The second factor is strictly negative for $s>-1$, since
+$e^{x-1}>x$ on $0<x<1$ implies $J(s)>1/(s+2)$.
+Finally, the two stated bracket inequalities follow by adding one
+and squaring positive rational quantities. The fraction $49/20$
+is not a square in $\mathbb Q$, so its positive square root is irrational.
+\end{proof}
+
+\begin{proposition}[The counterexample can have nonnegative coefficients]
+\label{mex:positive-coefficients}
+For rational $2\le c\le49/20$, put
+\[
+ D_c=2c^2+70c-39,\qquad g(c)=c^3+44c^2-147c+78,
+\]
+and
+\begin{equation}\label{mex:nonnegative-family}
+ \widetilde p_c(x)=
+ \frac{c(c-1)(c+39)-g(c)x^2+(14c^2+153c-39)x^3+cx^6}{D_c}.
+\end{equation}
+All its coefficients are nonnegative, its constant coefficient is
+positive, and $I_{\widetilde p_c}(s)=1$ has the unique real root
+$s=\sqrt c-1$ in $s>-1$. In particular,
+\[
+ \widetilde p_2(x)=\frac{82+32x^2+323x^3+2x^6}{109}
+\]
+has root $\sqrt2-1$, while
+\begin{equation}\label{mex:bracket-nonnegative-example}
+ \widetilde p_{49/20}(x)=
+ \frac{1178009}{1156040}
+ +\frac{26671}{1156040}x^2
+ +\frac{83977}{28901}x^3
+ +\frac{490}{28901}x^6
+\end{equation}
+has the algebraic irrational root $\alpha$ inside the friend-tree bracket.
+For these two examples the exceptional polynomials are exactly
+$s^2+2s-1$ and $s^2+2s-29/20$, respectively.
+\end{proposition}
+\begin{proof}
+Let $\mathcal D=x\partial_x+x$ and define
+\[
+ V_c(x)=(1-x)
+ \bigl\{(c-1)(c+39)+c(c+39)x-8cx^2+cx^3\bigr\}.
+\]
+Direct polynomial expansion gives
+\[
+ \widetilde p_c=\frac{(c-\mathcal D^2)V_c}{D_c},\qquad
+ V_c(1)=0,\qquad -V_c'(1)=D_c.
+\]
+With $b=\sqrt c$, the polynomial
+$R=(bV_c-\mathcal DV_c)/D_c$ satisfies
+$(b+\mathcal D)R=\widetilde p_c$ and $R(1)=1$.
+Therefore $x^b e^{x-1}R(x)$ is a primitive of
+$x^{b-1}e^{x-1}\widetilde p_c(x)$ with boundary difference one.
+This proves the critical identity.
+
+For the stated range of $c$, $D_c$, $c(c-1)(c+39)$,
+$14c^2+153c-39$, and $c$ are positive. Also $g$ is increasing
+there, because $g'(c)=3c^2+88c-147>0$, whereas
+$g(49/20)=-26671/8000<0$. Thus $-g(c)>0$ throughout the
+range. Positivity of the integral's amplitude makes the Mellin
+transform strictly decreasing and proves uniqueness.
+Substitution in \eqref{mex:reduced-coefficient}--\eqref{mex:gcd}
+gives the two stated monic gcds by rational polynomial division.
+\end{proof}
+
+Moreover
+$\widetilde p_c(x)e^{x-1}=e^{-1}\sum_{n\ge0}a_nx^n$
+has $a_n\in\mathbb Q_{>0}$ for every $n$, because the polynomial
+has a positive constant term and nonnegative coefficients. Hence
+positivity of the entire infinite coefficient sequence does not
+remove the algebraic exceptional specializations either.
+
+Under $x=e^{-t}$, the example is the positive Laplace kernel
+\[
+ I_{p_c}(s)=\int_0^\infty e^{-st}
+ \underbrace{e^{-t}p_c(e^{-t})e^{e^{-t}-1}}_{k_c(t)>0}\,dt.
+\]
+It can therefore be used as the expected reproduction intensity in
+a one-type age-dependent branching model. When $c>1$, the critical
+root is positive. Positivity, rational polynomial data, a unique
+Mellin--Laplace critical root, and an exponential factor do not
+imply transcendence. In this example the failure is exactly detected
+by the computable exceptional polynomial $G_{p_c}$.
+
+\paragraph{Consequence for the friend-tree problem.}
+This is a comparison example, not an equation for the original
+friend-tree exponent $\mu$. It shows what a defensible Mellin extension
+must retain: the twisted boundary terms and their common-zero locus.
+For a genuine exact friend-tree reduction to $I_p(s)=1$, the rational
+conclusion would be unconditional after checking $G_p$; a transcendence
+conclusion would additionally require \textup{(MS)} (or an adequate
+model-specific specialization theorem). No such reduction for the
+original infinite environment kernel is asserted here.
+
+% Working research fragment.  This proves functional and approximation
+% statements; it does not prove the proposed arithmetic specialization.
+% Requires amsmath, amssymb, amsthm, hyperref and theorem/proposition/remark.
+% Labels are prefixed msa:.
+
+\section{An explicit attempt at Mellin specialization}
+\label{msa:section}
+
+Write
+\[
+ J(a)=\int_0^1x^a e^{x-1}\,dx,\qquad
+ F_a(z)=\int_0^1x^a e^{zx}\,dx\qquad(a>-1).
+\]
+The proposed arithmetic statement is that $J(a)$ is transcendental whenever
+$a>-1$ is real algebraic.  A standalone proof of the rational case is
+given below.  The results also isolate two additional facts:
+the irrational-parameter functions have no functional algebraic
+degeneracy, and a natural explicit Pad\'e construction supplies nonzero
+linear forms with exact remainder bounds.  The latter bounds do not
+prove the arithmetic statement.
+
+\subsection{Functional algebraic independence}
+
+\begin{proposition}\label{msa:functional-independence}
+For every real irrational $a>-1$, the functions $F_a(z)$ and $e^z$ are
+algebraically independent over $\mathbb C(z)$.
+\end{proposition}
+
+\begin{proof}
+Put $b=a+1>0$.  Substitution gives, as $R\to\infty$,
+\[
+ F_a(-R)=R^{-b}\int_0^R t^{b-1}e^{-t}\,dt
+ =\Gamma(b)R^{-b}+O(e^{-R}/R).
+\]
+Suppose that a nonzero polynomial relation exists.  Clearing its
+rational-function denominators and collecting powers of $e^z$ gives
+\[
+ \sum_{k=k_0}^{K}e^{kz}A_k(z,F_a(z))=0,
+ \qquad A_{k_0}\ne0,
+ \qquad A_k\in\mathbb C[z,Y].
+\]
+Divide by $e^{k_0z}$ and evaluate at $z=-R$.  The terms with $k>k_0$
+are exponentially small times a power of $R$.  On writing
+$A_{k_0}(z,Y)=\sum_jp_j(z)Y^j$, every nonzero $p_j$ contributes the
+leading power
+\[
+ \operatorname{lc}(p_j)(-1)^{\deg p_j}\Gamma(b)^j
+ R^{\deg p_j-bj}.
+\]
+These real exponents are distinct for distinct $j$, since $b$ is
+irrational.  The largest one consequently has nonzero coefficient and
+cannot be cancelled by the exponentially small terms.  This is a
+contradiction.
+\end{proof}
+
+The same proof applies to finitely many parameters $a_1,\ldots,a_r>-1$
+if $1,a_1+1,\ldots,a_r+1$ are linearly independent over $\mathbb Q$:
+the functions $e^z,F_{a_1}(z),\ldots,F_{a_r}(z)$ are algebraically
+independent over $\mathbb C(z)$.  This is a theorem about functions,
+not about their values at $z=1$.
+
+\subsection{Exact Pad\'e forms for the normalized value}
+
+For $b>1$, define the entire function
+\[
+ H_b(z)={}_1F_1(1;b;z)=\sum_{k\ge0}\frac{z^k}{(b)_k}.
+\]
+Here $(b)_k=b(b+1)\cdots(b+k-1)$ and $(b)_0=1$.  Expanding
+$e^{x-1}$ in powers of $1-x$ and evaluating the beta integrals gives
+\begin{equation}\label{msa:kummer-normalization}
+ H_b(-1)=(b-1)J(b-2).
+\end{equation}
+In particular $b=a+2$ is the relevant Kummer parameter.
+
+\begin{proposition}[Rational specialization]\label{msa:rational-case}
+For every rational $a>-1$, the number $J(a)$ is transcendental.
+\end{proposition}
+
+\begin{proof}
+Put $b=a+2>1$.  The function $H_b$ is an $E$-function.  Here is the
+denominator verification in this special case.  Write $b=u/v$ with
+positive coprime integers $u,v$, and express its $E$-coefficients as
+\[
+ c_k=\frac{k!}{(b)_k}
+ =\frac{v^kk!}{u(u+v)\cdots(u+(k-1)v)}.
+\]
+For a prime $p\nmid v$, counting a single residue class modulo $p^r$
+shows that the denominator valuation of $c_k$ is at most
+$\lfloor\log(u+vN)/\log p\rfloor$ for every $k\le N$.
+For $p\mid v$ the denominator valuation is zero.  Thus all $c_k$ with
+$k\le N$ are cleared by
+$\operatorname{lcm}(1,\ldots,u+vN)=\exp(O_b(N))$.
+Also $c_k=O_b(k^{1-b})$, and the differential equation below establishes
+holonomicity.  These are the required $E$-function conditions.
+
+The pair $(1,H_b)$ satisfies a first-order homogeneous system whose
+only possible finite pole is $0$, since
+\[
+ zH_b'(z)=(z-b+1)H_b(z)+(b-1).
+\]
+The function $H_b$ is entire and not a polynomial, so it is
+transcendental over $\mathbb C(z)$: an entire algebraic function is
+a polynomial.  The Siegel--Shidlovskii theorem, in the form of
+Theorem~1.1 of Beukers' paper cited below, applies to $(1,H_b)$ at the
+ordinary nonzero algebraic point $z=-1$.  It gives that $H_b(-1)$ is
+transcendental.  Equation~\eqref{msa:kummer-normalization} proves the
+claim because $b-1$ is a nonzero rational number.
+\end{proof}
+
+For $n\ge0$, set
+\begin{align}
+ Q_n(b,z)&=\sum_{j=0}^n(-1)^j\binom nj
+                  (b+n)_{n-j}z^j,\label{msa:Q}\\
+ P_n(b,z)&=[Q_n(b,z)H_b(z)]_{\le n},\label{msa:P}
+\end{align}
+where the last notation means the Taylor polynomial through degree $n$.
+
+\begin{proposition}\label{msa:pade-exact}
+The following identity holds as an identity of analytic functions wherever
+the displayed parameters are regular:
+\begin{equation}\label{msa:exact-remainder}
+ (b)_n\bigl(Q_n(b,z)H_b(z)-P_n(b,z)\bigr)
+ =\frac{(-1)^nn!z^{2n+1}}{(b+n)_{n+1}}
+ {}_1F_1(n+1;b+2n+1;z).
+\end{equation}
+Furthermore
+\[
+ (b)_nP_n(b,z),\ (b)_nQ_n(b,z)\in\mathbb Z[b,z].
+\]
+As a rational function of the formal parameter $b$, the coefficient of
+$z^n$ in $P_n$ is exactly $n!/(b)_n$.  Consequently $(b)_n$ is the
+minimal monic polynomial denominator that clears all coefficients of
+$P_n$ in $\mathbb Q(b)[z]$.
+\end{proposition}
+
+\begin{proof}
+For $k\ge n$, the coefficient of $z^k$ in $Q_nH_b$ is
+\[
+ \sum_{j=0}^n(-1)^j\binom nj
+       \frac{(b+n)_{n-j}}{(b)_{k-j}}
+ =\frac{(-1)^n(k-2n)_n}{(b)_k}.
+\]
+For example, this follows by expressing the sum as the terminating
+Vandermonde sum
+\[
+ \frac{(b+n)_n}{(b)_k}
+ {}_2F_1(-n,1-b-k;1-b-2n;1).
+\]
+The coefficient therefore vanishes for $n<k\le2n$.  At
+$k=2n+1+r$, it is
+\[
+ \frac{(-1)^nn!}{(b)_{2n+1}}
+ \frac{(n+1)_r}{(b+2n+1)_r\,r!}.
+\]
+Summing gives~\eqref{msa:exact-remainder}.  At $k=n$ the same formula
+is $n!/(b)_n$.
+
+Every coefficient of $P_n$ is a sum of terms
+$(-1)^j\binom nj(b+n)_{n-j}/(b)_{k-j}$ with $k-j\le n$.
+Multiplication by $(b)_n$ makes each such term an integer polynomial in
+$b$.  The assertion for $Q_n$ is immediate.  Finally the coefficient
+$n!/(b)_n$ has numerator a nonzero rational constant, so any polynomial
+clearing all coefficients must be divisible by $(b)_n$.
+\end{proof}
+
+\subsection{Nonzero forms and explicit two-sided errors}
+
+Put
+\[
+ \mathcal Q_n(b)=(b)_nQ_n(b,-1),\qquad
+ \mathcal P_n(b)=(b)_nP_n(b,-1).
+\]
+For $b>1$, all terms defining $\mathcal Q_n(b)$ are positive.  Define
+the linear form
+\[
+ L_n(b)=(b-1)\mathcal Q_n(b)J(b-2)-\mathcal P_n(b).
+\]
+Equation~\eqref{msa:exact-remainder} gives
+\begin{equation}\label{msa:linear-form}
+ L_n(b)=\frac{(-1)^{n+1}n!}{(b+n)_{n+1}}
+ {}_1F_1(n+1;b+2n+1;-1).
+\end{equation}
+The Kummer factor is the expectation of $e^{-X_n}$ for
+$X_n\sim\operatorname{Beta}(n+1,b+n)$.  Thus
+\begin{equation}\label{msa:bounds}
+ \frac{e^{-1}n!}{(b+n)_{n+1}}
+ \le |L_n(b)|\le
+ \frac{n!}{(b+n)_{n+1}},
+ \qquad \operatorname{sgn}L_n(b)=(-1)^{n+1}.
+\end{equation}
+These are nonzero forms for every $n$, including at every algebraic
+parameter.  They give alternating upper and lower algebraic
+approximants
+\[
+ \frac{\mathcal P_n(b)}{(b-1)\mathcal Q_n(b)}
+\]
+to $J(b-2)$, with the error bounds obtained by dividing
+\eqref{msa:bounds} by $(b-1)\mathcal Q_n(b)$.
+
+\begin{proposition}\label{msa:asymptotics}
+For fixed real $b>1$, as $n\to\infty$,
+\begin{align}
+ |L_n(b)|&\sim e^{-1/2}\sqrt\pi\,2^{-b}
+                  4^{-n}n^{-1/2},\label{msa:R-asymp}\\
+ \mathcal Q_n(b)&\sim
+                  \frac{e^{1/2}}{\Gamma(b)}\Gamma(2n+b).
+                  \label{msa:Q-asymp}
+\end{align}
+The convergence is uniform for $b$ in any compact subinterval of
+$(1,\infty)$.
+\end{proposition}
+
+\begin{proof}
+The beta variable above has mean tending to $1/2$ and variance tending
+to zero, uniformly on such a compact interval.  Its Kummer factor
+therefore tends to $e^{-1/2}$.  Stirling's formula gives
+\[
+ \frac{n!}{(b+n)_{n+1}}
+ =\frac{\Gamma(n+1)\Gamma(n+b)}{\Gamma(2n+b+1)}
+ \sim\sqrt\pi\,2^{-b}4^{-n}n^{-1/2}.
+\]
+For the denominator, divide its sum by $(b)_{2n}$:
+\[
+ \frac{\mathcal Q_n(b)}{(b)_{2n}}
+ =\sum_{j=0}^n\frac{\binom nj}{(b+2n-j)_j}.
+\]
+For each fixed $j$ the summand tends to $2^{-j}/j!$.  Since $b>1$,
+it is bounded above by $1/j!$.  Dominated convergence, also uniform on
+compact parameter intervals, proves that the sum tends to $e^{1/2}$.
+\end{proof}
+
+\paragraph{What the bounds establish, and what they do not.}
+These forms have geometric smallness after clearing the polynomial
+denominator in $b$, while their coefficients have factorial growth:
+\[
+ \log |L_n(b)|=-n\log4+O(\log n),\qquad
+ \log\mathcal Q_n(b)=2n\log n+O(n).
+\]
+Suppose, for example, that $b$ is a real quadratic algebraic integer
+and that the desired value is algebraic, and let $K$ be a number field
+containing both $b$ and $J(b-2)$.
+The displayed coefficients are algebraic integers, and a fixed integer
+clears the denominator of that hypothetical value.  At every embedding
+the coefficients admit bounds of size $\exp(2n\log n+O_K(n))$.
+The elementary field-norm argument therefore only supplies a possible
+lower bound for a nonzero form on the scale
+\[
+ \exp\{-2([K:\mathbb Q]-1)n\log n-O_K(n)\}.
+\]
+The actual geometric remainder in~\eqref{msa:R-asymp} is much larger
+than this bound already when $[K:\mathbb Q]=2$.  These estimates yield
+no contradiction.  This is not a theorem excluding all Pad\'e proofs:
+large common ideals after algebraic specialization, a different family
+of approximants, or an arithmetic bound using additional structure
+could improve the comparison.  The minimal-denominator assertion above
+is over $\mathbb Q(b)$; it makes no assertion about that possible
+improvement at one algebraic $b$.
+
+\subsection{A quantitative denominator obstruction for every irrational algebraic parameter}
+
+The failure of $E$-arithmetic can be quantified even without using
+the classification of hypergeometric $E$-functions.
+
+\begin{proposition}\label{msa:quadratic-denominators}
+Let $b>1$ be a real algebraic irrational number, put $K=\mathbb Q(b)$
+and $d=[K:\mathbb Q]\ge2$, and let $G$ be the Galois group of the
+normal closure, acting transitively on the $d$ conjugates of $b$.
+Write $\delta$ for the proportion of elements of $G$ that fix none
+of those conjugates.  Let
+\[
+ c_n=\frac{n!}{(b)_n},\qquad
+ (c_n)=\mathfrak n_n\mathfrak d_n^{-1},
+ \qquad (\mathfrak n_n,\mathfrak d_n)=1
+\]
+be its decomposition into coprime integral numerator and denominator
+ideals in $\mathcal O_K$.  Then
+\begin{equation}\label{msa:ideal-growth}
+ \liminf_{n\to\infty}
+ \frac{\log N_{K/\mathbb Q}\mathfrak d_n}{n\log n}
+ \ge d\delta\ge1.
+\end{equation}
+Consequently any nonzero $u_n\in\mathcal O_K$ for which $u_nc_n$ is
+integral satisfies
+\begin{equation}\label{msa:clearing-house}
+ \liminf_{n\to\infty}
+ \frac{\log\max_\sigma|\sigma(u_n)|}{n\log n}
+ \ge\delta\ge\frac1d.
+\end{equation}
+The same lower bound holds for the logarithm of any positive rational
+integer clearing $c_n$.  In a quadratic field $\delta=1/2$.
+\end{proposition}
+
+\begin{proof}
+Choose a positive integer $q$ such that $\beta=qb$ is integral.
+Exclude the finitely many rational primes dividing $q$, the field
+discriminant, or the index $[\mathcal O_K:\mathbb Z[\beta]]$.
+For any remaining prime $p$ whose Frobenius permutation is a
+derangement, the minimal polynomial of $\beta$ has no linear factor
+modulo $p$.  Consequently $\beta+qk$ is a unit at every prime ideal
+$\mathfrak p$ above $p$, for every rational integer $k$.
+Since
+\[
+ c_n=\frac{q^nn!}{\prod_{k=0}^{n-1}(\beta+qk)},
+\]
+we have $v_{\mathfrak p}(c_n)=v_p(n!)$.  The product of the norms of
+the primes above $p$ is $p^d$, because $p$ is unramified.  Thus these
+primes contribute $d\,v_p(n!)\log p$ to
+$\log N\mathfrak n_n$.
+
+The natural-density Chebotarev theorem gives density $\delta$ to
+the derangement primes.  Combined with the ordinary prime number
+theorem and partial summation, it gives
+\[
+ \sum_{\substack{p\le n\\p\text{ a nonexceptional derangement prime}}}
+ v_p(n!)\log p
+ =(\delta+o(1))n\log n.
+\]
+For completeness, the terms $\lfloor n/p\rfloor$ give the main term
+by partial summation from the density $\delta$ and the prime number
+theorem.  The error in replacing them by $n/p$ is $O(n)$, and the
+terms for powers $p^r$ with $r\ge2$ have total $O(n)$.  Removing any
+fixed finite set of primes changes the sum by $O(n)$.
+Consequently
+\[
+ \log N\mathfrak n_n\ge(d\delta+o(1))n\log n.
+\]
+None of the conjugates of $b$ is a nonpositive integer.  The gamma
+ratio asymptotic, applied to each of the finitely many conjugates,
+therefore gives
+\[
+ N_{K/\mathbb Q}(c_n)
+ =\prod_{\sigma:K\hookrightarrow\mathbb C}
+   \frac{\Gamma(n+1)\Gamma(\sigma(b))}{\Gamma(n+\sigma(b))}
+ =C_b n^{d-\operatorname{Tr}_{K/\mathbb Q}b}(1+O_b(n^{-1})),
+ \qquad C_b\ne0.
+\]
+Thus $\log|N(c_n)|=O_b(\log n)$, and comparison of numerator and
+denominator ideal norms proves~\eqref{msa:ideal-growth}.
+If $u_nc_n$ is integral and $u_n$ is integral, the ideal $(u_n)$ is
+divisible by $\mathfrak d_n$.  Hence
+\[
+ \max_\sigma|\sigma(u_n)|^d\ge|N(u_n)|\ge N\mathfrak d_n,
+\]
+which proves the bound by $\delta$ in~\eqref{msa:clearing-house}
+and its rational-integer case.
+
+Finally $\delta\ge1/d$ follows directly from Burnside's lemma.
+For a uniform element of $G$, let $F$ be its number of fixed points.
+Transitivity gives $\mathbb EF=1$, while
+$\mathbb E[F(F-1)]$ is the number of orbits on ordered pairs of
+distinct points, so is at least one.  Since
+\[
+ F(F-1)\le d(F-1)_+,\qquad
+ \mathbb E(F-1)_+=\mathbb P(F=0)=\delta,
+\]
+we get $1\le d\delta$.  This proves both universal lower bounds.
+\end{proof}
+
+This obstruction applies to even a \emph{single} coefficient of the
+$E$-normalized expansion $H_b(z)=\sum c_nz^n/n!$.  In particular its
+denominators fail both an exponential bound and Siegel's weaker
+subfactorial bound.  The assertion is about coefficient arithmetic;
+it supplies no lower bound for the special value $J(b-2)$ itself.
+
+\subsection{Why mixed arithmetic Gevrey functions do not give a shortcut}
+
+Fischler--Rivoal's 2024 mixed-function conjectures concern sums of an
+$E$-function and the appropriate summation of an arithmetic Gevrey
+series of order one.  Their Section~2 observes that such mixed
+functions satisfy $E$-operators.  The natural function $H_b$ with
+irrational $b>1$ is outside this functional class.  Indeed its minimal
+homogeneous differential equation is
+\[
+ zH_b''+(b-z)H_b'-H_b=0.
+\]
+The equation has local exponents $0,1-b$ at zero.  Its order is
+minimal: a homogeneous first-order equation $H_b'=r(z)H_b$ would,
+when combined with its inhomogeneous first-order equation above,
+make $H_b$ rational, contrary to its being entire and nonpolynomial.
+The irrational local exponent is incompatible with the rational
+local exponents at zero of an $E$-operator.  The same restriction
+holds for any right factor because its local solutions are also
+solutions of the full operator.  This rational-exponent property is
+recorded explicitly in Section~1 of Fischler--Rivoal's 2016 paper.
+Accordingly, those conjectures do not directly imply the proposed
+Mellin specialization, even if assumed.  This does not exclude an
+alternative representation of one numerical value; no such
+representation has been established here.
+
+\subsection{Scope of the literature checked}
+
+Murty--Saha's incomplete-gamma theorem assumes rational parameters;
+their concluding questions explicitly ask about allowing nonrational
+algebraic roots in the coefficient denominators.  Their theorem about
+the unnormalized value does not, merely by division by $e$, imply the
+normalized assertion about $J$.
+
+Ivankov's 1991 Kummer paper fixes an imaginary quadratic field $I$;
+its Theorem~1 assumes an irrational parameter in $I$ and a nonzero
+evaluation point in $I$ (as well as a nonintegral rational numerator
+parameter).  These hypotheses do not include the real quadratic
+irrational parameter considered here.  The real-quadratic theorem in
+Ivankov's 2019 paper concerns the ratio of two ${}_0F_1$-type values
+at a particular parameter and argument; its function is different
+from ${}_1F_1(1;b;-1)$ above.  Neither result establishes the required
+specialization.  Functional algebraic independence, including
+Proposition~\ref{msa:functional-independence}, does not remove their
+arithmetic hypotheses.
+
+\paragraph{Primary sources inspected.}
+\begin{itemize}
+\item M.~Ram Murty and E.~Saha, \emph{Transcendental values of the
+incomplete gamma function and related questions}, Arch.~Math.~105
+(2015), 271--283; Theorem~1, Corollary~1, and Section~5.
+\url{https://mrammurty-ai.github.io/Ekata-Ram-IncompleteGamma.pdf}
+\item P.~L.~Ivankov, \emph{Lower bounds for linear forms in the values
+of Kummer functions with an irrational parameter}, Math.~Notes 49
+(1991), 152--157; Theorem~1 in the original Russian paper,
+Mat.~Zametki 49:2 (1991), 55--63.
+\url{https://www.mathnet.ru/links/dd6bde6c68898e456311d07dc0507ffd/mzm2888.pdf}
+\item P.~L.~Ivankov, \emph{On the values of hypergeometric function
+with parameter from quadratic field}, Chebyshevskii Sb.~20:2 (2019),
+178--185; Section~2 and Theorem~1.
+\url{https://www.mathnet.ru/eng/cheb761}
+\item F.~Beukers, \emph{A refined version of the Siegel--Shidlovskii
+theorem}, Ann.~Math.~163 (2006), 369--379; Theorem~1.1.
+\url{https://annals.math.princeton.edu/wp-content/uploads/annals-v163-n1-p08.pdf}
+\item H.~Lenstra, \emph{The Chebotarev Density Theorem}, Theorem~3.1
+and its natural-density convention.  Apply it to the union of
+Frobenius conjugacy classes acting without fixed points on the
+conjugates of $b$.
+\url{https://websites.math.leidenuniv.nl/algebra/Lenstra-Chebotarev.pdf}
+\item S.~Fischler and T.~Rivoal, \emph{Arithmetic theory of
+$E$-operators}, J.~\'Ec.~polytech.~Math.~3 (2016), 31--65;
+Section~1, page~33, for the local solution form with rational
+exponents at zero.
+\url{https://www.imo.universite-paris-saclay.fr/~stephane.fischler/ateo.pdf}
+\item S.~Fischler and T.~Rivoal, \emph{Relations between values of
+arithmetic Gevrey series, and applications to values of the Gamma
+function}, J.~Number Theory~261 (2024), 36--54; Section~2 for the
+mixed-function class and its $E$-operator requirement.
+\url{https://rivoal.perso.math.cnrs.fr/articles/ssmixte.pdf}
+\end{itemize}
+
+\paragraph{Status.}
+No transcendence or irrationality statement for $J(a)$ at a real
+algebraic irrational $a$ is proved here.  In particular, these results
+do not settle the quadratic case or the original friend-tree exponent.
+
+% Further checked refinement.  No closure of lambda=mu is claimed.
+\section{Keeping the exact killing factor after the parent crossing}
+\label{uca:section}
+
+Let $\tau_M$ be the first time the external parent degree exceeds $M$,
+with $\tau_M=0$ when it is already larger than $M$.  Put
+$\delta=1/(M+1)$.  Use the hybrid process which deletes parent-to-tag
+arrivals after $\tau_M$, and let $C^0_x(t)$ denote its retained core
+count from newborn environment $x$.  Define
+\begin{align*}
+ J_M(t)&=\sup_x\mathbb E_x\!\left[
+ C^0_x(t)\left(\mathbf1_{\{t<\tau_M\}}
+ +\mathbf1_{\{\tau_M\le t\}}e^{-\delta(t-\tau_M)}\right)\right],\\
+ B_M(t)&=\sup_x\mathbb E_x\!\left[
+ C^0_x(t)\mathbf1_{\{\tau_M\le t\}}e^{-\delta(t-\tau_M)}\right].
+\end{align*}
+These are timewise suprema.  A separate resolvent-first argument below
+will improve the criterion by taking suprema outside the transforms.
+They satisfy $0\le B_M\le J_M\le A_M$, where $A_M$ is the earlier
+unweighted hybrid mean supremum.
+
+\begin{proposition}[A sharper return criterion]\label{uca:criterion}
+The original uniform newborn mean satisfies
+\begin{equation}\label{uca:renewal}
+ \boxed{G(t)\le J_M(t)+\delta\int_0^tB_M(u)H(t-u)\,du.}
+\end{equation}
+If $s>0$, $\widehat J_M(s)<\infty$, and
+\[
+ q_M^{\rm kill}(s):=\frac{\delta}{s}\widehat B_M(s)<1,
+\]
+then
+\begin{equation}\label{uca:transform}
+ \widehat G(s)\le
+ \frac{\widehat J_M(s)+(\delta/s)\widehat B_M(s)}
+      {1-(\delta/s)\widehat B_M(s)}<\infty,
+ \qquad \lambda\le s.
+\end{equation}
+\end{proposition}
+\begin{proof}
+Activate independent rate-$\delta$ reserved parent-to-tag candidates at
+$\tau_M$.  The actual and hybrid retained histories agree up to the
+first candidate.  Conditional on the hybrid path, the probability that
+no candidate has occurred by $t$ is one before $\tau_M$ and
+$e^{-\delta(t-\tau_M)}$ afterwards.  This gives the first term in
+\eqref{uca:renewal}.  The first-candidate density at time $u$ is
+$\delta\mathbf1_{\{\tau_M\le u\}}e^{-\delta(u-\tau_M)}$.
+At that candidate, the core count is unchanged even if an arrival is
+accepted.  The old-core future mean bound is $C(u)H(t-u)$.
+Taking expectations, then the timewise suprema, gives the convolution.
+
+For $X_T=\int_0^Te^{-st}G(t)dt$, integrate the nonnegative inequality
+and use $H(v)=1+\int_0^vG(r)dr$ to obtain
+\[
+ X_T\le\widehat J_M(s)+(\delta/s)\widehat B_M(s)
+       +(\delta/s)\widehat B_M(s)X_T.
+\]
+The strict coefficient bound permits division at finite $T$ and then
+monotone convergence.  Monotonicity of $G$ gives
+$G(t)\le s\widehat G(s)e^{st}$, proving the exponent statement.
+\end{proof}
+
+\subsection{The exact exit-resolvent expression}
+
+For a fixed initial environment $x$, let $Y_{\tau_M}$ be the retained
+state at the crossing.  The corresponding fixed-environment killed
+tail has the exact transform
+\begin{equation}\label{uca:fixed-exit}
+ \int_0^\infty e^{-st}
+ \mathbb E_x\!\left[
+ C^0_x(t)\mathbf1_{\{\tau_M\le t\}}
+ e^{-\delta(t-\tau_M)}\right]dt
+ =\mathbb E_x\!\left[
+ e^{-s\tau_M}V_{s+\delta}(Y_{\tau_M});\tau_M<\infty\right].
+\end{equation}
+This follows from the strong Markov property of the inert continuation
+and Tonelli's theorem, and remains valid as an identity of extended
+nonnegative quantities.  An initially high parent gives simply
+$V_{s+\delta}(x_0)$.
+
+It is essential that
+\[
+ \widehat B_M(s)
+ \ge\sup_x\mathbb E_x\!\left[
+ e^{-s\tau_M}V_{s+\delta}(Y_{\tau_M});\tau_M<\infty\right].
+\]
+The reverse inequality does not follow: the initial environment
+maximizing the integrand may change with $t$.  Thus the timewise proof
+alone does not permit that replacement.  The following different proof
+shows that fixed-environment exit transforms nevertheless suffice when
+the whole comparison is made at the resolvent level.
+
+\subsection{A stronger comparison with the supremum outside the transform}
+
+For a newborn environment $x$ define
+\[
+ R_{x,T}(s)=\mathbb E_x\int_0^T e^{-st}C_{\rm tag}(t)dt,
+ \qquad W_T(s)=\sup_xR_{x,T}(s),\qquad
+ W(s)=\sup_xR_{x,\infty}(s).
+\]
+Every $W_T(s)$ is finite by core-count Yule domination.
+
+\begin{lemma}[A uniform old-component resolvent bound]
+\label{uca:old-resolvent}
+For every retained old component with $c$ initial cores, in any
+admissible actual finite environment, and every finite $T$,
+\begin{equation}\label{uca:old-truncated}
+ \mathbb E\int_0^T e^{-st}C_{
+m old}(t)dt
+ \le\frac cs\bigl(1+W_T(s)\bigr).
+\end{equation}
+\end{lemma}
+\begin{proof}
+The $c$ initial cores contribute at most $c/s$.  Every later core
+belongs to the family of a unique future core child born directly
+from one of these initial cores: use its first ancestor born after
+time zero.  Such a child starts in an admissible newborn environment.
+Conditionally on its birth time $u$, its remaining discounted reward
+through time $T$ is at most $e^{-su}W_T(s)$, since the remaining horizon
+is at most $T$.  Each initial core has rate at most one for producing
+these direct children.  Compensators and Tonelli's theorem therefore
+bound their total expected discounted reward by
+\[
+ W_T(s)c\int_0^T e^{-su}du\le cW_T(s)/s.
+\]
+No independence between child families is required.  If some initial
+cores are ancestors of other initial cores, the same partition is
+still disjoint: a newly born vertex cannot be an ancestor of an old
+initial vertex.
+\end{proof}
+
+For each fixed environment $x$, define the nonnegative quantities
+\begin{align}
+ B_{M,x}^*(s)
+ &=\mathbb E_x\!\left[
+ e^{-s\tau_M}V_{s+\delta}(Y_{\tau_M});\tau_M<\infty\right],
+ \label{uca:exit-fixed}\\
+ J_{M,x}^*(s)
+ &=\mathbb E_x\int_0^{\tau_M}e^{-st}C^0_x(t)dt
+       +B_{M,x}^*(s),\notag\\
+ B_M^*(s)&=\sup_xB_{M,x}^*(s),\qquad
+ J_M^*(s)=\sup_xJ_{M,x}^*(s).\notag
+\end{align}
+An initially high parent again uses $\tau_M=0$ and $Y_{\tau_M}=x_0$.
+The quantities have the following direct interpretation: $J_{M,x}^*$
+is the retained discounted reward before the first reserved candidate,
+and $\delta B_{M,x}^*$ is the expected discounted core count at that
+candidate.  They satisfy
+\[
+ B_M^*\le J_M^*,\qquad
+ B_M^*\le\widehat B_M,\qquad J_M^*\le\widehat J_M.
+\]
+
+\begin{theorem}[The resolvent-first return criterion]
+\label{uca:resolvent-first}
+If $s>0$, $J_M^*(s)<\infty$, and
+\begin{equation}\label{uca:best-coefficient}
+ q_M^*(s):=\frac{B_M^*(s)}{s(M+1)}<1,
+\end{equation}
+then
+\begin{equation}\label{uca:best-bound}
+ \boxed{
+ W(s)\le\frac{J_M^*(s)+q_M^*(s)}{1-q_M^*(s)}<\infty,
+ \qquad \lambda\le s.
+ }
+\end{equation}
+In particular a uniform bound on the fixed-environment exit resolvent
+\eqref{uca:exit-fixed}, together with $J_M^*<\infty$, is sufficient;
+no timewise maximizer has to be selected.
+\end{theorem}
+\begin{proof}
+Let $S$ be the first reserved candidate after $\tau_M$.  Through $S$
+the actual and hybrid histories agree.  At $S$ the retained core count
+is unchanged whether or not the candidate is accepted.  Condition on
+the actual full state immediately after that candidate and apply
+Lemma~\ref{uca:old-resolvent} with the remaining horizon $T-S$.
+Because $W_{T-S}(s)\le W_T(s)$, this gives
+\[
+ R_{x,T}(s)\le J_{M,x,T}^*(s)
+       +\frac{1+W_T(s)}s
+          \mathbb E_x[e^{-sS}C(S);S<T],
+\]
+where $J_{M,x,T}^*$ is the reward before $S\wedge T$.
+The independent exponential candidate clock and inert evolution after
+the crossing imply
+\[
+ \mathbb E_x[e^{-sS}C(S);S<T]
+   =\delta B_{M,x,T}^*(s),
+\]
+where $B_{M,x,T}^*$ is obtained from \eqref{uca:exit-fixed} by replacing
+$V_{s+\delta}$ with its horizon-$(T-\tau_M)$ truncation and restricting
+to $\tau_M<T$.  Nonnegativity gives
+$J_{M,x,T}^*\le J_{M,x}^*$ and $B_{M,x,T}^*\le B_{M,x}^*$.
+
+Taking the supremum over $x$ yields the entirely finite inequality
+\[
+ W_T(s)\le J_M^*(s)+q_M^*(s)(1+W_T(s)).
+\]
+Divide by $1-q_M^*(s)>0$.  Supremum over $T$ and monotone convergence
+give \eqref{uca:best-bound}, since
+$\sup_T\sup_xR_{x,T}=\sup_x\sup_TR_{x,T}=W(s)$.
+Finally each $F_x(t)$ is nondecreasing, so
+$F_x(t)\le se^{st}R_{x,\infty}(s)\le se^{st}W(s)$.
+Taking the supremum over $x$ gives $\lambda\le s$.
+\end{proof}
+
+\begin{corollary}[The stronger necessary obstruction under a gap]
+\label{uca:exit-obstruction}
+If $\mu<\lambda$, then for every sufficiently large $M$,
+\begin{equation}\label{uca:best-necessary}
+ \boxed{
+ \lambda(M+1)\le B_M^*(\lambda)<\infty,
+ \qquad J_M^*(\lambda)<\infty.
+ }
+\end{equation}
+\end{corollary}
+\begin{proof}
+The uniform hybrid exponent is strictly below $\lambda$ for such $M$.
+Since $B_M^*\le\widehat B_M\le\widehat A_M$ and
+$J_M^*\le\widehat J_M\le\widehat A_M$, both suprema are finite.
+They are continuous on a neighbourhood of $\lambda$: for fixed $x$,
+the difference of two transforms is bounded uniformly in $x$ by
+$|s-s'|\int_0^\infty t e^{-a t}A_M(t)dt$, with $a$ below that
+neighbourhood and still above the hybrid growth exponent.  Taking
+suprema preserves this Lipschitz bound.
+
+If $q_M^*(\lambda)<1$, continuity supplies $s<\lambda$ nearby with
+$q_M^*(s)<1$ and $J_M^*(s)<\infty$.  The preceding theorem would imply
+$\lambda\le s$, a contradiction.
+\end{proof}
+
+This improvement removes the timewise-supremum issue as a necessary
+obstacle: fixed-environment exit transforms may be bounded directly.
+The unresolved quantitative target is now to make $B_M^*(s)$ smaller
+than $s(M+1)$ at a discount below $\lambda$, or to contradict
+\eqref{uca:best-necessary} under a hypothetical gap.
+
+\subsection{What the exact killing factor does and does not close}
+
+Under the hypothetical gap $\mu<\lambda$, the proved hybrid theorem
+gives a growth exponent strictly below $\lambda$ for $A_M$ whenever
+$1/(M+1)<\lambda-\mu$.  Consequently both $\widehat B_M$ and
+$\widehat J_M$ are finite and continuous on a neighbourhood of
+$\lambda$.  Proposition~\ref{uca:criterion} therefore implies the
+stronger necessary obstruction
+\begin{equation}\label{uca:necessary}
+ \boxed{\lambda(M+1)\le\widehat B_M(\lambda)
+       \le\widehat A_M(\lambda)<\infty.}
+\end{equation}
+If the first inequality failed, continuity would supply a discount
+$s<\lambda$ with $q_M^{\rm kill}(s)<1$, contradicting
+\eqref{uca:transform}.
+
+Thus retaining the killing factor is a real strengthening: it is the
+\emph{post-crossing, exponentially killed} hybrid mass that must grow
+at least linearly in $M$ under any gap.  It does not by itself prove
+that the coefficient is smaller than one.  Pointwise finiteness of
+$V_{\lambda+\delta}$, or the separate subcriticality of each $B_M$,
+contains no bound uniform in the cutoff $M$.  No equality
+$\lambda=\mu$ is claimed here.
+
+\section{An exact commutator for a possible branch-splitting order}
+\label{uca:commutator-section}
+
+Fix a constant incoming boundary rate $q\in[0,1/2]$ and write
+$\mathcal L_q=\mathcal L_\infty+q\Delta_{\rm root}$.  For any real
+vertex $w$ of a finite rooted component $T$, let $T^w$ be obtained by
+adding a fresh leaf $z$ at $w$, and put
+$\Delta_w f(T)=f(T^w)-f(T)$.  Full degrees include the inert root stub.
+For a stub neighbour, interpret its $\Delta$ term as zero.
+
+\begin{proposition}[Leaf-addition commutator]\label{uca:commutator}
+Let $d=D_w(T)$ and $S=T^w$.  At every finite state,
+\begin{equation}\label{uca:commutator-formula}
+ \boxed{
+ \Delta_w\mathcal L_q f(T)
+ =\mathcal L_q(\Delta_w f)(T)
+   +\Delta_w f(S)
+   +\frac1{d+1}\Delta_z f(S)
+   -\frac1{d(d+1)}\sum_{v\sim_T w}\Delta_v f(S).
+ }
+\end{equation}
+In the first generator term the marked old vertex $w$ is retained
+through each birth.
+\end{proposition}
+\begin{proof}
+The birth rate at an existing real vertex $v$ is
+\[
+ a_v(T)=\sum_{u\sim v,\ u\text{ real}}D_u(T)^{-1}
+              +q\mathbf1_{\{v=\rm root\}}.
+\]
+Adding $z$ at $w$ increases $a_w$ by one, decreases $a_v$ by
+$1/[d(d+1)]$ at each old real neighbour $v$ of $w$, and gives the new
+leaf $z$ attachment rate $1/(d+1)$.  Other existing attachment rates
+are unchanged.  Additions at distinct labelled old vertices commute.
+Substitution into $\mathcal L_q f=\sum_v a_v\Delta_v f$ gives the
+identity.
+\end{proof}
+
+A concrete sufficient comparison condition is
+\begin{equation}\label{uca:split-cone}
+ d\,\Delta_z f(S)\ge\sum_{v\sim_T w}\Delta_v f(S),
+ \qquad S=T^w.
+\end{equation}
+For unlabelled-tree invariant functions, every old leaf neighbour of
+$w$ has the same increment as the fresh leaf $z$, by a tree automorphism.
+Thus \eqref{uca:split-cone} says that promotion of the fresh leaf
+dominates the average extra-leaf increment at the old core neighbours,
+with inert stubs contributing zero.  It holds for $f=C$.
+
+\begin{proposition}[A sufficient invariant cone]\label{uca:cone-criterion}
+If $f_t=P_t^qC$ satisfies \eqref{uca:split-cone} for all $t\ge0$ and
+all finite states with $w$ the retained root, then the root-leaf
+increment of $f_t$ is nonnegative.  In particular, if this root-only
+condition holds for $q=1/2$, the constant-input-$1/2$ newborn mean
+dominates the newborn mean under every predictable input in $[0,1/2]$.
+Together with the frozen-parent interpolation theorem, this would
+imply $\lambda=\mu$.  If the cone condition holds for all marked real
+vertices, the same argument proves monotonicity under every ordinary
+leaf addition, but that stronger hypothesis is unnecessary for closure.
+\end{proposition}
+\begin{proof}
+Keep $w$ marked as the retained root and write
+$g_t(T,w)=\Delta_w f_t(T)$.  Every transition preserves this marked
+root, including an additional leaf at $w$.  The commutator gives
+\[
+ \partial_t g_t\ge\mathcal L_q g_t+A_wg_t,
+ \qquad (A_wg)(T,w)=g(T^w,w),
+\]
+under \eqref{uca:split-cone}.  The operator
+$\mathcal L_q+A_w-I$ is the generator with one extra rate-one
+immigration stream at $w$, so it generates a positive semigroup.
+Since $g_0=\Delta_w C\ge0$, the variation-of-constants formula gives
+$g_t\ge0$.  Localization is justified by Yule domination and the
+linear-in-population finite-time bound on $f_t$.
+
+For $q=1/2$, the backward value $f_{t-u}(Y_u)$ under an arbitrary
+predictable input $q(u)\le1/2$ has drift
+$(q(u)-1/2)\Delta_{\rm root}f_{t-u}\le0$.
+Localization and Dynkin's formula give the claimed domination.
+It implies $\lambda\le\limsup t^{-1}\log F_{\mathrm{fr},2}(t)$ for the frozen-parent
+degree-two reference, while that exponent is at most
+$\theta\mu+(1-\theta)\lambda$ for any $0<\theta<1/2$.
+Hence $\lambda\le\mu$, proving equality if the cone hypothesis holds.
+\end{proof}
+
+The cone hypothesis is unproved.  The commutator identifies the precise
+negative rate terms that a structural coupling must control, rather
+than asserting monotonicity from the positivity of the initial drift.
+It also supplies a concrete finite-state diagnostic: a violation of
+\eqref{uca:split-cone} for $P_t^{1/2}C$ would invalidate this stronger
+route, although it would not by itself disprove ordinary leaf
+monotonicity or $\lambda=\mu$.
+
+\paragraph{An initial-time diagnostic for the root cone.}
+Let $d$ be the root's full degree, let $\ell$ be its leaf
+count, and put $c=d-\ell$, including its inert stub.  For the left side
+minus the right side of \eqref{uca:split-cone}, its value at $f=C$ is
+$c$.  Its derivative at time zero for $f_t=P_t^{1/2}C$ is
+\[
+ c\left(\frac12-\frac1{d+1}\right)
+       -\sum_{v\sim w,\ v\text{ real core}}
+                      \frac{c_v}{D_v(D_v+1)}.
+\]
+There are $c-1$ real core neighbours, and each summand is at most $1/3$.
+Therefore the derivative is at least
+\[
+ c\left(\frac16-\frac1{d+1}\right)+\frac13\ge0
+ \qquad(d\ge2,\ 1\le c\le d).
+\]
+For $d=2,3,4$ the minimum lower bounds are respectively $0,1/12,1/5$;
+for $d\ge5$ the display is at least $1/3$.  This finite-time-zero
+calculation does not prove preservation of the cone.  The analogous
+derivative can be negative at a nonroot vertex, so requiring the full
+all-vertex cone would add an unnecessary stronger condition.
+
+\section{Verification and the narrowed research targets}
+
+The exact symbolic checker \texttt{check\_mellin\_exceptional\_locus.py}
+uses Python and SymPy. Its saved report contains $182$ successful exact
+checks: the closed and recursive polynomial normal forms through degree
+$30$, integrality, the two symbolic primitive families, nonnegativity of
+the stronger family's coefficients on its specified interval, exact
+exceptional gcds, and the rational inequalities locating the quadratic
+example in the friend-tree interval.
+
+The independent Pad\'e checker \texttt{check\_mellin\_pade.py} verifies the
+finite coefficient, cancellation, remainder, and formal denominator
+identities described in its saved report. The general formulas and
+asymptotic assertions are justified by the analytic proofs above, not
+by finite sampling. Independent analytic reviews checked the functional
+independence argument, normalization, signs, asymptotic constants,
+prime-ideal denominator valuations, and the finite-horizon first-return
+argument. These checks are not a proof-assistant formalization.
+
+The executable \texttt{mellin\_polynomial\_roots.py} implements
+Theorem~\ref{mex:effective-positive-root}. It checks strict positivity
+by exact endpoint signs and a Sturm count, computes $B_p,C_p,G_p$,
+and returns rational endpoint certificates for the unique root.
+It identifies rational roots and exceptional algebraic roots exactly;
+otherwise it asserts irrationality and leaves algebraicity open.
+Its four verified examples are $p=2+x$, the degree-six nonnegative
+counterexample at $c=2$, $p=2$, and the signed-coefficient cubic at
+$c=49/20$. All $20$ exact demonstration checks passed. The requested
+nonpoint intervals have width $1/134217728<10^{-8}$.
+This program handles the finite polynomial class; it is not a solver
+for the original friend-tree exponent.
+
+\paragraph{Primary analytic target.}
+Under a hypothetical gap, the new necessary obstruction is
+\[
+ \sup_x\mathbb E_x\!\left[
+ e^{-\lambda\tau_M}
+ V_{\lambda+1/(M+1)}(Y_{\tau_M});\tau_M<\infty\right]
+ \ge\lambda(M+1)
+\]
+for every sufficiently large $M$. A uniform estimate violating this
+for one such cutoff, or an $o(M)$ bound, would prove $\lambda=\mu$.
+Unlike the earlier timewise route, the new proof allows a bound directly
+on fixed-environment exit resolvents before taking the supremum.
+Pointwise finiteness is insufficient for this quantitative target.
+Root monotonicity under constant input one half is an alternative
+sufficient target; its displayed cone condition has not been proved
+invariant.
+
+\paragraph{Primary arithmetic target.}
+For a genuine finite characteristic equation in the polynomial Mellin
+class, the exceptional polynomial gives an unconditional rational-root
+test. The weaker specialization conjecture $J(a)\notin\mathbb Q(a)$
+would upgrade it to an algebraic-root test. The stronger assertion that
+$J(a)$ is transcendental would also suffice, but is more than needed.
+Neither statement is yet proved at arbitrary algebraic irrational
+parameters. An exact reduction of the original infinite friend-tree
+kernel to such a finite equation is also not available; one must not
+substitute a fitted or truncated equation for that reduction.
+
+\begin{thebibliography}{9}
+\bibitem{KR} P. L. Krapivsky and S. Redner,
+\emph{Emergent Network Modularity}, J. Stat. Mech. (2017), 073405.
+\href{https://arxiv.org/abs/1706.01514}{arXiv:1706.01514}.
+\bibitem{Uzay} Can Uzay,
+\emph{The random friend tree exponent is not 17/30},
+\href{https://github.com/uzay-eth/friend-tree-exponent}{friend-tree-exponent repository},
+revision \texttt{ba2ec2e1935e0858e6bae2b40a9ee07c9b5665aa}.
+\bibitem{Prior} \emph{Friend-tree growth: controlled moments, boundary
+returns, and arithmetic witnesses}, preceding research note prepared
+for Christopher D. Long, November 23, 2026. Included in the bundle as
+\texttt{friend\_tree\_boundary\_arithmetic\_progress.pdf}.
+\bibitem{Uniform} \emph{Friend-tree resolvents: constructive completeness
+at the uniform growth threshold}, preceding research note in this
+project, November 22, 2026. Included in the bundle as
+\texttt{friend\_tree\_uniform\_threshold\_continuation.pdf}.
+\bibitem{Arithmetic} \emph{The friend-tree exponent: EIT arithmetic},
+preceding research note in this project. Included in the bundle as
+\texttt{friend\_tree\_eit\_arithmetic.pdf}.
+\end{thebibliography}
+\end{document}

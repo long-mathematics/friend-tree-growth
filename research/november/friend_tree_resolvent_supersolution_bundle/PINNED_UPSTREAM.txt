@@ -1,0 +1,4 @@
+Repository: https://github.com/uzay-eth/friend-tree-exponent
+Revision: ba2ec2e1935e0858e6bae2b40a9ee07c9b5665aa
+Author: Can Uzay
+Included upstream files are unchanged copies.

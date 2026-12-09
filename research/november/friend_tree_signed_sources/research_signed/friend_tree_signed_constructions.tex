@@ -1,0 +1,304 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools,mathrsfs}
+\usepackage{booktabs,array,microtype}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=MidnightBlue,urlcolor=MidnightBlue,citecolor=MidnightBlue,
+ pdftitle={Signed constructions for the friend-tree exponent},
+ pdfauthor={Research note prepared for Christopher D. Long}}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Signed constructions for the friend-tree exponent}
+\fancyhead[R]{\small 25 November 2026}
+\fancyfoot[C]{\thepage}
+\setlength{\headheight}{14pt}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\DeclareMathOperator{\ev}{ev}
+\title{Signed constructions for the friend-tree exponent:\\
+critical connection, nonvanishing, and arithmetic cost}
+\author{Working research note prepared for Christopher D. Long}
+\date{25 November 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+We continue the attempt to prove irrationality or transcendence of the
+original friend-tree growth exponent $\mu$. The principal constructive
+result is a pair of primitive integer polynomials obtained from
+consecutive formal continued-fraction convergents of the physical
+trigger. Their sum of squares never vanishes on the real line, and
+their values at $\mu$ have exact signed resolvent and Laplace-integral
+representations. This removes the nonvanishing problem for that
+construction, including when the Pad\'e table has missing normal
+indices. What remains is a quantitative estimate for the errors after
+primitive integer normalization; neither convergence at $\mu$ nor the
+required arithmetic rate has been proved. A further arithmetic
+B\'ezout estimate shows that the proposed transcendence criterion
+would require primitive heights with logarithm $o(D^2)$, where $D$
+is the degree; no such height estimate is presently available.
+
+We also construct a normalized signed factorial extrapolation with
+proved positive error, then prove that its reduced numerator grows
+quadratically on a logarithmic scale under a rationality hypothesis.
+A selected-prime filter and local Hankel determinants exhibit real
+arithmetic cancellation, but do not yet control the corresponding
+real errors. Finally, an exact joint-limit calculation shows that
+derivative-ratio methods based on positive population truncation need
+an exponential population budget to recover the critical pole. Below
+that budget, the resulting primitive integer linear forms do not tend
+to zero. No irrationality or transcendence proof for the number $\mu$
+is obtained in this note.
+\end{abstract}
+
+\section{The target and the exact inputs}
+\label{intro:section}
+
+Start from one edge. At each step choose a vertex uniformly, choose
+one of its neighbours uniformly, and attach a new leaf to that
+neighbour. Let $C_n$ count vertices of degree at least two when the
+tree has $n$ vertices. The number considered throughout is the
+original exponent $\mu$ in $\mathbb E C_n\asymp n^\mu$.
+
+The two upstream repositories were checked at revisions
+\href{https://github.com/uzay-eth/friend-tree-exponent/commit/56f2d807ba63d19e9cb0e56d7678ae50843d3f6a}{\texttt{56f2d807}} (Uzay) and
+\href{https://github.com/long-mathematics/friend-tree-growth/commit/5bd25a7d506cb64a8444b86334ab531d295f6c78}{\texttt{5bd25a7d}} (Long).
+Their analytic constructions supply the physical trigger and the
+original-model mean asymptotics used below. The certified enclosure
+is
+\[
+ 0.565713486333\le\mu\le0.565736986679.
+\]
+This interval is only an orientation and a source of certified
+bounds in the finite checks; additional digits would not establish
+irrationality. In particular, it contains $99/175$, used below as a
+rational probe and never identified with $\mu$.
+
+\subsection{Physical trigger and factorial data}
+
+Let $A=\widehat R$ be the degree-two physical residual generator on
+marked planted fringe states. The root carries a permanent birth
+mark $a\in\{1/2,\ldots,1/20\}$; current degrees remain unbounded.
+Let $J=J_{1/2}$ be the newborn virgin state and
+$h=\tfrac12\mathbf1_{\mathrm{virgin}}$. Put
+\[
+ f_s=(s-A)^{-1}h,\qquad T(s)=f_s(J),\qquad
+ k(t)=(e^{tA}h)(J).
+\]
+The exact upstream characteristic is $T(\mu)=1$.
+The residual supersolution gives
+$\theta=5641/10000<\mu$ and, conservatively, $H=50000$.
+
+The preceding arithmetic investigation established the following
+factorial realization, which is an input to the present note:
+\begin{align*}
+ b&=5/2,&
+ w_N&=\operatorname{ev}_J(A+bI)^{\overline N},&
+ v_N&=w_Nh,\\
+ T(s)&=\sum_{n\ge0}\frac{v_n}{(s+b)_{n+1}},&
+ k(t)&=e^{-bt}\sum_{n\ge0}\frac{v_n}{n!}(1-e^{-t})^n,
+ \qquad s>\theta.
+\end{align*}
+Here $(x)_n=x(x+1)\cdots(x+n-1)$, with $(x)_0=1$.
+Every $w_N$ is a positive finite-support row, and
+\[
+ \tfrac12(1/2)_n\le v_n\le H(\theta+b)_n.
+\]
+For
+\[
+ P_N(s)=(s+b)_N,\qquad
+ L_N(s)=1-\sum_{n<N}\frac{v_n}{(s+b)_{n+1}},
+\]
+the exact finite-row identity is
+\[
+ L_N(s)=1-T(s)+\frac{w_Nf_s}{P_N(s)}.
+\]
+The upper bound on the factorial coefficients implies
+\[
+ 0\le\frac{w_Nf_s}{P_N(s)}
+ \le\frac{H}{s-\theta}\frac{(\theta+b)_N}{(s+b)_N}.
+\]
+
+Write $d_n=(A^nh)(J)=k^{(n)}(0)$. Both $d_n$ and $v_n$ are rational.
+For each prime $p>20$, both sequences are $p$-integral through
+index $p-2$ and satisfy the exact prime band
+\begin{equation}\label{intro:prime-band}
+ p^{n-p+2}d_n\equiv p^{n-p+2}v_n
+ \equiv\frac{(-1)^{n-p+2}(n-p+2)}2\pmod p,
+ \quad p-1\le n\le2p-3.
+\end{equation}
+Thus their valuations in this range are exactly $-(n-p+2)$.
+The factorial and prime-band proofs from the preceding investigation
+are included among the source dependencies in the companion archive.
+All new conclusions below explicitly depend on these inputs; they
+are not represented as new upstream repository theorems.
+
+\subsection{What is advanced here}
+
+The main construction is in Section~\ref{hp:paired-construction}.
+Consecutive formal continued-fraction convergents give primitive
+integer residuals $\widetilde R_j,\widetilde R_{j-1}$ with
+\[
+ S_j=\widetilde R_j^2+\widetilde R_{j-1}^2>0
+ \quad\hbox{on }\mathbb R.
+\]
+Their exact values at the original $\mu$ are signed integrals with
+known rational differential operators. Primitive normalization is
+kept throughout. This is a constructive resolution of critical
+connection and nonvanishing for this family, not a proof that its
+errors are small.
+
+Section~\ref{sf:section} gives a second, explicit signed construction
+whose sign and error can both be proved. Its denominator estimate
+proves that it fails the small-integer test. The fixed-polynomial
+denominator theorem is deliberately not extended to growing-degree
+filters without proof. Section~\ref{mc:section} establishes the
+population-cutoff obstruction and records two other exact positive
+integer-polynomial constructions with explicit, presently
+insufficient height--error estimates.
+
+\input{pade_hankel_section.tex}
+\input{paired_height_constraint.tex}
+\input{signed_factorial_filters.tex}
+\input{moment_cutoff_section.tex}
+
+\section{The remaining arithmetic estimate}
+\label{target:section}
+
+For the paired construction, all normalization factors are determined
+by the rational moment data. Write
+\[
+ \widetilde R_j=\lambda_j(Q_j-P_j),\quad
+ D_j=\max(\deg\widetilde R_j,\deg\widetilde R_{j-1}),\quad
+ H_j=\max(H(\widetilde R_j),H(\widetilde R_{j-1})).
+\]
+The quantity that must be bounded is
+\[
+ \varepsilon_j=
+ \max_{i\in\{j-1,j\}}
+ \left|\lambda_i\operatorname{ev}_J Q_i(A)f_\mu\right|.
+\]
+These are the values of the primitive integer residuals, rather than
+errors of unnormalized rational approximants. A bound proving
+$-\log\varepsilon_j/D_j\to\infty$ along an infinite subsequence
+would prove irrationality. A bound proving
+$-\log\varepsilon_j/(D_j+\log(1+H_j))\to\infty$ along such a
+subsequence would prove transcendence. These are sufficient
+criteria, not assertions that these rates hold or that they are
+necessary for every possible arithmetic proof.
+
+Proposition~\ref{ph:constraint} further proves
+\[
+ -\log\varepsilon_j
+ \le\log H_j+\left(\frac12+o(1)\right)D_j^2.
+\]
+Thus the displayed transcendence criterion could hold only along
+a subsequence with $\log H_j=o(D_j^2)$. This is an additional
+constraint on that criterion, not an obstruction to all
+transcendence methods. It leaves the irrationality criterion open
+and makes irrationality the more economical immediate target.
+
+The exact continued-fraction identity imposes a useful consistency
+check on any proposed upper bound. At $\mu$,
+\[
+ 1\le |R_j(\mu)|\,|Q_{j-1}(\mu)|
+        +|R_{j-1}(\mu)|\,|Q_j(\mu)|,
+ \qquad R_i=Q_i-P_i.
+\]
+After primitive normalization the two cofactors are
+$Q_{j-1}/\lambda_j$ and $Q_j/\lambda_{j-1}$. A purported small-error
+proof must respect this identity. In the transcendence criterion,
+$H_j$ denotes the heights of the primitive residual polynomials
+only; it is not a combined height including arbitrary B\'ezout
+cofactors.
+
+The local prime-band Hankel cancellation gives a concrete mechanism
+to investigate, but it is currently too local to settle the height
+of the full primitive residual. The first six exact Pad\'e
+calculations show substantial content removal and no persuasive
+convergence at the critical region. Their role is diagnostic.
+There is no numerical basis here for extrapolating an arithmetic
+conclusion.
+Appendix~\ref{pc:section} gives a rational countermodel at one
+selected prime: it has the same entire leading prime band and a
+normal Pad\'e denominator, but its primitive leading coefficient
+has only two powers of that prime. Thus the stronger finite-data
+pattern cannot be promoted to a global height theorem from the
+leading band alone.
+
+The two tasks still required for this route are therefore closely
+coupled: estimate the full primitive normalization of the paired
+residuals, and prove a real signed-error bound strong enough to
+survive that normalization. A formal cancellation of leading
+$p$-adic terms alone does not control the real error. A small real
+rational approximation alone does not control its primitive integer
+value. The exact identities and failure theorems in this note make
+that remaining comparison precise.
+
+\section{Sources and reproducibility}
+\label{sources:section}
+
+\paragraph{Pinned original-model sources.}
+The following are primary source paths, with the revisions stated
+in Section~\ref{intro:section}:
+\begin{itemize}
+\item \href{https://github.com/uzay-eth/friend-tree-exponent/blob/56f2d807ba63d19e9cb0e56d7678ae50843d3f6a/paper/friend-tree-exponent.tex}
+{Uzay, \texttt{paper/friend-tree-exponent.tex}}: original mean
+asymptotics and the analytic framework.
+\item \href{https://github.com/uzay-eth/friend-tree-exponent/blob/56f2d807ba63d19e9cb0e56d7678ae50843d3f6a/round2/proofs/astra/source/round2/finite/gauge/physical-trigger.md}
+{Uzay, \texttt{physical-trigger.md}}: the physical degree-two
+characteristic $T(\mu)=1$ and residual construction.
+\item \href{https://github.com/uzay-eth/friend-tree-exponent/blob/56f2d807ba63d19e9cb0e56d7678ae50843d3f6a/round2/proofs/astra/source/round2/fringe/finite-kernel.md}
+{Uzay, \texttt{finite-kernel.md}}: nineteen retained permanent marks,
+finite residual resolvents, and their enclosure error.
+\item \href{https://github.com/long-mathematics/friend-tree-growth/blob/5bd25a7d506cb64a8444b86334ab531d295f6c78/scripts/full_tree_recurrence.py}
+{Long, \texttt{full-tree recurrence}} and
+\href{https://github.com/long-mathematics/friend-tree-growth/blob/5bd25a7d506cb64a8444b86334ab531d295f6c78/scripts/laplace_derivative_tools.py}
+{\texttt{Laplace derivative tools}}: rational original-population
+coefficients and exact beta-derivative formulas.
+\end{itemize}
+
+\paragraph{General approximation background.}
+\href{https://dlmf.nist.gov/1.12}{NIST DLMF, Section 1.12} and
+\href{https://dlmf.nist.gov/3.10}{Section 3.10} record the standard
+continued-fraction recurrences and their relation to power series.
+The determinant and critical-value identities used here are proved
+in the text, including the normalization needed in this problem.
+General Hankel approximation methods do not automatically establish
+an arithmetic rate; see, for example,
+\href{https://arxiv.org/abs/2003.10616}{T. Ferguson,
+\emph{Rational Approximations via Hankel Determinants} (2020)},
+which explicitly distinguishes its approximations from arithmetic
+consequences.
+
+\paragraph{Exact checks.}
+The companion archive includes the complete \LaTeX{} sources,
+rational data, source dependencies, and checkers.
+\texttt{signed\_filter\_checks.py} verifies normalization, the
+finite residual identities, leading monic-basis coefficients, and
+the explicit negative score for the selected-prime square.
+\texttt{pade\_probe.py} computes the first six primitive critical
+polynomials, their Hankel determinants and contents, and the
+consecutive determinant identities.
+\texttt{moment\_cutoff\_checks.py} rebuilds the original tree law
+through population eleven and performs the 3,141 exact checks
+described in Section~\ref{mc:section}.
+\texttt{paired\_height\_checks.py} checks the reciprocal coefficient
+denominators and all six primitive cofactor identities.
+The small-prime and isolated-star experiments are marked as such;
+they do not replace the $p>20$ prime-band proof or an all-order
+Pad\'e height estimate.
+
+\clearpage
+\appendix
+\input{prime_band_countermodel.tex}
+\end{document}
