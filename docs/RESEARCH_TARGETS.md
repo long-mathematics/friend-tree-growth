@@ -73,10 +73,10 @@ least 488 proper births; this is a necessary cost, not a sufficient budget.
 
 The new fixed-discount formula
 
-$$
+```math
 \mu=2-\lim_{m\to\infty}\frac{B_m(2)}{B_{m+1}(2)},\qquad
 B_m(s)=\frac1{m!}\int_0^\infty t^m e^{-st}F_2(t)\,dt,
-$$
+```
 
 has positive rational coefficient expansions and explicit finite-population
 tails for every fixed derivative. It uses no exact-pressure oracle.
@@ -90,9 +90,9 @@ therefore still need this additional error input before enclosing `mu`.
 
 For the local models, the root equation involves
 
-$$
+```math
 F(s)=\int_0^1 x^s e^{x-1}\,dx.
-$$
+```
 
 The companion proves that `F(r)` is transcendental for every rational
 `r > -1`. This yields the following useful conditional transfer principle:
@@ -252,10 +252,10 @@ then extends the common resolvent scale to all newborn environments.
 
 In particular, for a fixed finite `K`,
 
-$$
+```math
 \frac1K\le A_m^\infty(\mu)<43,\qquad
 \int_0^\infty e^{-\mu t}F_\infty(t)\,dt=\infty.
-$$
+```
 
 Normalized core resolvents yield positive eigenfunctions uniformly
 comparable with `C`. Thus the variational equation

@@ -184,17 +184,17 @@ The runner performs the following steps:
 4. Check all **484,138** corrected vertex rows in Python `Fraction` arithmetic,
    including the tail endpoint rows, at the fixed rational values
    
-   \[
+   ```math
    \beta=\frac{2832242711}{5000000000},\qquad
    \tau=\frac{5294970481}{100000000000000}.
-   \]
+   ```
    
    The verified minimum margin must equal
    
-   \[
+   ```math
    \zeta=\frac{199752266575452391}
    {1200500000000000000000000000}>0.
-   \]
+   ```
 5. Compare the evaluator with the upstream independently written Python
    evaluator on selected finite trees and boundary limits, and check selected
    corrected drift, jump, and kernel intervals.
