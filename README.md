@@ -71,10 +71,10 @@ The companion paper studies `VAN(omega)`, including `PAN = VAN(0)` and
 [Hartle, Krapivsky, Redner, and Zhang](https://arxiv.org/abs/2604.01540).
 Their characteristic equation is
 
-$$
+```math
 F(s)=\int_0^1 x^s e^{x-1}\,dx
-=\frac{(1-s)(s+\omega)}{\omega+(1-\omega)s},\qquad 0<s<1.
-$$
+=\frac{(1-s)(s+\omega)}{\omega+(1-\omega)s},\qquad 0\lt s<1.
+```
 
 The manuscript proves the exact probabilistic identification of the unique
 root `alpha_omega`, the almost-sure limit
@@ -169,10 +169,10 @@ separately by the directional comparison described below.
 
 For the edge-start mean `F_2(t)` and its Laplace transform `M(s)`, define
 
-$$
+```math
 B_m(s)=\frac1{m!}\int_0^\infty t^m e^{-st}F_2(t)\,dt
        =\frac{(-1)^m}{m!}M^{(m)}(s).
-$$
+```
 
 The continuation proves the actual ratio limit
 
