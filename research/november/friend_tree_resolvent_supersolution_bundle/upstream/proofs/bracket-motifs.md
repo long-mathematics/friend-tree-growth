@@ -80,9 +80,7 @@ Fix integer parameters satisfying the nesting conditions
 Define the finite state sets:
 - **Vertex table states for $`f`$:** all $`(L, k, h) \in \{0, \dots, L_F\} \times \{0, \dots, K_F\} \times \{0, 1\}`$ with $`L + k + h \ge 2`$, plus two overflow states $`\mathrm{VSTAR}_0, \mathrm{VSTAR}_1`$ for $`k > K_F`$. Define the projection
 
-  ```math
-  \pi_f(L, k, h) := \begin{cases} \mathrm{VSTAR}_h & \text{if } k > K_F, \\ (\min(L, L_F), k, h) & \text{if } k \le K_F. \end{cases}
-  ```
+  $$\pi_f(L, k, h) := \begin{cases} \mathrm{VSTAR}_h & \text{if } k \gt  K_F, \cr space (\min(L, L_F), k, h) & \text{if } k \le K_F. \end{cases}$$
 
 - **Inner and tail endpoint states for $`g, h_V, h_C`$:**
   - $`\mathcal{I} := \{(L, k, h) : h \in \{0, 1\},\, L, k \ge 0,\, 2 \le L + k + h < D_0\}`$ (**inner** states, exact degree $`D < D_0`$);
@@ -91,9 +89,7 @@ Define the finite state sets:
   Set $`\mathcal{G} := \mathcal{I} \cup \{\mathrm{INF}\} \cup \{T_1(\kappa, h)\}`$. Let $`\mathcal{P} \subset \mathcal{G}`$ be valid **parent** states ($`\mathrm{INF}`$, plus all inner/T1 states with $`k \ge 1`$ or $`\kappa \ge 1`$) and $`\mathcal{W} \subset \mathcal{G}`$ be valid **child** states ($`\mathrm{INF}`$, plus all inner/T1 states with $`h = 1`$).
 - **Middle-vertex domains for $`h_V`$ and $`h_C`$:**
 
-  ```math
-  H_u := \{(L, k, 1) \in \mathcal{I} : 1 \le k \le K_{hu},\, D < D_{hu}\}, \qquad C_u := \{(L, k, h) \in \mathcal{I} : 2 \le k \le K_{cu},\, D < D_{cu}\}.
-  ```
+  $$H_u := \lbrace (L, k, 1) \in \mathcal{I} : 1 \le k \le K_{hu},\thinspace  D \lt  D_{hu}\rbrace , \qquad C_u := \lbrace (L, k, h) \in \mathcal{I} : 2 \le k \le K_{cu},\thinspace  D \lt  D_{cu}\rbrace .$$
 
   Because $`D_u`$ and $`k_u`$ never decrease under either transition, once a vertex exits $`H_u`$ (or $`C_u`$) it can **never re-enter**. A vertex can enter $`H_u`$ only when $`(L, 0, 1)`$ with $`D < D_{hu}`$ buds to $`(L-1, 1, 1) \in H_u`$; it can enter $`C_u`$ only when $`(L, 1, h)`$ with $`D < D_{cu}`$ buds to $`(L-1, 2, h) \in C_u`$.
 
@@ -102,9 +98,7 @@ For every core vertex $`v \in K(T)`$, define its formal probability weight vecto
 - If $`D_v < D_0`$ (inner): $`\mu_v := \delta_{(L_v, k_v, h_v)}`$.
 - If $`D_v \ge D_0`$ (tail): let $`t_v := \frac{D_0}{D_v} \in (0, 1]`$ and $`\kappa_v := \min(k_v, K_T + 1)`$, and set
 
-  ```math
-  \mu_v := (1 - t_v)\,\delta_{\mathrm{INF}} + t_v\,\delta_{T_1(\kappa_v, h_v)}.
-  ```
+  $$\mu_v := (1 - t_v)\thinspace \delta_{\mathrm{INF}} + t_v\thinspace \delta_{T_1(\kappa_v, h_v)}.$$
 
 Given rational tables:
 - $`f : \mathrm{dom}(\pi_f) \to \mathbb{Q}`$,
@@ -142,9 +136,7 @@ Let $`A : [0, 1/2] \to \mathbb{R}`$ be the piecewise-linear interpolant of $`(\x
 1. $`A`$ is **exact affine** on $`[0, 1/D_0]`$: for every $`t \in [0, 1]`$, $`A(t/D_0) = (1-t) A(0) + t A(1/D_0)`$.
 2. For all $`x \in [0, 1/2]`$ and all $`y \in \mathbb{R}`$,
 
-   ```math
-   A(x) + \min_{0 \le j < m}(\xi_j y - a_j) \;\le\; x y \;\le\; A(x) + \max_{0 \le j < m}(\xi_j y - a_j).
-   ```
+   $$A(x) + \min_{0 \le j \lt  m}(\xi_j y - a_j) \thickspace \le\thickspace  x y \thickspace \le\thickspace  A(x) + \max_{0 \le j \lt  m}(\xi_j y - a_j).$$
 
 3. $`y \mapsto \max_j(\xi_j y - a_j)`$ is convex and $`y \mapsto \min_j(\xi_j y - a_j)`$ is concave.
 
@@ -154,15 +146,11 @@ Let $`A : [0, 1/2] \to \mathbb{R}`$ be the piecewise-linear interpolant of $`(\x
 For any tail vertex $`p \in K`$ with $`D_p \ge D_0`$ and any function $`F(\mu_p) = (1 - t_p) F[\mathrm{INF}] + t_p F[T_1(\kappa_p, h_p)]`$ with $`t_p = D_0/D_p`$:
 1. Under leaf gain at $`p`$ ($`D_p \mapsto D_p + 1`$, $`\kappa_p`$ and $`h_p`$ unchanged),
 
-   ```math
-   (L_p + \rho_p)\,\Delta_{L_p} F(\mu_p) = t_p \cdot \gamma_p \cdot \big(F[\mathrm{INF}] - F[T_1(\kappa_p, h_p)]\big), \qquad \gamma_p := \frac{L_p + \rho_p}{D_p + 1}.
-   ```
+   $$(L_p + \rho_p)\thinspace \Delta_{L_p} F(\mu_p) = t_p \cdot \gamma_p \cdot \big(F[\mathrm{INF}] - F[T_1(\kappa_p, h_p)]\big), \qquad \gamma_p := \frac{L_p + \rho_p}{D_p + 1}.$$
 
    Moreover, $`\gamma_p`$ always lies in the closed interval $`[\gamma_{\min}(\kappa_p, h_p),\, 1]`$, where
 
-   ```math
-   \gamma_{\min}(\kappa, h) := \begin{cases} \dfrac{\max(0, D_0 - \kappa - h)}{D_0 + 1} & \text{if } \kappa \le K_T, \\ 0 & \text{if } \kappa = K_T + 1. \end{cases}
-   ```
+   $$\gamma_{\min}(\kappa, h) := \begin{cases} \dfrac{\max(0, D_0 - \kappa - h)}{D_0 + 1} & \text{if } \kappa \le K_T, \cr space 0 & \text{if } \kappa = K_T + 1. \end{cases}$$
 
 2. Under budding at $`p`$ ($`D_p`$ unchanged, so $`t_p`$ unchanged; $`k_p \mapsto k_p + 1`$ at rate $`b_p = L_p/D_p`$):
    - If $`k_p > K_T`$ (so $`\kappa_p = K_T + 1`$), then $`\kappa_p`$ is unchanged and $`\Delta_{\mathrm{bud}, p} F(\mu_p) = 0`$.
@@ -173,15 +161,11 @@ For any tail vertex $`p \in K`$ with $`D_p \ge D_0`$ and any function $`F(\mu_p)
 ### Lemma 3 (Quadratic Credit Bound on $`[0, 1]`$ and $`[0, 1]^2`$)
 1. For all $`t \in [0, 1]`$ and $`d_0, d_1 \in \mathbb{R}`$,
 
-   ```math
-   t \cdot \frac{\min(d_0, d_1)}{D_0} \;\le\; \frac{t}{D_0}\big((1 - t) d_0 + t d_1\big) \;\le\; t \cdot \frac{\max(d_0, d_1)}{D_0}.
-   ```
+   $$t \cdot \frac{\min(d_0, d_1)}{D_0} \thickspace \le\thickspace  \frac{t}{D_0}\big((1 - t) d_0 + t d_1\big) \thickspace \le\thickspace  t \cdot \frac{\max(d_0, d_1)}{D_0}.$$
 
 2. For all $`(t_1, t_2) \in [0, 1]^2`$ and bi-affine $`\Delta(t_1, t_2) = (1-t_1)(1-t_2)d_{00} + t_1(1-t_2)d_{10} + (1-t_1)t_2 d_{01} + t_1 t_2 d_{11}`$,
 
-   ```math
-   \frac{t_1}{D_0}\Delta(t_1, t_2) \;\le\; (1-t_2)t_1 \frac{\max(d_{00}, d_{10})}{D_0} + t_2 t_1 \frac{\max(d_{01}, d_{11})}{D_0},
-   ```
+   $$\frac{t_1}{D_0}\Delta(t_1, t_2) \thickspace \le\thickspace  (1-t_2)t_1 \frac{\max(d_{00}, d_{10})}{D_0} + t_2 t_1 \frac{\max(d_{01}, d_{11})}{D_0},$$
 
    and symmetrically for $`\frac{t_2}{D_0}\Delta(t_1, t_2)`$ (with $`\max`$ replaced by $`\min`$ for the lower bound).
 
@@ -191,9 +175,7 @@ For any tail vertex $`p \in K`$ with $`D_p \ge D_0`$ and any function $`F(\mu_p)
 For every finite rooted tree $`T`$ ($`n \ge 3`$), expand $`(\mathcal{L}\Phi)(T)`$ into vertex, edge, vertical 2-path, and cherry terms by:
 1. **Vertex-to-edge credit transfer** (only for inner $`u \in \mathcal{I}`$): write
 
-   ```math
-   \rho_u \Delta_{L_u} f(u) = \big(h_u r_{\mathrm{par}}[u] + k_u r_{\mathrm{ch}}[u]\big)\Delta_{L_u} f(u) + h_u\left(\frac{1}{D_{p_u}} - r_{\mathrm{par}}[u]\right)\Delta_{L_u} f(u) + \sum_{w \in \mathrm{ch}_K(u)}\left(\frac{1}{D_w} - r_{\mathrm{ch}}[u]\right)\Delta_{L_u} f(u),
-   ```
+   $$\rho_u \Delta_{L_u} f(u) = \big(h_u r_{\mathrm{par}}[u] + k_u r_{\mathrm{ch}}[u]\big)\Delta_{L_u} f(u) + h_u\left(\frac{1}{D_{p_u}} - r_{\mathrm{par}}[u]\right)\Delta_{L_u} f(u) + \sum_{w \in \mathrm{ch}_K(u)}\left(\frac{1}{D_w} - r_{\mathrm{ch}}[u]\right)\Delta_{L_u} f(u),$$
 
    assigning the first term to vertex $`u`$, the second to incoming edge $`(p_u \to u)`$, and each summand of the third to outgoing edge $`(u \to w)`$. (Notice: for $`D_u \ge D_0`$, no credit is transferred; vertex $`u`$ directly bounds $`\rho_u \in [0, (h_u + k_u)/2]`$.)
 2. **Edge-to-3-vertex credit transfer** (only for inner $`u \in \mathcal{I}`$, because for tail $`u`$, $`\Delta_{L_u} g`$ is handled directly by Lemma 2):
@@ -201,9 +183,7 @@ For every finite rooted tree $`T`$ ($`n \ge 3`$), expand $`(\mathcal{L}\Phi)(T)`
      - If $`u \in H_u`$, split $`\frac{1}{D_p} \Delta_{L_u} g(u \to w) = x_{\mathrm{par}}[u]\Delta_{L_u} g(u \to w) + (\frac{1}{D_p} - x_{\mathrm{par}}[u])\Delta_{L_u} g(u \to w)`$ and $`\frac{1}{D_w}\Delta_{L_u} g(p \to u) = x_{\mathrm{ch}}[u]\Delta_{L_u} g(p \to u) + (\frac{1}{D_w} - x_{\mathrm{ch}}[u])\Delta_{L_u} g(p \to u)`$, keeping the $`x`$-terms on edges $`(u \to w)`$ and $`(p \to u)`$ and moving the residual source terms to $`h_V(p \to u \to w)`$.
      - If $`u \notin H_u`$ ($`h_u = 1, k_u \ge 1`$), decouple by Lemma 1:
 
-       ```math
-       \frac{1}{D_p}\Delta_{L_u} g(u \to w) \lessgtr A_{pc}[u](1/D_p) + A_{pc}^*(\Delta_{L_u} g(u \to w)), \qquad \frac{1}{D_w}\Delta_{L_u} g(p \to u) \lessgtr A_{cp}[u](1/D_w) + A_{cp}^*(\Delta_{L_u} g(p \to u)),
-       ```
+       $$\frac{1}{D_p}\Delta_{L_u} g(u \to w) \lessgtr A_{pc}[u](1/D_p) + A_{pc}^{\ast}(\Delta_{L_u} g(u \to w)), \qquad \frac{1}{D_w}\Delta_{L_u} g(p \to u) \lessgtr A_{cp}[u](1/D_w) + A_{cp}^{\ast}(\Delta_{L_u} g(p \to u)),$$
 
        assigning $`k_u A_{pc}[u](1/D_p)`$ and $`k_u A_{cp}^*(\Delta_{L_u} g(p \to u))`$ to edge $`(p \to u)`$, and $`A_{cp}[u](1/D_w)`$ and $`A_{pc}^*(\Delta_{L_u} g(u \to w))`$ to edge $`(u \to w)`$.
    - When $`u`$ is the apex of a cherry $`\{w_1, w_2\} \subset \mathrm{ch}_K(u)`$ ($`k_u \ge 2`$):
@@ -227,29 +207,21 @@ Let $`\mathrm{nb} = (1, 0, 1) \in \mathcal{I}`$. For any $`v \in \mathcal{G}`$, 
 1. **Vertex inequalities (`f`):**
    - **$`\mathrm{VSTAR}_h`$ ($`h \in \{0, 1\}`$, $`k > K_F`$, $`D \ge K_F + 1 + h \ge D_0`$):** for both $`b \in \{0, 1\}`$ and both $`g_{\mathrm{nb}} \in \{g[\mathrm{INF}, \mathrm{nb}],\, g((0, K_F+1, h) \to \mathrm{nb})\}`$,
 
-     ```math
-     b\big(f(\mathrm{nb}) + g_{\mathrm{nb}}\big) \;\lessgtr\; \lambda\, f(\mathrm{VSTAR}_h).
-     ```
+     $$b\big(f(\mathrm{nb}) + g_{\mathrm{nb}}\big) \thickspace \lessgtr\thickspace  \lambda\thinspace  f(\mathrm{VSTAR}_h).$$
 
    - **Box boundary $`L = L_F`$ ($`0 \le k \le K_F, h \in \{0, 1\}`$):**
      - Exact $`L = L_F`$: $`\frac{L_F}{L_F+k+h}\big(f(\pi_f(L_F-1, k+1, h)) - f(L_F, k, h) + f(\mathrm{nb}) + g((L_F-1, k+1, h) \to \mathrm{nb})\big) \lessgtr \lambda\, f(L_F, k, h)`$.
      - Tail $`L \ge L_F + 1`$: for both $`b \in \left\{\frac{L_F+1}{L_F+1+k+h},\, 1\right\}`$ and both $`g_{\mathrm{nb}} \in \{g[\mathrm{INF}, \mathrm{nb}],\, g((L_F, k+1, h) \to \mathrm{nb})\}`$,
 
-       ```math
-       b\big(f(\pi_f(L_F, k+1, h)) - f(L_F, k, h) + f(\mathrm{nb}) + g_{\mathrm{nb}}\big) \;\lessgtr\; \lambda\, f(L_F, k, h).
-       ```
+       $$b\big(f(\pi_f(L_F, k+1, h)) - f(L_F, k, h) + f(\mathrm{nb}) + g_{\mathrm{nb}}\big) \thickspace \lessgtr\thickspace  \lambda\thinspace  f(L_F, k, h).$$
 
    - **Inner box $`L < L_F, D = L+k+h \in [2, D_0-1]`$:** let $`u = (L, k, h) \in \mathcal{I}`$, $`B(u) := \mathbf{1}_{L \ge 1}\frac{L}{D}\big(f(L-1, k+1, h) - f(u) + f(\mathrm{nb}) + g((L-1, k+1, h) \to \mathrm{nb})\big)`$. Check
 
-     ```math
-     \big(L + h\,r_{\mathrm{par}}[u] + k\,r_{\mathrm{ch}}[u]\big)\Delta_L f(u) + B(u) \;\lessgtr\; \lambda\, f(u).
-     ```
+     $$\big(L + h\thinspace r_{\mathrm{par}}[u] + k\thinspace r_{\mathrm{ch}}[u]\big)\Delta_L f(u) + B(u) \thickspace \lessgtr\thickspace  \lambda\thinspace  f(u).$$
 
    - **Outer box $`L < L_F, k \le K_F, D \ge D_0`$:** for both $`r \in \{L,\, L + (h+k)/2\}`$,
 
-     ```math
-     r\,\big(f(L+1, k, h) - f(L, k, h)\big) + B(L, k, h) \;\lessgtr\; \lambda\, f(L, k, h).
-     ```
+     $$r\thinspace \big(f(L+1, k, h) - f(L, k, h)\big) + B(L, k, h) \thickspace \lessgtr\thickspace  \lambda\thinspace  f(L, k, h).$$
 
 2. **Directed edge inequalities (`g`):** First require $`g[p, w] = 0`$ for all $`p, w \notin \mathcal{I}`$. For every $`(p, w) \in \mathcal{P} \times \mathcal{W}`$ with at least one of $`p, w \in \mathcal{I}`$, let $`v = g[p, w]`$, $`\Delta_p g = g[p^+, w] - v`$, $`\Delta_w g = g[p, w^+] - v`$.
    - Precomputed PL additive terms $`A_{\mathrm{tot}}[p, w]`$:
